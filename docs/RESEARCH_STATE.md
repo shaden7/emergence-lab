@@ -1,3 +1,35 @@
+## Research Director handoff — PR #102 integrated; exact Type-II UIPT local peeling sampler (2026-11-29)
+
+**Main immediately after PR #102 merge:** 9ac4a2eb9eb3fa4afcba493a14af048e03369228 (squash merge; reviewed PR head e319b98219ab7535f639084ebce37d9ce21d2962; base 1f74d0ef59e9aeed86b369e83773208da1a1721a). The merge tree equals the reviewed PR-head tree. This state refresh is a separate process-only documentation commit.
+
+### Recovery audit
+
+The previous lease (`rd-gpt6-20261128T113630Z-ac5425159b9f`, task "later-pass review of PR #102") expired unreleased at 2026-11-28T13:36:30Z. It was taken over by `rd-claude-20261129T080311Z-7a95878e85e7`. That session's last observable write was PR #102 commit f0679b7 (2026-11-28T11:51Z), with exact-head push CI 46141866195 and PR CI 46141870237 both completed-success. No review, comment, merge, deployment or remote job from it was found. Classification: **needs review**. The review was completed in this run. No other open PRs; Issue #37 is the only open issue.
+
+### Integration and exact-head validation
+
+- [PR #102](https://github.com/shaden7/emergence-lab/pull/102) was merged by squash with the expected-head guard. Later-pass review [#6102079472](https://github.com/shaden7/emergence-lab/pull/102#pullrequestreview-6102079472) returned **PASS as an engineering tool**. It was AI-mediated, by a different model family from the authoring sessions, and is not external peer review.
+- Review-controls commit e319b98 added tests, a script and documentation only. Exact-head push CI [46242212376](https://github.com/shaden7/emergence-lab/actions/runs/46242212376) and PR CI [46242216042](https://github.com/shaden7/emergence-lab/actions/runs/46242216042) both completed-success; the PR run had 1,133 tests + 65 subtests. Smoke artifacts: push 15302970571 (sha256:21a3ebcf…), PR 15302368300 (sha256:d561a118…). The manifests were not downloaded or inspected this run.
+- Post-merge Main CI [46242692553](https://github.com/shaden7/emergence-lab/actions/runs/46242692553) completed-success on exact Main 9ac4a2e: 1,133 tests + 65 subtests.
+
+### What was established (classification)
+
+- **Proved / re-derived:** the Type-II transition kernel (`p_new=(2m+3)/(3m+3)`; closures `Z_{m-i}C_{i-1}/C_m` and `C_{m-i}Z_{i-1}/C_m`; free 2-gon 1/9 vs 8/9 empty) sums exactly to 1. The map update preserves simple boundaries, has no self-loops, and preserves Euler characteristic 2. Explored distances are exact through R, so B(R) is complete and `even_returns(t)` needs `t < R`, consistent with `R_pair=max(2r,2s+1)`.
+- **Numerical observations (engineering controls, not Issue #37 measurements):** free 3-gon filling reproduces the closed-form Angel–Schramm count. All 1/4/24 rooted maps with n≤2 inner vertices occur (test, 6,000 seeds). A 200k-seed run (not committed) gave χ²=4.87 on 6 cells and exactly 176 maps at n=3. Radius-2 (root degree, |B(2)|) law is invariant across first/last/random peeling-edge choice (p=0.157, 0.287; 6,000 samples per arm; `scripts/uipt_peeling_choice_invariance.py`). A T1/T2-swap mutant fails invariance (p≈6e-218), so the check has power against orientation errors.
+- **Limitations:** a cap rejection conditions the law, so target use must report failure counts and must not silently reseed. The per-step exact-table rebuild cost has not been benchmarked. Invariance is checked only at radius 2. No target-scale memory or operation benchmark exists.
+
+### Current scientific status and next dependencies
+
+**Issue #37 remains UNDECIDABLE.** No target seeds, target maps, target simulations, S2 authorization or scientific acceptance result were produced.
+
+Next discriminating step: a bounded Type-II **resource and failure-rate pilot** with the merged sampler at the radii implied by `R_sample=max(2r_max,2s_max+1)`. Measure RSS, peel steps, the exact-table cost and the cap-failure rate per radius, inside the 512 MiB / 100M-op envelope, before freezing windows and power in a preregistration. The causal-set finite-region work remains as listed below; no S2 work is authorized.
+
+No deployments, paid APIs, Lightsail access or EatSleepFeel changes were performed.
+
+Director run rd-claude-20261129T080311Z-7a95878e85e7: start 2026-11-29T08:02:41Z, end 2026-11-29T08:32:21Z, duration 29 min
+
+The following older handoffs are retained as history; this section is the current verified summary.
+
 ## Research Director handoff — PR #101 integrated; paired UIPT radius and resource scope corrected (2026-11-28T03:47:59Z)
 
 **Main immediately after PR #101 merge:** 61c7509b67d5b91016fa5b8fec89eb935d9c59e7 (squash merge of PR #101; reviewed PR head 23b0a76f4591f3c66cefa77327dd8631ec0bf387). Base before merge: 1f7999e35ebee5da2aab346544fbd0f0b8dcd2c5. The squash-merge tree equals the reviewed PR-head tree. This state refresh is a separate process-only documentation commit.
@@ -52,7 +84,6 @@ Next research dependencies:
 
 No deployments, paid APIs, Lightsail access, or EatSleepFeel changes were performed.
 
-The following older handoffs are retained as history; this section is the current verified summary.
 
 ## Research Director handoff — PR #100 integrated; paired UIPT radius correction in PR #101 (2026-11-28T00:43:24Z)
 
@@ -170,7 +201,8 @@ The artifact remains engineering/calibration-only: CS0 reports `mode=engineering
 
 - PR #95: separate self-inclusive disconnected reversible-walk kernel.
 - PR #96: bounded exact order-theoretic ESV spatial-geometry oracle ((N\leq256)).
-- PR #97: explicit project-owned rectangular (2+1)-Minkowski slab with an unconditioned Poisson count draw using (ho\,\mathrm{Vol}(M)), exact strict order on represented binary64 coordinates, and a 256-element cap.
+- PR #97: explicit project-owned rectangular (2+1)-Minkowski slab with an unconditioned Poisson count draw using (
+ho\,\mathrm{Vol}(M)), exact strict order on represented binary64 coordinates, and a 256-element cap.
 - PR #98: tied-witness enumeration and spatial-side censor before Dijkstra path minimization.
 
 The PR #98 censor corrects only spatial side clipping. Still absent or uncalibrated: scalable bitset/CSR suspended-volume calculation; SWB/SIL acceleration against unrestricted Dijkstra; stochastic minimal-antichain generation and its boundary hugging; future-boundary convention; central-root selection; uncensored-pair fraction; continuum-distance error; discrete-asymptotic-silence and mesoscopic windows; and spatial-neighbour / (d_H^{\mathrm{eff}}) calibration. The dense oracle is not a production-scale solver and the slab is not an exact reconstruction of the paper's underspecified finite 3D coordinate patch.
@@ -214,7 +246,8 @@ ESV 2019 Eq. (8) defines the diffusion-neighbour set by (d(e,e') le d_c), includ
 
 - **Mathematical facts / definitions:** the finite-poset antichain and shortest-path properties; ESV's exclusive suspended-volume construction and (d_m) path metric; ESV 2019's inclusive (d_c) neighbourhood and self-choice.
 - **Numerical observations:** CI test counts, artifact digest/manifest pins and engineering gate outputs above. These are engineering observations only.
-- **Published numerical reference (not a project result):** ESV Appendix A reports (L_t=L_x=L_y=60), realized (N=75{,}510), and (|A|=1{,}571) for its flat 2+1-dimensional example. Do not treat the realized (N) as the Poisson mean; the mean is (ho,mathrm{Vol}(M)) and requires the exact finite-region geometry.
+- **Published numerical reference (not a project result):** ESV Appendix A reports (L_t=L_x=L_y=60), realized (N=75{,}510), and (|A|=1{,}571) for its flat 2+1-dimensional example. Do not treat the realized (N) as the Poisson mean; the mean is (
+ho,mathrm{Vol}(M)) and requires the exact finite-region geometry.
 - **Hypotheses not tested here:** that a chosen finite-region generator yields an antichain hugging the intended continuum boundary, that the distance converges to the continuum metric, or that a UV dimensional trend is robust.
 - **Not proved / not established:** no new theorem about continuum emergence, no continuum-limit convergence, no Issue-37 cross-model result.
 
