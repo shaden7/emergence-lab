@@ -84,10 +84,23 @@ The result is a local infinite-map neighbourhood with an unfilled boundary, not 
 
 These are mathematical and engineering controls. They do not constitute a target-scale benchmark, a graph-level power calculation, a preregistration, or evidence for a finite-scale dimension flow. The current S0 operation proxy and the general 512 MiB process envelope still require a bounded Type-II resource pilot before target use.
 
+## Later-pass review controls (2026-11-29)
+
+A later Director session (different model family from the authoring sessions; still AI-mediated, not external peer review) re-derived the transition kernel and added two controls that do not reuse the sampler's partition tables:
+
+- **Numerical observation (tests/test_uipt_peeling_independent.py):** free Boltzmann filling of a 3-gon, seeds 0..5,999, compared with the closed-form Angel–Schramm Type-II count \(\phi_{n,m}=2^{n+1}(2m+1)!(2m+3n)!/(m!^2n!(2m+2n+2)!)\). All \(\phi_{n,1}=1,4,24\) distinct rooted maps with \(n\le2\) inner vertices occur, the inner-vertex law is within 5 binomial standard deviations for \(n\le3\), and every filled map is a closed spherical triangulation. A non-committed 200,000-seed run of the same check gave chi-square 4.87 (6 cells, \(n\le5\)), exactly 4/24/176 distinct maps for \(n=1,2,3\), and within-class uniformity chi-square 0.72 (\(n=1\), 3 dof) and 12.4 (\(n=2\), 23 dof).
+- **Numerical observation (scripts/uipt_peeling_choice_invariance.py, 6,000 samples per arm, revision f0679b7, Python 3.13.18):** the joint law of (root degree, \(|B(2)|\)//5) at radius 2 is indistinguishable between first-, last- and random-eligible-dart peeling (chi-square p = 0.157 and 0.287). A power-control mutant that swaps the T1/T2 infinite-side assignment breaks the invariance (chi-square 1341.5, 97 dof, p ≈ 6e-218) and differs from the correct sampler (chi-square 1367.7, 107 dof, p ≈ 1e-217). Zero cap failures in all arms.
+
+Non-blocking limitations recorded by this review:
+
+1. **Cap rejection conditions the law.** A UIPTSamplingLimitError discards the sample. Re-drawing with a new seed after a failure samples the law conditioned on staying within the caps; free components have heavy-tailed size. Any target use must report the failure count per configuration and treat a nonzero rate as a bias to be bounded, not silently reseed.
+2. **Per-step cost.** uipt_transition_probabilities(m) rebuilds O(m) exact fractions and an exact sum check on every peeling step; the resource pilot should measure this before target radii and consider caching.
+3. The incremental adjacency list keeps the edge of a closed empty digon; this is harmless for distances because the parallel edge with the same endpoints remains, and the exported graph uses active darts only.
+
 ## Remaining dependencies
 
 1. Later-pass review of the exact transition/orientation and combinatorial-map update logic.
-2. Broader independent small-map enumeration / peeling-distribution checks, including adaptive-boundary invariance.
+2. Larger-radius adaptive-boundary invariance and small-map enumeration checks beyond the radius-2 / 3-gon controls above.
 3. Target-scale memory and operation benchmark under the repository's actual resource envelope.
 4. Freeze geometry and transport windows, root/finite-boundary controls, map-level covariance and graph-level power in a reviewed preregistration.
 5. Separate run authorization before any Issue #37 target seeds or target maps.
