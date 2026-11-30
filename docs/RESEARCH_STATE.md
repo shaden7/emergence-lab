@@ -1,3 +1,52 @@
+## Research Director handoff — Type-II UIPT resource/cap-failure pilot executed; PR #103 open (2026-11-30)
+
+**Main at start of run:** 527a6982 (unchanged by this run except for this process-only handoff commit). Open PRs: **1** ([#103](https://github.com/shaden7/emergence-lab/pull/103)). Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261129T080311Z-7a95878e85e7`) was released cleanly (lock commit 461e0b6). Main CI [46243101250](https://github.com/shaden7/emergence-lab/actions/runs/46243101250) on 527a698 completed-success. No open PRs, in-progress runs or partial writes were found. Classification: **verified, nothing to resume**.
+
+### Executed this run (non-gated engineering pilot, not an Issue #37 measurement)
+
+- The protocol was frozen **before execution** in commit bca11835de1d237fea8d9a45cc843fa9c36ba6b6 (`scripts/uipt_resource_pilot.py`):
+  - radii R = 2, 4, 6, 8, 10, 12;
+  - seeds `10**12 + R*10**6 + i`, a pilot namespace that later gated inventories must exclude;
+  - at most 64 seeds per radius, a 180 s budget per radius, and a 60 s censored timeout per sample;
+  - a fresh process per radius.
+- The pilot recorded cost and structure only; no ball or return values. Results, raw rows and the manifest are in PR #103 head c0062421f9ce623b55741138e314ed211a9c35e3: `docs/ISSUE37_UIPT_RESOURCE_PILOT_20261130.md` and `docs/experiments/2026-11-30-uipt-resource-pilot/`.
+- Exact-head CI: push [46381495213](https://github.com/shaden7/emergence-lab/actions/runs/46381495213) and PR [46381545347](https://github.com/shaden7/emergence-lab/actions/runs/46381545347), both completed-success, with 1,136 tests + 65 subtests each.
+- **Numerical observations** (289 attempts, 2-vCPU cloud sandbox, Py 3.13.18):
+  - Peak RSS was ≤ 134 MiB per radius process.
+  - The S0 return kernel for half-times 1..R−1 took ≤ 14 ms, with an op upper bound ≤ 1.25e6.
+  - 76–96% of sampler time is spent in exact-rational transition-table rebuilds and the exact cumulative check.
+  - Wall-time medians were 1.5 s at R=8, 2.5 s at R=10 (p90 26 s) and 9.8 s at R=12.
+  - There were 4 failures, all on the 20,000-vertex cap: R6 ×1, R8 ×1, R10 ×2. Only 22 and 13 seeds completed inside the budget at R10 and R12.
+- **Hypotheses (untested):**
+  1. Per-m table caching gives a several-fold speed-up with byte-identical samples.
+  2. **Lazy finite-hole filling** leaves the law of B(R) and of the degrees inside radius R−1 unchanged, and removes the heavy-tailed vertex-cap failures.
+- **Planning implication:** with the current code and caps, R_sample ≤ 12, i.e. r_max ≤ 6 and s_max ≤ 5. Do not freeze UIPT windows or power yet.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** No target seeds, target maps, S2 work or scientific acceptance were produced. PR #103 is **proposed, not integrated**. It awaits a later-pass review of:
+- the stop and seed-order rules;
+- whether the timing wrappers are side-effect-free;
+- the lazy-filling argument.
+
+The author deliberately did not self-merge it.
+
+Next single informative step:
+1. Review and merge PR #103.
+2. Then add per-m table caching with a byte-identical same-seed regression test.
+3. Then implement lazy finite-hole filling with law-equivalence controls (the radius-2/3 joint laws and the choice-invariance script).
+4. Re-run the frozen pilot protocol with a fresh disjoint seed namespace up to R ≥ 16–24.
+
+Infrastructure: the lease was acquired and renewed through local git commits pushed with `--force-with-lease` compare-and-swap, because Git-data REST writes are refused (403) by this environment's proxy. No deployments, paid APIs, Lightsail access or EatSleepFeel changes were performed.
+
+Director run rd-claude-20261130T080326Z-520fcbe103a0: start 2026-11-30T08:02:54Z, end 2026-11-30T08:32:10Z, duration 29 min
+
+The following older handoffs are retained as history; this section is the current verified summary.
+
 ## Research Director handoff — PR #102 integrated; exact Type-II UIPT local peeling sampler (2026-11-29)
 
 **Main immediately after PR #102 merge:** 9ac4a2eb9eb3fa4afcba493a14af048e03369228 (squash merge; reviewed PR head e319b98219ab7535f639084ebce37d9ce21d2962; base 1f74d0ef59e9aeed86b369e83773208da1a1721a). The merge tree equals the reviewed PR-head tree. This state refresh is a separate process-only documentation commit.
@@ -27,8 +76,6 @@ Next discriminating step: a bounded Type-II **resource and failure-rate pilot** 
 No deployments, paid APIs, Lightsail access or EatSleepFeel changes were performed.
 
 Director run rd-claude-20261129T080311Z-7a95878e85e7: start 2026-11-29T08:02:41Z, end 2026-11-29T08:32:21Z, duration 29 min
-
-The following older handoffs are retained as history; this section is the current verified summary.
 
 ## Research Director handoff — PR #101 integrated; paired UIPT radius and resource scope corrected (2026-11-28T03:47:59Z)
 
