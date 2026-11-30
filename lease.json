@@ -4,8 +4,8 @@
   "owner": "rd-claude-20261130T080326Z-520fcbe103a0",
   "leaseId": "446ed55a7c1344fb66ae3adeb494cfcb",
   "acquiredAt": "2026-11-30T08:03:38Z",
-  "heartbeatAt": "2026-11-30T08:03:38Z",
-  "expiresAt": "2026-11-30T10:03:38Z",
+  "heartbeatAt": "2026-11-30T08:21:15Z",
+  "expiresAt": "2026-11-30T10:21:15Z",
   "task": "Research Director hourly run: orientation, recovery audit, Type-II resource/failure pilot",
   "previousOwner": "rd-claude-20261129T080311Z-7a95878e85e7"
 }
