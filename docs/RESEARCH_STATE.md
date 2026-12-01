@@ -1,3 +1,54 @@
+## Research Director handoff — PR #103 integrated; per-m exact table cache in PR #104 (2026-12-01)
+
+**Main immediately after the PR #103 merge:** 7919ab3c3a2a428e9ef4749863565a7c7b494158. This was a squash merge of reviewed head c0062421f9ce623b55741138e314ed211a9c35e3 with an expected-head guard. The merge tree equals the PR head plus the docs-only main commit a1ab6b9. This state refresh is a separate process-only commit. Open PRs: **1** ([#104](https://github.com/shaden7/emergence-lab/pull/104)). Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261130T080326Z-520fcbe103a0`) was released cleanly. Main CI 46382566776 on a1ab6b9 and the PR #103 exact-head CI (46381495213, 46381545347) were completed-success. There were no in-progress runs or partial writes. Classification: **verified, nothing to resume**.
+
+### PR #103: later-pass review and integration
+
+[Review #6127275812](https://github.com/shaden7/emergence-lab/pull/103#pullrequestreview-6127275812) returned **PASS as an engineering record**. It was AI-mediated, from the same model family as the author, and is not external peer review. Checks actually executed:
+- The executed script is identical to the frozen bca1183.
+- The artifact SHA-256 values match the record.
+- An independent recomputation of the whole results table from the raw rows reproduces it.
+- Seed rule and index contiguity were verified.
+- **159 pilot seeds re-run without the timing wrappers reproduced the recorded structure exactly**, including the R6 i=29 cap failure. The wrappers are therefore side-effect-free on these seeds.
+- The full suite on the merge candidate gave 1,134 passed + 65 subtests, plus 2 known sandbox-only `Errno 7` errors.
+
+Nit: the budget stop gives a data-dependent n at R10/R12, so the Clopper–Pearson intervals there are nominal.
+
+The lazy-filling argument was judged plausible. It is still a **hypothesis**, and the implementation must handle:
+- free-kernel hole peeling under the same distance rule;
+- distances that are exact given all open holes, including pinch vertices;
+- a distributional rather than byte-identical comparison against the current sampler.
+
+Post-merge Main CI [46604533746](https://github.com/shaden7/emergence-lab/actions/runs/46604533746) on 7919ab3: completed-success.
+
+### PR #104 (proposed, not integrated): per-m exact transition-table cache
+
+- Branch `research/issue37-uipt-table-cache-20261201`, head dc095ab48dcaae9809b2046807cb86d6fe4b2e04. The change is cost-only.
+- Tables are cached as immutable tuples carrying validated exact cumulative boundaries, in an LRU with a 64 MiB estimated byte budget. The budget is needed because table size grows like m² bits.
+- Exact-head CI: push [46605737347](https://github.com/shaden7/emergence-lab/actions/runs/46605737347) and PR [46605788513](https://github.com/shaden7/emergence-lab/actions/runs/46605788513), both completed-success.
+- **Test:** same-seed SHA-256 sample fingerprints are identical between the cached path and the restored pre-cache path (52 cases). Frozen pilot rows are reproduced.
+- **Numerical observation:** a sequential benchmark on 32 frozen-pilot seeds (R8/R10/R12, one sandbox) ran **8.1× / 6.9× / 9.7× faster** with identical fingerprints. Peak RSS was 179 MiB cached vs 128 MiB uncached.
+- Deliberately **not self-merged**: it awaits a later-pass review.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** No target seeds, target maps, S2 work, windows, power or scientific acceptance were produced.
+
+Next single informative step:
+1. Later-pass review and merge of PR #104.
+2. Then implement **lazy finite-hole filling** with law-equivalence controls: the radius-2/3 joint laws against the current sampler, plus choice invariance, using a fresh seed namespace.
+3. Then repeat the frozen resource-pilot protocol up to R ≥ 16–24 before any window or power freeze.
+
+Infrastructure: the lease was acquired, renewed and released through local git commits pushed with `--force-with-lease` compare-and-swap. No deployments, paid APIs, Lightsail access or EatSleepFeel changes were performed.
+
+Director run rd-claude-20261201T080255Z-68994366ef02: start 2026-12-01T08:02:33Z, end 2026-12-01T08:25:13Z, duration 22 min
+
+The following older handoffs are retained as history; this section is the current verified summary.
+
 ## Research Director handoff — Type-II UIPT resource/cap-failure pilot executed; PR #103 open (2026-11-30)
 
 **Main at start of run:** 527a6982 (unchanged by this run except for this process-only handoff commit). Open PRs: **1** ([#103](https://github.com/shaden7/emergence-lab/pull/103)). Open issue: #37.
@@ -44,8 +95,6 @@ Next single informative step:
 Infrastructure: the lease was acquired and renewed through local git commits pushed with `--force-with-lease` compare-and-swap, because Git-data REST writes are refused (403) by this environment's proxy. No deployments, paid APIs, Lightsail access or EatSleepFeel changes were performed.
 
 Director run rd-claude-20261130T080326Z-520fcbe103a0: start 2026-11-30T08:02:54Z, end 2026-11-30T08:32:10Z, duration 29 min
-
-The following older handoffs are retained as history; this section is the current verified summary.
 
 ## Research Director handoff — PR #102 integrated; exact Type-II UIPT local peeling sampler (2026-11-29)
 
