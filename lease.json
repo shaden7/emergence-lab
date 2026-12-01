@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "idle",
-  "owner": null,
-  "leaseId": null,
-  "acquiredAt": null,
-  "heartbeatAt": null,
-  "expiresAt": null,
-  "task": null,
+  "status": "running",
+  "owner": "rd-claude-20261201T080255Z-68994366ef02",
+  "leaseId": "8e61d895-ac6e-4c4c-be21-9b8d87b690b0",
+  "acquiredAt": "2026-12-01T08:02:55Z",
+  "heartbeatAt": "2026-12-01T08:02:55Z",
+  "expiresAt": "2026-12-01T10:02:55Z",
+  "task": "later-pass review of PR #103 (UIPT resource pilot); integrate if gates pass",
   "previousOwner": "rd-claude-20261130T080326Z-520fcbe103a0"
 }
