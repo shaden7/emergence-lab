@@ -80,6 +80,8 @@ class UIPTSample:
     vertices_added: int
     n_triangles: int
     stats: dict[str, int]
+    fill: str = "full"
+    open_hole_face_indices: tuple[int, ...] = ()
 
     @property
     def n_vertices(self) -> int:
@@ -419,6 +421,8 @@ class _CombinatorialMap:
         }
         self.root = 0
         self.root_edge = (0, 1)
+        self.holes: set[int] = set()
+        self.fill = "full"
         self._init_root_triangle()
 
     def _new_vertex(self) -> int:
@@ -716,8 +720,15 @@ class _CombinatorialMap:
         boundary_faces = [
             face_id for face_id, kind in self.face_kind.items() if kind == "boundary"
         ]
-        if boundary_faces != [self.boundary_face]:
-            raise ValueError("sample must finish with exactly one infinite boundary")
+        if sorted(boundary_faces) != sorted([self.boundary_face, *self.holes]):
+            raise ValueError("sample must finish with one infinite boundary plus open holes")
+        if self.fill == "full" and self.holes:
+            raise ValueError("full filling must not leave open holes")
+        for hole in self.holes:
+            if any(
+                self.distances[self.origin[dart]] < radius for dart in self.faces[hole]
+            ):
+                raise ValueError("open hole contains a vertex inside the requested radius")
         boundary_cycle = self.faces[self.boundary_face]
         boundary_vertices = [self.origin[dart] for dart in boundary_cycle]
         if len(set(boundary_vertices)) != len(boundary_vertices):
@@ -817,11 +828,72 @@ class _CombinatorialMap:
             vertices_added=self.n_vertices - 3,
             n_triangles=self.triangles,
             stats=stats,
+            fill=self.fill,
+            open_hole_face_indices=tuple(sorted(face_map[f] for f in self.holes)),
         )
 
-    def sample(self, radius: int, seed: int) -> UIPTSample:
+    def _peel_hole_step(self, face_id: int, chosen: int, rng: random.Random) -> None:
+        """One free Boltzmann peeling step on an open finite hole at dart index chosen."""
+        cycle = self.faces[face_id]
+        m = len(cycle) - 2
+        if m > self.max_boundary_parameter:
+            raise UIPTSamplingLimitError(
+                "boundary-parameter budget exceeded; sample discarded"
+            )
+        self._count_step("free")
+        rotated = cycle[chosen + 1 :] + cycle[: chosen + 1]
+        self._set_face(face_id, rotated, "boundary")
+        outcome = _draw_exact(rng, free_transition_probabilities(m))
+        self.holes.discard(face_id)
+        if outcome.kind == "empty":
+            self.stats["free_empty_digon_closures"] += 1
+            self._close_empty_digon(face_id)
+        elif outcome.kind == "new":
+            self.stats["free_new_vertex_steps"] += 1
+            self._add_triangle(face_id)
+            self.holes.add(face_id)
+        else:
+            self.stats["free_splits"] += 1
+            face_t1, face_t2 = self._add_triangle(face_id, outcome.index)
+            self.holes.update((face_t1, face_t2))
+
+    def _first_inner_dart(self, face_id: int, radius: int) -> int | None:
+        return next(
+            (
+                index
+                for index, dart in enumerate(self.faces[face_id])
+                if (
+                    self.distances[self.origin[dart]] < radius
+                    or self.distances[self.target[dart]] < radius
+                )
+            ),
+            None,
+        )
+
+    def sample(self, radius: int, seed: int, fill: str = "full") -> UIPTSample:
+        if fill not in {"full", "lazy"}:
+            raise ValueError("fill must be 'full' or 'lazy'")
+        self.fill = fill
         rng = random.Random(seed)
         while True:
+            if fill == "lazy":
+                # Peel an open finite hole first if it has an edge touching the
+                # open ball. By the spatial Markov property the unrevealed part
+                # of each hole is an independent free Boltzmann triangulation of
+                # its polygon, and the free peeling law does not depend on the
+                # (revealed-map-measurable) choice of peeled edge.
+                hole_step = next(
+                    (
+                        (face_id, chosen)
+                        for face_id in sorted(self.holes)
+                        if (chosen := self._first_inner_dart(face_id, radius))
+                        is not None
+                    ),
+                    None,
+                )
+                if hole_step is not None:
+                    self._peel_hole_step(*hole_step, rng)
+                    continue
             cycle = self.faces[self.boundary_face]
             chosen = next(
                 (
@@ -863,7 +935,10 @@ class _CombinatorialMap:
                 self.stats["uipt_T2_infinite_closures"] += 1
                 self.boundary_face = face_t2
                 finite_face = face_t1
-            self._fill_free_component(finite_face, rng)
+            if fill == "lazy":
+                self.holes.add(finite_face)
+            else:
+                self._fill_free_component(finite_face, rng)
 
         self._validate(radius)
         return self._compact_sample(radius, seed)
@@ -880,6 +955,7 @@ def sample_uipt_neighborhood(
     max_vertices: int = 20_000,
     max_total_peel_steps: int = 100_000,
     max_boundary_parameter: int = 5_000,
+    fill: str = "full",
 ) -> UIPTSample:
     """Sample an exact local Type-II UIPT neighbourhood through graph radius.
 
@@ -890,6 +966,15 @@ def sample_uipt_neighborhood(
 
     Resource limits are fail-closed: exceeding any vertex, step or boundary
     parameter cap raises UIPTSamplingLimitError and returns no partial sample.
+
+    fill="full" (default, unchanged) fills each cut-off finite component
+    completely. fill="lazy" (experimental, Issue #37 engineering) keeps such
+    components as open holes and peels them with the free kernel only while
+    they touch a vertex at distance < radius; the holes left open are listed
+    in open_hole_face_indices. The intended invariant (a hypothesis checked
+    only by distributional controls, not proved here) is that both modes give
+    the same law of the distances <= radius and of all edges incident to
+    vertices at distance < radius. Same-seed samples differ between modes.
     """
     radius = _checked_int(radius, "radius", minimum=1)
     seed = _checked_int(seed, "seed", minimum=0)
@@ -911,4 +996,4 @@ def sample_uipt_neighborhood(
         max_total_peel_steps=max_total_peel_steps,
         max_boundary_parameter=max_boundary_parameter,
     )
-    return state.sample(radius, seed)
+    return state.sample(radius, seed, fill=fill)
