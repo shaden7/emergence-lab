@@ -7,7 +7,7 @@ boundary, not a closed finite spherical triangulation.
 from __future__ import annotations
 
 from bisect import bisect_left, bisect_right
-from collections import deque
+from collections import OrderedDict, deque
 from collections.abc import Iterable
 from dataclasses import dataclass
 from fractions import Fraction
@@ -22,6 +22,11 @@ from emergence_lab.spectral_dimension import MAX_TRANSITION_OPS, graph_even_retu
 
 ALPHA = Fraction(27, 2)
 MAX_CATEGORICAL_RANDOM_BITS = 4_096
+# Byte budget (estimated) for the per-m exact transition-table LRU cache.
+# Table size grows roughly like m**2 bits, so the cache must be bounded: at
+# m=650 one table plus its cumulative boundaries is ~0.5 MB, and the sampler
+# admits boundary parameters up to 5,000.
+TRANSITION_TABLE_CACHE_MAX_BYTES = 64 * 2**20
 _INF_DISTANCE = 10**18
 
 
@@ -156,8 +161,126 @@ def _ensure_partition_values(max_m: int) -> tuple[list[Fraction], list[Fraction]
     return _Z_VALUES, _C_RATIO_VALUES
 
 
+class _ExactTable(tuple):
+    """Immutable outcome tuple carrying its validated exact cumulative boundaries."""
+
+    _cumulative: tuple[Fraction, ...]
+
+
+def _fraction_bytes(value: Fraction) -> int:
+    return (value.numerator.bit_length() + value.denominator.bit_length()) // 8 + 128
+
+
+class _ByteBudgetLRU:
+    """Thread-safe LRU cache bounded by an estimated byte budget."""
+
+    def __init__(self, max_bytes: int) -> None:
+        self.max_bytes = max_bytes
+        self._entries: OrderedDict[tuple[str, int], tuple[_ExactTable, int]] = OrderedDict()
+        self._bytes = 0
+        self._lock = Lock()
+        self.hits = 0
+        self.misses = 0
+
+    def get(self, key: tuple[str, int]) -> _ExactTable | None:
+        with self._lock:
+            entry = self._entries.get(key)
+            if entry is None:
+                self.misses += 1
+                return None
+            self._entries.move_to_end(key)
+            self.hits += 1
+            return entry[0]
+
+    def put(self, key: tuple[str, int], table: _ExactTable, nbytes: int) -> None:
+        with self._lock:
+            if nbytes > self.max_bytes or key in self._entries:
+                return
+            self._entries[key] = (table, nbytes)
+            self._bytes += nbytes
+            while self._bytes > self.max_bytes:
+                _, (_, evicted) = self._entries.popitem(last=False)
+                self._bytes -= evicted
+
+    def clear(self) -> None:
+        with self._lock:
+            self._entries.clear()
+            self._bytes = 0
+            self.hits = 0
+            self.misses = 0
+
+    def info(self) -> dict[str, int]:
+        with self._lock:
+            return {
+                "entries": len(self._entries),
+                "bytes": self._bytes,
+                "max_bytes": self.max_bytes,
+                "hits": self.hits,
+                "misses": self.misses,
+            }
+
+
+_TABLE_CACHE = _ByteBudgetLRU(TRANSITION_TABLE_CACHE_MAX_BYTES)
+
+
+def transition_table_cache_info() -> dict[str, int]:
+    """Return entries, estimated bytes, budget, hits and misses of the table cache."""
+    return _TABLE_CACHE.info()
+
+
+def clear_transition_table_cache() -> None:
+    _TABLE_CACHE.clear()
+
+
+def _cumulative_boundaries(outcomes: tuple) -> list[Fraction]:
+    cumulative = [Fraction(0)]
+    for outcome in outcomes:
+        cumulative.append(cumulative[-1] + outcome.probability)
+    if cumulative[-1] != 1:
+        raise ArithmeticError("categorical probabilities do not sum exactly to one")
+    return cumulative
+
+
+def _cached_table(kind: str, m: int, builder) -> _ExactTable:
+    """Return the exact table for (kind, m), building and validating it on a miss.
+
+    Caching changes cost only: the cached tuple is equal element-wise to a
+    freshly built one, and _draw_exact consumes random bits identically, so
+    same-seed samples are byte-identical with and without the cache.
+    """
+    key = (kind, m)
+    table = _TABLE_CACHE.get(key)
+    if table is not None:
+        return table
+    outcomes = builder(m)
+    cumulative = _cumulative_boundaries(outcomes)
+    table = _ExactTable(outcomes)
+    table._cumulative = tuple(cumulative)
+    nbytes = 256 * len(outcomes) + sum(
+        _fraction_bytes(outcome.probability) for outcome in outcomes
+    ) + sum(_fraction_bytes(value) for value in cumulative)
+    _TABLE_CACHE.put(key, table, nbytes)
+    return table
+
+
 def uipt_transition_probabilities(m: int) -> tuple[UIPTTransition, ...]:
     """Exact Type-II UIPT transition probabilities for boundary length m+2.
+
+    T1 has boundary length i+1; T2 has boundary length m-i+2. Tables are
+    cached per m under a byte budget; see TRANSITION_TABLE_CACHE_MAX_BYTES.
+    """
+    m = _checked_int(m, "m", minimum=0)
+    return _cached_table("uipt", m, _build_uipt_transition_probabilities)
+
+
+def free_transition_probabilities(m: int) -> tuple[FreeTransition, ...]:
+    """Exact free Boltzmann triangulation probabilities for boundary m+2 (cached per m)."""
+    m = _checked_int(m, "m", minimum=0)
+    return _cached_table("free", m, _build_free_transition_probabilities)
+
+
+def _build_uipt_transition_probabilities(m: int) -> tuple[UIPTTransition, ...]:
+    """Uncached exact Type-II UIPT transition probabilities for boundary length m+2.
 
     T1 has boundary length i+1; T2 has boundary length m-i+2.
     """
@@ -202,8 +325,8 @@ def uipt_transition_probabilities(m: int) -> tuple[UIPTTransition, ...]:
     return tuple(outcomes)
 
 
-def free_transition_probabilities(m: int) -> tuple[FreeTransition, ...]:
-    """Exact free Boltzmann triangulation probabilities for boundary m+2."""
+def _build_free_transition_probabilities(m: int) -> tuple[FreeTransition, ...]:
+    """Uncached exact free Boltzmann triangulation probabilities for boundary m+2."""
     m = _checked_int(m, "m", minimum=0)
     z_values, _ = _ensure_partition_values(m + 1)
     p_new = z_values[m + 1] / (ALPHA * z_values[m])
@@ -237,11 +360,9 @@ def _draw_exact(rng: random.Random, outcomes: tuple) -> object:
     The interval is eventually contained in one category almost surely.
     No floating-point conversion or potentially enormous LCM is required.
     """
-    cumulative = [Fraction(0)]
-    for outcome in outcomes:
-        cumulative.append(cumulative[-1] + outcome.probability)
-    if cumulative[-1] != 1:
-        raise ArithmeticError("categorical probabilities do not sum exactly to one")
+    cumulative = getattr(outcomes, "_cumulative", None)
+    if cumulative is None:
+        cumulative = _cumulative_boundaries(outcomes)
 
     bits = 0
     prefix = 0
