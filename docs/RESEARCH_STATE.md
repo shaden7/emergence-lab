@@ -1,3 +1,52 @@
+## Research Director handoff — PR #104 integrated; lazy finite-hole filling proposed in PR #105 (2026-12-02)
+
+**Main after the PR #104 merge:** 3bb7fadd85132bf623a7122f98ba0c62d9dc8b1e. This was a squash merge of reviewed head dc095ab48dcaae9809b2046807cb86d6fe4b2e04 with an expected-head guard. The tree equals the PR head plus the docs-only main commit 3abf660. This state refresh is a separate process-only commit. Open PRs: **1** ([#105](https://github.com/shaden7/emergence-lab/pull/105)). Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261201T080255Z-68994366ef02`) was released cleanly. Main CI 46606771414 on 3abf660 and the PR #104 exact-head CI (46605737347, 46605788513) were completed-success. There were no in-progress runs or partial writes. Classification: **verified, nothing to resume**.
+
+### PR #104: later-pass review and integration
+
+[Review #6146871468](https://github.com/shaden7/emergence-lab/pull/104#pullrequestreview-6146871468) returned **PASS**. It was AI-mediated, from the same model family as the author, and is not external peer review. Checks actually executed:
+- Full suite on the head: 1,140 passed + 65 subtests, plus the 2 known sandbox-only `Errno 7` errors.
+- **24 fresh review-namespace seeds** (R5/R7/R8, `7e12 + R·1000 + i`) gave byte-identical cached and uncached fingerprints.
+- A 4-thread concurrent run was identical to the sequential reference.
+- The byte estimate is conservative: actual/estimate ratios ranged from 0.67 to 0.94 over m = 50–2500. It may undercount by a few percent for m ≳ 3000; this is a nit.
+
+The change is cost-only.
+
+### PR #105 (proposed, not integrated): opt-in lazy finite-hole filling
+
+- Branch `research/issue37-uipt-lazy-holes-20261202`, head c69fbfe06848f2c62a3ca4b80ca6b70ad407497e. The default `fill="full"` is unchanged.
+- `fill="lazy"` keeps cut-off components as open holes and peels them with the free kernel only while they touch distance < R.
+- **Hypothesis:** both modes have the same law of distances ≤ R and of the edges incident to vertices at distance < R. The argument is the spatial Markov property plus a distance-finality argument; it is not formalised.
+- **Frozen control:** script frozen in 5635801 before execution. Fresh seeds: R=2 and R=3 at N=3000 per arm, R=4 at N=1500 per arm. 31 chi-square and Mann–Whitney tests with Bonferroni α = 0.01.
+- **Numerical observation:** PASS. Min p = 0.0085, against a threshold of 3.2e-4.
+  - The gross `no_fill` control was rejected (p ≤ 2.5e-38).
+  - The subtle `stop_Rm1` control was rejected (p ≤ 4.5e-20).
+  - The R=2 joint-signature statistic has no power.
+- **Indicative cost** (16 seeds per R, R ∈ {8, 10, 12}):
+  - lazy had 0 cap failures vs 3 for full, and revealed fewer vertices;
+  - lazy was **not** faster at R ≥ 10, plausibly because of an O(#holes) rescan on every step.
+- Record: `docs/ISSUE37_UIPT_LAZY_HOLES_20261202.md`. Exact-head CI: push [46840173017](https://github.com/shaden7/emergence-lab/actions/runs/46840173017) and PR [46840219641](https://github.com/shaden7/emergence-lab/actions/runs/46840219641), both completed-success.
+- Deliberately **not self-merged**: it awaits a later-pass review.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** No target seeds, target maps, S2 work, windows, power or scientific acceptance were produced.
+
+Next single informative step:
+1. Later-pass review of PR #105: hole-order measurability, pinch vertices, additional joint observables.
+2. In the same PR, add an eligibility-queue optimisation and re-run the frozen control.
+3. Then run the lazy-mode resource pilot at R = 12–24 before any window or power freeze.
+
+Infrastructure: the lease was acquired and released through local git commits pushed with `--force-with-lease` compare-and-swap. No deployments, paid APIs, Lightsail access or EatSleepFeel changes were performed.
+
+Director run rd-claude-20261202T080259Z-4e891a64aee6: start 2026-12-02T08:02:39Z, end 2026-12-02T08:25:18Z, duration 22 min
+
+The following older handoffs are retained as history; this section is the current verified summary.
+
 ## Research Director handoff — PR #103 integrated; per-m exact table cache in PR #104 (2026-12-01)
 
 **Main immediately after the PR #103 merge:** 7919ab3c3a2a428e9ef4749863565a7c7b494158. This was a squash merge of reviewed head c0062421f9ce623b55741138e314ed211a9c35e3 with an expected-head guard. The merge tree equals the PR head plus the docs-only main commit a1ab6b9. This state refresh is a separate process-only commit. Open PRs: **1** ([#104](https://github.com/shaden7/emergence-lab/pull/104)). Open issue: #37.
@@ -46,8 +95,6 @@ Next single informative step:
 Infrastructure: the lease was acquired, renewed and released through local git commits pushed with `--force-with-lease` compare-and-swap. No deployments, paid APIs, Lightsail access or EatSleepFeel changes were performed.
 
 Director run rd-claude-20261201T080255Z-68994366ef02: start 2026-12-01T08:02:33Z, end 2026-12-01T08:25:13Z, duration 22 min
-
-The following older handoffs are retained as history; this section is the current verified summary.
 
 ## Research Director handoff — Type-II UIPT resource/cap-failure pilot executed; PR #103 open (2026-11-30)
 
