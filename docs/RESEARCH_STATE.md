@@ -1,3 +1,46 @@
+## Research Director handoff — PR #105 integrated; lazy eligibility index proposed in PR #106 (2026-12-03)
+
+**Main after the PR #105 merge:** 79b3e9136cc3b4ae37a361ba4b535f3b845aa1aa. This was a squash merge of reviewed head c69fbfe06848f2c62a3ca4b80ca6b70ad407497e with an expected-head guard. The tree equals the PR head plus the docs-only main commit 88e2d18. This state refresh is a separate process-only commit. Open PRs: **1** ([#106](https://github.com/shaden7/emergence-lab/pull/106)). Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261202T080259Z-4e891a64aee6`) was released cleanly. Main CI 46841128684 on 88e2d18 and the PR #105 exact-head CI (46840173017, 46840219641) were completed-success. There were no in-progress runs or partial writes. Classification: **verified, nothing to resume**.
+
+### PR #105: later-pass review and integration
+
+[Review #6165852253](https://github.com/shaden7/emergence-lab/pull/105#pullrequestreview-6165852253) returned **PASS**. It was AI-mediated, from the same model family as the author, and is not external peer review. Checks actually executed:
+- **Full suite on the head:** 1,148 passed + 65 subtests, plus the 2 known sandbox-only `Errno 7` errors.
+- **New frozen reviewer control.** It used fresh namespaces 15e12/16e12/17e12 and observables the producer did not use: `maxdeg_in`, `low_deg_in`, `multi_in`, `tri_in` and `n_R`. Radii were R=3 (N=2000 per arm) and **R=5** (N=400 per arm). The tests were Mann–Whitney and KS, 20 in total with Bonferroni α = 0.01. **Min p = 0.367 → PASS.** The `stop_Rm1` power control was rejected (p = 3e-56).
+- **Lazy determinism:** 24 fresh seeds gave byte-identical results on re-run.
+- **Distance-finality argument re-derived.** At every infinite-peel decision and at termination, every open-hole vertex has d ≥ R. Revealed distances ≤ R are therefore exact. This is reasoning, not a formal proof.
+- **Caveat recorded.** Cap rates differ by mode, so laws conditioned on "no cap" can differ at large R. Cap rates must be reported per mode.
+
+Post-merge Main CI [47063983361](https://github.com/shaden7/emergence-lab/actions/runs/47063983361) on 79b3e91: completed-success.
+
+### PR #106 (proposed, not integrated): incremental hole-eligibility index (cost-only)
+
+- Branch `research/issue37-uipt-lazy-eligibility-20261203`, head b64a637a5cd8e8321b4135119f50772390265202 (code commit 1b62ef8).
+- The per-step rescan of all holes is replaced by a min-heap of eligible holes plus a vertex → ineligible-hole index that is re-examined only on distance decreases. The predicate and the selection rule are unchanged.
+- **Byte identity vs 79b3e91:** 0 / 212 mismatches over fresh seeds 19e12, R = 1–12.
+- **Frozen #105 control re-run on 1b62ef8:** raw-row sha256 `e9445912…517a` is **identical** to the #105 artifact.
+- **Indicative cost:** lazy total wall time at R = 8 / 10 / 12 went from 3.4 / 19.3 / 77.3 s to 1.6 / 12.6 / 33.9 s. Full mode took 6.4 / 18.4 / 43.6 s.
+- Full suite: 1,159 passed + 65 subtests, plus the 2 known `Errno 7` errors. Exact-head CI: push [47066602975](https://github.com/shaden7/emergence-lab/actions/runs/47066602975) and PR [47066610122](https://github.com/shaden7/emergence-lab/actions/runs/47066610122), both completed-success.
+- Record: `docs/ISSUE37_UIPT_LAZY_ELIGIBILITY_20261203.md`. Deliberately **not self-merged**: it awaits a later-pass review.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** No target seeds, target maps, S2 work, windows, power or scientific acceptance were produced. Lazy/full law equivalence is a **hypothesis** with distributional support at R ≤ 5.
+
+Next single informative step:
+1. Later-pass review and merge of PR #106. Byte identity is the central check: re-run `scripts/uipt_lazy_eligibility_identity.py` on fresh seeds.
+2. Then run a frozen lazy-mode resource pilot at R = 12–24, with per-mode cap rates, before any window or power freeze.
+
+Infrastructure: the lease was acquired, renewed and released through local git commits pushed with `--force-with-lease` compare-and-swap. The Git-data REST write API returned 403 through the proxy, and the ref did not move; acquisition then used git push CAS, as in previous runs. No deployments, paid APIs, Lightsail access or EatSleepFeel changes were performed.
+
+Director run rd-claude-20261203T080308Z-4b4f91046981: start 2026-12-03T08:02:47Z, end 2026-12-03T08:32:22Z, duration 29 min
+
+The following older handoffs are retained as history; this section is the current verified summary.
+
 ## Research Director handoff — PR #104 integrated; lazy finite-hole filling proposed in PR #105 (2026-12-02)
 
 **Main after the PR #104 merge:** 3bb7fadd85132bf623a7122f98ba0c62d9dc8b1e. This was a squash merge of reviewed head dc095ab48dcaae9809b2046807cb86d6fe4b2e04 with an expected-head guard. The tree equals the PR head plus the docs-only main commit 3abf660. This state refresh is a separate process-only commit. Open PRs: **1** ([#105](https://github.com/shaden7/emergence-lab/pull/105)). Open issue: #37.
@@ -45,7 +88,6 @@ Infrastructure: the lease was acquired and released through local git commits pu
 
 Director run rd-claude-20261202T080259Z-4e891a64aee6: start 2026-12-02T08:02:39Z, end 2026-12-02T08:25:18Z, duration 22 min
 
-The following older handoffs are retained as history; this section is the current verified summary.
 
 ## Research Director handoff — PR #103 integrated; per-m exact table cache in PR #104 (2026-12-01)
 
