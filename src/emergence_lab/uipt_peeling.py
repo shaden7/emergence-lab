@@ -12,6 +12,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from fractions import Fraction
 from threading import Lock
+import heapq
 import random
 
 import numpy as np
@@ -423,6 +424,9 @@ class _CombinatorialMap:
         self.root_edge = (0, 1)
         self.holes: set[int] = set()
         self.fill = "full"
+        # Vertices whose incremental distance decreased; drained by the lazy
+        # hole-eligibility index (None disables recording).
+        self._decreased: list[int] | None = None
         self._init_root_triangle()
 
     def _new_vertex(self) -> int:
@@ -446,6 +450,8 @@ class _CombinatorialMap:
             if self.distances[v] + 1 < self.distances[u]:
                 self.distances[u] = self.distances[v] + 1
                 queue.append(u)
+        if self._decreased is not None:
+            self._decreased.extend(queue)
         while queue:
             u = queue.popleft()
             next_distance = self.distances[u] + 1
@@ -453,6 +459,8 @@ class _CombinatorialMap:
                 if next_distance < self.distances[v]:
                     self.distances[v] = next_distance
                     queue.append(v)
+                    if self._decreased is not None:
+                        self._decreased.append(v)
 
     def _add_edge(self, u: int, v: int) -> tuple[int, int]:
         if u == v:
@@ -832,8 +840,13 @@ class _CombinatorialMap:
             open_hole_face_indices=tuple(sorted(face_map[f] for f in self.holes)),
         )
 
-    def _peel_hole_step(self, face_id: int, chosen: int, rng: random.Random) -> None:
-        """One free Boltzmann peeling step on an open finite hole at dart index chosen."""
+    def _peel_hole_step(
+        self, face_id: int, chosen: int, rng: random.Random
+    ) -> tuple[int, ...]:
+        """One free Boltzmann peeling step on an open finite hole at dart index chosen.
+
+        Returns the open holes that replace face_id (zero, one or two faces).
+        """
         cycle = self.faces[face_id]
         m = len(cycle) - 2
         if m > self.max_boundary_parameter:
@@ -848,14 +861,16 @@ class _CombinatorialMap:
         if outcome.kind == "empty":
             self.stats["free_empty_digon_closures"] += 1
             self._close_empty_digon(face_id)
-        elif outcome.kind == "new":
+            return ()
+        if outcome.kind == "new":
             self.stats["free_new_vertex_steps"] += 1
             self._add_triangle(face_id)
             self.holes.add(face_id)
-        else:
-            self.stats["free_splits"] += 1
-            face_t1, face_t2 = self._add_triangle(face_id, outcome.index)
-            self.holes.update((face_t1, face_t2))
+            return (face_id,)
+        self.stats["free_splits"] += 1
+        face_t1, face_t2 = self._add_triangle(face_id, outcome.index)
+        self.holes.update((face_t1, face_t2))
+        return (face_t1, face_t2)
 
     def _first_inner_dart(self, face_id: int, radius: int) -> int | None:
         return next(
@@ -875,6 +890,43 @@ class _CombinatorialMap:
             raise ValueError("fill must be 'full' or 'lazy'")
         self.fill = fill
         rng = random.Random(seed)
+        # Lazy hole-eligibility index. A hole is eligible when
+        # _first_inner_dart finds a dart touching distance < radius. Eligibility
+        # is monotone (distances only decrease and a hole cycle changes only
+        # when that hole is peeled), so an ineligible hole is re-examined only
+        # when one of its vertices has a decreased distance. The selected step
+        # (smallest eligible face id, then first eligible dart) is the same
+        # revealed-map-measurable rule as a full rescan of all holes.
+        eligible: list[int] = []  # min-heap of eligible hole face ids
+        waiting: dict[int, set[int]] = {}  # vertex -> ineligible holes on it
+        waiting_vertices: dict[int, tuple[int, ...]] = {}
+
+        def classify(face_id: int) -> None:
+            if self._first_inner_dart(face_id, radius) is not None:
+                heapq.heappush(eligible, face_id)
+                return
+            vertices = tuple({self.origin[dart] for dart in self.faces[face_id]})
+            waiting_vertices[face_id] = vertices
+            for vertex in vertices:
+                waiting.setdefault(vertex, set()).add(face_id)
+
+        def recheck_decreased() -> None:
+            decreased, self._decreased = self._decreased, []
+            candidates = set()
+            for vertex in decreased:
+                candidates.update(waiting.get(vertex, ()))
+            for face_id in sorted(candidates):
+                if self._first_inner_dart(face_id, radius) is None:
+                    continue
+                for vertex in waiting_vertices.pop(face_id):
+                    holes_on_vertex = waiting[vertex]
+                    holes_on_vertex.discard(face_id)
+                    if not holes_on_vertex:
+                        del waiting[vertex]
+                heapq.heappush(eligible, face_id)
+
+        if fill == "lazy":
+            self._decreased = []
         while True:
             if fill == "lazy":
                 # Peel an open finite hole first if it has an edge touching the
@@ -882,17 +934,12 @@ class _CombinatorialMap:
                 # of each hole is an independent free Boltzmann triangulation of
                 # its polygon, and the free peeling law does not depend on the
                 # (revealed-map-measurable) choice of peeled edge.
-                hole_step = next(
-                    (
-                        (face_id, chosen)
-                        for face_id in sorted(self.holes)
-                        if (chosen := self._first_inner_dart(face_id, radius))
-                        is not None
-                    ),
-                    None,
-                )
-                if hole_step is not None:
-                    self._peel_hole_step(*hole_step, rng)
+                recheck_decreased()
+                if eligible:
+                    face_id = heapq.heappop(eligible)
+                    chosen = self._first_inner_dart(face_id, radius)
+                    for new_hole in self._peel_hole_step(face_id, chosen, rng):
+                        classify(new_hole)
                     continue
             cycle = self.faces[self.boundary_face]
             chosen = next(
@@ -937,9 +984,13 @@ class _CombinatorialMap:
                 finite_face = face_t1
             if fill == "lazy":
                 self.holes.add(finite_face)
+                classify(finite_face)
             else:
                 self._fill_free_component(finite_face, rng)
 
+        self._decreased = None
+        if fill == "lazy" and (eligible or set(waiting_vertices) != self.holes):
+            raise ValueError("lazy hole-eligibility index is inconsistent")
         self._validate(radius)
         return self._compact_sample(radius, seed)
 
