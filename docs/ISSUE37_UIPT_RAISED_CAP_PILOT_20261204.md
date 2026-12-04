@@ -48,6 +48,61 @@ If (a) fails because the wall budget stopped the run early, the classification i
 - Lazy/full law equivalence remains a hypothesis, supported distributionally only at R ≤ 5 (PR #105). This pilot does not test it.
 - The failure fraction at a raised cap is not a statement about the UIPT ball-volume law. Any comparison with known volume growth is background only.
 
-## Results
+## Results (numerical observations)
 
-Pending execution (to be added in the same PR after the run, with code revision and artifacts).
+**Run details**
+- Executed 2026-12-04 20:45:46–21:09 UTC on code revision 1f86889 (the protocol commit), with `worktree_dirty: false`. Output was written outside the repository and copied in afterwards.
+- Platform: 2-vCPU sandbox, 8 GiB RAM, Python 3.13.18, NumPy 2.5.3.
+- Artifacts are in `docs/experiments/2026-12-04-uipt-raised-cap-pilot/`: `lazy/` (manifest, per-radius rows), `lazy_summary.json` (summary script), `cap_invariance_control.json` and `lazy_log.txt`.
+- Exactly the frozen configuration was run; nothing was re-run or dropped. Total compute was ≈ 23 min.
+
+**Manifest note:** at 1f86889 the manifest field `sampler_caps` was still hard-coded to the sampler *defaults*. The effective overrides for this run are in the manifest's `caps` field and in each per-radius summary: `max_vertices = 200000` and `max_total_peel_steps = 1000000`. The follow-up commit in this PR makes `sampler_caps` list the effective caps. This changes no sampling code.
+
+**Control: PASS.** All 11 (R = 16) and 7 (R = 20) seeds that were `ok` in PR #107 at default caps reproduced every structural field exactly under the raised caps, with 0 mismatches (`cap_invariance_control.json`).
+
+| R | attempted (stop) | ok | caps | timeouts | failure CP95 upper | wall median / p90 / max (s) | V median / p90 / max | max m (UIPT / free) | peak RSS (MiB) | radius wall (s) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 16 | 24 (n_max) | 24 | 0 | 0 | 0.14 | 3.6 / 32.0 / 90.1 | 15,192 / 30,496 / 35,742 | 1572 / 391 | 271 | 333 |
+| 20 | 24 (n_max) | 24 | 0 | 0 | 0.14 | 13.1 / 153.6 / 256.2 | 23,669 / 57,324 / 78,405 | 1799 / 650 | 424 | 1070 |
+
+Wall times are over all attempts; since every attempt was ok, they equal the ok-only values. The p90 values use NumPy linear interpolation, as in `uipt_resource_pilot_summary.py`.
+
+- The R = 20 radius wall of 1070 s exceeds the 900 s budget. This follows the frozen stop rule: the 24th seed started before 900 s and was allowed to finish, so stop = `n_max`.
+- The largest sample used 78,405 vertices (39 % of the raised cap) and 218,612 peel steps (22 %). Steps per vertex stayed ≤ 2.93.
+- The largest boundary parameter, m = 1799, stayed well below the unchanged cap of 5000. No cap of any kind was reached.
+- **The cost is dominated by exact-rational UIPT transition tables.** Time inside `uipt_transition_probabilities` was 93 % (R = 16) and 96 % (R = 20) of ok-sample wall time. Each slow sample, from 130 to 256 s, spent ≥ 94 % of its time there and had m ≥ 1340. Each radius ran in a fresh process with a cold in-process table cache.
+- The S0 return-kernel cost stayed small: ≤ 0.04 s per sample, with an operation bound ≤ 8.9 × 10⁶.
+- Lazy samples left a median of 1106 (R = 16) and 1460 (R = 20) open holes.
+
+**Cross-table against PR #107 lazy (same seeds)**, as (default-cap outcome, raised-cap outcome):
+
+| R | (ok, ok) | (cap, ok) | (not attempted, ok) |
+|---|---|---|---|
+| 16 | 11 | 8 | 5 |
+| 20 | 7 | 12 | 5 |
+
+The seeds that had failed at the 20,000-vertex cap completed at the raised cap with the following vertex counts:
+- R = 16: 20,089 to 35,742;
+- R = 20: 20,802 to 78,405.
+
+**Descriptive illustration of the PR #107 size-selection caveat.** The median V of ok samples rises from 5,726 to 15,192 at R = 16 and from 11,725 to 23,669 at R = 20 when nothing is censored. The R = 20 PR #107 lazy value came from only 7 ok samples. This is a statement about conditioning on the cap, not about the UIPT volume law.
+
+**Pre-stated decision rule applied.**
+
+| R | (a) attempted ≥ 12 | (b) failures ≤ 10 % | (c) median ok wall ≤ 60 s | (d) control | Result |
+|---|---|---|---|---|---|
+| 16 | 24 | 0/24 | 3.6 s | pass | **feasible** at raised caps |
+| 20 | 24 | 0/24 | 13.1 s | pass | **feasible** at raised caps |
+
+Caveat from the protocol: 0/24 failures still allows a true failure rate of up to 14 % (CP95). The R = 20 tail is heavy: p90 is 154 s and the maximum is 256 s, close to the 300 s timeout.
+
+## Interpretation (engineering conclusions and hypotheses, not scientific results)
+
+- **Engineering conclusion.** With `max_vertices = 200000` and the step cap scaled to match, lazy mode completed every attempted sample at R = 16 and R = 20 in this pilot. This removes the vertex cap as the binding constraint observed in PR #107. The binding resource at R = 20 is now **wall time in the tail**, and it is driven by exact-rational UIPT tables at large boundary parameter m (≈ 1300–1800).
+- **Hypothesis (untested).** A persistent, cross-process cache of exact UIPT transition tables, or a warm-cache design that runs many seeds per process, would remove most of the tail cost. In this run each radius started cold. The per-sample cost of a warm-cache run was not measured.
+- **Not supported by this pilot:**
+  - feasibility at R = 24 or above;
+  - feasibility in `fill="full"` mode;
+  - any failure-rate guarantee better than the CP bound;
+  - lazy/full law equivalence at R ≥ 6.
+- **Next discriminating engineering step.** Run a frozen lazy-mode pilot at R = 24 (and possibly 28) with the raised caps. It should either run many seeds per warm process or measure the table-cache effect explicitly, recording the cold-versus-warm per-sample wall time. The aim is to find the largest R that is feasible within a stated per-sample budget before any Issue #37 window or power freeze.

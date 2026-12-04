@@ -224,8 +224,12 @@ def main() -> None:
         "wall_budget_s": args.wall_budget,
         "timeout_s": args.timeout,
         "seed_rule": "10**12 + R*10**6 + i",
+        # Effective caps: sampler defaults overridden by any --max-* flags.
+        # (Before 2026-12-04 this listed only the defaults; runs at code
+        # revision 1f86889 therefore show defaults here and overrides in "caps".)
         "sampler_caps": {"max_vertices": 20_000, "max_total_peel_steps": 100_000,
-                         "max_boundary_parameter": 5_000},
+                         "max_boundary_parameter": 5_000,
+                         **_cap_kwargs(args.max_vertices, args.max_total_peel_steps)},
         "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
     with open(os.path.join(args.out, "manifest.json"), "w") as fh:

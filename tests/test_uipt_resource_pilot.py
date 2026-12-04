@@ -73,6 +73,9 @@ def test_pilot_caps_are_opt_in_recorded_and_raising_them_is_invariant(tmp_path):
     assert json.loads((base / "manifest.json").read_text())["caps"] == {}
     assert json.loads((raised / "manifest.json").read_text())["caps"] == {
         "max_vertices": 1000000, "max_total_peel_steps": 5000000}
+    assert json.loads((raised / "manifest.json").read_text())["sampler_caps"] == {
+        "max_vertices": 1000000, "max_total_peel_steps": 5000000, "max_boundary_parameter": 5000}
+    assert json.loads((base / "manifest.json").read_text())["sampler_caps"]["max_vertices"] == 20000
     b = json.loads((base / "radius_03.json").read_text())
     t = json.loads((tight / "radius_03.json").read_text())
     r = json.loads((raised / "radius_03.json").read_text())
