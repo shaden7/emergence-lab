@@ -23,7 +23,14 @@ the sampler's fill mode; lazy rows additionally record open_holes. Seeds are
 the same for both modes, so a full and a lazy run over the same radii are
 paired by seed (docs/ISSUE37_UIPT_LAZY_RESOURCE_PILOT_20261204.md).
 
+caps (2026-12-04): --max-vertices / --max-total-peel-steps override the
+sampler's engineering caps (default: not passed, so the sampler defaults
+apply and behaviour is unchanged). The effective caps are written to the
+manifest and to every per-radius summary
+(docs/ISSUE37_UIPT_RAISED_CAP_PILOT_20261204.md).
+
 Usage: python scripts/uipt_resource_pilot.py --out DIR [--radii 2,4,...] [--fill lazy]
+       [--max-vertices N] [--max-total-peel-steps N]
 """
 from __future__ import annotations
 
@@ -49,10 +56,28 @@ def _on_alarm(signum, frame):  # pragma: no cover - signal path
     raise _SampleTimeout()
 
 
+def _cap_kwargs(max_vertices: int | None, max_total_peel_steps: int | None) -> dict:
+    caps = {}
+    if max_vertices is not None:
+        caps["max_vertices"] = max_vertices
+    if max_total_peel_steps is not None:
+        caps["max_total_peel_steps"] = max_total_peel_steps
+    return caps
+
+
 def run_child(
-    radius: int, n_max: int, wall_budget: float, timeout: float, out: str, fill: str = "full"
+    radius: int,
+    n_max: int,
+    wall_budget: float,
+    timeout: float,
+    out: str,
+    fill: str = "full",
+    max_vertices: int | None = None,
+    max_total_peel_steps: int | None = None,
 ) -> None:
     from emergence_lab import uipt_peeling as U
+
+    caps = _cap_kwargs(max_vertices, max_total_peel_steps)
 
     timers = {"uipt_table": 0.0, "free_table": 0.0, "draw_exact": 0.0}
     max_m = {"uipt": -1, "free": -1}
@@ -104,7 +129,7 @@ def run_child(
         c0 = time.process_time()
         signal.setitimer(signal.ITIMER_REAL, timeout)
         try:
-            sample = U.sample_uipt_neighborhood(radius, seed, fill=fill)
+            sample = U.sample_uipt_neighborhood(radius, seed, fill=fill, **caps)
             row["outcome"] = "ok"
         except _SampleTimeout:
             sample = None
@@ -146,6 +171,7 @@ def run_child(
     summary = {
         "radius": radius,
         "fill": fill,
+        "caps": caps,
         "n_attempted": len(rows),
         "stop_reason": stop_reason,
         "radius_wall_s": time.perf_counter() - start,
@@ -163,11 +189,16 @@ def main() -> None:
     parser.add_argument("--wall-budget", type=float, default=180.0)
     parser.add_argument("--timeout", type=float, default=60.0)
     parser.add_argument("--fill", choices=("full", "lazy"), default="full")
+    parser.add_argument("--max-vertices", type=int)
+    parser.add_argument("--max-total-peel-steps", type=int)
     parser.add_argument("--child-radius", type=int)
     args = parser.parse_args()
     os.makedirs(args.out, exist_ok=True)
     if args.child_radius is not None:
-        run_child(args.child_radius, args.n_max, args.wall_budget, args.timeout, args.out, args.fill)
+        run_child(
+            args.child_radius, args.n_max, args.wall_budget, args.timeout, args.out, args.fill,
+            args.max_vertices, args.max_total_peel_steps,
+        )
         return
     radii = [int(r) for r in args.radii.split(",")]
     try:
@@ -188,6 +219,7 @@ def main() -> None:
         "cpu_count": os.cpu_count(),
         "radii": radii,
         "fill": args.fill,
+        "caps": _cap_kwargs(args.max_vertices, args.max_total_peel_steps),
         "n_max": args.n_max,
         "wall_budget_s": args.wall_budget,
         "timeout_s": args.timeout,
@@ -202,7 +234,10 @@ def main() -> None:
         subprocess.run(
             [sys.executable, __file__, "--out", args.out, "--child-radius", str(radius),
              "--n-max", str(args.n_max), "--wall-budget", str(args.wall_budget),
-             "--timeout", str(args.timeout), "--fill", args.fill],
+             "--timeout", str(args.timeout), "--fill", args.fill]
+            + (["--max-vertices", str(args.max_vertices)] if args.max_vertices is not None else [])
+            + (["--max-total-peel-steps", str(args.max_total_peel_steps)]
+               if args.max_total_peel_steps is not None else []),
             check=True,
         )
         print(f"radius {radius} done", flush=True)
