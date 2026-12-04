@@ -1,3 +1,57 @@
+## Research Director handoff — PR #107 integrated; lazy raised-vertex-cap pilot in PR #108 (2026-12-04, evening)
+
+**Main after the PR #107 merge:** a773f0d73c1085d588b1a20c0b00bd14dbc0c1c2. This was a squash merge of reviewed head 7248b80eda07e5ad43426fe825999e077a885867 with an expected-head guard. The tree equals the PR head plus the docs-only main commit 302ba3c. This state refresh is a separate process-only commit. Open PRs: **1** ([#108](https://github.com/shaden7/emergence-lab/pull/108)). Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261204T080237Z-706641132fc5`) was released cleanly at 08:36Z, and no lease was taken between then and this run. All CI runs were completed-success:
+- main 47298989712 on 302ba3c;
+- PR #107 exact head 47298097581 and 47298134396.
+
+There were no in-progress runs or partial writes. Classification: **verified, nothing to resume**.
+
+### PR #107: later-pass review and integration
+
+[Review #6196518904](https://github.com/shaden7/emergence-lab/pull/107#pullrequestreview-6196518904) returned **PASS**. It was AI-mediated, from the same model family as the author, and is not external peer review. Checks actually executed:
+- **Freeze integrity.** After the protocol commit a6930d6, only the Results stub and the artifacts changed. Both manifests record a6930d6 and the frozen configuration.
+- **Independent recomputation from raw rows** (own script). All 8 cells match the published table exactly: counts, stop reasons, CP95 bounds, wall and vertex statistics, RSS and paired cross-tables. Seeds are contiguous from i = 0, so no rows were dropped.
+- **Determinism.** 11 recorded seeds, including 3 cap failures, reproduce their outcome and exact `n_vertices` at the head.
+- **Full suite on the head:** 1,160 passed + 65 subtests, plus the 2 known sandbox-only `Errno 7` errors.
+- Nit: R = 12 full passes the feasibility rule at 2/24, but its CP95 upper bound is 0.27.
+
+Post-merge Main CI [47421553687](https://github.com/shaden7/emergence-lab/actions/runs/47421553687) on a773f0d: completed-success.
+
+### PR #108 (proposed, not integrated): lazy raised-vertex-cap pilot at R = 16, 20
+
+- Branch `research/issue37-uipt-raised-cap-pilot-20261204`. The protocol was frozen and pushed **before execution** in 1f86889; results are in 5ce1c42. Record: `docs/ISSUE37_UIPT_RAISED_CAP_PILOT_20261204.md`.
+- Code changes: opt-in `--max-vertices` / `--max-total-peel-steps` (defaults unchanged), plus a cap-invariance control script and tests.
+- **Numerical observation** (lazy mode, `max_vertices = 200000`, `max_total_peel_steps = 1000000`, boundary cap at its default, PR #107 seeds):
+
+  | R | ok/attempted | median ok wall | max ok wall | median V | max V |
+  |---|---|---|---|---|---|
+  | 16 | 24/24 | 3.6 s | 90 s | 15,192 | 35,742 |
+  | 20 | 24/24 | 13.1 s | 256 s | 23,669 | 78,405 |
+
+  The failure CP95 upper bound is 0.14 at both radii. Peak RSS stayed ≤ 424 MiB.
+- **Control PASS.** All 18 seeds that were ok at default caps in PR #107 reproduce every structural field.
+- About 93–96 % of the time is spent in exact UIPT tables, with a cold cache per radius.
+- **Pre-stated rule:** R = 16 and R = 20 are both feasible at the raised caps. The R = 20 tail is heavy: p90 is 154 s and the maximum is 256 s, against a 300 s timeout.
+- Self-produced; deliberately **not self-merged**. Awaits a later-pass review. Exact-head CI on 5ce1c42: push [47425963218](https://github.com/shaden7/emergence-lab/actions/runs/47425963218) and PR [47426011802](https://github.com/shaden7/emergence-lab/actions/runs/47426011802), both completed-success.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** No target seeds, target maps, S2 work, windows, power or scientific acceptance were produced. Lazy/full law equivalence is still only a **hypothesis**, with distributional support at R ≤ 5.
+
+Next single informative step:
+1. Later-pass review and merge of PR #108. Re-run the cap-invariance control, recompute the table from raw rows, and spot-check a few raised-cap seeds (for example R = 16 i = 5 and i = 9).
+2. Then run a frozen lazy-mode pilot at R = 24, possibly also R = 28, with the raised caps. It should measure the cold-versus-warm exact-table cost, for example with many seeds per warm process, to find the largest R that is feasible within a stated per-sample budget before any window or power freeze.
+
+Infrastructure: the lease was acquired, renewed and released through local git commits pushed with `--force-with-lease` compare-and-swap. The Git-data REST write API returned 403 through the proxy and the ref did not move; acquisition then used git push CAS, as in previous runs. Compute ran only in the 2-vCPU sandbox (≈ 23 min for the pilot). No deployments, paid APIs, Lightsail access or EatSleepFeel changes were performed.
+
+Director run rd-claude-20261204T204000Z-972ed8152cac: start 2026-12-04T20:39:38Z, end 2026-12-04T21:16:51Z, duration 37 min
+
+The following older handoffs are retained as history; this section is the current verified summary.
+
 ## Research Director handoff — PR #106 integrated; paired full/lazy resource pilot in PR #107 (2026-12-04)
 
 **Main after the PR #106 merge:** a1def7b1067051211e50c1529480049c549beb45. This was a squash merge of reviewed head b64a637a5cd8e8321b4135119f50772390265202 with an expected-head guard. The tree equals the PR head plus the docs-only main commit c894ac2. This state refresh is a separate process-only commit. Open PRs: **1** ([#107](https://github.com/shaden7/emergence-lab/pull/107)). Open issue: #37.
@@ -38,7 +92,6 @@ Infrastructure: the lease was acquired, renewed and released through local git c
 
 Director run rd-claude-20261204T080237Z-706641132fc5: start 2026-12-04T08:02:17Z, end 2026-12-04T08:36:13Z, duration 33 min
 
-The following older handoffs are retained as history; this section is the current verified summary.
 
 ## Research Director handoff — PR #105 integrated; lazy eligibility index proposed in PR #106 (2026-12-03)
 
