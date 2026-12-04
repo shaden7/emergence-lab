@@ -18,7 +18,12 @@ Frozen protocol (docs/ISSUE37_UIPT_RESOURCE_PILOT_20261130.md):
 - after the wall budget no new seed is started; seeds are consumed in order,
   so stopping does not select samples.
 
-Usage: python scripts/uipt_resource_pilot.py --out DIR [--radii 2,4,...]
+fill (2026-12-04): --fill full (default, unchanged) or --fill lazy selects
+the sampler's fill mode; lazy rows additionally record open_holes. Seeds are
+the same for both modes, so a full and a lazy run over the same radii are
+paired by seed (docs/ISSUE37_UIPT_LAZY_RESOURCE_PILOT_20261204.md).
+
+Usage: python scripts/uipt_resource_pilot.py --out DIR [--radii 2,4,...] [--fill lazy]
 """
 from __future__ import annotations
 
@@ -44,7 +49,9 @@ def _on_alarm(signum, frame):  # pragma: no cover - signal path
     raise _SampleTimeout()
 
 
-def run_child(radius: int, n_max: int, wall_budget: float, timeout: float, out: str) -> None:
+def run_child(
+    radius: int, n_max: int, wall_budget: float, timeout: float, out: str, fill: str = "full"
+) -> None:
     from emergence_lab import uipt_peeling as U
 
     timers = {"uipt_table": 0.0, "free_table": 0.0, "draw_exact": 0.0}
@@ -92,12 +99,12 @@ def run_child(radius: int, n_max: int, wall_budget: float, timeout: float, out: 
         for key in timers:
             timers[key] = 0.0
         max_m["uipt"] = max_m["free"] = -1
-        row = {"radius": radius, "seed": seed, "index": i}
+        row = {"radius": radius, "seed": seed, "index": i, "fill": fill}
         t0 = time.perf_counter()
         c0 = time.process_time()
         signal.setitimer(signal.ITIMER_REAL, timeout)
         try:
-            sample = U.sample_uipt_neighborhood(radius, seed)
+            sample = U.sample_uipt_neighborhood(radius, seed, fill=fill)
             row["outcome"] = "ok"
         except _SampleTimeout:
             sample = None
@@ -121,6 +128,7 @@ def run_child(radius: int, n_max: int, wall_budget: float, timeout: float, out: 
                 free_fill_steps=sample.free_fill_steps,
                 total_peel_steps=sample.total_peel_steps,
                 boundary_length=len(sample.boundary_vertices),
+                open_holes=len(sample.open_hole_face_indices),
             )
             if radius >= 2:
                 t1 = time.perf_counter()
@@ -137,6 +145,7 @@ def run_child(radius: int, n_max: int, wall_budget: float, timeout: float, out: 
     usage = resource.getrusage(resource.RUSAGE_SELF)
     summary = {
         "radius": radius,
+        "fill": fill,
         "n_attempted": len(rows),
         "stop_reason": stop_reason,
         "radius_wall_s": time.perf_counter() - start,
@@ -153,11 +162,12 @@ def main() -> None:
     parser.add_argument("--n-max", type=int, default=64)
     parser.add_argument("--wall-budget", type=float, default=180.0)
     parser.add_argument("--timeout", type=float, default=60.0)
+    parser.add_argument("--fill", choices=("full", "lazy"), default="full")
     parser.add_argument("--child-radius", type=int)
     args = parser.parse_args()
     os.makedirs(args.out, exist_ok=True)
     if args.child_radius is not None:
-        run_child(args.child_radius, args.n_max, args.wall_budget, args.timeout, args.out)
+        run_child(args.child_radius, args.n_max, args.wall_budget, args.timeout, args.out, args.fill)
         return
     radii = [int(r) for r in args.radii.split(",")]
     try:
@@ -177,6 +187,7 @@ def main() -> None:
         "platform": platform.platform(),
         "cpu_count": os.cpu_count(),
         "radii": radii,
+        "fill": args.fill,
         "n_max": args.n_max,
         "wall_budget_s": args.wall_budget,
         "timeout_s": args.timeout,
@@ -191,7 +202,7 @@ def main() -> None:
         subprocess.run(
             [sys.executable, __file__, "--out", args.out, "--child-radius", str(radius),
              "--n-max", str(args.n_max), "--wall-budget", str(args.wall_budget),
-             "--timeout", str(args.timeout)],
+             "--timeout", str(args.timeout), "--fill", args.fill],
             check=True,
         )
         print(f"radius {radius} done", flush=True)
