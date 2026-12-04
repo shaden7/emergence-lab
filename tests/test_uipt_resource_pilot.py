@@ -45,3 +45,20 @@ def test_pilot_wall_budget_stops_before_new_seed(tmp_path):
     data = json.loads((tmp_path / "radius_02.json").read_text())
     assert data["summary"]["stop_reason"] == "wall_budget"
     assert data["summary"]["n_attempted"] <= 1
+
+
+def test_pilot_fill_lazy_is_opt_in_and_paired_by_seed(tmp_path):
+    full_dir, lazy_dir = tmp_path / "full", tmp_path / "lazy"
+    _run(full_dir, "--radii", "3", "--n-max", "2", "--wall-budget", "30", "--timeout", "20")
+    _run(lazy_dir, "--radii", "3", "--n-max", "2", "--wall-budget", "30", "--timeout", "20",
+         "--fill", "lazy")
+    assert json.loads((full_dir / "manifest.json").read_text())["fill"] == "full"
+    assert json.loads((lazy_dir / "manifest.json").read_text())["fill"] == "lazy"
+    full = json.loads((full_dir / "radius_03.json").read_text())
+    lazy = json.loads((lazy_dir / "radius_03.json").read_text())
+    assert full["summary"]["fill"] == "full" and lazy["summary"]["fill"] == "lazy"
+    assert [r["seed"] for r in full["rows"]] == [r["seed"] for r in lazy["rows"]]
+    for row in full["rows"]:
+        assert row["fill"] == "full" and row["open_holes"] == 0
+    for row in lazy["rows"]:
+        assert row["fill"] == "lazy" and row["outcome"] == "ok" and row["open_holes"] >= 0
