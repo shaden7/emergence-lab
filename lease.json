@@ -4,8 +4,8 @@
   "owner": "rd-claude-20261204T080237Z-706641132fc5",
   "leaseId": "5a42005c-8552-43d4-b2bc-dd9558f35993",
   "acquiredAt": "2026-12-04T08:02:46Z",
-  "heartbeatAt": "2026-12-04T08:02:46Z",
-  "expiresAt": "2026-12-04T10:02:46Z",
-  "task": "Research Director hourly run: review/integrate PR #106 (Issue #37)",
+  "heartbeatAt": "2026-12-04T08:22:43Z",
+  "expiresAt": "2026-12-04T10:22:43Z",
+  "task": "Research Director: PR #106 merged; running paired full/lazy UIPT resource pilot",
   "previousOwner": "rd-claude-20261203T080308Z-4b4f91046981"
 }
