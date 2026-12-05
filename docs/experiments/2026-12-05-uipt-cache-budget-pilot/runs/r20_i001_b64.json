@@ -1,0 +1,53 @@
+{
+ "radius": 20,
+ "index": 1,
+ "seed": 1000020000001,
+ "budget_mib": 64,
+ "passes": [
+  {
+   "pass": 1,
+   "outcome": "ok",
+   "wall_s": 155.59559915400007,
+   "cpu_s": 154.51557874899999,
+   "build_s": 82.99403785300046,
+   "builds": 4493,
+   "distinct_keys_built": 1699,
+   "max_m_built": 1510,
+   "cache_hits": 82499,
+   "cache_misses": 4493,
+   "cache_entries_end": 50,
+   "cache_bytes_end": 66674302,
+   "n_vertices": 32050,
+   "n_edges": 94853,
+   "n_triangles": 60615,
+   "peel_steps": 20068,
+   "free_fill_steps": 66924,
+   "total_peel_steps": 86992,
+   "boundary_length": 1138,
+   "open_holes": 2189
+  },
+  {
+   "pass": 2,
+   "outcome": "ok",
+   "wall_s": 158.82246838499998,
+   "cpu_s": 157.57014716000003,
+   "build_s": 84.49982662400043,
+   "builds": 4473,
+   "distinct_keys_built": 1699,
+   "max_m_built": 1510,
+   "cache_hits": 82519,
+   "cache_misses": 4473,
+   "cache_entries_end": 50,
+   "cache_bytes_end": 66674302,
+   "n_vertices": 32050,
+   "n_edges": 94853,
+   "n_triangles": 60615,
+   "peel_steps": 20068,
+   "free_fill_steps": 66924,
+   "total_peel_steps": 86992,
+   "boundary_length": 1138,
+   "open_holes": 2189
+  }
+ ],
+ "peak_rss_mib": 264.63671875
+}

@@ -47,6 +47,38 @@
 - The outcome may motivate a separate, reviewed proposal to change the default budget or the cache policy, together with a memory bound. That would need its own frozen pilot over a seed sequence, not hand-picked seeds.
 - Nothing here bears on the UIPT law, on lazy/full equivalence, or on Issue #37.
 
-## Results
+## Results (numerical observations)
 
-(Filled in after execution, in a separate commit.)
+**Run details**
+- Executed 2026-12-05 00:51:52–≈01:03 UTC on code revision e3ff179 (the protocol commit), with `worktree_dirty: false`.
+- Platform: 2-vCPU sandbox, Python 3.13.18, NumPy 2.5.3.
+- Artifacts are in `docs/experiments/2026-12-05-uipt-cache-budget-pilot/`: `runs/` (manifest plus one JSON per seed and budget), `summary.json` and `log.txt`.
+- Exactly the frozen configuration was run; nothing was re-run or dropped. Total compute was ≈ 12 min. No pass was censored or hit a memory error.
+
+**Control: PASS.** For both seeds, all 4 passes reproduce every structural field of the PR #108 row exactly.
+
+| seed (R = 20) | max m | distinct keys | builds 64 MiB pass 1 / 2 | builds ÷ distinct | wall 64 MiB pass 1 / 2 (s) | wall 4096 MiB pass 1 / 2 (s) | 4096 ÷ 64 (pass 1) | peak RSS 64 / 4096 (MiB) | classification |
+|---|---|---|---|---|---|---|---|---|---|
+| i = 1 | 1510 | 1699 | 4493 / 4473 | 2.64 | 155.6 / 158.8 | 55.6 / 3.5 | 0.36 | 265 / 2078 | **eviction-dominated** |
+| i = 22 | 1600 | 1829 | 4038 / 4036 | 2.21 | 123.3 / 125.7 | 67.4 / 3.9 | 0.55 | 278 / 2387 | **mixed / undetermined** (0.55 > 0.5) |
+
+**Observations**
+- **The default budget does not let a warm pass help.** At 64 MiB, pass 2 rebuilt almost as many tables as pass 1 and took the same time. The cache held only 50 entries at the end (≈ 64 MiB estimated).
+- **The large budget does.** At 4096 MiB, pass 1 built each key exactly once, and the warm pass 2 built nothing and took 3.5–3.9 s. That is 6 % of pass 1, so the secondary warm-benefit criterion is met for both seeds.
+- **Memory is the price.** The estimated cache size reached 2.19 GB and 2.54 GB, with peak RSS of 2.08 and 2.39 GiB. That is more than half of the 4 GB shared Lightsail instance.
+- **Time not captured by the builder timer.** The builder timer covers only the `_build_*` functions. Pass-1 wall time minus builder time minus warm wall time leaves ≈ 24 s (i = 1) and ≈ 31 s (i = 22) at 4096 MiB, and ≈ 69 s and ≈ 54 s at 64 MiB. This is derived by subtraction and was not timed directly. Its likely location is the per-miss work in `_cached_table` (`_cumulative_boundaries` and the `_fraction_bytes` estimate).
+- **Run-to-run variability.** The 64 MiB pass-1 wall times are 17–19 % higher than the same seeds in PR #108 (130.3 s, 105.4 s), on the same code path and in the same kind of sandbox. Single-sandbox timings vary at least this much.
+
+**Pre-stated classification applied.** Seed i = 1 is eviction-dominated. Seed i = 22 meets the builds criterion (2.21 ≥ 2) but misses the wall criterion (0.55 > 0.5), so it is **mixed / undetermined**. Neither seed is construction-dominated.
+
+## Interpretation (engineering conclusions and hypotheses, not scientific results)
+
+- **Engineering conclusion (two hand-picked seeds).** At R = 20 the 64 MiB LRU budget causes each needed table to be rebuilt ≈ 2.2–2.6 times per sample. A warm process at the default budget therefore gives no benefit. This **contradicts the warm-cache-at-default-budget design** suggested in PR #108's next step. A 4096 MiB budget cut cold wall time by 45–64 % and made warm samples ≈ 15–30× faster, at ≈ 2–2.4 GiB RSS.
+- **Hypothesis (untested).** About half of the remaining cold cost may be per-miss bookkeeping outside the builder, i.e. the exact cumulative boundaries and the byte estimate. Timing that code directly would test this.
+- **Hypothesis (untested).** A process that samples many seeds at one radius, with a cache budget large enough for all m up to the radius's typical maximum, would bring per-sample cost close to the warm values (≈ 4 s at R = 20). This needs a frozen pilot over a seed sequence. It must have an explicit memory ceiling that respects the shared-host limits; the 2–2.5 GiB observed here is too much for Lightsail alongside EatSleepFeel.
+- **Not supported by this pilot:**
+  - any rate or distribution over seeds;
+  - R ≠ 20;
+  - full mode;
+  - any change to the library default, which is unchanged;
+  - anything about the UIPT law or Issue #37.
