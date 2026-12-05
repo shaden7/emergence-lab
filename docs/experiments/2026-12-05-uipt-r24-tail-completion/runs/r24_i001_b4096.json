@@ -1,0 +1,23 @@
+{
+ "radius": 24,
+ "index": 1,
+ "seed": 1000024000001,
+ "budget_mib": 4096,
+ "passes": [
+  {
+   "pass": 1,
+   "outcome": "cap:vertex budget exceeded; sample discarded",
+   "wall_s": 276.85547695900004,
+   "cpu_s": 273.502373514,
+   "build_s": 245.3912590769986,
+   "builds": 3895,
+   "distinct_keys_built": 3317,
+   "max_m_built": 2476,
+   "cache_hits": 563842,
+   "cache_misses": 3895,
+   "cache_entries_end": 1527,
+   "cache_bytes_end": 4292866089
+  }
+ ],
+ "peak_rss_mib": 4283.40234375
+}

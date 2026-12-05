@@ -1,0 +1,31 @@
+{
+ "radius": 24,
+ "index": 8,
+ "seed": 1000024000008,
+ "budget_mib": 4096,
+ "passes": [
+  {
+   "pass": 1,
+   "outcome": "ok",
+   "wall_s": 207.73000674499997,
+   "cpu_s": 206.549693427,
+   "build_s": 170.75807122100468,
+   "builds": 3058,
+   "distinct_keys_built": 3014,
+   "max_m_built": 2524,
+   "cache_hits": 437382,
+   "cache_misses": 3058,
+   "cache_entries_end": 853,
+   "cache_bytes_end": 4294316875,
+   "n_vertices": 157340,
+   "n_edges": 468611,
+   "n_triangles": 303017,
+   "peel_steps": 58519,
+   "free_fill_steps": 381921,
+   "total_peel_steps": 440440,
+   "boundary_length": 2225,
+   "open_holes": 8255
+  }
+ ],
+ "peak_rss_mib": 4560.48828125
+}
