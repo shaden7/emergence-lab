@@ -32,7 +32,7 @@ def _fingerprint(sample) -> str:
 
 
 def _uncached(monkeypatch):
-    """Restore the pre-cache code path: fresh plain tuples, cumulative rebuilt per draw."""
+    """Bypass the cache: a fresh table (with its own prefix sums) is built per call."""
     monkeypatch.setattr(U, "uipt_transition_probabilities", U._build_uipt_transition_probabilities)
     monkeypatch.setattr(U, "free_transition_probabilities", U._build_free_transition_probabilities)
 
