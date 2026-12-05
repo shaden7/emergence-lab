@@ -1,0 +1,40 @@
+{
+ "caps": {
+  "max_total_peel_steps": 1000000,
+  "max_vertices": 200000
+ },
+ "complete": true,
+ "config": {
+  "arms": [
+   "full",
+   "lazy",
+   "no_fill",
+   "stop_Rm1"
+  ],
+  "n": 1000,
+  "radius": 8,
+  "wall_budget_s": 2700.0
+ },
+ "frozen_helper_sha256": "4eecee5106b6cb76041688e051d74fcd3f82a997dcedb31ab5900ff7952c0c4b",
+ "git_head": "67ce7fb28c29cf32bf9072ed9c6da00c4b5fe5a3",
+ "namespace": {
+  "full": 30000000000000,
+  "lazy": 31000000000000,
+  "no_fill": 32000000000000,
+  "stop_Rm1": 33000000000000
+ },
+ "numpy": "2.5.3",
+ "part": "R8",
+ "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+ "python": "3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]",
+ "raw_rows_sha256": "2569eed47f085e4b0bfde2f314460a0a99b38a73fe42da99a5e84fce1441ce48",
+ "script_sha256": "b9c59d1c5fc67f609da0cd5201d8243345f324221e499c720a269ebbea5dc514",
+ "total_wall_s": 776.8,
+ "wall_s": {
+  "full": 310.27,
+  "lazy": 181.86,
+  "no_fill": 124.2,
+  "stop_Rm1": 160.47
+ },
+ "worktree_dirty": false
+}

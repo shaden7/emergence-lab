@@ -1,0 +1,1 @@
+{"part": "R10", "complete": true, "wall_s": {"full": 416.09, "lazy": 260.63}, "total_wall_s": 676.7}
