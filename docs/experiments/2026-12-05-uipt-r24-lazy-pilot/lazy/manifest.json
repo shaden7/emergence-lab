@@ -1,0 +1,28 @@
+{
+ "script": "scripts/uipt_resource_pilot.py",
+ "classification": "non-gated engineering resource pilot; not an Issue #37 measurement",
+ "code_revision": "b0b8aae6c67dc0418bb4cc8d540115617a692e66",
+ "worktree_dirty": false,
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+ "cpu_count": 2,
+ "radii": [
+  24
+ ],
+ "fill": "lazy",
+ "caps": {
+  "max_vertices": 200000,
+  "max_total_peel_steps": 1000000
+ },
+ "n_max": 24,
+ "wall_budget_s": 1500.0,
+ "timeout_s": 300.0,
+ "seed_rule": "10**12 + R*10**6 + i",
+ "sampler_caps": {
+  "max_vertices": 200000,
+  "max_total_peel_steps": 1000000,
+  "max_boundary_parameter": 5000
+ },
+ "started_utc": "2026-12-05T12:51:43Z"
+}
