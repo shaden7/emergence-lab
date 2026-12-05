@@ -1,0 +1,60 @@
+{
+ "repeats": 3,
+ "gc": "disabled during timing",
+ "rows": [
+  {
+   "kind": "uipt",
+   "m": 200,
+   "n_outcomes": 401,
+   "est_bytes": 240946,
+   "build_s": 0.0013353830000255584,
+   "cumulative_s": 0.0006752980000328535,
+   "nbytes_s": 7.615399999849615e-05
+  },
+  {
+   "kind": "uipt",
+   "m": 800,
+   "n_outcomes": 1601,
+   "est_bytes": 1387336,
+   "build_s": 0.011772421999978633,
+   "cumulative_s": 0.008314835999954084,
+   "nbytes_s": 0.000405754999974306
+  },
+  {
+   "kind": "uipt",
+   "m": 1600,
+   "n_outcomes": 3201,
+   "est_bytes": 3870466,
+   "build_s": 0.04268793699998241,
+   "cumulative_s": 0.03404730800002653,
+   "nbytes_s": 0.0012477249999847118
+  },
+  {
+   "kind": "free",
+   "m": 200,
+   "n_outcomes": 201,
+   "est_bytes": 120086,
+   "build_s": 0.0006219719999762674,
+   "cumulative_s": 0.0003539679999562395,
+   "nbytes_s": 3.987000002325658e-05
+  },
+  {
+   "kind": "free",
+   "m": 800,
+   "n_outcomes": 801,
+   "est_bytes": 690741,
+   "build_s": 0.005458137999994506,
+   "cumulative_s": 0.004042195000010906,
+   "nbytes_s": 0.0001806490000149097
+  },
+  {
+   "kind": "free",
+   "m": 1600,
+   "n_outcomes": 1601,
+   "est_bytes": 1934443,
+   "build_s": 0.0206265719999692,
+   "cumulative_s": 0.016862151999987418,
+   "nbytes_s": 0.000621054000021104
+  }
+ ]
+}

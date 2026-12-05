@@ -1,0 +1,9 @@
+micro exit 0
+index 1 budget 64 MiB gc on exit 0
+index 1 budget 64 MiB gc off exit 0
+index 1 budget 4096 MiB gc on exit 0
+index 1 budget 4096 MiB gc off exit 0
+index 22 budget 64 MiB gc on exit 0
+index 22 budget 64 MiB gc off exit 0
+index 22 budget 4096 MiB gc on exit 0
+index 22 budget 4096 MiB gc off exit 0
