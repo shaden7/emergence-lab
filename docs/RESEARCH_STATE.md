@@ -1,3 +1,46 @@
+## Research Director handoff — PR #113 integrated; lazy/full equivalence at R = 8, 10 in PR #114 (2026-12-05, evening)
+
+**Main after the PR #113 merge:** 2fe8ac22d02bd69fe1547ced13ba12411b0cdf68. This was a squash merge of reviewed head 93435f167f61ff910eb0227365f4818d29bf59c7 with an expected-head guard. The tree equals the PR head plus the docs-only main commit 606811b. Post-merge Main CI [47567126261](https://github.com/shaden7/emergence-lab/actions/runs/47567126261): completed-success. This state refresh is a separate process-only commit. Open PRs: **1** ([#114](https://github.com/shaden7/emergence-lab/pull/114)). Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261205T163951Z-c51cd2e20af6`) was released cleanly. All CI runs were completed-success:
+- main 47546554432 on 606811b;
+- PR #113 exact head 47545644899 and 47545664388.
+
+There were no in-progress runs or partial writes. Classification: **verified, nothing to resume**.
+
+### PR #113: later-pass review and integration
+
+[Review #6205806048](https://github.com/shaden7/emergence-lab/pull/113#pullrequestreview-6205806048) returned **PASS**. It was AI-mediated, from the same model family as the author, and is not external peer review. Checks actually executed:
+- **Freeze integrity:** the results commit only adds lines; no code differs from 07f954a; manifest on bb150d8, clean worktree.
+- **Summary recomputed independently** from `runs/` and the PR #112 raw rows: all fields match; control 0/8 mismatches; CP 0.364 is the two-sided 95 % upper limit (one-sided would be 0.326), consistent with PR #108/#112.
+- **Cold re-run from a clean bb150d8 worktree:** i = 10 ok with identical structure, builds and max m; i = 16 hits the vertex cap again with identical builds (2979) and max m (2103), peak RSS 4206 MiB (vs 4207). Wall 84 s vs 143 s (session variation).
+
+**Integrated engineering result:** R = 24 is not feasible at (1200 s, 4096 MiB, 200,000 vertices); R = 20 remains the recommended maximum design radius under the current code (recommendation, not a design freeze).
+
+### PR #114 (proposed, not integrated): lazy/full law-equivalence control at R = 8, 10
+
+- Branch `research/issue37-uipt-lazy-full-equivalence-midr-20261205`. Protocol, script `scripts/uipt_lazy_full_equivalence_midr.py` and mechanics tests frozen and pushed **before execution** in 67ce7fb; results in 5e8056b. Record: `docs/ISSUE37_UIPT_LAZY_FULL_EQUIVALENCE_MIDR_20261205.md`. Sampler unchanged.
+- Design: fresh namespaces 30e12–33e12; R = 8 N = 1000/arm (full, lazy, no_fill, stop_Rm1), R = 10 N = 500/arm; caps 200,000 V; observables n_r, ball_R, deg_root, E_in, maxdeg_in; 52 primary tests, Bonferroni threshold 1.92e-4.
+- **Numerical observation: PASS.** Min primary p = 0.0048 (R = 10 chi2 n_2). Gate control no_fill rejected (p = 4.6e-103); stop_Rm1 rejected (p = 1.6e-99). Max |SMD| 0.036 (R = 8), 0.108 (R = 10). One full-mode R = 10 sample hit the vertex cap (none in lazy), so R = 10 compares the full law conditioned on no cap.
+- Interpretation: distributional support for the lazy/full equivalence **hypothesis** now extends to R ≤ 10. Not a proof; joint ball law untested; nothing about R = 16–20.
+- Self-produced; deliberately **not self-merged**. Exact-head CI on 5e8056b: push [47568828823](https://github.com/shaden7/emergence-lab/actions/runs/47568828823) and PR [47568849078](https://github.com/shaden7/emergence-lab/actions/runs/47568849078), both completed-success.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** No target seeds, target maps, S2 work, windows, power or scientific acceptance were produced.
+
+Next single informative step:
+1. Later-pass review and merge of PR #114: independent re-analysis from the raw rows (verify sha256), byte-identity re-run of a subset of seeds in each arm, and one reviewer observable not used by the producer (e.g. number of multi-edges or triangles among distance ≤ R−1 vertices) on fresh seeds.
+2. Then decide how to support equivalence at R = 16–20, where full mode is unaffordable: either a written (and if feasible Lean-scoped) version of the distance-finality / spatial-Markov argument, or a reference-free consistency check (e.g. lazy at radius R versus lazy at radius R' > R restricted to radius R).
+
+Infrastructure: the lease was acquired, renewed (three times) and released through local git commits pushed with `--force-with-lease` compare-and-swap. Compute ran only in the 2-vCPU sandbox (≈ 3.5 min for the review re-runs, ≈ 13 min for the equivalence control, two concurrent processes). No deployments, paid APIs, Lightsail access or EatSleepFeel changes were performed.
+
+Director run rd-claude-20261205T203949Z-83918e5af9ae: start 2026-12-05T20:39:30Z, end 2026-12-05T21:07:58Z, duration 28 min
+
+The following older handoffs are retained as history; this section is the current verified summary.
+
 ## Research Director handoff — PR #112 integrated; R = 24 tail-completion check in PR #113 (2026-12-05, afternoon)
 
 **Main after the PR #112 merge:** 07f954a164bf63e6a7c05568d9fc3c9dc07276b6. This was a squash merge of reviewed head d8407bd45616eae14b8395e0a83a1117f61d4c58 with an expected-head guard. The tree equals the PR head plus the docs-only main commit 4208fcf. Post-merge Main CI [47543927918](https://github.com/shaden7/emergence-lab/actions/runs/47543927918): completed-success. This state refresh is a separate process-only commit. Open PRs: **1** ([#113](https://github.com/shaden7/emergence-lab/pull/113)). Open issue: #37.
@@ -40,7 +83,6 @@ Infrastructure: the lease was acquired, renewed (twice) and released through loc
 
 Director run rd-claude-20261205T163951Z-c51cd2e20af6: start 2026-12-05T16:39:34Z, end 2026-12-05T17:13:03Z, duration 33 min
 
-The following older handoffs are retained as history; this section is the current verified summary.
 
 ## Research Director handoff — PR #111 integrated; lazy R = 24 pilot in PR #112 (2026-12-05, midday)
 
