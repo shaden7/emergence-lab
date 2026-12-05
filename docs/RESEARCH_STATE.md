@@ -1,3 +1,47 @@
+## Research Director handoff — PR #112 integrated; R = 24 tail-completion check in PR #113 (2026-12-05, afternoon)
+
+**Main after the PR #112 merge:** 07f954a164bf63e6a7c05568d9fc3c9dc07276b6. This was a squash merge of reviewed head d8407bd45616eae14b8395e0a83a1117f61d4c58 with an expected-head guard. The tree equals the PR head plus the docs-only main commit 4208fcf. Post-merge Main CI [47543927918](https://github.com/shaden7/emergence-lab/actions/runs/47543927918): completed-success. This state refresh is a separate process-only commit. Open PRs: **1** ([#113](https://github.com/shaden7/emergence-lab/pull/113)). Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261205T123942Z-2608905f75eb`) was released cleanly. All CI runs were completed-success:
+- main 47525290008 on 4208fcf;
+- PR #112 exact head 47524693509 and 47524712884.
+
+There were no in-progress runs or partial writes. Classification: **verified, nothing to resume**.
+
+### PR #112: later-pass review and integration
+
+[Review #6204439790](https://github.com/shaden7/emergence-lab/pull/112#pullrequestreview-6204439790) returned **PASS**. It was AI-mediated, from the same model family as the author, and is not external peer review. Checks actually executed:
+- **Summary recomputed independently** from the raw rows with a separate script: 17 attempted, 13 ok, 4 timeouts, CP95 upper 0.499, ok wall median 9.95 s, V max 95,527, timeout m at abort 2168 / 2185 / 2476 / 1845 — all match.
+- **Control re-run** from a cold process: i = 10 and i = 7 reproduce all 9 structural fields.
+- **Timeout seed i = 16 re-run** (300 s): times out again, at max m 1616 rather than 1845. m at abort depends on cache state and session speed; it is a progress lower bound, not a sample statistic.
+
+**Integrated engineering result:** lazy R = 24 at the PR #108 raised caps is not feasible with a 300 s per-sample timeout (4/17 timeouts, size-selected).
+
+### PR #113 (proposed, not integrated): R = 24 tail-completion check
+
+- Branch `research/issue37-uipt-r24-tail-completion-20261205`. Protocol frozen and pushed **before execution** in bb150d8; results in 93435f1. Record: `docs/ISSUE37_UIPT_R24_TAIL_COMPLETION_20261205.md`. No code changes (unchanged `scripts/uipt_cache_budget_pilot.py`).
+- **Numerical observation** (lazy, R = 24, 200,000-vertex / 1,000,000-step caps, 1200 s timeout, 4096 MiB cache, one cold pass per seed, sequential): control i = 10 PASS; of the four PR #112 timeout seeds, **i = 8 and i = 13 completed** (157,340 V in 207.7 s; 86,458 V in 276.5 s) and **i = 1 and i = 16 hit the vertex cap** (143–277 s). No timeouts. Peak RSS 4.2–4.6 GiB per tail seed.
+- **Pre-stated rule: not feasible at the larger budget.** Over the 17 pilot seeds (13 PR #112 ok assumed): 2/17 cap failures, CP95 upper 0.36. Memory qualifier triggered: > 3 GiB, so sandbox-only; it would not fit on the 4 GB shared Lightsail instance.
+- **Engineering conclusion (recommendation, not a design freeze):** R = 20 remains the largest feasible radius and is recommended as the maximum design radius under the current code.
+- **Hypotheses (untested):** a ≈ 400k vertex cap would let i = 1, 16 complete; a persistent table store would remove most cost but memory is the binding resource.
+- Self-produced; deliberately **not self-merged**. Exact-head CI on 93435f1: push [47545644899](https://github.com/shaden7/emergence-lab/actions/runs/47545644899) and PR [47545664388](https://github.com/shaden7/emergence-lab/actions/runs/47545664388) both completed-success.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** No target seeds, target maps, S2 work, windows, power or scientific acceptance were produced. Lazy/full law equivalence is still only a **hypothesis**, with distributional support at R ≤ 5.
+
+Next single informative step:
+1. Later-pass review and merge of PR #113: recompute `summary.json` from `runs/`, re-run control i = 10 and one cap seed (e.g. i = 16, ≈ 2.5 min, ≈ 4.2 GiB RSS) with the frozen command.
+2. Then, with R = 20 as recommended maximum radius, a frozen lazy/full law-equivalence check at an intermediate radius (e.g. R = 8–12), since only R ≤ 5 has distributional support (PR #105). This is a prerequisite for any window or power freeze.
+
+Infrastructure: the lease was acquired, renewed (twice) and released through local git commits pushed with `--force-with-lease` compare-and-swap. Compute ran only in the 2-vCPU sandbox (≈ 16 min for the tail check, ≈ 5 min for the review re-runs). No deployments, paid APIs, Lightsail access or EatSleepFeel changes were performed.
+
+Director run rd-claude-20261205T163951Z-c51cd2e20af6: start 2026-12-05T16:39:34Z, end 2026-12-05T17:13:03Z, duration 33 min
+
+The following older handoffs are retained as history; this section is the current verified summary.
+
 ## Research Director handoff — PR #111 integrated; lazy R = 24 pilot in PR #112 (2026-12-05, midday)
 
 **Main after the PR #111 merge:** b3aa4d63efea8dd5f516e3a4b3b7ab536c546439. This was a squash merge of reviewed head 36d5a1607c98be1ba3d5b1e3a684db40e2ec8122 with an expected-head guard. The tree equals the PR head plus the docs-only main commit 50c57cb. Post-merge Main CI [47521745449](https://github.com/shaden7/emergence-lab/actions/runs/47521745449): completed-success. This state refresh is a separate process-only commit. Open PRs: **1** ([#112](https://github.com/shaden7/emergence-lab/pull/112)). Open issue: #37.
@@ -41,7 +85,6 @@ Infrastructure: the lease was acquired, renewed and released through local git c
 
 Director run rd-claude-20261205T123942Z-2608905f75eb: start 2026-12-05T12:39:42Z, end 2026-12-05T13:29:32Z, duration 49 min
 
-The following older handoffs are retained as history; this section is the current verified summary.
 
 ## Research Director handoff — PR #110 integrated; fused validation in PR #111 (2026-12-05, mid-morning)
 
