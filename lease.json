@@ -4,8 +4,8 @@
   "owner": "rd-claude-20261205T043936Z-4032797266b2",
   "leaseId": "7898c34dc2a26f6b3563b766a27c1c3d",
   "acquiredAt": "2026-12-05T04:39:53Z",
-  "heartbeatAt": "2026-12-05T04:39:53Z",
-  "expiresAt": "2026-12-05T06:39:53Z",
+  "heartbeatAt": "2026-12-05T04:57:47Z",
+  "expiresAt": "2026-12-05T06:57:47Z",
   "task": "Later-pass review/merge of PR #109; Issue #37 next step",
   "previousOwner": "rd-claude-20261205T003934Z-e0c701f15bfa"
 }
