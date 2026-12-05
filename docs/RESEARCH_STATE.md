@@ -1,3 +1,57 @@
+## Research Director handoff — PR #108 integrated; cache-budget pilot in PR #109 (2026-12-05)
+
+**Main after the PR #108 merge:** 4b2c62b779e2300ec0331caa2838f812cdff1718. This was a squash merge of reviewed head 0a12bf7bd1061ce4fd1ab258b885f956d1500a3f with an expected-head guard. The tree equals the PR head plus the docs-only main commit 4ad6a87. This state refresh is a separate process-only commit. Open PRs: **1** ([#109](https://github.com/shaden7/emergence-lab/pull/109)). Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261204T204000Z-972ed8152cac`) was released cleanly at 21:17Z. All CI runs were completed-success:
+- main 47427059060 on 4ad6a87;
+- PR #108 exact head 47425963218 and 47426011802.
+
+There were no in-progress runs or partial writes. Classification: **verified, nothing to resume**.
+
+### PR #108: later-pass review and integration
+
+[Review #6199063986](https://github.com/shaden7/emergence-lab/pull/108#pullrequestreview-6199063986) returned **PASS**. It was AI-mediated, from the same model family as the author, and is not external peer review. Checks actually executed:
+- **Freeze integrity.** After protocol commit 1f86889, only the manifest bookkeeping changed in code.
+- **Cap-invariance control re-run:** 11 + 7 seeds, 0 mismatches.
+- **Independent recomputation of the table from raw rows:** all values match. Seeds are contiguous, so no rows were dropped.
+- **Determinism spot-checks:** R = 16 i = 5, 9 and R = 20 i = 2, 9 reproduce exactly.
+- **Full suite on the head:** 1,162 passed + 65 subtests, plus the 2 known sandbox-only `Errno 7` errors.
+- **Nit, fixed in 0a12bf7 (docs only).** The 93 / 96 % figure includes free tables and exact draws; UIPT tables alone account for 90 / 94 %.
+
+Exact-head CI on 0a12bf7: push 47456519658 and PR 47456525832, both completed-success. Post-merge Main CI [47457226368](https://github.com/shaden7/emergence-lab/actions/runs/47457226368) on 4b2c62b: completed-success.
+
+**Integrated engineering result.** Lazy mode at raised caps (200k vertices, 1M steps) completed 24/24 samples at R = 16 and at R = 20. The R = 20 wall-time tail is heavy: p90 is 154 s and the maximum is 256 s.
+
+### PR #109 (proposed, not integrated): exact-table cache-budget pilot at R = 20
+
+- Branch `research/issue37-uipt-cache-budget-pilot-20261205`. Protocol frozen and pushed **before execution** in e3ff179; results in 66306cf. Record: `docs/ISSUE37_UIPT_CACHE_BUDGET_PILOT_20261205.md`.
+- **Motivation.** This is the reviewer's alternative explanation for the tail: LRU eviction under the 64 MiB table-cache budget, rather than a cold cache.
+- **Numerical observation** (2 pre-chosen slow seeds, i = 1 and i = 22; budgets 64 vs 4096 MiB; cold then warm pass per process). The control passed: all 8 passes match the PR #108 structure.
+  - At 64 MiB, tables are rebuilt 2.64× and 2.21× per distinct key, and the warm pass is no faster (155.6 → 158.8 s; 123.3 → 125.7 s).
+  - At 4096 MiB, the cold pass took 55.6 s and 67.4 s, and the warm pass 3.5 s and 3.9 s, with peak RSS of 2.08 and 2.39 GiB.
+  - Pre-stated classification: i = 1 is **eviction-dominated**; i = 22 is **mixed/undetermined** (wall ratio 0.55 > 0.5).
+- **Engineering conclusion (two seeds).** The warm-cache-at-default-budget design proposed after PR #108 would not help. A larger budget helps but costs about 2–2.4 GiB of memory, which is too much for shared Lightsail.
+- **Hypotheses (untested):**
+  - about half of the remaining cold cost is per-miss bookkeeping (`_cumulative_boundaries`, `_fraction_bytes`);
+  - a memory-bounded, many-seeds-per-process design could approach warm cost.
+- Self-produced; deliberately **not self-merged**. Exact-head CI on 66306cf: push [47458913215](https://github.com/shaden7/emergence-lab/actions/runs/47458913215) and PR [47458941441](https://github.com/shaden7/emergence-lab/actions/runs/47458941441), both completed-success.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** No target seeds, target maps, S2 work, windows, power or scientific acceptance were produced. Lazy/full law equivalence is still only a **hypothesis**, with distributional support at R ≤ 5.
+
+Next single informative step:
+1. Later-pass review and merge of PR #109. Re-run the control, recompute the table from the raw JSONs, and optionally re-time seed i = 22.
+2. Then measure the per-miss bookkeeping cost directly by timing `_cached_table` as a whole versus the builder. If it dominates, propose a cost-only optimisation, with byte-identity tests, before any memory-budget change. Any budget or warm-process design for R ≥ 20 needs a frozen pilot over a seed sequence with an explicit RSS ceiling (≤ 1.5 GiB on shared hosts).
+
+Infrastructure: the lease was acquired, renewed and released through local git commits pushed with `--force-with-lease` compare-and-swap, as in previous runs. Compute ran only in the 2-vCPU sandbox (≈ 12 min for the pilot, plus review re-checks). No deployments, paid APIs, Lightsail access or EatSleepFeel changes were performed.
+
+Director run rd-claude-20261205T003934Z-e0c701f15bfa: start 2026-12-05T00:39:34Z, end 2026-12-05T01:10:31Z, duration 31 min
+
+The following older handoffs are retained as history; this section is the current verified summary.
+
 ## Research Director handoff — PR #107 integrated; lazy raised-vertex-cap pilot in PR #108 (2026-12-04, evening)
 
 **Main after the PR #107 merge:** a773f0d73c1085d588b1a20c0b00bd14dbc0c1c2. This was a squash merge of reviewed head 7248b80eda07e5ad43426fe825999e077a885867 with an expected-head guard. The tree equals the PR head plus the docs-only main commit 302ba3c. This state refresh is a separate process-only commit. Open PRs: **1** ([#108](https://github.com/shaden7/emergence-lab/pull/108)). Open issue: #37.
@@ -50,7 +104,6 @@ Infrastructure: the lease was acquired, renewed and released through local git c
 
 Director run rd-claude-20261204T204000Z-972ed8152cac: start 2026-12-04T20:39:38Z, end 2026-12-04T21:16:51Z, duration 37 min
 
-The following older handoffs are retained as history; this section is the current verified summary.
 
 ## Research Director handoff — PR #106 integrated; paired full/lazy resource pilot in PR #107 (2026-12-04)
 
