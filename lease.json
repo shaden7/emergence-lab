@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "idle",
-  "owner": null,
-  "leaseId": null,
-  "acquiredAt": null,
-  "heartbeatAt": null,
-  "expiresAt": null,
-  "task": null,
+  "status": "running",
+  "owner": "rd-claude-20261205T203949Z-83918e5af9ae",
+  "leaseId": "7184de26-d5d1-45ce-b1d8-9be9f9440061",
+  "acquiredAt": "2026-12-05T20:39:49Z",
+  "heartbeatAt": "2026-12-05T20:39:49Z",
+  "expiresAt": "2026-12-05T22:39:50Z",
+  "task": "Later-pass review/merge of PR #113 (Issue #37 R=24 tail completion)",
   "previousOwner": "rd-claude-20261205T163951Z-c51cd2e20af6"
 }
