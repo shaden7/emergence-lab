@@ -1,0 +1,25 @@
+[
+ {
+  "R": 24,
+  "attempted": 17,
+  "stop": "wall_budget",
+  "ok": 13,
+  "cap_fail": 0,
+  "timeout": 4,
+  "fail_rate_cp95_upper": 0.4989932732045801,
+  "wall_med_s": 13.238771873999895,
+  "wall_p90_s": 300.085967892,
+  "wall_max_s": 300.16753518200017,
+  "exact_table_frac_ok": 0.8860590789432599,
+  "nv_med": 35703.0,
+  "nv_p90": 75393.6,
+  "nv_max": 95527.0,
+  "peel_steps_max": 273809.0,
+  "max_m_uipt": 2476,
+  "max_m_free": 875,
+  "peak_rss_mib": 488.3046875,
+  "returns_wall_max_s": 0.05988864100004321,
+  "returns_ops_upper_max": 13130332,
+  "radius_wall_s": 1518.6408711600002
+ }
+]

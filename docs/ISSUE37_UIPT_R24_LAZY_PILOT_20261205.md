@@ -31,6 +31,34 @@
 - Lazy/full law equivalence remains a hypothesis (distributional support only at R ≤ 5, PR #105); not tested here.
 - A failure fraction at a raised cap is not a statement about the UIPT ball-volume law.
 
-## Results
+## Results (numerical observations)
 
-_Pending execution._
+**Run details.** Executed 2026-12-05 12:51:43–13:17 UTC on protocol commit b0b8aae (`worktree_dirty: false` in the manifest), exactly the frozen command. Platform: 2-vCPU sandbox, Python 3.13.18, NumPy 2.5.3. Artifacts in `docs/experiments/2026-12-05-uipt-r24-lazy-pilot/`: `lazy/` (manifest, `radius_24.json` raw rows), `lazy_summary.json` (summary script), `cap_invariance_control.json`, `lazy_log.txt`. Nothing was re-run or dropped; total compute ≈ 25 min.
+
+**Control: PASS, sufficient.** The wall budget stopped the run after 17 seeds (i = 0…16), so 2 of the 4 baseline-ok seeds (i = 7, 10) were attempted; both reproduced every structural field exactly, 0 mismatches. (i = 19, 20 were not reached.)
+
+| R | attempted (stop) | ok | caps | timeouts | failure CP95 upper | wall median / p90 / max, all (s) | ok-only wall median / p90 / max (s) | V median / p90 / max (ok) | max m (UIPT / free) | peak RSS (MiB) | radius wall (s) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 24 | 17 (wall_budget) | 13 | 0 | 4 | 0.50 | 13.2 / ≥ 300 / ≥ 300 (censored) | 10.0 / 68.0 / 104.6 | 35,703 / 75,394 / 95,527 | 2476 / 875 | 488 | 1519 |
+
+- **Every failure is a timeout; no cap bound.** Largest completed sample: 95,527 vertices (48 % of the raised cap) and 273,809 peel steps (27 %); steps per vertex ≤ 2.93. The boundary cap (5000) was not reached.
+- **The timeouts are the large-boundary samples.** The 4 timed-out seeds (i = 1, 8, 13, 16) had reached UIPT boundary parameters m = 2168, 2185, 2476 and 1845 when aborted, and spent 93–98 % of their 300 s inside `uipt_transition_probabilities`. No completed sample exceeded m = 1491. The censoring is therefore strongly size-selected, as PR #107 warned for caps.
+- Exact UIPT tables took 84 % of summed ok-sample wall time (`uipt_table_s` / wall; `exact_table_frac_ok` including free tables and draws: 0.89).
+- The S0 return-kernel cost stayed small: ≤ 0.06 s per sample, operation bound ≤ 1.3 × 10⁷.
+- Cross-table against PR #107 lazy R = 24 (default-cap outcome, this outcome): (ok, ok) 2; (cap, ok) 11; (cap, timeout) 4.
+
+**Pre-stated decision rule applied.**
+
+| R | (a) attempted ≥ 12 | (b) failures ≤ 10 % | (c) median ok wall ≤ 60 s | (d) control | Result |
+|---|---|---|---|---|---|
+| 24 | 17 | **4/17 = 24 %** | 10.0 s | pass (2 seeds) | **not feasible** at the raised caps with a 300 s per-sample timeout |
+
+## Interpretation (engineering conclusions and hypotheses, not scientific results)
+
+- **Engineering conclusion.** On the fused-validation code, R = 24 lazy sampling with a 300 s per-sample budget fails the pre-stated rule: about a quarter of samples (CP95 upper 0.50) time out. The binding resource is not the vertex cap but exact-rational UIPT table construction at large boundary parameter m ≳ 1800. Most samples are cheap (median 10 s), so the cost distribution is extremely heavy-tailed.
+- **Consequence for design.** A design at R = 24 that drops timed-out samples would condition on small boundaries, i.e. size-select the law. Within the currently tested budgets, R = 20 (PR #108, 0/24 failures, max m 1799, pre-fusion code) is the largest radius classified feasible.
+- **Hypotheses (untested).**
+  - With a larger per-sample budget (e.g. 1200 s) the timed-out seeds complete; their completion cost and size are unknown.
+  - Per-miss table cost grows superlinearly in m and the 64 MiB LRU budget forces rebuilds at large m (PR #109 saw ≈ 2.2–2.6 rebuilds per table at R = 20); a larger cache budget or a persistent precomputed table store for m ≤ ~2500 could remove most of the tail.
+- **Not supported by this pilot:** feasibility at R = 24 under any other budget; any statement about the timed-out samples' sizes beyond the lower bound m at abort; full-mode feasibility; lazy/full law equivalence at R ≥ 6; anything about Issue #37.
+- **Next discriminating engineering step.** A frozen tail-completion check: re-run exactly the 4 timed-out seeds (i = 1, 8, 13, 16) at R = 24 with a 1200 s timeout and a 4096 MiB cache budget, recording completion, wall, V, max m and peak RSS. This decides whether R = 24 is feasible at an affordable larger per-sample budget, or whether R = 20 should be frozen as the maximum design radius.
