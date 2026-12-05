@@ -39,4 +39,53 @@
 
 ## Results (numerical observations)
 
-_Pending execution; to be filled in a separate commit without changing the protocol above._
+**Run details**
+- Executed 2026-12-05 04:45:35–≈04:58 UTC on code revision 42eb4ff (the protocol commit), with `worktree_dirty: false`. Total compute ≈ 13 min.
+- Platform: 2-vCPU sandbox, Python 3.13.18, NumPy 2.5.3, GC thresholds (2000, 10, 10).
+- Artifacts are in `docs/experiments/2026-12-05-uipt-miss-cost-pilot/`: `runs/` (manifest, `micro.json`, one JSON per seed × budget × GC mode), `log.txt`, `summary.json` and `summarize.py`, which recomputes the summary from the raw runs.
+- Exactly the frozen configuration was run; nothing was dropped. No run was censored or hit a memory error.
+- **Aborted launch (disclosed).** A first launch at 04:45:16 was stopped after ≈ 20 s, during Part A, because its log file was redirected into the worktree, which made the manifest record `worktree_dirty: true`. It was relaunched unchanged with the log outside the worktree. No in-sample run had started; its partial Part A output was discarded and not used.
+
+**Control: PASS.** For both seeds, all 4 arms reproduce every structural field of the PR #108/#109 row. In every run, builds = cache misses = cumulative-boundary calls, and the build counts equal PR #109 pass 1 (4493 / 4038 at 64 MiB; 1699 / 1829 at 4096 MiB).
+
+**Part A, micro-benchmark** (GC off, min of 3; seconds):
+
+| kind | m | outcomes | builder | cumulative boundaries | byte estimate |
+|---|---|---|---|---|---|
+| uipt | 200 | 401 | 0.0013 | 0.0007 | 0.0001 |
+| uipt | 800 | 1601 | 0.0118 | 0.0083 | 0.0004 |
+| uipt | 1600 | 3201 | 0.0427 | 0.0340 | 0.0012 |
+| free | 200 | 201 | 0.0006 | 0.0004 | 0.0000 |
+| free | 800 | 801 | 0.0055 | 0.0040 | 0.0002 |
+| free | 1600 | 1601 | 0.0206 | 0.0169 | 0.0006 |
+
+The cumulative boundaries cost 0.5–0.8 × the builder and scale like it; the byte estimate costs ≈ 3 %.
+
+**Part B, in-sample** (GC-on arm unless stated; seconds; X = wall − builder):
+
+| seed | budget | wall on / off | builder | X | cumulative | other miss | GC | outside | bookkeeping ÷ X | GC ÷ X | GC-off saving | peak RSS (MiB) | classification |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| i = 1 | 64 MiB | 137.8 / 126.2 | 65.3 | 72.5 | 49.5 | 5.5 | 13.9 | 3.5 | 0.76 | 0.19 | 11.6 | 244 | **bookkeeping-dominated** |
+| i = 1 | 4096 MiB | 54.9 / 40.7 | 23.7 | 31.2 | 17.5 | 1.1 | 8.8 | 3.8 | 0.59 | 0.28 | 14.2 | 2070 | **bookkeeping-dominated** |
+| i = 22 | 64 MiB | 105.1 / 92.5 | 49.5 | 55.6 | 37.8 | 4.1 | 10.4 | 3.3 | 0.75 | 0.19 | 12.6 | 255 | **bookkeeping-dominated** |
+| i = 22 | 4096 MiB | 57.6 / 47.5 | 25.5 | 32.2 | 19.3 | 1.0 | 8.8 | 3.1 | 0.63 | 0.27 | 10.1 | 2403 | **bookkeeping-dominated** |
+
+**Observations**
+- **`_cumulative_boundaries` is the bookkeeping cost.** In-sample it takes 0.74–0.76 × the builder time in every arm: 17.5–49.5 s per sample. "Other miss" work, which includes the byte estimate, cache hits (≈ 87k–96k calls) and wrapper overhead, is 1.0–5.5 s.
+- **GC is secondary but not negligible.** It accounts for 19–28 % of X: 8.8–13.9 s and 3.3k–7.5k generation-0 collections. Disabling GC shortened the wall by 10.1–14.2 s, and did not change peak RSS (≤ 3 MiB difference). For i = 1 at 4096 MiB the saving (14.2 s) exceeds the callback-measured GC time (8.8 s). That could be run-to-run variability, or indirect GC costs that the callbacks do not capture; this pilot cannot tell which.
+- **Outside-cache sampler work** is 3.1–3.8 s, consistent with the PR #109 warm passes (3.5 / 3.9 s).
+- **Run-to-run variability.** The 64 MiB GC-on walls (137.8 s, 105.1 s) are 11–15 % below PR #109 pass 1 (155.6 s, 123.3 s) and close to the PR #109 review re-run of i = 22 (110.6 s).
+
+**Pre-stated classification applied.** All four seed × budget cells are **bookkeeping-dominated** (H1): bookkeeping ÷ X is 0.59–0.76 ≥ 0.5. No cell meets the GC (H2) or outside (H3) criteria.
+
+## Interpretation (engineering conclusions and hypotheses, not scientific results)
+
+- **Engineering conclusion (two hand-picked seeds, R = 20).** PR #109's unexplained cold-pass residual is mostly the exact `Fraction` prefix sums in `_cumulative_boundaries`. Their cost is ≈ 0.75 × the table construction itself. Cyclic GC adds a further ≈ 20–28 % of the non-builder time.
+- **Hypothesis (untested).** The cumulative boundaries could be computed far more cheaply without changing any value — for example by summing over a common denominator with integer arithmetic where the table's probabilities share one, or by reducing once at the end. That could cut cold cost by up to ≈ 25–35 % at both budgets, without extra memory. This needs its own PR with exact equality tests of `_cumulative` for all m in a test range, plus same-seed byte-identity tests.
+- **Hypothesis (untested).** `gc.freeze()` after inserting a table, or keeping fewer GC-tracked containers per table, could remove most of the GC share. That would be a separate change with its own tests.
+- **Not supported by this pilot:**
+  - any rate or distribution over seeds;
+  - R ≠ 20;
+  - full mode;
+  - any change to the library, which is unchanged;
+  - anything about the UIPT law or Issue #37.
