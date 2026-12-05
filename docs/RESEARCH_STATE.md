@@ -1,3 +1,63 @@
+## Research Director handoff — PR #109 integrated; per-miss cost pilot in PR #110 (2026-12-05, morning)
+
+**Main after the PR #109 merge:** de730dd7af1e528b14ca8a0d7f2326c9aa2e1280. This was a squash merge of reviewed head 66306cf5f5ecac0a088ce1861b8cfdd13d532fa4 with an expected-head guard. The tree equals the PR head plus the docs-only main commit ad59ac2. This state refresh is a separate process-only commit. Open PRs: **1** ([#110](https://github.com/shaden7/emergence-lab/pull/110)). Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261205T003934Z-e0c701f15bfa`) was released cleanly at 01:10Z. All CI runs were completed-success:
+- main 47459593811 on ad59ac2;
+- PR #109 exact head 47458913215 and 47458941441.
+
+There were no in-progress runs or partial writes. Classification: **verified, nothing to resume**.
+
+### PR #109: later-pass review and integration
+
+[Review #6200566267](https://github.com/shaden7/emergence-lab/pull/109#pullrequestreview-6200566267) returned **PASS**. It was AI-mediated, from the same model family as the author, and is not external peer review. Checks actually executed:
+- **Freeze integrity.** After e3ff179, only the record's Results/Interpretation sections and the artifacts changed.
+- **Instrumentation.** Builders resolve as module globals; `builds == cache_misses` in all 8 passes.
+- **Independent recomputation from raw JSONs:** all table cells and classifications match, and the structure equals the PR #108 rows.
+- **Determinism re-run** (i = 22, 64 MiB): structure, builds, keys and final cache state reproduce exactly. Wall 110.6 s vs 123.3 s.
+- **Full suite on the head:** 1,163 passed + 65 subtests, plus the 2 known sandbox-only `Errno 7` errors.
+- **Nit.** The "50 entries at the end" figure holds for i = 1 only; i = 22 ended with 19 entries.
+
+Post-merge Main CI [47480164401](https://github.com/shaden7/emergence-lab/actions/runs/47480164401) on de730dd: completed-success.
+
+**Integrated engineering result (two hand-picked seeds, R = 20).**
+- At the 64 MiB default, LRU eviction rebuilds each table ≈ 2.2–2.6×, so a warm process gives no benefit.
+- 4096 MiB helps, but needs ≈ 2–2.4 GiB of RSS.
+
+### PR #110 (proposed, not integrated): per-miss cost decomposition at R = 20
+
+- Branch `research/issue37-uipt-miss-cost-pilot-20261205`. Protocol frozen and pushed **before execution** in 42eb4ff; results in c6a417a. Record: `docs/ISSUE37_UIPT_MISS_COST_PILOT_20261205.md`.
+- **Numerical observation** (PR #109 seeds i = 1 and 22; budgets 64/4096 MiB × GC on/off; plus a micro-benchmark). Control PASS: structure is identical across arms and to PR #108/#109, and builds equal PR #109 pass 1.
+  - `_cumulative_boundaries` (exact `Fraction` prefix sums) costs 0.74–0.76 × builder time, i.e. 17.5–49.5 s per sample.
+  - Cyclic GC is 19–28 % of non-builder time; disabling it saves 10–14 s.
+  - Outside-cache work is 3.1–3.8 s.
+  - All 4 cells are **bookkeeping-dominated** under the pre-stated rule.
+- A first launch was aborted after ≈ 20 s, before any in-sample run, because of a dirty-worktree provenance flag. It is disclosed in the record.
+- **Hypotheses (untested):**
+  - an exactly-equal but cheaper cumulative-boundary computation could cut cold cost by ≈ 25–35 % with no extra memory;
+  - `gc.freeze()` or untracking could remove most of the GC share.
+- Self-produced; deliberately **not self-merged**. Exact-head CI on c6a417a: push [47481395594](https://github.com/shaden7/emergence-lab/actions/runs/47481395594) and PR [47481413058](https://github.com/shaden7/emergence-lab/actions/runs/47481413058), both completed-success.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** No target seeds, target maps, S2 work, windows, power or scientific acceptance were produced. Lazy/full law equivalence is still only a **hypothesis**, with distributional support at R ≤ 5.
+
+Next single informative step:
+1. Later-pass review and merge of PR #110. Re-run `summarize.py` from the raw runs and re-run one arm, e.g. i = 22 at 64 MiB with GC on.
+2. Then open a cost-only PR that makes `_cumulative_boundaries` cheaper, for example integer arithmetic over a shared denominator, or a single reduction. It needs:
+   - exact-equality tests of `_cumulative` against the current implementation for all m in a test range, for both kinds;
+   - same-seed byte-identity tests of samples.
+
+   Any GC change (`gc.freeze`) should be a separate, later step.
+
+Infrastructure: the lease was acquired, renewed and released through local git commits pushed with `--force-with-lease` compare-and-swap, as in previous runs. Compute ran only in the 2-vCPU sandbox (≈ 13 min for the pilot, plus ≈ 4 min of review re-checks). No deployments, paid APIs, Lightsail access or EatSleepFeel changes were performed. PR-activity subscription was not used: a fresh lease-holding Director must act on PR events.
+
+Director run rd-claude-20261205T043936Z-4032797266b2: start 2026-12-05T04:39:36Z, end 2026-12-05T05:03:27Z, duration 24 min
+
+The following older handoffs are retained as history; this section is the current verified summary.
+
 ## Research Director handoff — PR #108 integrated; cache-budget pilot in PR #109 (2026-12-05)
 
 **Main after the PR #108 merge:** 4b2c62b779e2300ec0331caa2838f812cdff1718. This was a squash merge of reviewed head 0a12bf7bd1061ce4fd1ab258b885f956d1500a3f with an expected-head guard. The tree equals the PR head plus the docs-only main commit 4ad6a87. This state refresh is a separate process-only commit. Open PRs: **1** ([#109](https://github.com/shaden7/emergence-lab/pull/109)). Open issue: #37.
@@ -50,7 +110,6 @@ Infrastructure: the lease was acquired, renewed and released through local git c
 
 Director run rd-claude-20261205T003934Z-e0c701f15bfa: start 2026-12-05T00:39:34Z, end 2026-12-05T01:10:31Z, duration 31 min
 
-The following older handoffs are retained as history; this section is the current verified summary.
 
 ## Research Director handoff — PR #107 integrated; lazy raised-vertex-cap pilot in PR #108 (2026-12-04, evening)
 
