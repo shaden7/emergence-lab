@@ -62,3 +62,45 @@ def test_pilot_fill_lazy_is_opt_in_and_paired_by_seed(tmp_path):
         assert row["fill"] == "full" and row["open_holes"] == 0
     for row in lazy["rows"]:
         assert row["fill"] == "lazy" and row["outcome"] == "ok" and row["open_holes"] >= 0
+
+
+def test_pilot_caps_are_opt_in_recorded_and_raising_them_is_invariant(tmp_path):
+    base, tight, raised = tmp_path / "base", tmp_path / "tight", tmp_path / "raised"
+    common = ("--radii", "3", "--n-max", "2", "--wall-budget", "30", "--timeout", "20", "--fill", "lazy")
+    _run(base, *common)
+    _run(tight, *common, "--max-vertices", "5")
+    _run(raised, *common, "--max-vertices", "1000000", "--max-total-peel-steps", "5000000")
+    assert json.loads((base / "manifest.json").read_text())["caps"] == {}
+    assert json.loads((raised / "manifest.json").read_text())["caps"] == {
+        "max_vertices": 1000000, "max_total_peel_steps": 5000000}
+    assert json.loads((raised / "manifest.json").read_text())["sampler_caps"] == {
+        "max_vertices": 1000000, "max_total_peel_steps": 5000000, "max_boundary_parameter": 5000}
+    assert json.loads((base / "manifest.json").read_text())["sampler_caps"]["max_vertices"] == 20000
+    b = json.loads((base / "radius_03.json").read_text())
+    t = json.loads((tight / "radius_03.json").read_text())
+    r = json.loads((raised / "radius_03.json").read_text())
+    assert b["summary"]["caps"] == {} and t["summary"]["caps"] == {"max_vertices": 5}
+    assert all(row["outcome"].startswith("cap:vertex budget") for row in t["rows"])
+    # A sample that never reached the default caps follows the identical
+    # random path when the caps are raised (caps only abort, never draw).
+    assert [row["outcome"] for row in b["rows"]] == ["ok", "ok"]
+    assert [row["n_vertices"] for row in r["rows"]] == [row["n_vertices"] for row in b["rows"]]
+    assert [row["n_edges"] for row in r["rows"]] == [row["n_edges"] for row in b["rows"]]
+
+
+def test_cap_invariance_check_passes_and_detects_mismatch(tmp_path):
+    check = SCRIPT.parent / "uipt_cap_invariance_check.py"
+    base, raised = tmp_path / "base", tmp_path / "raised"
+    common = ("--radii", "3", "--n-max", "2", "--wall-budget", "30", "--timeout", "20")
+    _run(base, *common)
+    _run(raised, *common, "--max-vertices", "1000000")
+    ok = subprocess.run([sys.executable, str(check), str(base), str(raised)], capture_output=True)
+    assert ok.returncode == 0
+    assert json.loads(ok.stdout)["radii"]["3"]["baseline_ok_compared"] == 2
+    path = raised / "radius_03.json"
+    data = json.loads(path.read_text())
+    data["rows"][0]["n_vertices"] += 1
+    path.write_text(json.dumps(data))
+    bad = subprocess.run([sys.executable, str(check), str(base), str(raised)], capture_output=True)
+    assert bad.returncode == 1
+    assert len(json.loads(bad.stdout)["mismatches"]) == 1
