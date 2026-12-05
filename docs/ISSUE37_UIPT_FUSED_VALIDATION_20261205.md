@@ -25,4 +25,23 @@ A first idea from PR #110, integer prefix sums over the least common denominator
 
 ## Results
 
-(to be filled after the run)
+**Run details.** Protocol and code frozen in 13a7fda and pushed before the A/B run. A/B executed 2026-12-05 08:59:12–09:08:21 UTC in the 2-vCPU sandbox (Python 3.13.18, NumPy 2.5.3), old arm = main 727b74f from a separate git worktree, new arm = 13a7fda. Raw output: `docs/experiments/2026-12-05-uipt-fused-validation/ab.json`. Exactly the pre-stated 4 runs; nothing dropped or repeated.
+
+**Checks 1–4: PASS.** Full suite on 13a7fda: 1,192 passed + 65 subtests (1,164 before, + 28 new), plus the 2 known sandbox-only `Errno 7` errors. All 22 pre-change fingerprints match.
+
+**Check 5, cold-process A/B** (R = 20, lazy, 64 MiB, one run per arm):
+
+| seed | misses (old = new) | structure old = new | wall old (s) | wall new (s) | reduction |
+|---|---|---|---|---|---|
+| i = 1 | 4493 | identical | 183.0 | 113.6 | 38 % |
+| i = 22 | 4038 | identical | 145.9 | 104.9 | 28 % |
+
+Miss counts equal PR #109 pass 1 and PR #110, and all structural fields equal the PR #108–#110 rows.
+
+## Interpretation (engineering, not scientific)
+
+- **Numerical observation.** In one paired run per seed, the cold R = 20 lazy sample was 28–38 % faster with identical output. This matches the micro-benchmark expectation (one of two exact prefix-sum passes removed per miss), but with one run per arm and sandbox variability of ≥ 10–35 %, the size of the gain is uncertain; the old-arm wall for i = 1 (183 s) is above the earlier observations (138–156 s).
+- **Correctness** rests on the byte-identity and exact-value tests, not on the timing.
+- The PR #110 miss-cost script now times `_cumulative_boundaries` inside the builder wrappers, so its `other_miss_net_s` would be double-subtracted on the new code. It remains valid for the frozen PR #110 revision; reuse on later code needs an adjusted decomposition.
+- Not addressed: GC overhead (PR #110: ≈ 14–28 % of non-builder time); `gc.freeze()` or untracking would be a separate, later change.
+- Nothing here bears on the UIPT law, on lazy/full equivalence, or on Issue #37.
