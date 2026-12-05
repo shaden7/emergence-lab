@@ -35,3 +35,34 @@
 - Wall times are single-sandbox and indicative only (session-to-session variation ≥ 10–35 %). The tail seeds ran cold here but in a warm 64 MiB process in PR #112, so wall times are not a controlled A/B.
 - Lazy/full law equivalence remains a hypothesis (distributional support only at R ≤ 5, PR #105); not tested.
 - Nothing here bears on the UIPT ball-volume law or on Issue #37.
+
+## Results (numerical observations)
+
+**Run details.** Executed 2026-12-05 16:47:37–≈17:03 UTC on protocol commit bb150d8 (`worktree_dirty: false` in the manifest), exactly the frozen command. Platform: 2-vCPU sandbox (8 GB RAM), Python 3.13.18, NumPy 2.5.3. Artifacts in `docs/experiments/2026-12-05-uipt-r24-tail-completion/`: `runs/` (manifest plus one JSON per seed), `log.txt`, `summary.json` (derived from `runs/` and the PR #112 raw rows by an inline script run after the experiment; it adds no new measurement). Nothing was re-run or dropped; total compute ≈ 16 min. No child hit the 6144 MiB address-space limit.
+
+**Control: PASS.** Seed i = 10 at 4096 MiB reproduced all 8 structural fields of its PR #112 row (64 MiB, warm process) exactly.
+
+| i | PR #112 (300 s, 64 MiB) | outcome here (1200 s, 4096 MiB) | wall / CPU (s) | builder time (s) | builds / distinct keys | max m built | V | peak RSS (MiB) |
+|---|---|---|---|---|---|---|---|---|
+| 10 (control) | ok | ok | 1.5 / 1.4 | 0.6 | 398 / 398 | 298 | 10,660 | 137 |
+| 16 | timeout (m ≥ 1845) | **vertex cap** (> 200,000) | 143.2 / 142.5 | 118.1 | 2979 / 2979 | 2103 | — | 4207 |
+| 1 | timeout (m ≥ 2168) | **vertex cap** (> 200,000) | 276.9 / 273.5 | 245.4 | 3895 / 3317 | 2476 | — | 4283 |
+| 8 | timeout (m ≥ 2185) | ok | 207.7 / 206.5 | 170.8 | 3058 / 3014 | 2524 | 157,340 | 4560 |
+| 13 | timeout (m ≥ 2476) | ok | 276.5 / 274.8 | 249.3 | 3764 / 3106 | 2613 | 86,458 | 4380 |
+
+- **No tail seed needed more than ≈ 280 s once the cache could hold its tables.** None came close to the 1200 s timeout. i = 13 completed in 276.5 s, i.e. below the 300 s budget it exceeded in PR #112 with the 64 MiB cache. (Not a controlled A/B: different session and cache state.)
+- **Two of the four tail seeds exceed the vertex cap.** With the time limit relaxed, the binding resource at R = 24 becomes `max_vertices = 200000`. The completed i = 8 sample has 157,340 vertices (79 % of the cap), the largest at R = 24 so far.
+- **Memory.** Peak RSS 4.2–4.6 GiB for every tail seed; the estimated cache reached its 4096 MiB budget in all four (some evictions: builds exceed distinct keys for i = 1, 8, 13). That exceeds the 4 GB shared Lightsail instance outright.
+- Builder time was 82–90 % of wall time.
+
+**Pre-stated decision rule applied.** 2 of 4 tail seeds failed on a cap → **not feasible at the larger budget**. Combined with the 13 PR #112 ok seeds (assumed ok, not re-run): 15/17 ok, failures 2/17 = 11.8 %, Clopper–Pearson 95 % upper bound 0.36. **Memory qualifier triggered:** peak RSS > 3 GiB, so even the completed samples are sandbox-only.
+
+## Interpretation (engineering conclusions and hypotheses, not scientific results)
+
+- **Engineering conclusion.** At R = 24 with the PR #108 caps, a larger time and cache budget turns timeouts into vertex-cap failures for half of the censored seeds. R = 24 is not feasible at (1200 s, 4096 MiB, 200,000 vertices), and needs > 4 GiB RAM per worker for the large-boundary samples. Following the pre-stated recommendation, **R = 20 (PR #108: 0/24 failures, max m 1799) remains the largest feasible radius and is the recommended maximum design radius under the current code.** This is a recommendation for a later frozen design, not a design freeze.
+- **Size selection, again.** At R = 24, any fixed vertex cap that fits the resources discards the largest balls. A design that drops capped samples conditions the law on small volume; this must be handled explicitly (e.g. by choosing radii at which caps essentially never bind), not by silent exclusion.
+- **Hypotheses (untested).**
+  - Raising `max_vertices` to ≈ 400,000 would let i = 1 and i = 16 complete; their sizes and costs are unknown (lower bound > 200,000 vertices).
+  - The per-sample cost at R = 24 is dominated by exact-table construction at m ≈ 2000–2600; a persistent precomputed table store would remove most of it, but its memory/disk footprint (> 4 GiB in-process here) is the limiting resource.
+- **Not supported by this check:** any failure rate beyond the 17 pilot seeds; full-mode feasibility; lazy/full law equivalence at R ≥ 6; anything about the UIPT law or Issue #37.
+- **Next step.** With R = 20 as the recommended maximum radius, the next dependency for Issue #37 is the lazy/full law-equivalence question at radii R ≥ 6 (only R ≤ 5 has distributional support, PR #105) before any window or power freeze.

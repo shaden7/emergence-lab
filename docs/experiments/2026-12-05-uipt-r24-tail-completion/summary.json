@@ -1,0 +1,115 @@
+{
+ "control": {
+  "index": 10,
+  "fields_compared": [
+   "n_vertices",
+   "n_edges",
+   "n_triangles",
+   "peel_steps",
+   "free_fill_steps",
+   "total_peel_steps",
+   "boundary_length",
+   "open_holes"
+  ],
+  "mismatches": [],
+  "verdict": "PASS"
+ },
+ "tail_seeds": {
+  "attempted": 4,
+  "ok": 2,
+  "vertex_cap": 2,
+  "other_cap": 0,
+  "timeout": 0,
+  "memory_error": 0,
+  "max_peak_rss_mib": 4560.5
+ },
+ "combined_17": {
+  "note": "13 PR #112 ok seeds assumed ok (not re-run) + 4 tail seeds here",
+  "ok": 15,
+  "failures": 2,
+  "fail_rate": 0.1176,
+  "cp95_upper": 0.3644
+ },
+ "rows": [
+  {
+   "index": 1,
+   "outcome": "cap:vertex budget exceeded; sample discarded",
+   "wall_s": 276.86,
+   "cpu_s": 273.5,
+   "build_s": 245.39,
+   "builds": 3895,
+   "distinct_keys_built": 3317,
+   "max_m_built": 2476,
+   "cache_bytes_end_mib": 4094.0,
+   "n_vertices": null,
+   "total_peel_steps": null,
+   "peak_rss_mib": 4283.4,
+   "pr112_outcome": "timeout",
+   "pr112_max_m_uipt": 2168
+  },
+  {
+   "index": 8,
+   "outcome": "ok",
+   "wall_s": 207.73,
+   "cpu_s": 206.55,
+   "build_s": 170.76,
+   "builds": 3058,
+   "distinct_keys_built": 3014,
+   "max_m_built": 2524,
+   "cache_bytes_end_mib": 4095.4,
+   "n_vertices": 157340,
+   "total_peel_steps": 440440,
+   "peak_rss_mib": 4560.5,
+   "pr112_outcome": "timeout",
+   "pr112_max_m_uipt": 2185
+  },
+  {
+   "index": 10,
+   "outcome": "ok",
+   "wall_s": 1.49,
+   "cpu_s": 1.44,
+   "build_s": 0.61,
+   "builds": 398,
+   "distinct_keys_built": 398,
+   "max_m_built": 298,
+   "cache_bytes_end_mib": 53.7,
+   "n_vertices": 10660,
+   "total_peel_steps": 30478,
+   "peak_rss_mib": 136.8,
+   "pr112_outcome": "ok",
+   "pr112_max_m_uipt": 298
+  },
+  {
+   "index": 13,
+   "outcome": "ok",
+   "wall_s": 276.5,
+   "cpu_s": 274.79,
+   "build_s": 249.31,
+   "builds": 3764,
+   "distinct_keys_built": 3106,
+   "max_m_built": 2613,
+   "cache_bytes_end_mib": 4094.4,
+   "n_vertices": 86458,
+   "total_peel_steps": 233928,
+   "peak_rss_mib": 4379.9,
+   "pr112_outcome": "timeout",
+   "pr112_max_m_uipt": 2476
+  },
+  {
+   "index": 16,
+   "outcome": "cap:vertex budget exceeded; sample discarded",
+   "wall_s": 143.24,
+   "cpu_s": 142.46,
+   "build_s": 118.05,
+   "builds": 2979,
+   "distinct_keys_built": 2979,
+   "max_m_built": 2103,
+   "cache_bytes_end_mib": 4095.1,
+   "n_vertices": null,
+   "total_peel_steps": null,
+   "peak_rss_mib": 4206.8,
+   "pr112_outcome": "timeout",
+   "pr112_max_m_uipt": 1845
+  }
+ ]
+}

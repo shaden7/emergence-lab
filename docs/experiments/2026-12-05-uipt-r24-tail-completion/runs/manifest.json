@@ -1,0 +1,31 @@
+{
+ "script": "scripts/uipt_cache_budget_pilot.py",
+ "classification": "non-gated engineering cache-budget pilot; not an Issue #37 measurement",
+ "code_revision": "bb150d871aa9fda06e5ec9518cde01b0031b7971",
+ "worktree_dirty": false,
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+ "cpu_count": 2,
+ "radius": 24,
+ "indices": [
+  10,
+  16,
+  1,
+  8,
+  13
+ ],
+ "budgets_mib": [
+  4096
+ ],
+ "passes": 1,
+ "timeout_s": 1200.0,
+ "caps": {
+  "max_vertices": 200000,
+  "max_total_peel_steps": 1000000
+ },
+ "rlimit_as_mib": 6144,
+ "fill": "lazy",
+ "seed_rule": "10**12 + R*10**6 + i",
+ "started_utc": "2026-12-05T16:47:37Z"
+}
