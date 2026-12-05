@@ -70,7 +70,7 @@ Wall times are over all attempts; since every attempt was ok, they equal the ok-
 - The R = 20 radius wall of 1070 s exceeds the 900 s budget. This follows the frozen stop rule: the 24th seed started before 900 s and was allowed to finish, so stop = `n_max`.
 - The largest sample used 78,405 vertices (39 % of the raised cap) and 218,612 peel steps (22 %). Steps per vertex stayed ≤ 2.93.
 - The largest boundary parameter, m = 1799, stayed well below the unchanged cap of 5000. No cap of any kind was reached.
-- **The cost is dominated by exact-rational UIPT transition tables.** Time inside `uipt_transition_probabilities` was 93 % (R = 16) and 96 % (R = 20) of ok-sample wall time. Each slow sample, from 130 to 256 s, spent ≥ 94 % of its time there and had m ≥ 1340. Each radius ran in a fresh process with a cold in-process table cache.
+- **The cost is dominated by exact-rational UIPT transition tables.** Time inside all exact-rational table work (`uipt_transition_probabilities` + free tables + exact draws; `exact_table_frac_ok` in `lazy_summary.json`) was 93 % (R = 16) and 96 % (R = 20) of ok-sample wall time; `uipt_transition_probabilities` alone was 90 % and 94 % (ratio of summed times; corrected attribution in the later-pass review). Each slow sample, from 130 to 256 s, spent ≥ 94 % of its time there and had m ≥ 1340. Each radius ran in a fresh process with a cold in-process table cache.
 - The S0 return-kernel cost stayed small: ≤ 0.04 s per sample, with an operation bound ≤ 8.9 × 10⁶.
 - Lazy samples left a median of 1106 (R = 16) and 1460 (R = 20) open holes.
 
