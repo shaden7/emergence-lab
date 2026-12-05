@@ -235,13 +235,31 @@ def clear_transition_table_cache() -> None:
     _TABLE_CACHE.clear()
 
 
-def _cumulative_boundaries(outcomes: tuple) -> list[Fraction]:
+def _cumulative_boundaries(
+    outcomes: tuple,
+    message: str = "categorical probabilities do not sum exactly to one",
+) -> list[Fraction]:
     cumulative = [Fraction(0)]
     for outcome in outcomes:
         cumulative.append(cumulative[-1] + outcome.probability)
     if cumulative[-1] != 1:
-        raise ArithmeticError("categorical probabilities do not sum exactly to one")
+        raise ArithmeticError(message)
     return cumulative
+
+
+def _validated_table(outcomes, message: str) -> _ExactTable:
+    """Validate that outcomes sum exactly to one and attach the cumulative boundaries.
+
+    The exact prefix sums are needed both for the sum-to-one check and for
+    _draw_exact. Computing them once here replaces the separate
+    ``sum(...) != 1`` pass the builders used to run before the cache computed
+    the same prefix sums again (PR #110 found the cache's pass alone costs
+    ~0.75x the builder). Values, error type and messages are unchanged.
+    """
+    cumulative = _cumulative_boundaries(outcomes, message)
+    table = _ExactTable(outcomes)
+    table._cumulative = tuple(cumulative)
+    return table
 
 
 def _cached_table(kind: str, m: int, builder) -> _ExactTable:
@@ -255,13 +273,14 @@ def _cached_table(kind: str, m: int, builder) -> _ExactTable:
     table = _TABLE_CACHE.get(key)
     if table is not None:
         return table
-    outcomes = builder(m)
-    cumulative = _cumulative_boundaries(outcomes)
-    table = _ExactTable(outcomes)
-    table._cumulative = tuple(cumulative)
-    nbytes = 256 * len(outcomes) + sum(
-        _fraction_bytes(outcome.probability) for outcome in outcomes
-    ) + sum(_fraction_bytes(value) for value in cumulative)
+    table = builder(m)
+    if getattr(table, "_cumulative", None) is None:
+        # Builders validate and attach the prefix sums themselves; this branch
+        # only serves builders that return plain tuples.
+        table = _validated_table(table, "categorical probabilities do not sum exactly to one")
+    nbytes = 256 * len(table) + sum(
+        _fraction_bytes(outcome.probability) for outcome in table
+    ) + sum(_fraction_bytes(value) for value in table._cumulative)
     _TABLE_CACHE.put(key, table, nbytes)
     return table
 
@@ -323,9 +342,7 @@ def _build_uipt_transition_probabilities(m: int) -> tuple[UIPTTransition, ...]:
                 k = m - i
                 p_t1 *= Fraction((k + 2) * (2 * i + 1), i * (2 * k - 1))
                 p_t2 *= Fraction(k * (2 * i - 1), (2 * k + 1) * (i + 2))
-    if sum(outcome.probability for outcome in outcomes) != 1:
-        raise ArithmeticError("UIPT peeling probabilities do not sum exactly to one")
-    return tuple(outcomes)
+    return _validated_table(outcomes, "UIPT peeling probabilities do not sum exactly to one")
 
 
 def _build_free_transition_probabilities(m: int) -> tuple[FreeTransition, ...]:
@@ -350,9 +367,9 @@ def _build_free_transition_probabilities(m: int) -> tuple[FreeTransition, ...]:
                     (i + 2) * (2 * k - 1),
                 )
         outcomes = tuple(outcome_list)
-    if sum(outcome.probability for outcome in outcomes) != 1:
-        raise ArithmeticError("free triangulation probabilities do not sum exactly to one")
-    return outcomes
+    return _validated_table(
+        outcomes, "free triangulation probabilities do not sum exactly to one"
+    )
 
 
 def _draw_exact(rng: random.Random, outcomes: tuple) -> object:
