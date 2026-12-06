@@ -1,0 +1,2 @@
+{"part": "B1", "complete": true, "wall_s": {"lazy16": 3179.41}, "total_wall_s": 3179.4}
+maxrss_MiB 444.65625
