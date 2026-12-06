@@ -1,0 +1,14 @@
+{"arm": "stop_Rm1", "chunk": 6, "wall_s": 42.6, "caps": 0}
+{"arm": "lazy16", "chunk": 7, "wall_s": 81.1, "caps": 0}
+{"arm": "lazy20", "chunk": 8, "wall_s": 658.7, "caps": 0}
+{"arm": "stop_Rm1", "chunk": 8, "wall_s": 134.2, "caps": 0}
+{"arm": "lazy16", "chunk": 9, "wall_s": 33.7, "caps": 0}
+{"arm": "lazy20", "chunk": 10, "wall_s": 115.8, "caps": 0}
+{"arm": "stop_Rm1", "chunk": 10, "wall_s": 137.1, "caps": 0}
+{"arm": "lazy16", "chunk": 11, "wall_s": 43.2, "caps": 0}
+{"arm": "lazy20", "chunk": 12, "wall_s": 1176.8, "caps": 0}
+{"arm": "stop_Rm1", "chunk": 12, "wall_s": 57.2, "caps": 0}
+{"arm": "lazy16", "chunk": 13, "wall_s": 56.8, "caps": 0}
+{"arm": "lazy20", "chunk": 14, "wall_s": 1328.6, "caps": 0}
+{"arm": "stop_Rm1", "chunk": 14, "wall_s": 262.3, "caps": 0}
+{"arm": "lazy16", "chunk": 15, "wall_s": 375.0, "caps": 0}
