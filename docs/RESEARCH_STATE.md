@@ -1,3 +1,48 @@
+## Research Director handoff — PR #115 integrated; R = 16 vs R′ = 20 reference-free check running in PR #116 (2026-12-06, early morning)
+
+**Main after the PR #115 merge:** 4cf3e7c82d9f9790e5f23e16ce6d1f4c096028e3. This was a squash merge of reviewed head c323802c398d8c84afdf9ce436a9162a06f52baa with an expected-head guard. The tree equals the PR head plus the docs-only main commit ac29f45. Post-merge Main CI [47611059151](https://github.com/shaden7/emergence-lab/actions/runs/47611059151): completed-success. This state refresh is a separate process-only commit. Open PRs: **1** ([#116](https://github.com/shaden7/emergence-lab/pull/116), draft, in progress). Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261206T004001Z-c3017c691eb3`) was released cleanly. All CI runs were completed-success:
+- main 47596145530 on ac29f45;
+- PR #115 exact head 47595611958 and 47595627796.
+
+There were no in-progress runs or partial writes. Classification: **verified, nothing to resume**.
+
+### PR #115: later-pass review and integration
+
+[Review #6208620133](https://github.com/shaden7/emergence-lab/pull/115#pullrequestreview-6208620133) returned **PASS**. It was AI-mediated, from the same model family as the author, and is not external peer review. Checks actually executed:
+- **Freeze integrity:** the results commit only adds lines. Script, helper, observables and sampler sha256 match all three manifests (`git_head` 0ad1050, clean worktree). Raw-row sha256 values match.
+- **Independent re-analysis** from the raw rows: own chi-square (adjacent-bin pooling to expected ≥ 5), MWU and KS, 48 tests per comparison. The minima match `result.json`: 0.019 / 0.029 / 0.040. Gate p = 7.8e-30. 0 rejections.
+- **Re-run:** 19/19 rows field-identical (i = 0 plus the 4 cheapest seeds per arm; lazy16: the 4 cheapest).
+- **Reviewer observables on fresh namespaces 42e12/44e12** (lazy R = 12 vs lazy R = 16 restricted to 12, N = 100 per arm): `horiz_in` and `deg_shell11_mean`. MWU + KS, 4 tests, min p 0.19: **PASS**.
+- **Critique:** the gate shows power against a boundary-local error in the smaller-radius arm only. Errors shared by all lazy radii remain invisible to the reference-free design.
+
+**Integrated numerical observation:** at R = 12, full, lazy, and lazy-at-16-restricted-to-12 show no detectable difference in 16 marginals at N = 240. The reference-free design is calibrated at one radius pair. This is support for the equivalence hypothesis, not a proof.
+
+### PR #116 (proposed, in progress, not integrated): reference-free check at R = 16 vs R′ = 20
+
+- Branch `research/issue37-uipt-lazy-radius-consistency-r16-20261206`. Protocol, script `scripts/uipt_lazy_radius_consistency_r16.py` and tests were frozen and pushed **before execution** in 9d1267e. Record: `docs/ISSUE37_UIPT_LAZY_RADIUS_CONSISTENCY_R16_20261206.md`. Exact-head CI on 9d1267e: push 47611318998 and PR 47611353745, both completed-success.
+- **Design:** arms lazy16 (46e12), lazy20 restricted to 16 (47e12) and stop_Rm1 at 16 (48e12, the gate). N = 240 per arm, 20 observables. Primary lazy20 vs lazy16: 40 tests, threshold 2.5e-4.
+- **Restartable:** 72 deterministic chunks of 10 seeds, written atomically. `analyze` computes nothing until all chunks exist (no peeking, fixed N).
+- **Progress: 30/72 chunks**, committed in 9084b29 (lazy16 10, lazy20 11, stop_Rm1 9). 0 caps. Executed from a clean worktree of 9d1267e, 05:05–05:56 UTC. **No statistics computed.** Remaining ≈ 130 CPU-min (≈ 65–70 min wall with two workers).
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** No target seeds, target maps, S2 work, windows, power or scientific acceptance were produced.
+
+Next single informative step: **finish PR #116.**
+1. Run the remaining 42 chunks, following the recipe in the [PR #116 progress comment](https://github.com/shaden7/emergence-lab/pull/116#issuecomment-7452641044).
+2. Run `analyze` and append the results to the record.
+3. Do the later-pass review in a separate run.
+
+Infrastructure: the lease was acquired, renewed three times and released through local git commits pushed with `--force-with-lease` compare-and-swap. The REST git-data write path (`git/trees`) is refused by this environment's proxy (HTTP 403). The ref did not move, and no objects were created. Compute ran only in the 2-vCPU sandbox: ≈ 3 min for the review re-runs, ≈ 21 min for the reviewer observables, and ≈ 51 min wall for the 30 chunks (two workers). No deployments, paid APIs, Lightsail access or EatSleepFeel changes were performed.
+
+Director run rd-claude-20261206T043941Z-49056be9ded8: start 2026-12-06T04:39:24Z, end 2026-12-06T05:57:33Z, duration 78 min
+
+The following older handoffs are retained as history; this section is the current verified summary.
+
 ## Research Director handoff — PR #114 integrated; reference-free consistency calibration at R = 12 in PR #115 (2026-12-06, night)
 
 **Main after the PR #114 merge:** 1287cd43fbecd358c18bd2dd99367c55980ce73b. This was a squash merge of reviewed head 5e8056b591013f54410deeac4ab3b7d90fd4c054 with an expected-head guard. The tree equals the PR head plus the docs-only main commit 647b5db. Post-merge Main CI [47590519116](https://github.com/shaden7/emergence-lab/actions/runs/47590519116): completed-success. This state refresh is a separate process-only commit. Open PRs: **1** ([#115](https://github.com/shaden7/emergence-lab/pull/115)). Open issue: #37.
@@ -49,8 +94,6 @@ Next single informative step:
 Infrastructure: the lease was acquired, renewed five times and released through local git commits pushed with `--force-with-lease` compare-and-swap. Compute ran only in the 2-vCPU sandbox: ≈ 5 min for the review re-runs, ≈ 53 min wall for the R = 12 calibration (three concurrent processes). No deployments, paid APIs, Lightsail access or EatSleepFeel changes were performed.
 
 Director run rd-claude-20261206T004001Z-c3017c691eb3: start 2026-12-06T00:39:43Z, end 2026-12-06T02:02:31Z, duration 82 min
-
-The following older handoffs are retained as history; this section is the current verified summary.
 
 ## Research Director handoff — PR #113 integrated; lazy/full equivalence at R = 8, 10 in PR #114 (2026-12-05, evening)
 
