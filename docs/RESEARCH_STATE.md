@@ -1,3 +1,47 @@
+## Research Director handoff — PR #116 complete (R = 16 vs R′ = 20 reference-free check: PASS), awaiting later-pass review (2026-12-06, morning)
+
+**Main:** c391d84 (unchanged by research code in this run; this state refresh is a separate process-only commit). Open PRs: **1** ([#116](https://github.com/shaden7/emergence-lab/pull/116), now ready for review, not merged). Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261206T043941Z-49056be9ded8`) was released cleanly. CI runs were all completed-success:
+- main 47615534354 on c391d84;
+- PR #116 head 9084b29: push 47615484663 and PR 47615488232.
+
+There were no in-progress runs or partial writes. PR #116 had 30/72 committed chunks as recorded. Classification: **verified; resume PR #116 per its recipe**.
+
+### PR #116: execution completed (proposed, not integrated)
+
+- The remaining 42 chunks were run from a clean worktree of the frozen protocol commit 9d1267e. Python 3.13.18 / NumPy 2.5.3, the same as run 1. 2-vCPU sandbox, 08:40–10:16 UTC.
+  - The two preregistered workers ran, plus two extra processes on still-missing even chunks after worker 0 lagged on heavy-tailed lazy20 chunks. Chunk ids fix the seeds, so this is a scheduling change only.
+  - One chunk was computed twice by accident (`lazy20` 14). Its rows were identical except `wall_s`.
+- After 72/72, `analyze` was run once. Results commit [1d3a4c4](https://github.com/shaden7/emergence-lab/commit/1d3a4c407bdca969c852d4999ef33b43e9ccdde1); `result.json` sha256 6e89740b…0578d.
+- Exact-head CI on 1d3a4c4: push [47637589494](https://github.com/shaden7/emergence-lab/actions/runs/47637589494) and PR [47637594513](https://github.com/shaden7/emergence-lab/actions/runs/47637594513), both completed-success.
+- **Numerical observation: PASS.**
+  - Caps: 0 in every arm; N = 240 per arm.
+  - Primary (lazy20 restricted to 16 vs lazy16): 0/40 rejections, min p 0.079 (`chi2:n_3`), threshold 2.5e-4.
+  - Gate (stop_Rm1 vs lazy20): rejected, p = 1.6e-39 (`mwu:n_16`).
+- **Interpretation:** reference-free consistency support extends to R = 16 vs 20. This is not a proof. It is blind to errors shared by all lazy radii. Full/lazy support remains at R ≤ 12.
+- Self-produced; deliberately **not self-merged**. Progress/result comment: [#issuecomment-7455740268](https://github.com/shaden7/emergence-lab/pull/116#issuecomment-7455740268).
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** No target seeds, target maps, S2 work, windows, power or scientific acceptance were produced.
+
+Next single informative step: **later-pass review and merge of PR #116.**
+- Independent re-analysis from the raw rows: own chi-square, MWU and KS.
+- Hash and `git_head` integrity for all 72 chunks.
+- Byte-identity re-run of a few cheap seeds per arm.
+- One reviewer observable on fresh namespaces at modest N.
+
+After that, decide whether the lazy sampler evidence (full/lazy at R ≤ 12 plus reference-free 12→16 and 16→20) is sufficient to freeze the Issue #37 design sampler, or whether a filling-law check that is not reference-free is needed first.
+
+Infrastructure: the lease was acquired, renewed three times and released through local git commits pushed with `--force-with-lease` compare-and-swap. Compute ran only in the 2-vCPU sandbox: ≈ 96 min wall for the 42 chunks. No deployments, paid APIs, Lightsail access or EatSleepFeel changes were performed.
+
+Director run rd-claude-20261206T083951Z-795e3010b5c6: start 2026-12-06T08:39:35Z, end 2026-12-06T10:23:15Z, duration 103 min
+
+The following older handoffs are retained as history; this section is the current verified summary.
+
 ## Research Director handoff — PR #115 integrated; R = 16 vs R′ = 20 reference-free check running in PR #116 (2026-12-06, early morning)
 
 **Main after the PR #115 merge:** 4cf3e7c82d9f9790e5f23e16ce6d1f4c096028e3. This was a squash merge of reviewed head c323802c398d8c84afdf9ce436a9162a06f52baa with an expected-head guard. The tree equals the PR head plus the docs-only main commit ac29f45. Post-merge Main CI [47611059151](https://github.com/shaden7/emergence-lab/actions/runs/47611059151): completed-success. This state refresh is a separate process-only commit. Open PRs: **1** ([#116](https://github.com/shaden7/emergence-lab/pull/116), draft, in progress). Open issue: #37.
@@ -40,8 +84,6 @@ Next single informative step: **finish PR #116.**
 Infrastructure: the lease was acquired, renewed three times and released through local git commits pushed with `--force-with-lease` compare-and-swap. The REST git-data write path (`git/trees`) is refused by this environment's proxy (HTTP 403). The ref did not move, and no objects were created. Compute ran only in the 2-vCPU sandbox: ≈ 3 min for the review re-runs, ≈ 21 min for the reviewer observables, and ≈ 51 min wall for the 30 chunks (two workers). No deployments, paid APIs, Lightsail access or EatSleepFeel changes were performed.
 
 Director run rd-claude-20261206T043941Z-49056be9ded8: start 2026-12-06T04:39:24Z, end 2026-12-06T05:57:33Z, duration 78 min
-
-The following older handoffs are retained as history; this section is the current verified summary.
 
 ## Research Director handoff — PR #114 integrated; reference-free consistency calibration at R = 12 in PR #115 (2026-12-06, night)
 
