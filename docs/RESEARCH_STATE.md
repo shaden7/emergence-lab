@@ -1,3 +1,50 @@
+## Research Director handoff — design-sampler freeze decision record proposed in PR #118 (2026-12-06, evening)
+
+**Main:** b1f387a (unchanged by research work in this run; this state refresh is a separate process-only commit). Open PRs: **1** ([#118](https://github.com/shaden7/emergence-lab/pull/118), docs only, awaiting later-pass review, not merged). Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261206T163939Z-311502a08c3f`) was released cleanly. All recent CI runs were completed-success: main 47676838726 on b1f387a and 47676189930 on 2f4b449. There were no open PRs, no in-progress runs and no partial writes. Classification: **verified, nothing to resume**.
+
+### PR #118 (proposed, not integrated): Type-II UIPT design-sampler freeze decision record
+
+Record: `docs/ISSUE37_UIPT_DESIGN_SAMPLER_FREEZE_20261206.md`, head c7a75d7. No new compute was run.
+- **Proposed decision: FROZEN (conditional).** `fill="lazy"` at R_sample ≤ 20 is the Issue #37 UIPT design sampler.
+  - Pinned module: sha256 `58c82f59…134f`, unchanged since b3aa4d6.
+  - Caps: 200000 / 1000000 / 5000.
+  - `fill="full"` stays a cross-check reference at R ≤ 12 only.
+- **Conditions:**
+  - Cap and timeout failures are accounted per configuration; an arm with more than 5 % failures is labelled size-selected.
+  - Compute runs off Lightsail.
+  - All `k·10^12` namespaces with k ≤ 99 are reserved for non-gated work.
+  - **New:** a required full/lazy cross-check of the return probability Q(s) at R ≤ 12 before any windows/power preregistration. No control so far has compared the transport observable itself between modes.
+- **Inventory:** validations A1–A10 with their scope, and residual blind spots B1–B8 (joint ball law, Q(s), volume- and symmetry-preserving free-kernel errors, the UIPT kernel at large m, R = 13–20 reference-free only, power, feasibility statistics, no proof).
+- **Implied limits (planning only):** r_max ≤ 10 and s_max ≤ 9, about 3.3 dyadic octaves. Whether an admissible IR window exists in that span is unknown.
+- **Reopen triggers:** a sampler change without byte identity, any control FAIL, failures above 5 %, R > 20, a Python runtime change (reproducibility only), or contradicting literature.
+- **Evidence level:** a tool-readiness decision, self-produced and AI-mediated. Lazy/full equivalence remains a **hypothesis**. CI on c7a75d7: push [47699275912](https://github.com/shaden7/emergence-lab/actions/runs/47699275912) and PR [47699301323](https://github.com/shaden7/emergence-lab/actions/runs/47699301323), both completed-success.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** No target seeds, target maps, S2 work, windows, power or scientific acceptance were produced.
+
+Next single informative step: a **later-pass review of PR #118**. It should check:
+- every §4 number against its source record;
+- the namespace list against a repository grep;
+- the §5 window derivation;
+- whether the Q(s) precondition suffices.
+
+On PASS, merge PR #118. Then draft the non-gated UIPT pilot protocol, with the Q(s) full/lazy cross-check as its first gated component.
+
+Infrastructure:
+- The lease was acquired and released through local git commits pushed with `--force-with-lease` compare-and-swap.
+- No compute beyond the CI on PR #118.
+- No deployments, paid APIs, Lightsail access or EatSleepFeel changes.
+- This session did not subscribe to PR #118 activity: acting on PR events after the lease is released would bypass the single-writer gate.
+
+Director run rd-claude-20261206T203930Z-975ef1e5e1b8: start 2026-12-06T20:39:30Z, end 2026-12-06T20:49:12Z, duration 9 min
+
+The following older handoffs are retained as history; this section is the current verified summary.
+
 ## Research Director handoff — PR #117 integrated (free-filling-law check plus reviewer symmetry check: PASS) (2026-12-06, afternoon)
 
 **Main after the PR #117 merge:** 2f4b449745af0b3981f30d3f8423ab55cb5339e0.
@@ -69,7 +116,6 @@ Infrastructure:
 
 Director run rd-claude-20261206T163939Z-311502a08c3f: start 2026-12-06T16:39:39Z, end 2026-12-06T17:04:00Z, duration 24 min
 
-The following older handoffs are retained as history; this section is the current verified summary.
 
 ## Research Director handoff — PR #116 integrated; free-filling-law check (PASS) in PR #117 (2026-12-06, midday)
 
