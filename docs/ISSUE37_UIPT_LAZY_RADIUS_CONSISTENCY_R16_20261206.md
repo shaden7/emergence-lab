@@ -71,4 +71,25 @@ These namespaces, and the reviewer namespaces 42e12 and 44e12 used in the PR #11
 
 ## Results
 
-Not yet executed. Chunk progress is recorded in the PR.
+**Execution.**
+- Run 1 (Director `rd-claude-20261206T043941Z-49056be9ded8`, 05:05–05:56 UTC): 30/72 chunks, committed in 9084b29.
+- Run 2 (Director `rd-claude-20261206T083951Z-795e3010b5c6`, lease verified, 08:40–10:16 UTC): the remaining 42 chunks.
+  - Executed from a clean worktree of the frozen protocol commit 9d1267e (`git_head` recorded in every chunk), 2-vCPU sandbox, Python 3.13.18 / NumPy 2.5.3 (the same versions as run 1).
+  - Workers: the two preregistered workers (`0 2`, `1 2`, budget 4200 s). Worker 0 lagged (heavy-tailed lazy20 chunks of up to ≈ 22 min), so two additional processes were started on the still-missing even chunks (`2 4` and `0 4`). They only skip chunks whose files already exist; the set of seeds is fixed by the chunk id, so this changes scheduling, not the sample. Logs: `progress_run2_w{0,1,2,3}.log`.
+  - Incidental determinism check: `lazy20` chunk 14 was computed twice (by worker 0 and by the `2 4` process). All 10 rows were identical in every field except `wall_s`.
+  - No observable values or statistics were inspected before all 72 chunks existed.
+- Total recorded sampler time: lazy20 ≈ 168 CPU-min, lazy16 ≈ 50 CPU-min, stop_Rm1 ≈ 36 CPU-min.
+
+**Analysis** (`analyze`, frozen script, run once after 72/72): `result.json` (sha256 6e89740b7049fbe13ac1f608be4e037072ca828ec4955e4e46fabe5b0de0578d).
+
+**Numerical observation: verdict PASS.**
+- N = 240 rows in every arm; **caps: 0** in every arm (so no conditioning caveat applies).
+- **Primary** (`lazy20` restricted to 16 vs `lazy16`, 40 tests): 0 rejections. Minimum p = 0.079 (`chi2:n_3`); next 0.083 (`chi2:n_6`), 0.096 (`chi2:n_16`).
+- **Gate** (`stop_Rm1` vs `lazy20`): rejected, p = 1.6e-39 (`mwu:n_16`; `chi2:n_16` p = 4.6e-22). All other gate observables have p ≥ 0.057: the `stop_Rm1` error is visible only in the outermost shell, as at R = 12.
+- **Reported, not gated** (`stop_Rm1` vs `lazy16`): min p = 3.9e-40 (`mwu:n_16`).
+
+**Interpretation (hypothesis-level; limits as stated in advance).**
+- Reference-free consistency support now covers R = 16 vs R′ = 20: lazy at 16 and lazy at 20 restricted to 16 are indistinguishable in these 20 marginals at N = 240, and the design detects the boundary-local `stop_Rm1` error at this radius.
+- This is **not** a proof of lazy/full law equivalence, does not test the joint ball law, and **cannot detect errors shared by all lazy radii** (e.g. in the free filling law). Full/lazy support remains limited to R ≤ 12.
+- With N = 240 only marginal shifts of roughly ≥ 0.35–0.4 SD are likely to be detected.
+- Self-produced; a separate later-pass review is required before merge.
