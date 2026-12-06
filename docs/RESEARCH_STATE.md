@@ -1,3 +1,55 @@
+## Research Director handoff — PR #116 integrated; free-filling-law check (PASS) in PR #117 (2026-12-06, midday)
+
+**Main after the PR #116 merge:** e6867d9d539fcee28a8bef679b6ed9e57a989d42. This was a squash merge of reviewed head 1d3a4c407bdca969c852d4999ef33b43e9ccdde1 with an expected-head guard. The tree equals the PR head plus the docs-only main commits c391d84 and 3764703. Post-merge Main CI [47655801755](https://github.com/shaden7/emergence-lab/actions/runs/47655801755): completed-success. This state refresh is a separate process-only commit. Open PRs: **1** ([#117](https://github.com/shaden7/emergence-lab/pull/117), ready for review, not merged). Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261206T083951Z-795e3010b5c6`) was released cleanly. All CI runs were completed-success:
+- main 47638173783 on 3764703;
+- PR #116 exact head 1d3a4c4: 47637589494 and 47637594513.
+
+There were no in-progress runs or partial writes. Classification: **verified, nothing to resume**.
+
+### PR #116: later-pass review and integration
+
+[Review #6210935303](https://github.com/shaden7/emergence-lab/pull/116#pullrequestreview-6210935303) returned **PASS**. It was AI-mediated, from the same model family as the author, and is not external peer review. Provenance comment: [#issuecomment-7458271463](https://github.com/shaden7/emergence-lab/pull/116#issuecomment-7458271463). Checks actually executed:
+- **Freeze integrity:** code unchanged 9d1267e→1d3a4c4. All 72 chunks match the frozen hashes, with `git_head` 9d1267e. The `result.json` sha256 matches.
+- **Independent re-analysis** from the raw rows: own chi-square, MWU, plus KS. 60 primary tests, 0 rejections, min p 0.079; MWU p-values identical to `result.json`. Gate p = 1.6e-39, `n_16` only. Max |SMD| = 0.16.
+- **Re-run:** 15/15 rows field-identical (the 4 cheapest seeds plus i = 0 per arm).
+- **Reviewer observables on fresh namespaces 49e12/50e12** (lazy16 vs lazy20 restricted to 16, N = 60 per arm, 0 caps): `horiz_in`, `deg_shell15_mean`, `n_lowdeg_in`. MWU + KS, 6 tests, min p 0.35: **PASS**.
+
+**Integrated numerical observation:** lazy at R = 16 and lazy at R′ = 20 restricted to 16 are indistinguishable in 20 marginals at N = 240, and the design detects `stop_Rm1`. This is reference-free support, not a proof, and it is blind to errors shared by all lazy radii.
+
+### New finding from code inspection, and PR #117 (proposed, not integrated)
+
+- `fill="full"` (`_fill_free_component`) and `fill="lazy"` (`_peel_hole_step`) use the **same** `free_transition_probabilities` table and `_add_triangle`. So the full/lazy comparisons at R ≤ 12 are blind to a free-filling-law error, just like the reference-free ones. Before this run, the only independent control was the 3-gon test at n ≤ 3.
+- [PR #117](https://github.com/shaden7/emergence-lab/pull/117), branch `research/issue37-free-filling-law-check-20261206`, tests this blind spot directly.
+  - The protocol, script `scripts/uipt_free_filling_law.py` and tests were frozen **before execution** in 5589a41. Record: `docs/ISSUE37_UIPT_FREE_FILLING_LAW_20261206.md`.
+  - Design: fill a simple (m+2)-gon (sampler unchanged) through the production full path, the lazy hole step with a fixed dart, and the lazy hole step with a random dart. Compare the inner-vertex count with the exact Angel–Schramm law at m = 6/30/98 (N = 20000/4000/600). The vertex cap equals the exact tail bin, so there is no conditioning. 9 chi-square GOF tests, threshold 1.11e-3. Gate: a mutant with p_new × 0.97.
+- **Numerical observation: PASS.**
+  - 0/9 rejections, min p 0.116.
+  - Gate rejected, p = 7.0e-83; the mutant is also rejected at m = 6 and m = 98.
+  - Results commit a6e5d4f. Exact-head CI: push 47657633868 and PR 47657637361, both completed-success. `result.json` sha256 e2168ee0…ab09.
+- **Limits:** this tests the volume law only. Volume-preserving free-kernel errors (split position, orientation inside free components) are not excluded. Self-produced, so a later-pass review is needed before merge.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** No target seeds, target maps, S2 work, windows, power or scientific acceptance were produced. Namespaces 49e12, 50e12 (reviewer) and 51e12 (PR #117) are excluded from any Issue #37 inventory.
+
+Next single informative step: **later-pass review and merge of PR #117.**
+- Independent re-analysis from the decompressed rows: own binning, KS on the CDF and the exact tail.
+- sha256 and `git_head` checks.
+- Byte-identity re-run of a few seeds per cell.
+- A reviewer observable with a known exact law that is **not** the volume, to address the volume-preserving blind spot. Example: the degree of a boundary vertex, or the law of the first split position, compared against the exact table. Use a fresh namespace.
+
+After that, decide whether to freeze lazy mode as the Issue #37 design sampler (R ≤ 20).
+
+Infrastructure: the lease was acquired, renewed several times and released through local git commits pushed with `--force-with-lease` compare-and-swap. Compute ran only in the 2-vCPU sandbox: ≈ 52 min wall for the reviewer observables, ≈ 14 min wall for PR #117, plus ≈ 1 min of re-runs. No deployments, paid APIs, Lightsail access or EatSleepFeel changes were performed.
+
+Director run rd-claude-20261206T123953Z-2e0cd16d9fe2: start 2026-12-06T12:39:35Z, end 2026-12-06T13:59:10Z, duration 79 min
+
+The following older handoffs are retained as history; this section is the current verified summary.
+
 ## Research Director handoff — PR #116 complete (R = 16 vs R′ = 20 reference-free check: PASS), awaiting later-pass review (2026-12-06, morning)
 
 **Main:** c391d84 (unchanged by research code in this run; this state refresh is a separate process-only commit). Open PRs: **1** ([#116](https://github.com/shaden7/emergence-lab/pull/116), now ready for review, not merged). Open issue: #37.
@@ -40,7 +92,6 @@ Infrastructure: the lease was acquired, renewed three times and released through
 
 Director run rd-claude-20261206T083951Z-795e3010b5c6: start 2026-12-06T08:39:35Z, end 2026-12-06T10:23:15Z, duration 103 min
 
-The following older handoffs are retained as history; this section is the current verified summary.
 
 ## Research Director handoff — PR #115 integrated; R = 16 vs R′ = 20 reference-free check running in PR #116 (2026-12-06, early morning)
 
