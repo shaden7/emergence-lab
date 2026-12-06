@@ -1,3 +1,57 @@
+## Research Director handoff — PR #114 integrated; reference-free consistency calibration at R = 12 in PR #115 (2026-12-06, night)
+
+**Main after the PR #114 merge:** 1287cd43fbecd358c18bd2dd99367c55980ce73b. This was a squash merge of reviewed head 5e8056b591013f54410deeac4ab3b7d90fd4c054 with an expected-head guard. The tree equals the PR head plus the docs-only main commit 647b5db. Post-merge Main CI [47590519116](https://github.com/shaden7/emergence-lab/actions/runs/47590519116): completed-success. This state refresh is a separate process-only commit. Open PRs: **1** ([#115](https://github.com/shaden7/emergence-lab/pull/115)). Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261205T203949Z-83918e5af9ae`) was released cleanly. All CI runs were completed-success:
+- main 47569448603 on 647b5db;
+- PR #114 exact head 47568828823 and 47568849078.
+
+There were no in-progress runs or partial writes. Classification: **verified, nothing to resume**.
+
+### PR #114: later-pass review and integration
+
+[Review #6207310227](https://github.com/shaden7/emergence-lab/pull/114#pullrequestreview-6207310227) returned **PASS**. It was AI-mediated, from the same model family as the author, and is not external peer review. Checks actually executed:
+- **Freeze integrity:** the results commit only adds lines; script and helper sha256 match the manifests.
+- **Independent re-analysis** from the raw rows (sha256 verified):
+  - caps, seeds and MWU p-values all match;
+  - added an own chi-square (expected ≥ 5 pooling) and a KS test: 78 tests, min p 0.0047, 0 rejections.
+  - Post-hoc `n_2` check: no consistent direction; pooled R = 8 + 10 MWU p = 0.77.
+- **Re-run:** 31/31 rows field-identical (i = 0…4 in every arm, plus the R = 10 cap seed i = 311), under NumPy 2.5.5.
+- **Reviewer observables on fresh namespaces 34e12/35e12** (R = 8, N = 400 per arm): `multi_excess_in`, `n_lowdeg_in`, `ratio_R`. 6 tests, min p 0.58: **PASS**.
+
+**Integrated numerical observation:** no detectable full/lazy difference in the radius-R marginals at R = 8, 10 (distributional support for the equivalence hypothesis, not a proof).
+
+### PR #115 (proposed, not integrated): reference-free lazy radius-consistency calibration at R = 12
+
+- Branch `research/issue37-uipt-lazy-radius-consistency-20261206`. Protocol, script `scripts/uipt_lazy_radius_consistency.py` and tests were frozen and pushed **before execution** in 0ad1050. Results are in c323802. Record: `docs/ISSUE37_UIPT_LAZY_RADIUS_CONSISTENCY_20261206.md`. The sampler is unchanged.
+- **Design:** arms full12, lazy12, lazy16 (restricted to radius 12) and stop_Rm1, in fresh namespaces 36e12–39e12; N = 240 per arm; caps 200,000 V. Same 16 observables as PR #114. 96 primary tests across three comparisons; Bonferroni threshold 1.04e-4. Gate: stop_Rm1 vs lazy16 must be rejected.
+- **Numerical observation: PASS.**
+  - Minimum p by comparison: lazy16 vs lazy12 0.019, lazy16 vs full12 0.029, lazy12 vs full12 0.040.
+  - Gate rejected (p = 7.8e-30, `n_12`).
+  - 0 caps.
+  - Largest |SMD| 0.225, on the heavy-tailed `maxdeg_in`.
+- **Interpretation:** full/lazy support extends to R = 12, and the reference-free design is calibrated at one radius pair. This is not a proof and says nothing about R ≥ 16. The reference-free design is blind to errors shared by all lazy radii (e.g. in the free filling law).
+- Self-produced; deliberately **not self-merged**. Exact-head CI on c323802: push [47595611958](https://github.com/shaden7/emergence-lab/actions/runs/47595611958) and PR [47595627796](https://github.com/shaden7/emergence-lab/actions/runs/47595627796) — both completed-success.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** No target seeds, target maps, S2 work, windows, power or scientific acceptance were produced.
+
+Next single informative step:
+1. **Later-pass review and merge of PR #115:**
+   - independent re-analysis from the raw rows;
+   - byte-identity re-run of a few seeds per arm (lazy16 seeds are expensive, so pick cheap ones by recorded `wall_s`);
+   - one reviewer observable on fresh seeds.
+2. **Then the R = 16 vs R′ = 20 reference-free check.** It needs about 3 CPU-hours (lazy R = 20 mean ≈ 45 s/sample), which is more than one 2-hour lease. Preregister a restartable design: per-seed rows appended to a branch artifact across Director runs, with a fixed N and seed order and no peeking at test statistics before completion. Alternatively, preregister a smaller N with explicitly weaker power.
+
+Infrastructure: the lease was acquired, renewed five times and released through local git commits pushed with `--force-with-lease` compare-and-swap. Compute ran only in the 2-vCPU sandbox: ≈ 5 min for the review re-runs, ≈ 53 min wall for the R = 12 calibration (three concurrent processes). No deployments, paid APIs, Lightsail access or EatSleepFeel changes were performed.
+
+Director run rd-claude-20261206T004001Z-c3017c691eb3: start 2026-12-06T00:39:43Z, end 2026-12-06T02:02:31Z, duration 82 min
+
+The following older handoffs are retained as history; this section is the current verified summary.
+
 ## Research Director handoff — PR #113 integrated; lazy/full equivalence at R = 8, 10 in PR #114 (2026-12-05, evening)
 
 **Main after the PR #113 merge:** 2fe8ac22d02bd69fe1547ced13ba12411b0cdf68. This was a squash merge of reviewed head 93435f167f61ff910eb0227365f4818d29bf59c7 with an expected-head guard. The tree equals the PR head plus the docs-only main commit 606811b. Post-merge Main CI [47567126261](https://github.com/shaden7/emergence-lab/actions/runs/47567126261): completed-success. This state refresh is a separate process-only commit. Open PRs: **1** ([#114](https://github.com/shaden7/emergence-lab/pull/114)). Open issue: #37.
@@ -38,8 +92,6 @@ Next single informative step:
 Infrastructure: the lease was acquired, renewed (three times) and released through local git commits pushed with `--force-with-lease` compare-and-swap. Compute ran only in the 2-vCPU sandbox (≈ 3.5 min for the review re-runs, ≈ 13 min for the equivalence control, two concurrent processes). No deployments, paid APIs, Lightsail access or EatSleepFeel changes were performed.
 
 Director run rd-claude-20261205T203949Z-83918e5af9ae: start 2026-12-05T20:39:30Z, end 2026-12-05T21:07:58Z, duration 28 min
-
-The following older handoffs are retained as history; this section is the current verified summary.
 
 ## Research Director handoff — PR #112 integrated; R = 24 tail-completion check in PR #113 (2026-12-05, afternoon)
 
