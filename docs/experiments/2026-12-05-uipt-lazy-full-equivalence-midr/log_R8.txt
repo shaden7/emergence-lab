@@ -1,0 +1,1 @@
+{"part": "R8", "complete": true, "wall_s": {"full": 310.27, "lazy": 181.86, "no_fill": 124.2, "stop_Rm1": 160.47}, "total_wall_s": 776.8}
