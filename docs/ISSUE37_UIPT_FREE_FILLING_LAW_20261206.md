@@ -59,4 +59,40 @@ Z_m is taken from the sampler's exact partition table. A wrong Z_m would therefo
 
 ## Results
 
-Not yet executed.
+**Execution.**
+- Director run `rd-claude-20261206T123953Z-2e0cd16d9fe2` (lease verified), 13:39–13:52 UTC.
+- Run from a clean worktree of the frozen protocol commit 5589a41, with `PYTHONPATH` set to that worktree's `src`. Every row file records `git_head` 5589a41, script sha256 `ffc542bc…`, sampler sha256 `58c82f59…` (unchanged sampler), Python 3.13.18 and NumPy 2.5.3. 2-vCPU sandbox, two workers (`run <dir> 0 2`, `run <dir> 1 2`) under a 50-min `timeout`. All 12 cells finished in ≈ 14 min wall.
+- Disclosure: a first launch at 13:38:50 imported the sampler from another local worktree, whose sampler file is byte-identical (same sha256). It was killed after ≈ 10 s, before any cell file was written, and was relaunched with the frozen worktree's `src`.
+- No statistic was computed before all 12 cells existed. `analyze` was run once.
+- Exact-head CI on 5589a41: push [47656181695](https://github.com/shaden7/emergence-lab/actions/runs/47656181695) and PR [47656273499](https://github.com/shaden7/emergence-lab/actions/runs/47656273499), both completed-success.
+
+**Artifacts** in `docs/experiments/2026-12-06-uipt-free-filling-law/`:
+- `rows/rows_<path>_m<m>.json.gz`: gzip of the raw row files. `rows/SHA256SUMS` lists the sha256 of the uncompressed files.
+- `result.json` (sha256 `e2168ee0543385ce916fa1db0060a94e836962fdb2d67e8d92ee1785536fab09`). Re-running `analyze` on the decompressed rows reproduces it byte-for-byte.
+- `progress_w{0,1}.log`.
+
+**Numerical observation: verdict PASS.**
+- No `invalid_cap` in any cell. Vertex-cap (tail-bin) counts were recorded as observed versus exact expectation.
+
+| cell | χ² / dof | p | tail obs / exp |
+|---|---|---|---|
+| full m=6 | 197.1 / 175 | 0.121 | 26 / 23.9 |
+| lazy0 m=6 | 191.4 / 175 | 0.188 | 27 / 23.9 |
+| lazyrnd m=6 | 172.4 / 175 | 0.542 | 28 / 23.9 |
+| full m=30 | 319.4 / 329 | 0.637 | 47 / 44.7 |
+| lazy0 m=30 | 316.0 / 329 | 0.687 | 42 / 44.7 |
+| lazyrnd m=30 | 345.3 / 329 | 0.257 | 59 / 44.7 |
+| full m=98 | 49.6 / 57 | 0.747 | 33 / 27.4 |
+| lazy0 m=98 | 55.0 / 57 | 0.549 | 24 / 27.4 |
+| lazyrnd m=98 | 70.0 / 57 | 0.116 | 24 / 27.4 |
+| **mut m=30 (gate)** | 1094.0 / 329 | **7.0e-83** | 0 / 44.7 |
+| mut m=6 (reported) | 526.1 / 175 | 8.1e-37 | 1 / 23.9 |
+| mut m=98 (reported) | 671.5 / 57 | 8.5e-106 | 0 / 27.4 |
+
+- Primary: 0/9 rejections; min p = 0.116 (`lazyrnd` m = 98), against a threshold of 1.11e-3.
+- Gate: rejected.
+
+**Interpretation (hypothesis-level; limits as stated in advance).**
+- The production free filling code reproduces the exact Angel–Schramm inner-vertex-count law at boundary lengths 8, 32 and 100, through both the full-mode path and the lazy hole step, including with random peel-edge choice. A 3 % change in p_new is detected overwhelmingly.
+- This removes one specific blind spot of the full/lazy and reference-free comparisons: a free-kernel error that changes the volume law. It does **not** exclude volume-law-preserving errors, such as wrong split positions or orientation inside free components.
+- It is not a proof. It is an AI-mediated self-produced result that needs a later-pass review before merge. Issue #37 remains UNDECIDABLE.
