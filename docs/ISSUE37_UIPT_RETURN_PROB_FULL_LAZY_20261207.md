@@ -50,4 +50,60 @@ The mutants are not valid samplers.
 
 ## Results
 
-_To be filled after execution; nothing below this line exists yet._
+### Execution and provenance
+
+- Executed 2026-12-07 00:52–01:17 UTC on protocol commit 9597936.
+  - `git_head` 9597936 in both `meta_*.json`.
+  - The sampler sha256 was `58c82f59…` in both.
+  - `worktree_dirty: true` only because the untracked output directory itself already existed. No tracked file differed (`git status --porcelain` listed only that directory).
+- Each part ran as a one-line `runpy` wrapper so that peak RSS could be printed. No arguments or code paths were otherwise changed. The two parts ran concurrently.
+- Platform: 2-vCPU sandbox, Python 3.13.18.
+- Exact-head CI on 9597936: push 47725282260 and PR 47725353999, both completed-success.
+- Artifacts are in `docs/experiments/2026-12-07-uipt-return-prob-full-lazy/`:
+  - `raw_rows_A.json` (sha256 `d295bd77b783…`) and `raw_rows_B.json` (`50e20725afee…`);
+  - `meta_{A,B}.json`, `result.json` (`b105133b1ece…`) and the logs.
+- Nothing was re-run or dropped.
+
+| part | complete | wall (s) | peak RSS (MiB) | caps |
+|---|---|---|---|---|
+| A | yes | full12 652, no_fill 316, stop_Rm3 481 | 708 | full12 1/240 (vertex cap), others 0 |
+| B | yes | lazy12 419, stop_Rm6 339 | 258 | 0 / 0 |
+
+Per-sample wall time, median / p90 / max: full12 0.8 / 7.2 / 42 s; lazy12 0.7 / 3.7 / 45 s. The single full12 cap is 0.4 %, so the result is not size-selected.
+
+### Preregistered verdict: **UNINFORMATIVE**
+
+- **Primary, lazy12 vs full12:** no rejection. Min p = 0.18 (Mann–Whitney on ds_5); the next smallest were 0.20 (KS ds_4) and 0.24 (Mann–Whitney ds_4). Threshold 3.33e-4.
+- **Gate, no_fill vs full12: not rejected.** Min p = 6.3e-4 (Mann–Whitney ds_5); next 9.8e-4 (Mann–Whitney ds_4). Both are above the threshold. Under the frozen rule, the design did **not** show power, so the primary non-rejection carries **no** evidential weight for lazy/full equivalence of Q.
+- **Reported, stop_Rm3 / stop_Rm6 vs full12:** min p 0.089 and 0.099. Not rejected.
+
+**Section 3.4 part A of the freeze record is therefore not met.** It neither passed nor failed. The freeze is not reopened (no FAIL), but the transport precondition for a windows/power preregistration remains **open**.
+
+### Descriptive observations (computed after the verdict; not gated; planning only)
+
+- **Effect sizes.** The largest absolute standardised mean difference against full12 over the 15 observables was:
+  - no_fill: 0.31 SD (ds_1);
+  - stop_Rm6: 0.13 SD (q_5);
+  - stop_Rm3: 0.08 SD (q_5);
+  - lazy12: 0.14 SD (ds_5), with lazy12 − full12 SMD in [−0.08, 0.14] across all 15 observables.
+
+  Even never filling the holes moves the marginal laws of Q(t) and d_s(s) by only about 0.3 SD. The reason is the large between-map variance: in full12, the coefficient of variation of q_10 is 0.80 and the SD of ds_5 is 0.61.
+- **Interpretation (hypothesis).** Root-local return probabilities at t ≤ 10 are dominated by the near-root structure and by between-map fluctuation. The hole-filling errors these mutants introduce sit mostly beyond the walk's typical range. So marginal two-sample tests on Q are a **low-power** sampler check, much weaker than the ball-shell observables of A6/A7, where the `stop_Rm1` gates were rejected at p ≤ 1e-29.
+- **Implied sample sizes (normal approximation with Mann–Whitney efficiency 3/π; two-sided α = 3.33e-4; power 0.9).** These are rough planning numbers, not a power analysis:
+  - a 0.3 SD shift needs about 550 maps per arm;
+  - 0.25 SD needs about 800;
+  - 0.2 SD needs about 1250;
+  - 0.1 SD needs about 5000.
+
+  At the measured costs, full12 and lazy12 at N = 1000 each would take about 45 min and 30 min of single-core wall time. That is affordable in the sandbox, so a successor control is feasible.
+- **Relevance beyond sampler validation (hypothesis, for the later pilot).** A per-map SD of about 0.6 in d_s(5) at R = 12 suggests that the between-map variance of the UIPT transport channel is large. That is a warning for the Issue #37 map-level power planning (design memo §4.2), not a measurement of it.
+
+### Next step for §3.4 part A
+
+A **successor preregistration** is needed. This record's verdict stays UNINFORMATIVE; the successor does not retest these seeds.
+- Use fresh namespaces.
+- Set N from the planning numbers above. For example, N = 1000 per arm would detect about 0.22 SD shifts, so the no_fill gate (about 0.31 SD) would be expected to be rejected.
+- Keep a no_fill gate, and preferably a subtler gated mutant.
+- Optionally add a multivariate statistic on the whole (q_1 … q_10) vector, frozen in advance.
+
+These descriptive sizes come from this run's seeds. They may set N for the successor (pilot use), but those seeds must not be reused for its tests.
