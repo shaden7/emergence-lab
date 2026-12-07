@@ -100,7 +100,7 @@ No p-value, effect size or other test statistic of this run had been computed wh
 
 ### Completion-addendum results
 
-**Execution.** Run 2026-12-07 at about 10:16 UTC on addendum commit 3782ecd, in a single process (32 s wall).
+**Execution.** Run 2026-12-07 at about 10:13 UTC on addendum commit 3782ecd, in a single process (32 s wall).
 - The identity check passed: re-generated rows i = 1230 and 1231 equal the recorded rows except for `wall_s`.
 - All 18 completion rows are `ok` (no caps).
 - Artifacts:
