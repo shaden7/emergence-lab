@@ -61,4 +61,43 @@ The 5400 s budget gives about 40 % headroom over the larger estimate. PR #119 sa
 
 ## Results
 
-Not yet executed. Results will be appended below this line in a separate commit without changing the protocol above.
+### Execution status (recorded before any test statistic was computed)
+
+- Executed 2026-12-07 08:42–10:12 UTC on protocol commit 4d2d29e (`git_head` in both metas). The sampler sha256 was `58c82f59…` in both.
+  - `worktree_dirty: true` only because the untracked output directory existed; no tracked file differed.
+- Exact-head CI on 4d2d29e: both `test` check runs completed-success.
+- Platform: 2-vCPU sandbox, Python 3.13.18, two concurrent processes. No Lightsail or remote compute.
+- Artifacts are in `docs/experiments/2026-12-07-uipt-return-prob-full-lazy-n1250/`:
+  - `raw_rows_A.json` (sha256 `93b327b400e8…`) and `raw_rows_B.json` (`76ce12e32346…`), both matching their metas;
+  - `meta_{A,B}.json` and the logs.
+
+| part | complete | wall (s) | peak RSS (MiB) | rows | caps |
+|---|---|---|---|---|---|
+| A | yes | full12 4259 | 819 | 1250 | 5 (0.4 %) |
+| B | **no** (budget exhausted) | lazy12 2827, no_fill 2576 | 260 | lazy12 1250, no_fill **1232** | 0 / 0 |
+
+- Per-sample wall time, median / p90 / max:
+  - full12: 1.06 / 7.0 / 221 s;
+  - lazy12: 0.80 / 5.6 / 72 s;
+  - no_fill: 0.49 / 4.8 / 55 s.
+- **The cost model failed.** Actual walls were 25 % (full12), 30 % (lazy12) and 56 % (no_fill) above the linear scaling of the PR #119 walls. The 40 % headroom therefore did not cover part B. The cause is unknown (sandbox CPU variability or the heavy tail are possible). It is not investigated here.
+
+### Preregistered verdict: **INCOMPLETE**
+
+Part B exhausted its 5400 s budget, and no_fill has 1232 < 1250 rows. Under the frozen rule the verdict is INCOMPLETE. That verdict is final for this preregistration and is not changed by the addendum below. **Section 3.4 part A of the freeze record is not met by this record.**
+
+### Completion addendum (frozen before any test statistic was computed)
+
+No p-value, effect size or other test statistic of this run had been computed when this addendum was committed. Only row counts, caps and wall times had been inspected. The addendum is frozen, together with `scripts/uipt_return_prob_full_lazy_n1250_complete.py`, in the commit that adds this text. Its rules:
+
+1. Generate the 18 missing no_fill rows (i = 1232 … 1249; seeds 60e12 + 12·10^6 + i) with the frozen code path. The run uses the same mutant, caps and observables and has no wall budget (expected under 1 min).
+2. As an identity check, first re-generate rows i = 1230 and 1231 and require them to equal the recorded rows except for `wall_s`. If the check fails, the addendum is void and nothing is tested.
+3. Run the frozen `analyze()` (unchanged threshold, gate and rules) on the run with no_fill extended by exactly these rows. Report its verdict as the **completion-addendum verdict**.
+   - This verdict is a protocol deviation: it is completed after a budget overrun.
+   - The rows are deterministic, so completion adds no data choice. The only residual risk is a forking path: the decision to complete was made after the overrun, although before any statistic was seen.
+   - A later-pass review decides whether a completion-addendum PASS may be counted towards freeze record §3.4 part A. It is never relabelled as the preregistered verdict.
+4. Regardless of outcome, all rows (the original 1232 and the 18 completion rows) are retained and reported.
+
+### Completion-addendum results
+
+Not yet executed.

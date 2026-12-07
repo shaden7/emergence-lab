@@ -105,3 +105,20 @@ def test_analyze_incomplete_and_uninformative(tmp_path):
         (tmp_path / f"meta_{part}.json").write_text(json.dumps({"complete": True}))
     assert Q.analyze(str(tmp_path), n=n)["verdict"] == "UNINFORMATIVE"
     assert Q.analyze(str(tmp_path), n=n + 1)["verdict"] == "INCOMPLETE"
+
+
+def test_completion_addendum_merge(tmp_path):
+    cpath = _PATH.parent / "uipt_return_prob_full_lazy_n1250_complete.py"
+    spec = importlib.util.spec_from_file_location("_qfl1250c", cpath)
+    C = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(C)
+    assert C.ARM == "no_fill" and list(C.MISSING) == list(range(1232, 1250))
+    assert C.strip({"i": 1, "wall_s": 2.0}) == {"i": 1}
+    rng = np.random.default_rng(7)
+    rows = _fake_rows(rng, Q.N)
+    (tmp_path / "raw_rows_A.json").write_text(json.dumps({"full12": rows}))
+    (tmp_path / "raw_rows_B.json").write_text(json.dumps({"lazy12": rows, "no_fill": rows[:1232]}))
+    (tmp_path / "raw_rows_B_completion.json").write_text(json.dumps({"no_fill": rows[1232:]}))
+    C.merged_dir(str(tmp_path), str(tmp_path / "m"))
+    merged = json.loads((tmp_path / "m" / "raw_rows_B.json").read_text())
+    assert [r["i"] for r in merged["no_fill"]] == list(range(Q.N))
