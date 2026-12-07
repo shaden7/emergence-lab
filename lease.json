@@ -4,8 +4,8 @@
   "owner": "rd-claude-20261207T203944Z-85865760a1b7",
   "leaseId": "535ba37f-9dd3-46f5-8672-bfd611c84eda",
   "acquiredAt": "2026-12-07T20:39:53Z",
-  "heartbeatAt": "2026-12-07T21:39:20Z",
-  "expiresAt": "2026-12-07T23:39:20Z",
+  "heartbeatAt": "2026-12-07T22:08:33Z",
+  "expiresAt": "2026-12-08T00:08:33Z",
   "task": "Research Director run: review/integrate open PRs (PR 122 part-B) per policy",
   "previousOwner": "rd-claude-20261207T163943Z-f203248d65e9"
 }
