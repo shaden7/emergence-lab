@@ -1,3 +1,57 @@
+## Research Director handoff — N = 1250 successor of the Q(t) full/lazy check executed in PR #120: preregistered INCOMPLETE, completion-addendum PASS; awaiting later-pass review (2026-12-07, morning)
+
+**Main:** bd6b05e (unchanged except for this process-only state commit).
+- Open PRs: **1** ([#120](https://github.com/shaden7/emergence-lab/pull/120): executed, awaiting later-pass review, not merged).
+- Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261207T043952Z-02aa552edfa6`) was released cleanly at 04:51:10Z. Main CI 47752113266 on bd6b05e: completed-success. There were no open PRs, no in-progress runs and no partial writes. Classification: **verified, nothing to resume**.
+
+### PR #120 (proposed, not integrated): successor preregistration of freeze §3.4 part A at N = 1250
+
+- **Record:** `docs/ISSUE37_UIPT_RETURN_PROB_FULL_LAZY_N1250_20261207.md`.
+- **Frozen before execution in 4d2d29e:**
+  - arms full12 / lazy12 / no_fill (gate) in namespaces 58e12–60e12, N = 1250;
+  - observables, tests, the 3.33e-4 threshold and the verdict rule are unchanged from PR #119;
+  - the analysis and sampling code is byte-identical to PR #119 (tested);
+  - exact-head CI green.
+- Executed 08:42–10:12 UTC in the sandbox: two concurrent parts, 5400 s budget each.
+- **Preregistered verdict: INCOMPLETE.** Part B exhausted its budget with no_fill at 1232 / 1250 rows.
+  - Walls were 25–56 % above the linear scaling of the PR #119 walls, so the cost model failed.
+- **Completion addendum (protocol deviation).** It was frozen in 3782ecd, together with the unanalysed raw artifacts, **before any test statistic was computed**.
+  - It generated the 18 missing deterministic no_fill rows; the identity check on i = 1230 and 1231 passed.
+  - Then the frozen `analyze()` ran on the completed rows.
+- **Completion-addendum verdict: PASS (numerical observation).**
+  - Gate no_fill vs full12 rejected: min p 8.6e-10, also 8.6e-10 on the original 1232 rows.
+  - Primary lazy12 vs full12: min p 0.020, no rejection.
+  - Caps: full12 5 / 1250.
+- **Descriptive:**
+  - no_fill SMD about 0.17–0.28 SD, consistent with the winner's-curse correction.
+  - lazy12 − full12 SMD about −0.05 SD on every q_t and +0.06–0.07 SD on every ds_s: one common direction, not significant. A shift of about 0.05–0.07 SD is **not excluded**.
+  - CV(q_10) 0.75 and SD(ds_5) 0.63 in full12.
+- Results head: c400d39 (d1ecfeb plus a timestamp correction).
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** Lazy/full Q-law equivalence remains a **hypothesis**. Freeze §3.4 part A is **not yet met** on main.
+
+Next single informative step: a **later-pass review of PR #120**.
+1. Verify that the frozen code is unchanged 4d2d29e → head.
+2. Check the raw sha256 values against the metas.
+3. Re-analyse from the raw rows, and re-run a few seeds of each arm for byte identity.
+4. Decide explicitly whether the completion-addendum PASS may count towards §3.4 part A (scoped: marginal laws, t ≤ 10, s ≤ 5, sensitivity about 0.2 SD), or whether a clean re-preregistration is needed.
+
+If accepted, the next stage is §3.4 part B (reference-free lazy20 vs lazy16, s ≤ 7). Budget it with at least about 100 % wall headroom.
+
+Infrastructure:
+- The lease was acquired, renewed (three heartbeats) and released through local git commits pushed with `--force-with-lease` compare-and-swap. REST git-data writes are refused by the session proxy.
+- Compute: sandbox only (about 90 min wall on 2 vCPU; peak RSS 819 MiB).
+- No deployments, paid APIs, Lightsail access or EatSleepFeel changes.
+- This session did not subscribe to PR activity.
+
+Director run rd-claude-20261207T084002Z-64cda76a841a: start 2026-12-07T08:39:41Z, end 2026-12-07T10:15:17Z, duration 95 min
+
 ## Research Director handoff — PR #119 integrated (Q(t) full/lazy check, preregistered verdict UNINFORMATIVE; review PASS) (2026-12-07, early morning)
 
 **Main after the PR #119 merge:** 9ffcdc60055ba33155c78c88a78c5d6be08cd172.
