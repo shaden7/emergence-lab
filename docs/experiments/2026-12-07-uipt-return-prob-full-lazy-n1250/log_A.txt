@@ -1,0 +1,30 @@
+{
+ "part": "A",
+ "arms": {
+  "full12": [
+   58000000000000,
+   "full",
+   null
+  ]
+ },
+ "n": 1250,
+ "r": 12,
+ "caps": {
+  "max_vertices": 200000,
+  "max_total_peel_steps": 1000000
+ },
+ "wall_budget_s": 5400.0,
+ "complete": true,
+ "wall_s": {
+  "full12": 4258.5
+ },
+ "raw_sha256": "93b327b400e882afe71f91e8de16409878c499e5c3fdb85eceb5c25c138dd917",
+ "sampler_sha256": "58c82f59073b36b94d221b2baa813992e8fcafe4f3a921f6ca1a93484efd134f",
+ "sampler_path": "/home/claude/emergence-lab/src/emergence_lab/uipt_peeling.py",
+ "git_head": "4d2d29e5039140cddcb933b4e50afa9996e8d3b4",
+ "worktree_dirty": true,
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "platform": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39"
+}
+peak_rss_mib 819.24609375

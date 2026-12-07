@@ -1,0 +1,35 @@
+{
+ "arms": {
+  "lazy12": [
+   59000000000000,
+   "lazy",
+   null
+  ],
+  "no_fill": [
+   60000000000000,
+   "lazy",
+   "no_fill"
+  ]
+ },
+ "caps": {
+  "max_total_peel_steps": 1000000,
+  "max_vertices": 200000
+ },
+ "complete": false,
+ "git_head": "4d2d29e5039140cddcb933b4e50afa9996e8d3b4",
+ "n": 1250,
+ "numpy": "2.5.3",
+ "part": "B",
+ "platform": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39",
+ "python": "3.13.18",
+ "r": 12,
+ "raw_sha256": "76ce12e32346ec5684b324129e628eb0085da19aa9bfd5947666836ddc602c6f",
+ "sampler_path": "/home/claude/emergence-lab/src/emergence_lab/uipt_peeling.py",
+ "sampler_sha256": "58c82f59073b36b94d221b2baa813992e8fcafe4f3a921f6ca1a93484efd134f",
+ "wall_budget_s": 5400.0,
+ "wall_s": {
+  "lazy12": 2826.7,
+  "no_fill": 2575.7
+ },
+ "worktree_dirty": true
+}

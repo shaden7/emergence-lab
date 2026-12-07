@@ -1,0 +1,15 @@
+{
+ "arm": "no_fill",
+ "git_head": "3782ecdf20fb1c509a840e0fff1705c40e795c6c",
+ "identity_checked": [
+  1230,
+  1231
+ ],
+ "indices": [
+  1232,
+  1250
+ ],
+ "raw_sha256": "d8fc4078e33e675fc2e16ec18da588da508ecb7f948dab58083aff6797c0a559",
+ "sampler_sha256": "58c82f59073b36b94d221b2baa813992e8fcafe4f3a921f6ca1a93484efd134f",
+ "worktree_dirty": true
+}
