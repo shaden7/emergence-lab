@@ -1,3 +1,68 @@
+## Research Director handoff — PR #118 integrated (design-sampler freeze, review PASS with amendment); Q(t) full/lazy check in PR #119: UNINFORMATIVE (2026-12-07, night)
+
+**Main after the PR #118 merge:** a8755d7ba85222de0ccf1556a80f77df28b16954.
+- Squash merge of reviewed head 8be91609d7bf29422cd1804ae2d08391c033005a with an expected-head guard.
+- The merge adds only `docs/ISSUE37_UIPT_DESIGN_SAMPLER_FREEZE_20261206.md`, identical to the reviewed head.
+- Post-merge Main CI [47724926225](https://github.com/shaden7/emergence-lab/actions/runs/47724926225): completed-success.
+- This state refresh is a separate process-only commit. Open PRs: **1** ([#119](https://github.com/shaden7/emergence-lab/pull/119), executed, awaiting later-pass review, not merged). Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261206T203930Z-975ef1e5e1b8`) was released cleanly. All recent runs were completed-success: main 47700000939 on 25919ee, and PR #118 runs 47699275912 and 47699301323 on c7a75d7. There were no in-progress runs or partial writes. Classification: **verified, nothing to resume**.
+
+### PR #118: later-pass review and integration
+
+[Review #6214304971](https://github.com/shaden7/emergence-lab/pull/118#pullrequestreview-6214304971) returned **PASS** after a reviewer amendment (8be9160). It was AI-mediated, from the same model family as the author, and is not external peer review. Checks actually executed:
+- **Frozen identity:** sampler sha256, git blob and last-change commit all match.
+- **Namespaces:** a repository regex scan finds exactly the listed set (1, 7–9, 11, 12, 15–17, 19–22, 30–42, 44, 46–52, 97–99). No namespace ≥ 100e12 exists.
+- **§4 numbers:** every one checked against its source record; all match.
+- **§5 derivation:** r ≤ 10 and s ≤ 9 re-derived from `even_returns` (t < R) and R_sample = max(2r, 2s+1).
+- **Amendment:**
+  - §3.4 gains a reference-free lazy20-vs-lazy16 Q(s) part for s ≤ 7, because the full/lazy part covers only s ≤ 5.
+  - New blind spot **B9:** at R_sample = 20, shells 17–20 are compared with no reference, yet they carry the largest m and the IR end of the grid. The windows design needs a sensitivity analysis without r = 9–10 and s = 8–9.
+- **Tests:** CI on 8be9160 green (47724154952, 47724159839). Local suite: 1211 passed; 2 known sandbox-only `Errno 7` errors.
+
+**Integrated:** a conditional tool-readiness freeze of `fill="lazy"` at R_sample ≤ 20. Lazy/full law equivalence remains a **hypothesis**.
+
+### PR #119 (proposed, not integrated): Q(t) full/lazy cross-check at R = 12 (freeze §3.4 part A)
+
+- Record: `docs/ISSUE37_UIPT_RETURN_PROB_FULL_LAZY_20261207.md`. Protocol, script and tests were frozen before execution in 9597936; CI green on that commit (47725282260, 47725353999).
+- Arms: full12 / lazy12 / no_fill (gate) / stop_Rm3 / stop_Rm6 (reported), in namespaces 53e12–57e12, N = 240.
+- Observables: q_1–q_10 and ds_1–ds_5; Mann–Whitney U plus KS; threshold 3.33e-4.
+- Executed 00:52–01:17 UTC in the sandbox. Artifacts are in `docs/experiments/2026-12-07-uipt-return-prob-full-lazy/`; results commit 4fb8567.
+- **Numerical observation, preregistered verdict UNINFORMATIVE:**
+  - Primary lazy12 vs full12: min p 0.18.
+  - The gate (no_fill) was **not** rejected: min p 6.3e-4.
+  - stop mutants: min p ≈ 0.09.
+- Descriptive (after the verdict):
+  - Even no_fill shifts the Q / d_s marginals by only about 0.31 SD. Between-map variance is large (CV of q_10 0.80; SD of ds_5 0.61).
+  - Marginal Q tests are therefore a low-power sampler check. A successor needs about 1000 maps per arm (about 75 min of sandbox CPU).
+  - A per-map SD of about 0.6 in d_s(5) is a **hypothesis-level warning** for the Issue #37 map-level power.
+- **Consequence:** freeze §3.4 part A is **not met**. There was no FAIL, so the freeze is not reopened. The transport precondition remains open.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** No target seeds, target maps, windows, power or scientific acceptance were produced.
+
+Next single informative step:
+1. A **later-pass review of PR #119**: check that the frozen code is unchanged 9597936→4fb8567, re-analyse from the raw rows, and re-run a few seeds for byte identity. If it passes, merge it as an UNINFORMATIVE record.
+2. Then a **successor preregistration** of §3.4 part A:
+   - fresh namespaces, N ≈ 1000 per arm (size taken from the PR #119 pilot only);
+   - a no_fill gate plus a subtler gated mutant;
+   - optionally a frozen multivariate statistic on (q_1 … q_10).
+
+Part B (reference-free lazy20 vs lazy16, s ≤ 7) follows after that.
+
+Infrastructure:
+- The lease was acquired, renewed and released through local git commits pushed with `--force-with-lease` compare-and-swap.
+- Compute ran in the 2-vCPU sandbox only (about 25 min wall, peak RSS 708 MiB).
+- No deployments, paid APIs, Lightsail access or EatSleepFeel changes.
+- This session did not subscribe to PR activity: acting on events after release would bypass the single-writer gate.
+
+Director run rd-claude-20261207T004002Z-f1455bd4a7e3: start 2026-12-07T00:39:38Z, end 2026-12-07T01:21:14Z, duration 41 min
+
+The following older handoffs are retained as history; this section is the current verified summary.
+
 ## Research Director handoff — design-sampler freeze decision record proposed in PR #118 (2026-12-06, evening)
 
 **Main:** b1f387a (unchanged by research work in this run; this state refresh is a separate process-only commit). Open PRs: **1** ([#118](https://github.com/shaden7/emergence-lab/pull/118), docs only, awaiting later-pass review, not merged). Open issue: #37.
@@ -43,7 +108,6 @@ Infrastructure:
 
 Director run rd-claude-20261206T203930Z-975ef1e5e1b8: start 2026-12-06T20:39:30Z, end 2026-12-06T20:49:12Z, duration 9 min
 
-The following older handoffs are retained as history; this section is the current verified summary.
 
 ## Research Director handoff — PR #117 integrated (free-filling-law check plus reviewer symmetry check: PASS) (2026-12-06, afternoon)
 
