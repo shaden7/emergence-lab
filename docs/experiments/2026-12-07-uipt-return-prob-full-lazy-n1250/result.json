@@ -1,0 +1,16 @@
+{
+ "caps": {
+  "full12": 5,
+  "lazy12": 0,
+  "no_fill": 0
+ },
+ "complete": false,
+ "counts": {
+  "full12": 1250,
+  "lazy12": 1250,
+  "no_fill": 1232
+ },
+ "n": 1250,
+ "threshold": 0.0003333333333333333,
+ "verdict": "INCOMPLETE"
+}

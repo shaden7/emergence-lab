@@ -100,4 +100,37 @@ No p-value, effect size or other test statistic of this run had been computed wh
 
 ### Completion-addendum results
 
-Not yet executed.
+**Execution.** Run 2026-12-07 at about 10:16 UTC on addendum commit 3782ecd, in a single process (32 s wall).
+- The identity check passed: re-generated rows i = 1230 and 1231 equal the recorded rows except for `wall_s`.
+- All 18 completion rows are `ok` (no caps).
+- Artifacts:
+  - `raw_rows_B_completion.json` (sha256 `d8fc4078e33e…`) and `meta_B_completion.json`;
+  - `result.json` (the frozen `analyze()` on the original artifacts, verdict INCOMPLETE; sha256 `1d827c561ac6…`);
+  - `result_completion_addendum.json` (the frozen `analyze()` on the completed rows; `9d90fb406d31…`).
+
+**Completion-addendum verdict (protocol deviation; not the preregistered verdict): PASS.** Per-test threshold 3.33e-4; counts 1250 / 1250 / 1250; caps full12 5, lazy12 0, no_fill 0; not size-selected.
+- **Gate, no_fill vs full12: rejected.** Min p = 8.6e-10 (Mann–Whitney ds_1); 27 of 30 gate tests are below the threshold.
+  - Descriptive robustness check: on the original 1232 no_fill rows, without the completion, the gate min p is also 8.6e-10.
+  - The completion rows therefore cannot have produced the gate rejection.
+- **Primary, lazy12 vs full12: no rejection.** Min p = 0.020 (KS q_1); next 0.042 (Mann–Whitney q_10) and 0.046 (Mann–Whitney q_9). All are well above the threshold.
+
+### Descriptive observations (computed after the verdicts; not gated)
+
+- **no_fill effect size.** The no_fill − full12 SMDs are 0.17–0.21 SD on q_1 … q_10 and −0.10 to −0.28 SD on ds_1 … ds_5 (largest |SMD| 0.28 on ds_1).
+  - This agrees with the winner's-curse correction of PR #119 (0.31 SD post-hoc maximum → about 0.2 SD typical). The sizing was adequate for the gate.
+- **lazy12 effect size.** The lazy12 − full12 SMDs are −0.044 to −0.048 SD on every q_t and +0.058 to +0.070 SD on every ds_s.
+  - The 15 observables are strongly correlated, so this is essentially one common direction, not 15 independent signals.
+  - It is about 3–4× smaller than the no_fill shift and is not significant (marginal min p 0.02 before any multiplicity correction).
+  - **Hypothesis-level caveat:** a systematic lazy/full shift of about 0.05–0.07 SD is not excluded by this design. N = 1250 has about 90 % power per observable only for shifts of about 0.2 SD or more.
+- **Between-map variance.** In full12, CV(q_10) = 0.75 and SD(ds_5) = 0.63. This is consistent with PR #119 (0.80 / 0.61) and confirms the large per-map spread flagged as a warning for Issue #37 map-level power.
+
+### Interpretation and status
+
+- **Preregistered verdict: INCOMPLETE.** This record alone does not satisfy freeze record §3.4 part A.
+- **Completion-addendum verdict: PASS.** It holds on a design whose no_fill gate was rejected with a wide margin (8.6e-10 vs 3.33e-4, also without the completion rows).
+  - If a later-pass review accepts the addendum, §3.4 part A can be counted as met **in the scoped sense**: no detectable lazy/full difference in the marginal laws of Q(t), t ≤ 10, and d_s(s), s ≤ 5, at R = 12, at a sensitivity of about 0.2 SD.
+  - It is not a proof of law equivalence.
+  - It does not test the joint law (B1).
+  - It does not cover t > 10, s > 5 (part B and B9).
+- **Lazy/full Q-law equivalence remains a hypothesis.** Issue #37 remains **UNDECIDABLE**.
+- **Cost lesson.** Walls exceeded the linearly scaled PR #119 walls by 25–56 %. Future budgets should add at least about 100 % headroom, or split into more parts.
