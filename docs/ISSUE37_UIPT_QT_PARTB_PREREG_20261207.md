@@ -63,3 +63,11 @@ Freeze record §3.4 (amendment of 2026-12-07) requires, before any windows/power
 - Unit tests: `tests/test_uipt_return_prob_partb.py` (frozen constants and fresh namespaces; permutation determinism and null behaviour on synthetic data; verdict logic PASS/FAIL/UNINFORMATIVE/INCOMPLETE on synthetic chunk files; tamper detection; mutant restore; one real radius-16 smoke sample from reserved namespace 99e12).
 - 2000-permutation rank-T² on 400×21 synthetic data: 0.7 s.
 - Timing-only pilot at R = 16 on 12 reserved test seeds (99e12 + 779·10⁶ + i; observables computed but not inspected; not part of any inventory): no_fill mean 14.5 s (median 2.4 s, max 104 s), stop_Rm1 mean 2.8 s (max 7.8 s), lazy16 mean 3.7 s (max 14.4 s). The lazy16 and stop_Rm1 means are below the PR #116 means because 12 seeds rarely hit the heavy tail; the budget uses the PR #116 values and the pilot value for no_fill.
+
+## 8. Execution log (no observable values)
+
+- **Run 1** (Director `rd-claude-20261207T163943Z-f203248d65e9`, lease verified, 16:59–18:17 UTC): 43 of 160 chunks (lazy16 16, stop_Rm1 16, lazy20 6, no_fill 5), 0 caps.
+  - Executed from a clean worktree of the freeze commit 944af9b (`git_head` in every chunk). Sandbox: 2 vCPUs, Python 3.13.18, NumPy 2.5.3. Hashes in every chunk: script `96df7ea3…`, base script `e20160b0…`, sampler `58c82f59…`.
+  - Workers `0 2` and `1 2`, start budget 4500 s each. Logs: `progress_run1_w{0,1}.log`. Summed chunk wall time 9251 s; the slowest chunk was lazy20 chunk 5 at 1434 s.
+  - **Imbalance:** the frozen order puts every lazy20 and no_fill chunk on even indices, so worker `0 2` holds all the expensive chunks. Later runs should add processes on the missing even chunks, for example `run <dir> 0 4` (lazy20 only) and `run <dir> 2 4` (no_fill only), as in PR #116. This changes scheduling, not the sample.
+  - **Remaining cost estimate:** about 6.8 CPU-h, i.e. about 3 more Director runs.
