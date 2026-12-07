@@ -1,0 +1,90 @@
+"""Tests for the frozen Q(t) full/lazy cross-check script (Issue #37 engineering)."""
+from __future__ import annotations
+
+import importlib.util
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from emergence_lab import uipt_peeling as U
+
+_PATH = Path(__file__).resolve().parents[1] / "scripts" / "uipt_return_prob_full_lazy.py"
+_spec = importlib.util.spec_from_file_location("_qfl", _PATH)
+Q = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(Q)
+
+
+def test_frozen_design_constants():
+    assert Q.R == 12 and Q.T_MAX == 10 and Q.S_MAX == 5 and Q.N == 240
+    assert 2 * Q.S_MAX + 1 <= Q.R and Q.T_MAX < Q.R
+    bases = [v[0] // 10**12 for v in Q.ARMS.values()]
+    assert bases == [53, 54, 55, 56, 57]
+    assert len(Q.OBS) == 15
+    assert math.isclose(Q.FAMILY_ALPHA / (2 * len(Q.OBS)), 0.01 / 30)
+    assert Q.seed_for("lazy12", 7) == 54 * 10**12 + 12 * 10**6 + 7
+    assert sorted(a for p in Q.PARTS.values() for a in p) == sorted(Q.ARMS)
+
+
+def test_transport_observables_consistent_with_even_returns():
+    s = U.sample_uipt_neighborhood(12, 123456789, fill="lazy", **Q.CAPS)
+    obs = Q.transport_observables(s)
+    q = s.even_returns(range(1, 11))
+    for t in range(1, 11):
+        assert obs[f"q_{t}"] == pytest.approx(q[t])
+        assert 0.0 < obs[f"q_{t}"] <= 1.0
+    for k in range(1, 6):
+        assert obs[f"ds_{k}"] == pytest.approx(-2 * math.log2(q[2 * k] / q[k]))
+
+
+def test_mutant_context_restores_and_changes_sample():
+    orig = (U._CombinatorialMap._first_inner_dart, U._CombinatorialMap._validate)
+    good = U.sample_uipt_neighborhood(4, 31337, fill="lazy", **Q.CAPS)
+    restore = Q.mutant_context("no_fill")
+    try:
+        bad = U.sample_uipt_neighborhood(4, 31337, fill="lazy", **Q.CAPS)
+    finally:
+        restore()
+    assert (U._CombinatorialMap._first_inner_dart, U._CombinatorialMap._validate) == orig
+    again = U.sample_uipt_neighborhood(4, 31337, fill="lazy", **Q.CAPS)
+    assert np.array_equal(np.asarray(good.distances), np.asarray(again.distances))
+    assert len(bad.distances) != len(good.distances) or not np.array_equal(
+        np.asarray(bad.distances), np.asarray(good.distances))
+
+
+def _fake_rows(rng, n, shift=0.0):
+    rows = []
+    for i in range(n):
+        r = {"i": i, "seed": i, "outcome": "ok", "wall_s": 0.0}
+        for o in Q.OBS:
+            r[o] = float(rng.normal(shift, 1.0))
+        rows.append(r)
+    return rows
+
+
+@pytest.mark.parametrize("shift,verdict", [(0.0, "PASS"), (2.0, "FAIL")])
+def test_analyze_verdicts(tmp_path, shift, verdict):
+    rng = np.random.default_rng(5)
+    n = 60
+    raw_a = {"full12": _fake_rows(rng, n), "no_fill": _fake_rows(rng, n, 5.0), "stop_Rm3": _fake_rows(rng, n)}
+    raw_b = {"lazy12": _fake_rows(rng, n, shift), "stop_Rm6": _fake_rows(rng, n)}
+    for part, raw in (("A", raw_a), ("B", raw_b)):
+        (tmp_path / f"raw_rows_{part}.json").write_text(json.dumps(raw))
+        (tmp_path / f"meta_{part}.json").write_text(json.dumps({"complete": True}))
+    res = Q.analyze(str(tmp_path), n=n)
+    assert res["verdict"] == verdict
+    assert res["gate_rejected"]
+
+
+def test_analyze_incomplete_and_uninformative(tmp_path):
+    rng = np.random.default_rng(6)
+    n = 40
+    raw_a = {"full12": _fake_rows(rng, n), "no_fill": _fake_rows(rng, n), "stop_Rm3": _fake_rows(rng, n)}
+    raw_b = {"lazy12": _fake_rows(rng, n), "stop_Rm6": _fake_rows(rng, n)}
+    for part, raw in (("A", raw_a), ("B", raw_b)):
+        (tmp_path / f"raw_rows_{part}.json").write_text(json.dumps(raw))
+        (tmp_path / f"meta_{part}.json").write_text(json.dumps({"complete": True}))
+    assert Q.analyze(str(tmp_path), n=n)["verdict"] == "UNINFORMATIVE"
+    assert Q.analyze(str(tmp_path), n=n + 1)["verdict"] == "INCOMPLETE"

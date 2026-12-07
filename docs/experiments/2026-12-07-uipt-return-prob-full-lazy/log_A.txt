@@ -1,0 +1,42 @@
+{
+ "part": "A",
+ "arms": {
+  "full12": [
+   53000000000000,
+   "full",
+   null
+  ],
+  "no_fill": [
+   55000000000000,
+   "lazy",
+   "no_fill"
+  ],
+  "stop_Rm3": [
+   56000000000000,
+   "lazy",
+   3
+  ]
+ },
+ "n": 240,
+ "r": 12,
+ "caps": {
+  "max_vertices": 200000,
+  "max_total_peel_steps": 1000000
+ },
+ "wall_budget_s": 3600.0,
+ "complete": true,
+ "wall_s": {
+  "full12": 652.18,
+  "no_fill": 315.63,
+  "stop_Rm3": 481.34
+ },
+ "raw_sha256": "d295bd77b78327cc1d3375e474395eeae7c9212948286ea0a0560e63aa8c6f44",
+ "sampler_sha256": "58c82f59073b36b94d221b2baa813992e8fcafe4f3a921f6ca1a93484efd134f",
+ "sampler_path": "/home/claude/emergence-lab/src/emergence_lab/uipt_peeling.py",
+ "git_head": "95979369c33883a67c060a79db17c45cf184cbe7",
+ "worktree_dirty": true,
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39"
+}
+peak_rss_mib 707.96875
