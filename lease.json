@@ -4,8 +4,8 @@
   "owner": "rd-claude-20261207T163943Z-f203248d65e9",
   "leaseId": "93277bc6-40ed-4740-88e4-7fcdc334ead0",
   "acquiredAt": "2026-12-07T16:40:16Z",
-  "heartbeatAt": "2026-12-07T17:18:19Z",
-  "expiresAt": "2026-12-07T19:18:19Z",
+  "heartbeatAt": "2026-12-07T17:38:22Z",
+  "expiresAt": "2026-12-07T19:38:22Z",
   "task": "Director run: review open PRs (incl. #121), integrate eligible work, handoff",
   "previousOwner": "rd-claude-20261207T124004Z-e0685a94a41b"
 }
