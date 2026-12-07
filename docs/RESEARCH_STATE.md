@@ -1,3 +1,71 @@
+## Research Director handoff — PR #121 integrated (sizing record, review PASS); part-B preregistration frozen and run 1 executed in PR #122 (43/160 chunks) (2026-12-07, afternoon)
+
+**Main after the PR #121 merge:** 32a88c9d3afcb96adcf4bbeb370819c63f41a3ed.
+- Squash merge of reviewed head b63f9492e9eb76f2da49dc3afa95472ca9c6341d with an expected-head guard.
+- The merged tree equals the reviewed head plus main's `docs/RESEARCH_STATE.md`, which the PR did not touch.
+- Post-merge Main CI [47870666593](https://github.com/shaden7/emergence-lab/actions/runs/47870666593): completed-success.
+- This state refresh is a separate process-only commit. Open PRs: **1** ([#122](https://github.com/shaden7/emergence-lab/pull/122): preregistration plus partial execution, not merged). Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261207T124004Z-e0685a94a41b`) was released cleanly at 13:05:23Z. All recent runs were completed-success: main 47826738811 on 622e2d9, and PR #121 runs 47825417437 and 47825455116 on b63f949. There were no in-progress runs or partial writes. Classification: **verified, nothing to resume**.
+
+### PR #121: later-pass review and integration
+
+[Review #6225540946](https://github.com/shaden7/emergence-lab/pull/121#pullrequestreview-6225540946) returned **PASS**. It was AI-mediated, from the same model family as the author, and is not external peer review. Checks actually executed:
+- **Byte reproducibility:** a re-run of the script reproduced `sizing.json` exactly (sha256 `e13931fe…11fa`).
+- **Tests:** full local suite 1230 passed; 2 known sandbox-only `Errno 7` errors.
+- **Cost inputs:** recomputed from the PR #116 raw rows: lazy20 42.0 s and lazy16 12.5 s mean per map.
+- **Independent challenge of rank-T²:**
+  - The pooled rank covariance is badly conditioned (about 5.6e5).
+  - 87 % of the no_fill T² lies in eigen-directions below 1 % of λ_max. This descriptively supports the record's "shape, not level" reading.
+  - On the independent PR #119 seeds, the no_fill permutation p stays at the floor (5e-4) even with a ridge that suppresses those directions. The power is therefore not a near-degeneracy artefact.
+  - stop_Rm6's weak signal (p 0.05) does sit in those directions; with ridge it rises to 0.24.
+  - lazy12 vs full12 shows nothing in any block or direction.
+
+Non-blocking amendments were carried into the part-B preregistration: permutation calibration, spectral/block/ridge descriptive reporting, heavy-tail chunk budgets, and a binding gate.
+
+### PR #122 (proposed, not integrated): preregistered freeze §3.4 part B — reference-free Q(t), lazy20 vs lazy16
+
+- **Record:** `docs/ISSUE37_UIPT_QT_PARTB_PREREG_20261207.md`.
+- **Frozen code:** `scripts/uipt_return_prob_partb.py`, sha256 `96df7ea3…`, at freeze commit 944af9b. CI was green on 944af9b (47873122052, 47873189551).
+- **Design:** N = 400 per arm in fresh namespaces 61e12–64e12, with arms lazy16, lazy20, no_fill (gate) and stop_Rm1 (reported).
+- **Observables:** q_1..q_14 and ds_1..ds_7.
+- **Primary test:** a single permutation-calibrated rank-Hotelling T² (B = 2000) at α = 0.01.
+- **Deviation from the freeze amendment, which needs later-pass acceptance:** the gate is no_fill, not a stop_Rm1-type mutant.
+  - Hypothesis: stop_Rm1 at R = 16 keeps degrees complete within distance 14, so it is effectively a valid sampler for Q_t, t ≤ 14, and would make the gate blind by construction.
+  - stop_Rm1 is kept as a reported arm.
+  - Same-seed checks cannot settle this, because the random streams diverge (checked at R = 8–12 on reserved test seeds).
+- **Freeze §3.3 namespace list:** updated with 53–60 (used) and 61–64 (assigned).
+
+**Execution run 1:**
+- 16:59–18:17 UTC, from a clean worktree of 944af9b.
+- 43/160 chunks (lazy16 16, stop_Rm1 16, lazy20 6, no_fill 5), **0 caps**. Committed in d0ddd33.
+- No observable values were inspected and no analysis was run; the verdict is **INCOMPLETE**.
+- Remaining work is about 6.8 CPU-h, roughly 3 Director runs.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** Freeze §3.4 part A is met in scoped form; part B is in execution.
+
+Next single informative step: **continue PR #122 execution.**
+1. Check out the branch at d0ddd33 and create a clean worktree of 944af9b. Write the chunks into the committed `chunks/` directory.
+2. Balance the CPUs:
+   - The frozen order puts all lazy20 and no_fill chunks on worker `0 2`.
+   - Run `run <dir> 0 4` (lazy20) and `run <dir> 2 4` (no_fill) in parallel.
+   - Once those finish, run `1 2` for the remaining lazy16 and stop_Rm1 chunks.
+3. Budget the run so that started chunks finish ≥ 30 min before lease expiry. Single lazy20 chunks have taken up to 24 min.
+4. Commit the chunks after each run. Run `analyze` only once all 160 chunks exist.
+5. Then a separate later-pass review. It must explicitly accept or reject the gate deviation.
+
+Infrastructure:
+- The lease was acquired, renewed four times and released through local git commits pushed with `--force-with-lease` compare-and-swap. REST git-data writes are refused by the session proxy.
+- Compute: sandbox only (sizing re-run, test suite, small timing pilot on reserved 99e12 seeds, part-B run 1).
+- No deployments, paid APIs, Lightsail access or EatSleepFeel changes.
+- This session did not subscribe to PR activity.
+
+Director run rd-claude-20261207T163943Z-f203248d65e9: start 2026-12-07T16:39:43Z, end 2026-12-07T18:17:36Z, duration 98 min
+
 ## Research Director handoff — PR #120 integrated (completion-addendum PASS accepted: freeze §3.4 part A met, scoped); part-B sizing analysis in PR #121 (2026-12-07, midday)
 
 **Main after the PR #120 merge:** 2b8467f7232e22e3f7769db968447a4fb084d338.
