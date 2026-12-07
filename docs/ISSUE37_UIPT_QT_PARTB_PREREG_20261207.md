@@ -71,3 +71,9 @@ Freeze record §3.4 (amendment of 2026-12-07) requires, before any windows/power
   - Workers `0 2` and `1 2`, start budget 4500 s each. Logs: `progress_run1_w{0,1}.log`. Summed chunk wall time 9251 s; the slowest chunk was lazy20 chunk 5 at 1434 s.
   - **Imbalance:** the frozen order puts every lazy20 and no_fill chunk on even indices, so worker `0 2` holds all the expensive chunks. Later runs should add processes on the missing even chunks, for example `run <dir> 0 4` (lazy20 only) and `run <dir> 2 4` (no_fill only), as in PR #116. This changes scheduling, not the sample.
   - **Remaining cost estimate:** about 6.8 CPU-h, i.e. about 3 more Director runs.
+- **Run 2** (Director `rd-claude-20261207T203944Z-85865760a1b7`, lease verified and renewed, 20:40–23:04 UTC): +89 chunks, now **132 of 160** (lazy16 40/40, no_fill 40/40, stop_Rm1 34/40, lazy20 18/40), **0 caps** in all 1320 rows so far.
+  - Same clean worktree setup of 944af9b (`PYTHONPATH` = the worktree's `src`); every chunk carries `git_head` 944af9b and the hashes above (script `96df7ea3…`, base script `e20160b0…`, sampler `58c82f59…`), Python 3.13.18, NumPy 2.5.3.
+  - Scheduling: lane A `run <dir> 0 4` (lazy20 only); lane B `2 4` → `1 4` → `3 4` (no_fill, then lazy16, then stop_Rm1), common start budget 7200 s from 20:40:45Z. Logs: `progress_run2_w{0,1}.log` (w0 = lane A, w1 = lane B). Summed chunk wall time 15834 s.
+  - **Heavy lazy20 tail:** lazy20 chunk 17 took 2684 s (new slowest chunk); the 12 lazy20 chunks of this run averaged 717 s. No chunk was interrupted.
+  - Still no observable values inspected and no analysis run; verdict remains **INCOMPLETE**.
+  - **Remaining:** lazy20 chunks 18–39 (22) and stop_Rm1 chunks 34–39 (6); about 4.6 CPU-h. Suggested split for run 3: `run <dir> 0 8` and `run <dir> 4 8` (lazy20 even / odd chunk indices) in parallel, with `run <dir> 3 4` (stop_Rm1) first on one of the two lanes. Plan for single lazy20 chunks of up to ~45 min.
