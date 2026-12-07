@@ -1,0 +1,65 @@
+# Issue #37 engineering: preregistered part B of freeze §3.4 — reference-free Q(t) check, lazy20 vs lazy16 (2026-12-07)
+
+**Status:** preregistration, **frozen before execution**. Engineering control for the design sampler; it is **not** an Issue #37 measurement and changes no verdict. Issue #37 remains **UNDECIDABLE**.
+
+**Frozen code:** `scripts/uipt_return_prob_partb.py` (tests: `tests/test_uipt_return_prob_partb.py`). The mutants come from the frozen `mutant_context` of `scripts/uipt_return_prob_full_lazy_n1250.py` (PR #120), imported unchanged. Every chunk records the sha256 of the script, of that base script and of `src/emergence_lab/uipt_peeling.py`; `analyze` refuses chunks whose hashes differ from the code that analyses them.
+
+## 1. Question
+
+Freeze record §3.4 (amendment of 2026-12-07) requires, before any windows/power preregistration, a frozen **reference-free** comparison of the return probability Q(s) = P^{2s}(ρ, ρ) between lazy sampling at R′ = 20 and lazy sampling at R = 16, for half-times up to 14. Part A (full/lazy at R = 12, s ≤ 5) was met in scoped form (PR #120). This record is part B.
+
+**Proposition at stake (hypothesis):** for t ≤ 14, the joint law of (Q_1, …, Q_14) under `fill="lazy"` at radius 20 equals that at radius 16. Both samples have complete endpoint degrees within distance t for every t < 16 (`even_returns` requirement), so a correct lazy sampler implies equality in law.
+
+## 2. Design
+
+| arm | namespace | radius | sampler | role |
+|---|---|---|---|---|
+| `lazy16` | 61·10¹² | 16 | lazy | reference |
+| `lazy20` | 62·10¹² | 20 | lazy | design sampler |
+| `no_fill` | 63·10¹² | 16 | lazy, holes never peeled (invalid) | **gate** |
+| `stop_Rm1` | 64·10¹² | 16 | lazy, holes peeled only while touching distance < 15 (invalid as a radius-16 sampler) | reported, not gating |
+
+- Seeds: `base + radius·10⁶ + i`, i < 400. N = **400 per arm**. Caps `max_vertices = 200000`, `max_total_peel_steps = 1000000` in every arm. The namespaces 61–64 have never been used (freeze §3.3 is updated in this PR).
+- **Observables (21):** q_1 … q_14 and ds_1 … ds_7 with ds_s = −2 log₂(q_{2s}/q_s).
+- **Statistic (one test per comparison):** rank-Hotelling T² on the pooled ranks of the 21 observables, pooled within-group covariance, Moore–Penrose inverse. Two-sided by construction. **Permutation-calibrated:** B = 2000 label permutations, p = (1 + #{T*≥T})/(B + 1), fixed permutation seeds (20261209, 20261210, … in the frozen evaluation order). The p-value floor is 1/2001 ≈ 5·10⁻⁴ < α.
+- **Primary:** lazy20 vs lazy16 at α = 0.01.
+- **Gate:** no_fill vs lazy20 **must** have p < 0.01; otherwise the verdict is UNINFORMATIVE.
+- **Reported (never gating):** stop_Rm1 vs lazy20; no_fill vs lazy16.
+- **Descriptive (never change the verdict),** following the PR #121 review amendments: the 42-test marginal family (Mann–Whitney + KS, Bonferroni); q-block and ds-block T²; a ridge variant (S + 0.1·tr(S)/p·I); the share of T² carried by eigen-directions with eigenvalue < 1 % of the largest, with the condition number; SMDs and medians.
+- **Verdict rule:** INCOMPLETE if any of the 160 chunks is missing; else UNINFORMATIVE if the gate is not rejected; else PASS if primary p ≥ 0.01; else FAIL. Capped rows are recorded and excluded from every test; more than 5 % caps in a primary arm labels the verdict **size-selected** (freeze §3.1) and it must then not be read as support for the unconditional law.
+- **FAIL** reopens the freeze (§6.2). A FAIL whose T² share sits mostly in near-degenerate directions (ridge variant not rejected) is still a FAIL; the decomposition is reported for diagnosis only.
+
+## 3. Deviations from the freeze amendment and from the sizing record, with reasons
+
+1. **Gate type.** The §3.4 amendment names a "`stop_Rm1`-type gate". For Q(t) with t ≤ 14 at R = 16 such a gate is expected to be **blind by construction** (hypothesis, from the same spatial-Markov argument that underlies lazy filling): with holes peeled while touching distance < 15, every vertex within distance 14 still has complete degree, and Q_t for t ≤ 14 depends only on the ball of radius t with its degrees. The mutant is then effectively a valid lazy sampler for these 21 observables, so a gate built on it would make the design UNINFORMATIVE regardless of the sampler. Consistent with this, boundary-local mutants were not detected by Q tests at R = 12 (PR #119: stop_Rm3 rank-T² p 0.67; stop_Rm6 p 0.052). The gate is therefore `no_fill`, which the sizing record (PR #121) showed to be detectable with rank-T² at N = 240 (p 4·10⁻¹⁰, permutation p at the floor, robust to ridge regularisation per the PR #121 review).
+   - `stop_Rm1` is kept as a **reported** arm. Its expected outcome (hypothesis) is no rejection; it thus acts as a second reference-free comparison. A rejection would contradict the argument above and must be investigated before any reliance on the sampler.
+   - Same-seed checks at R = 8–12 (reserved test seeds, 99e12) showed that a stop_Rm-k mutant is **not** seed-identical to lazy at R−k or at R (the random streams diverge), so this hypothesis cannot be settled by a fingerprint test; it is a law-level statement.
+2. **Optional `stop_Rm3`** (sizing record) is dropped: by the same argument it differs from a valid sampler only in q_13, q_14 and ds_7, and PR #119 already showed such boundary-local Q effects to be undetectable at this N. Its compute is better spent elsewhere.
+
+## 4. What this check can and cannot show (stated in advance)
+
+- **PASS** means: no detectable joint difference (rank-T² over 21 observables) between lazy20 and lazy16 in Q_t, t ≤ 14, at N = 400, while the design detects `no_fill`. It extends reference-free transport support to R = 16 vs 20 and partly addresses blind spot **B1** (joint law), restricted to these observables.
+- PASS does **not** prove law equivalence. It **cannot detect errors shared by all lazy radii** (B3, B5), and it says nothing about shells 17–20 or half-times 15–18 (**B9** stays open; the windows design must still run its with/without sensitivity analysis).
+- **Power at R = 16/20 is not measured.** The sizing evidence is from R = 12 with 15 observables (no_fill power ≈ 0.99 at n = 200). The binding gate is the only safeguard: if no_fill is not rejected, the verdict is UNINFORMATIVE, not PASS.
+- Shifts of about 0.05–0.1 SD in individual observables are not excludable at N = 400 (cf. PR #120 at N = 1250: ≈ 0.2 SD per marginal).
+- All reviews are AI-mediated, same model family; none is external peer review.
+
+## 5. Budget and execution protocol
+
+- **Compute location:** the isolated 2-vCPU Director sandbox (freeze §3.2: R = 20 runs are not done on Lightsail). No deployment, no Lightsail, no paid resources.
+- **Cost estimate** (mean wall per map from the PR #116 raw rows: lazy20 42.0 s, lazy16 12.5 s, stop_Rm1 9.0 s; no_fill at R = 16 from a timing-only pilot on reserved test seeds, see §7): 400 × (42.0 + 12.5 + 14.5 + 9.0) s ≈ **8.7 CPU-hours**, i.e. about 4.3 h wall with two workers, or 3–4 Director runs. The lazy20 tail is heavy (single maps up to ≈ 21 min in PR #116).
+- **Restartable chunks:** 40 chunks of 10 consecutive seeds per arm, 160 in total, frozen interleaved order (lazy20, lazy16, no_fill, stop_Rm1 per chunk index). A chunk is written atomically only when complete; an interrupted chunk is re-run in full and gives identical rows (rows are deterministic in seed, radius, fill, variant and caps; caps consume no randomness).
+- **Workers:** `run <dir> <w> 2 <budget_s>` for w = 0, 1. A worker starts a new chunk only while its elapsed time is below `budget_s`, which each Director chooses so that all started chunks finish ≥ 30 min before its lease expires (at least 100 % headroom over the expected chunk time). Extra processes may be started on missing chunks of a lagging worker (as in PR #116); this changes scheduling, not the sample.
+- **No peeking:** `run` prints only chunk ids, wall time and cap counts. Nobody computes or inspects observable values or tests before all 160 chunks exist; `analyze` refuses to do so. Completed chunk files are committed to this PR's branch after each Director run.
+- **Stuck rule:** a chunk not completed after three Director attempts is reported as a blocker and the verdict stays INCOMPLETE; it is never replaced by other seeds.
+- **After completion:** run `analyze` once, append the result to §6 unchanged, then a separate later-pass review checks commit order (freeze commit before any chunk; chunks before the result), hashes, and re-derives the statistics with independent code before merge.
+
+## 6. Results
+
+*(empty until all 160 chunks exist)*
+
+## 7. Pre-execution checks (engineering, no design-namespace data)
+
+- Unit tests: `tests/test_uipt_return_prob_partb.py` (frozen constants and fresh namespaces; permutation determinism and null behaviour on synthetic data; verdict logic PASS/FAIL/UNINFORMATIVE/INCOMPLETE on synthetic chunk files; tamper detection; mutant restore; one real radius-16 smoke sample from reserved namespace 99e12).
+- 2000-permutation rank-T² on 400×21 synthetic data: 0.7 s.
+- Timing-only pilot at R = 16 on 12 reserved test seeds (99e12 + 779·10⁶ + i; observables computed but not inspected; not part of any inventory): no_fill mean 14.5 s (median 2.4 s, max 104 s), stop_Rm1 mean 2.8 s (max 7.8 s), lazy16 mean 3.7 s (max 14.4 s). The lazy16 and stop_Rm1 means are below the PR #116 means because 12 seeds rarely hit the heavy tail; the budget uses the PR #116 values and the pilot value for no_fill.
