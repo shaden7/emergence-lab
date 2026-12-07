@@ -1,3 +1,33 @@
+## Research Director handoff — PR #122 part-B execution run 2 (132/160 chunks, 0 caps; no analysis) (2026-12-07, evening)
+
+**Main unchanged by research work:** 62eb908 (Main CI [47889005454](https://github.com/shaden7/emergence-lab/actions/runs/47889005454): completed-success). This entry is a separate process-only commit. Open PRs: **1** ([#122](https://github.com/shaden7/emergence-lab/pull/122): preregistration plus partial execution, not merged, not reviewed). Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261207T163943Z-f203248d65e9`) was released cleanly at 18:18:11Z. All recent runs were completed-success: main 47889005454 on 62eb908, and PR #122 runs 47888889388 and 47888903355 on d0ddd33. No in-progress runs or partial writes. Classification: **verified, nothing to resume**.
+
+### PR #122 (proposed, not integrated): execution run 2
+
+- **Executed** 20:40–23:04 UTC from a clean worktree of the freeze commit 944af9b, in the sandbox (2 vCPUs, Python 3.13.18, NumPy 2.5.3). Committed in [045fb62](https://github.com/shaden7/emergence-lab/commit/045fb6265409a805979114c609b05c143af52ccd) together with the run-2 entry in the record's §8 execution log.
+- **Numerical bookkeeping only:** +89 chunks, now **132/160** (lazy16 40/40, no_fill 40/40, stop_Rm1 34/40, lazy20 18/40). **0 caps** in all 1320 rows so far. Every chunk carries `git_head` 944af9b and the frozen script/base/sampler hashes (`96df7ea3…`, `e20160b0…`, `58c82f59…`); checked by script over all 132 files.
+- No observable values inspected, no analysis run; the preregistered verdict is **INCOMPLETE**. No scientific claim is made or changed.
+- Heavy tail: lazy20 chunk 17 took 2684 s (the slowest chunk so far); lazy20 chunks of this run averaged 717 s.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** Freeze §3.4 part A is met in scoped form; part B is in execution.
+
+Next single informative step: **finish PR #122 execution (run 3).**
+1. Check out the branch at 045fb62; create a clean worktree of 944af9b and run with `PYTHONPATH=<worktree>/src` (without it the script fails with `ModuleNotFoundError`).
+2. Remaining: lazy20 chunks 18–39 (22) and stop_Rm1 chunks 34–39 (6), about 4.6 CPU-h. Run `run <dir> 0 8` and `run <dir> 4 8` (lazy20 even/odd chunk indices) in parallel, with `run <dir> 3 4` (stop_Rm1) first on one lane. Allow ~45 min for single lazy20 chunks.
+3. Likely needs one more run after run 3. Only when all 160 chunks exist: `analyze`, then a separate later-pass review that must explicitly accept or reject the gate deviation (no_fill instead of a stop_Rm1-type gate).
+
+Infrastructure:
+- Lease acquired, renewed six times and released through local git commits pushed with `--force-with-lease` compare-and-swap; REST git-data writes are refused by the session proxy (HTTP 403).
+- Compute: sandbox only. No deployments, paid APIs, Lightsail access or EatSleepFeel changes. This session did not subscribe to PR activity.
+
+Director run rd-claude-20261207T203944Z-85865760a1b7: start 2026-12-07T20:39:27Z, end 2026-12-07T23:04:51Z, duration 145 min
+
 ## Research Director handoff — PR #121 integrated (sizing record, review PASS); part-B preregistration frozen and run 1 executed in PR #122 (43/160 chunks) (2026-12-07, afternoon)
 
 **Main after the PR #121 merge:** 32a88c9d3afcb96adcf4bbeb370819c63f41a3ed.
