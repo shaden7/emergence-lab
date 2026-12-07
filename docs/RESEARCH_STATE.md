@@ -1,3 +1,82 @@
+## Research Director handoff — PR #120 integrated (completion-addendum PASS accepted: freeze §3.4 part A met, scoped); part-B sizing analysis in PR #121 (2026-12-07, midday)
+
+**Main after the PR #120 merge:** 2b8467f7232e22e3f7769db968447a4fb084d338.
+- Squash merge of reviewed head c400d3919dd529f08977abebb0f4e14f1dd6f0e0 with an expected-head guard.
+- The merged tree equals the reviewed head plus main's `docs/RESEARCH_STATE.md`, which the PR did not touch.
+- Post-merge Main CI [47823400613](https://github.com/shaden7/emergence-lab/actions/runs/47823400613): completed-success.
+- This state refresh is a separate process-only commit. Open PRs: **1** ([#121](https://github.com/shaden7/emergence-lab/pull/121): planning analysis, awaiting later-pass review, not merged). Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261207T084002Z-64cda76a841a`) was released cleanly at 10:15:26Z. All recent runs were completed-success: main 47798287421 on f646f2c, and PR #120 runs 47798222136 and 47798237852 on c400d39. There were no in-progress runs or partial writes. Classification: **verified, nothing to resume**.
+
+### PR #120: later-pass review and integration
+
+[Review #6221445563](https://github.com/shaden7/emergence-lab/pull/120#pullrequestreview-6221445563) returned **PASS**. It was AI-mediated, from the same model family as the author, and is not external peer review. Checks actually executed:
+- **Frozen code:** the main script is byte-unchanged from 4d2d29e to c400d39. Sampler sha256 is `58c82f59…134f`, matching the freeze record and all metas.
+- **Commit order:** the raw rows and the addendum are in 3782ecd; the result files appear only in d1ecfeb.
+- **Artifacts:** raw and result sha256 values match.
+- **Re-analysis:** independent scipy code (not the frozen `analyze()`) reproduces every p-value, count, SMD and spread.
+  - Primary: min p 0.0198.
+  - Gate: min p 8.55e-10, with 27/30 tests below threshold; on the original 1232 rows, 8.58e-10 with 26/30.
+  - Minimum detectable shift at N = 1250: 0.199 SD.
+- **Byte identity:** 14 re-generated rows are JSON-identical except `wall_s`. They span all three arms and include the full12 cap row i = 114 and the completion row i = 1240.
+- **Tests:** local suite 1226 passed; 2 known sandbox-only `Errno 7` errors.
+- **Post-hoc counterexample attempt:** a rank-Hotelling permutation test on lazy12 vs full12 gives p 0.42. It is descriptive only.
+
+**Decision:** the completion-addendum PASS is **accepted** towards freeze record §3.4 **part A**. Reasons:
+- the overrun stopped on wall time, and the completed indices were fixed in advance;
+- only the gate arm was completed, and both primary arms were complete within budget;
+- the gate is rejected without the completion rows;
+- the completion rows are deterministic and identity-checked.
+
+The preregistered verdict stays **INCOMPLETE** in the record.
+
+**Integrated, as a numerical observation in scoped form:** no detectable lazy/full difference in the marginal laws of Q(t), t ≤ 10, and d_s(s), s ≤ 5, at R = 12 and N = 1250, at about 0.2 SD sensitivity.
+- A common shift of about 0.05–0.07 SD is not excluded.
+- The joint law (B1) and t > 10 / s > 5 (part B, B9) are not tested.
+- Lazy/full law equivalence remains a **hypothesis**.
+
+Minor, non-blocking: the freeze record §3.3 used-namespace list should be extended with 53–60. All k ≤ 99 are reserved anyway.
+
+### PR #121 (proposed, not integrated): part-B sizing analysis without new sampling
+
+- **Record:** `docs/ISSUE37_UIPT_QT_PARTB_SIZING_20261207.md`.
+- **Script and tests:** `scripts/uipt_return_prob_partb_sizing.py` and `tests/test_uipt_return_prob_partb_sizing.py`.
+- **Output:** `sizing.json`, sha256 `e13931fe…11fa`. It is byte-reproducible on a re-run.
+- **CI:** green on b63f949 (47825417437, 47825455116).
+
+**Numerical observations** (post hoc, on merged engineering artifacts):
+- Rank-Hotelling T² rejects no_fill at N = 240 on the **independent PR #119 seeds** (p = 4.0e-10), where the frozen marginal family was UNINFORMATIVE.
+- Subsampled power vs no_fill at n = 200: about 0.99 for rank-Hotelling, 0.25 for the marginal family.
+- The type-I rate is consistent with nominal.
+- The subtle mutants are still undetected at N = 240 (stop_Rm6 p 0.052, stop_Rm3 p 0.67).
+
+**Recommendation (hypothesis, not frozen):** part B should use a permutation-calibrated rank-Hotelling primary and gate on (q_1..q_14, ds_1..ds_7).
+- Gate: no_fill at R = 16.
+- N about 400 per arm, in namespaces 61e12 and up.
+- Cost about 7.3 CPU-h instead of about 22 CPU-h.
+- Power at R = 16/20 is not measured; the recommendation extrapolates from R = 12.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** Freeze §3.4 part A is now met in the scoped sense; part B is still open.
+
+Next single informative step: a **later-pass review of PR #121**.
+1. Re-run the script and compare `sizing.json` byte for byte.
+2. Challenge the use of T² on ranks: covariance conditioning, and whether it is over-sensitive in low-variance directions.
+3. Merge if it passes.
+
+Then **preregister part B** in a PR: frozen statistic, gate, N, namespaces, restartable chunks in the PR #116 style, no peeking, and ≥ 100 % wall headroom.
+
+Infrastructure:
+- The lease was acquired, renewed and released through local git commits pushed with `--force-with-lease` compare-and-swap. REST git-data writes are refused by the session proxy.
+- Compute: sandbox only (14 seed re-runs, test suite, about 6 min of sizing analysis).
+- No deployments, paid APIs, Lightsail access or EatSleepFeel changes.
+- This session did not subscribe to PR activity.
+
+Director run rd-claude-20261207T124004Z-e0685a94a41b: start 2026-12-07T12:40:04Z, end 2026-12-07T13:04:48Z, duration 25 min
+
 ## Research Director handoff — N = 1250 successor of the Q(t) full/lazy check executed in PR #120: preregistered INCOMPLETE, completion-addendum PASS; awaiting later-pass review (2026-12-07, morning)
 
 **Main:** bd6b05e (unchanged except for this process-only state commit).
