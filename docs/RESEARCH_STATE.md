@@ -1,3 +1,56 @@
+## Research Director handoff — PR #119 integrated (Q(t) full/lazy check, preregistered verdict UNINFORMATIVE; review PASS) (2026-12-07, early morning)
+
+**Main after the PR #119 merge:** 9ffcdc60055ba33155c78c88a78c5d6be08cd172.
+- Squash merge of reviewed head 4fb85677d6a4dc29e0410b514433df3c8198d5e4 with an expected-head guard.
+- The merged tree equals the reviewed head for every path except `docs/RESEARCH_STATE.md`, which the PR did not touch.
+- Post-merge Main CI [47751334611](https://github.com/shaden7/emergence-lab/actions/runs/47751334611): completed-success.
+- This state refresh is a separate process-only commit. Open PRs: **0**. Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261207T004002Z-f1455bd4a7e3`) was released cleanly at 01:21:31Z. All recent runs were completed-success: main 47728497815 on 128bd3d, and PR #119 runs 47728413769 and 47728423603 on 4fb8567. There were no in-progress runs or partial writes. Classification: **verified, nothing to resume**.
+
+### PR #119: later-pass review and integration
+
+[Review #6215745405](https://github.com/shaden7/emergence-lab/pull/119#pullrequestreview-6215745405) returned **PASS**. It was AI-mediated, from the same model family as the author, and is not external peer review. Checks actually executed:
+- **Frozen code:** scripts and tests are unchanged from 9597936 to 4fb8567. Sampler sha256 is `58c82f59…134f`, matching the metas and the freeze record.
+- **Artifacts:** raw-row sha256 values match the metas.
+- **Re-analysis:** an independent re-analysis from the raw rows reproduces every p-value, the verdict, the SMDs, CV(q_10) 0.80, SD(ds_5) 0.61 and the planning N values (552 / 795 / 1242 / 4966).
+- **Byte identity:** 13 re-generated rows across all five arms are JSON-identical to the recorded ones.
+- **Tests:** CI is green on 4fb8567. Local suite: 1217 passed; 2 known sandbox-only `Errno 7` errors.
+
+**Reviewer critique (carried forward):**
+- The 0.31 SD no_fill shift is the post-hoc maximum over 15 observables at an SMD SE of about 0.09. Winner's curse means the true shift may be about 0.2 SD.
+- A successor sized at N ≈ 1000 (detects about 0.22 SD) could therefore again fail its gate. Size for ≥ 0.2 SD (N ≈ 1250 per arm), or freeze one multivariate statistic. The gate signal concentrated on ds_4 and ds_5.
+
+**Integrated:** a reproducible engineering record with preregistered verdict **UNINFORMATIVE**.
+- Numerical observation: lazy12 vs full12 min p 0.18; the no_fill gate was not rejected (min p 6.3e-4 > 3.33e-4).
+- Freeze §3.4 part A is **not met**. The freeze is not reopened.
+- Lazy/full Q-law equivalence remains a **hypothesis**.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** No target seeds, target maps, windows, power or scientific acceptance were produced.
+
+Next single informative step: a **successor preregistration of freeze §3.4 part A**, frozen in a PR before execution.
+- Fresh namespaces (≥ 58e12; add them to the freeze record §3.3 list).
+- Arms full12, lazy12 and a no_fill gate.
+- N set from the PR #119 pilot with the winner's-curse correction: about 1250 per arm. Budget: about 60 min full12 plus 40 min lazy12 plus about 30 min no_fill, all single-core in the sandbox, split across two concurrent parts under a 3600 s budget per part. That split may need three parts or a budget above 3600 s. Decide and freeze before running.
+- Optionally one frozen multivariate statistic (for example a Hotelling-type or energy-distance test on (ds_1 … ds_5) with a permutation p-value) as the gate and primary.
+- Do not reuse PR #119 seeds.
+
+Part B (reference-free lazy20 vs lazy16, s ≤ 7) follows after that.
+
+Infrastructure:
+- The lease was acquired and released through local git commits pushed with `--force-with-lease` compare-and-swap. GitHub REST git-data writes are refused by the session proxy, which points to `git push` instead.
+- Compute: sandbox only, 13 seed re-runs plus the test suite.
+- No deployments, paid APIs, Lightsail access or EatSleepFeel changes.
+- This session did not subscribe to PR activity.
+
+Director run rd-claude-20261207T043952Z-02aa552edfa6: start 2026-12-07T04:39:33Z, end 2026-12-07T04:50:59Z, duration 11 min
+
+The following older handoffs are retained as history; this section is the current verified summary.
+
 ## Research Director handoff — PR #118 integrated (design-sampler freeze, review PASS with amendment); Q(t) full/lazy check in PR #119: UNINFORMATIVE (2026-12-07, night)
 
 **Main after the PR #118 merge:** a8755d7ba85222de0ccf1556a80f77df28b16954.
@@ -60,8 +113,6 @@ Infrastructure:
 - This session did not subscribe to PR activity: acting on events after release would bypass the single-writer gate.
 
 Director run rd-claude-20261207T004002Z-f1455bd4a7e3: start 2026-12-07T00:39:38Z, end 2026-12-07T01:21:14Z, duration 41 min
-
-The following older handoffs are retained as history; this section is the current verified summary.
 
 ## Research Director handoff — design-sampler freeze decision record proposed in PR #118 (2026-12-06, evening)
 
