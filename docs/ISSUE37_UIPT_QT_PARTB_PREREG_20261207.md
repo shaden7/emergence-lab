@@ -77,3 +77,9 @@ Freeze record §3.4 (amendment of 2026-12-07) requires, before any windows/power
   - **Heavy lazy20 tail:** lazy20 chunk 17 took 2684 s (new slowest chunk); the 12 lazy20 chunks of this run averaged 717 s. No chunk was interrupted.
   - Still no observable values inspected and no analysis run; verdict remains **INCOMPLETE**.
   - **Remaining:** lazy20 chunks 18–39 (22) and stop_Rm1 chunks 34–39 (6); about 4.6 CPU-h. Suggested split for run 3: `run <dir> 0 8` and `run <dir> 4 8` (lazy20 even / odd chunk indices) in parallel, with `run <dir> 3 4` (stop_Rm1) first on one of the two lanes. Plan for single lazy20 chunks of up to ~45 min.
+- **Run 3** (Director `rd-claude-20261208T003939Z-5a8a4c68c902`, lease verified and renewed, 00:40–02:49 UTC): +28 chunks, now **160 of 160** (every arm 40/40), **0 caps** in all 1600 rows.
+  - Same clean worktree setup of 944af9b; all 160 chunk files checked by script: one `git_head` (944af9b), one hash triple (script `96df7ea3…`, base script `e20160b0…`, sampler `58c82f59…`), Python 3.13.18, NumPy 2.5.3, 10 rows each.
+  - Scheduling, part a (from 00:40:32Z, start budget 8400 s): lane A `run <dir> 0 8`; lane B `3 4` then `4 8`. Logs `progress_run3_w{0,1}.log`. **Interruption:** a sandbox restart at about 01:02Z killed both workers. Twelve chunks had been written (lazy20 18–23, stop_Rm1 34–39); all were complete atomic files (no `.tmp` left), committed as an interim in 38e18bf. The chunks in progress at the kill were re-run in full, as §5 allows.
+  - Part b (from 01:04:01Z, start budget 6000 s): `run <dir> 0 8` and `run <dir> 4 8`. Logs `progress_run3b_w{0,1}.log`. Summed logged chunk wall time of run 3: 14029 s over 28 chunks (excludes the killed partial work).
+  - Heavy tail: lazy20 chunk 32 took 2107 s; lazy20 chunks 25, 29, 37 took 1006–1494 s.
+  - No observable values were inspected before this commit; `analyze` is run only after it, in a separate commit.
