@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "running",
-  "owner": "rd-claude-20261208T043956Z-5e476acf0910",
-  "leaseId": "ba1133bf-d01c-495a-ac93-e22a5665806e",
-  "acquiredAt": "2026-12-08T04:39:56Z",
-  "heartbeatAt": "2026-12-08T04:39:56Z",
-  "expiresAt": "2026-12-08T06:39:56Z",
-  "task": "Director run: review PR 122 part-B (later-pass) / integrate",
-  "previousOwner": "rd-claude-20261208T003939Z-5a8a4c68c902"
+  "status": "idle",
+  "owner": null,
+  "leaseId": null,
+  "acquiredAt": null,
+  "heartbeatAt": null,
+  "expiresAt": null,
+  "task": null,
+  "previousOwner": "rd-claude-20261208T043956Z-5e476acf0910"
 }
