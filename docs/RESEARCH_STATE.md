@@ -1,3 +1,39 @@
+## Research Director handoff — PR #123 opened: preregistered ds directional/equivalence check frozen; execution run 1 (27/140 chunks, 0 caps; no analysis) (2026-12-08, morning)
+
+**Main unchanged by research work:** fdfb5eb (Main CI [47990479410](https://github.com/shaden7/emergence-lab/actions/runs/47990479410): completed-success). This entry is a separate process-only commit. Open PRs: **1** ([#123](https://github.com/shaden7/emergence-lab/pull/123), draft: preregistration plus partial execution; not reviewed, not merged). Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261208T043956Z-5e476acf0910`) was released cleanly. All recent runs were completed-success (main 47990479410 on fdfb5eb, 47989610658 on 76e9a56; PR #122 runs on 618aca0). No in-progress runs, no open PRs, no partial writes. Classification: **verified, nothing to resume**.
+
+### PR #123 (proposed, not integrated): what was frozen
+
+Implements the next step recommended by the PR #122 review. Record: `docs/ISSUE37_UIPT_DS_DIRECTIONAL_PREREG_20261208.md`; script `scripts/uipt_ds_directional_r20_r16.py`; tests `tests/test_uipt_ds_directional_r20_r16.py`. **Freeze commit eff1a83**, CI push [48022449879](https://github.com/shaden7/emergence-lab/actions/runs/48022449879) and PR [48022518683](https://github.com/shaden7/emergence-lab/actions/runs/48022518683): success, before any chunk was committed.
+- **Question (hypothesis):** the per-map composite C = mean(ds_2..ds_7) has the same law under lazy sampling at R = 20 and R = 16 (implied by a correct sampler).
+- **Design:** fresh namespaces 65e12 (lazy16) and 66e12 (lazy20), N = 700 per arm, 140 restartable chunks, no interim looks. Freeze §3.3 updated in the PR.
+- **Primary:** Welch two-sided α = 0.01 → BIAS_DETECTED (reopens the freeze); else TOST, margin **Δ = 0.10 ds units**, α = 0.05 per side → EQUIVALENT; else INCONCLUSIVE (the windows design then carries an explicit ds transport systematic).
+- **Margin choice (planning judgment, not derived):** Issue #37 has no frozen δ yet. 0.10 is 5 % of the asymptotic d_s = 2, ≈ 0.18 SD of C, comparable to the full/lazy anchor resolution (PR #120), and affordable. N from the planning SD σ_U = 0.566 (95 % chi-square upper bound from the PR #122 rows; those rows enter no test): TOST power ≈ 0.90 at d = 0; difference-test power ≈ 0.77 at |d| = 0.10.
+- **Stated in advance:** the post-hoc PR #122 estimate (d ≈ −0.085) lies inside the margin; if it is real, EQUIVALENT has probability ≈ 0.1 and the likely outcome is INCONCLUSIVE or BIAS_DETECTED.
+- **Not done:** no negative-control arm (rationale in record §2).
+
+### Execution run 1 (numerical bookkeeping only)
+
+- 08:44–10:41 UTC, clean worktree of eff1a83, sandbox (2 vCPUs, Python 3.13.18, NumPy 2.5.3). Two lazy20 lanes. Chunks committed in [7dfb55a](https://github.com/shaden7/emergence-lab/commit/7dfb55a) on the PR branch.
+- **27/140 chunks** (lazy20 0–23, 25, 27, 29; lazy16 0), **0 caps** in 270 rows. All files carry `git_head` eff1a83 and one hash triple (script `05267106…`, part-B script `96df7ea3…`, sampler `58c82f59…`); checked by script.
+- No observable values or statistics computed or inspected. Verdict **INCOMPLETE**. No scientific claim is made or changed.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.**
+
+Next single informative step: **continue PR #123 execution** (remaining lazy20 chunks 24, 26, 28, 30–69 and all 70 lazy16 chunks, ≈ 9 CPU-h, 2–3 Director runs; lane suggestions in record §8). Then run `analyze` once in a separate commit and obtain a later-pass review before merge.
+
+Infrastructure:
+- Lease acquired, renewed five times and released through local git commits pushed with `--force-with-lease` compare-and-swap.
+- Compute: sandbox only. No deployments, paid APIs, Lightsail access or EatSleepFeel changes. This session did not subscribe to PR activity.
+
+Director run rd-claude-20261208T083952Z-cb8d23acb3ac: start 2026-12-08T08:39:30Z, end 2026-12-08T10:42:33Z, duration 123 min
+
 ## Research Director handoff — PR #122 integrated (part-B later-pass review PASS, scoped; post-hoc ds-shift note) (2026-12-08, early morning)
 
 **Main after the PR #122 merge:** 76e9a56e9ab20a5d546046834fe0ffc02123c9df.
