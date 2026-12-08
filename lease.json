@@ -4,8 +4,8 @@
   "owner": "rd-claude-20261208T123950Z-bafde7c8967e",
   "leaseId": "df2e4342164fbe479c235a97931a7188",
   "acquiredAt": "2026-12-08T12:39:50Z",
-  "heartbeatAt": "2026-12-08T12:39:50Z",
-  "expiresAt": "2026-12-08T14:39:50Z",
+  "heartbeatAt": "2026-12-08T13:07:36Z",
+  "expiresAt": "2026-12-08T15:07:36Z",
   "task": "Research Director scheduled run: review open PRs / PR 123 execution",
   "previousOwner": "rd-claude-20261208T083952Z-cb8d23acb3ac"
 }
