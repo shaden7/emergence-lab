@@ -1,3 +1,32 @@
+## Research Director handoff — PR #123 execution run 3: 125/140 chunks, lazy16 arm complete, no new caps; no analysis (2026-12-08, evening)
+
+**Main unchanged by research work:** f6f61ab (Main CI [48092492012](https://github.com/shaden7/emergence-lab/actions/runs/48092492012): completed-success). This entry is a separate process-only commit. Open PRs: **1** ([#123](https://github.com/shaden7/emergence-lab/pull/123), draft: preregistration plus partial execution; not reviewed, not merged). Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261208T123950Z-bafde7c8967e`) was released cleanly. All recent runs were completed-success (main 48092492012 on f6f61ab; PR #123 runs 48090814488 and 48090827666 on 2070b51). The PR #123 head 2070b51 matched the run-2 handoff (57 chunk files). No in-progress runs or partial writes. Classification: **verified, nothing to resume**.
+
+### PR #123 (proposed, not integrated): execution run 3
+
+- 16:40–20:02 UTC, clean worktree of the freeze commit eff1a83, sandbox (2 vCPUs, Python 3.13.18, NumPy 2.5.3). Chunks committed in [7421059](https://github.com/shaden7/emergence-lab/commit/7421059) on the PR branch; CI push [48149165129](https://github.com/shaden7/emergence-lab/actions/runs/48149165129) and PR [48149176827](https://github.com/shaden7/emergence-lab/actions/runs/48149176827): success.
+- **68 new chunks** (lazy16 17–69; lazy20 35, 37, 39, 41, 43, 45–50, 52, 54, 56, 58). **Total 125/140**: lazy16 70 (arm complete), lazy20 55. All 125 files carry `git_head` eff1a83 and one hash triple; 1250 rows, 1250 distinct seeds; checked by script.
+- **No new caps.** Still 1 cap in total (lazy20 i = 333): 1 in 550 lazy20 rows, 0 in 700 lazy16 rows.
+- **Interrupted chunk:** lazy20 chunk 60 ran ≈ 2 h 4 min without finishing (no cap yet) and was stopped to keep the run bounded. No file written, no rows kept or inspected. Under the frozen protocol (record §5) the rerun is deterministic, so the sample is unaffected; this counts as attempt 1 of 3 under the stuck rule.
+- No observable values or statistics computed or inspected. Verdict **INCOMPLETE**. No scientific claim is made or changed.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.**
+
+Next single informative step: **finish PR #123 execution**. Remaining 15 lazy20 chunks: 51, 53, 55, 57, 59, 60, 61–69. Start chunk 60 first on its own lane with no tight budget (it holds a map that takes > 2 h); a second lane covers the rest (`run <dir> 2 4`, then `run <dir> 0 4`), ≈ 2.2 CPU-h. Then run `analyze` once in a separate commit and obtain a later-pass review before merge. If chunk 60 again fails to finish, record attempt 2.
+
+Infrastructure:
+- Lease acquired, renewed eight times and released through local git commits pushed with `--force-with-lease` compare-and-swap. A REST git-data write (`POST git/trees`) was again refused by the session proxy (HTTP 403) before anything was created; the coordination ref did not move.
+- PR #123 description status line updated.
+- Compute: sandbox only. No deployments, paid APIs, Lightsail access or EatSleepFeel changes. This session did not subscribe to PR activity.
+
+Director run rd-claude-20261208T164001Z-28bf0061d338: start 2026-12-08T16:39:36Z, end 2026-12-08T20:11:09Z, duration 211 min
+
 ## Research Director handoff — PR #123 execution run 2: 57/140 chunks, first cap (1/400 lazy20 rows); no analysis (2026-12-08, afternoon)
 
 **Main unchanged by research work:** 8fc94ad (Main CI [48042500835](https://github.com/shaden7/emergence-lab/actions/runs/48042500835): completed-success). This entry is a separate process-only commit. Open PRs: **1** ([#123](https://github.com/shaden7/emergence-lab/pull/123), draft: preregistration plus partial execution; not reviewed, not merged). Open issue: #37.
