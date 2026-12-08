@@ -70,4 +70,9 @@ The PR #122 later-pass review ([record §9](ISSUE37_UIPT_QT_PARTB_PREREG_2026120
 
 ## 8. Execution log (no observable values)
 
-*(appended per Director run)*
+- **Run 1** (Director `rd-claude-20261208T083952Z-cb8d23acb3ac`, lease verified and renewed, 08:44–10:41 UTC): **27 of 140** chunks (lazy20 0–23, 25, 27, 29; lazy16 none), **0 caps** in all 270 rows.
+  - Executed from a clean worktree of the freeze commit eff1a83 (`PYTHONPATH` = the worktree's `src`; `git_head` eff1a83 in every chunk). Sandbox: 2 vCPUs, Python 3.13.18, NumPy 2.5.3. Hashes in every chunk (checked by script over all 27 files): script `05267106…`, part-B script `96df7ea3…`, sampler `58c82f59…`.
+  - CI on the freeze commit eff1a83: push [48022449879](https://github.com/shaden7/emergence-lab/actions/runs/48022449879) and PR [48022518683](https://github.com/shaden7/emergence-lab/actions/runs/48022518683), both success, before any chunk was committed.
+  - Scheduling: two lazy20 lanes, `run <dir> 0 4` (even chunk indices) and `run <dir> 2 4` (odd), start budget 6600 s from 08:44:33Z. Logs: `progress_run1_w{0,2}.log`. Summed chunk wall time 14035 s (≈ 52 s per lazy20 map); slowest chunk lazy20 2 at 1960 s.
+  - No observable values or statistics were computed or inspected; verdict **INCOMPLETE**.
+  - **Remaining:** lazy20 chunks 24, 26, 28 and 30–69 (43) and all 70 lazy16 chunks; about 9 CPU-h, i.e. 2–3 more Director runs. Suggested run 2: `run <dir> 0 4` and `run <dir> 2 4` for lazy20 on both cores, adding `run <dir> 1 2` (lazy16) once one lazy20 lane is done; plan for single lazy20 chunks of up to ~40 min.
