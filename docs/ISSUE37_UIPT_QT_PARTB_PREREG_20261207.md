@@ -56,7 +56,33 @@ Freeze record §3.4 (amendment of 2026-12-07) requires, before any windows/power
 
 ## 6. Results
 
-*(empty until all 160 chunks exist)*
+`analyze` was run **once**, on 2026-12-08 at about 02:51 UTC, from the clean 944af9b worktree, after the chunks were committed in b15046b. Output: `docs/experiments/2026-12-07-uipt-qt-partb/result.json` (sha256 `8b169d4a…c9511`), copied here without changes in value. This is a **numerical observation** and is **not yet reviewed**; a separate later-pass review must re-derive it and must explicitly accept or reject the gate deviation (§3.1) before the result is used.
+
+**Preregistered verdict: PASS** (not size-selected). Caps 0 in every arm, n_ok = 400 per arm. All tests are permutation rank-T², B = 2000, α = 0.01.
+
+| comparison | role | T² | permutation p |
+|---|---|---|---|
+| lazy20 vs lazy16 | **primary** | 21.50 | **0.457** |
+| no_fill vs lazy20 | **gate** | 133.94 | **5.0·10⁻⁴** (floor) |
+| no_fill vs lazy16 | reported | 141.30 | 5.0·10⁻⁴ (floor) |
+| stop_Rm1 vs lazy20 | reported | 23.80 | 0.342 |
+
+Descriptive (never change the verdict):
+- **Primary, lazy20 vs lazy16:**
+  - q block p 0.644 and ds block p 0.121; ridge variant p 0.080.
+  - Condition number 3.98·10⁵; 57 % of T² lies in eigen-directions below 1 % of λ_max.
+  - 42-test marginal family: min p 0.0079 (ds_4, KS), above the Bonferroni threshold 2.4·10⁻⁴; not rejected.
+  - Largest |SMD| is 0.156 (ds_4).
+- **Gate, no_fill vs lazy20:**
+  - Ridge variant p 5.0·10⁻⁴ (floor), so the gate rejection is not carried only by near-degenerate directions; 61 % low-eigenvalue share; condition number 3.88·10⁵.
+  - Marginal family rejected: min p 8.4·10⁻⁶ (ds_1, Mann–Whitney).
+- Summed wall time per arm: lazy20 25521 s, lazy16 5919 s, no_fill 3694 s, stop_Rm1 3962 s.
+
+**Reading (stated in §4 in advance; hypothesis-level, not proof):**
+- The design detects `no_fill` and finds no detectable joint difference in Q_t, t ≤ 14, between lazy sampling at R = 20 and at R = 16 at N = 400.
+- `stop_Rm1` is not rejected, consistent with the §3.1 argument that it is effectively valid for these observables. This is consistent with that argument; it does not prove it.
+- PASS does not prove law equivalence. Errors shared by all lazy radii (B3, B5) remain undetectable, shells 17–20 and half-times 15–18 (B9) are untested, and per-observable shifts of ≈ 0.1–0.2 SD are not excluded at this N. The ds-block and ridge p-values (0.12, 0.08) are noted as non-significant descriptive values, not as evidence either way.
+- Issue #37 stays **UNDECIDABLE**; this is an engineering control of the sampler.
 
 ## 7. Pre-execution checks (engineering, no design-namespace data)
 
