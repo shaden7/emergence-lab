@@ -1,3 +1,33 @@
+## Research Director handoff — PR #123 execution complete (140/140); frozen `analyze`: verdict EQUIVALENT, not yet reviewed (2026-12-08, night)
+
+**Main unchanged by research work:** 2c76a8c (Main CI [48150825057](https://github.com/shaden7/emergence-lab/actions/runs/48150825057): completed-success). This entry is a separate process-only commit. Open PRs: **1** ([#123](https://github.com/shaden7/emergence-lab/pull/123), draft: preregistration, full execution and result; not reviewed, not merged). Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261208T164001Z-28bf0061d338`) was released cleanly. All recent runs were completed-success (main 48150825057 on 2c76a8c; PR #123 runs 48149165129 and 48149176827 on 7421059). The PR #123 head 7421059 and its 125 chunk files matched the run-3 handoff. No in-progress runs or partial writes. Classification: **verified, nothing to resume**.
+
+### PR #123 (proposed, not integrated): execution run 4 and analysis
+
+- 20:40–23:13 UTC, clean worktree of the freeze commit eff1a83, sandbox (2 vCPUs, Python 3.13.18, NumPy 2.5.3). **15 new chunks** (lazy20 51, 53, 55, 57, 59, 60, 61–69): [01c967c](https://github.com/shaden7/emergence-lab/commit/01c967c) (14) and [a27ed11](https://github.com/shaden7/emergence-lab/commit/a27ed11) (chunk 60). **Total 140/140.** All 140 files carry `git_head` eff1a83 and one hash triple; 1400 rows, 1400 distinct seeds; earlier 125 files byte-identical; checked by script. No new caps: 1 cap in total (lazy20 i = 333).
+- **Chunk 60** completed on attempt 2 of 3 (9157 s; map i = 606 alone took 8886 s without a cap). Stuck rule not triggered.
+- **Single frozen `analyze`** from the clean eff1a83 worktree, committed separately in [04b3ba0](https://github.com/shaden7/emergence-lab/commit/04b3ba0); `result.json` sha256 `9f1437d8…3bffbf`; appended to record §6. CI on 01c967c, a27ed11 and 04b3ba0 (push and PR runs, e.g. [48185889811](https://github.com/shaden7/emergence-lab/actions/runs/48185889811), [48185898326](https://github.com/shaden7/emergence-lab/actions/runs/48185898326)): success.
+- **Numerical observation (preregistered, not yet reviewed):** verdict **EQUIVALENT**. N_ok lazy20 699, lazy16 700. d = mean20 − mean16 of the composite C = mean(ds_2..ds_7) = **+0.013** ds units, SE 0.031; Welch p = 0.67 (α = 0.01, not rejected); TOST 90 % CI **[−0.038, +0.064]** within Δ = ±0.10 (p_lower 1.3·10⁻⁴, p_upper 2.4·10⁻³). Descriptive: per-s differences ds_1..ds_7 all within +0.003…+0.022 (SE ≈ 0.034).
+- **Interpretation (hypothesis-level, not preregistered):** the post-hoc PR #122 shift (d ≈ −0.085) did not replicate in this fresh sample; the 99 % CI [−0.066, +0.093] excludes it. Most economical reading: sampling noise in a post-hoc comparison.
+- **Scope (stated in advance, record §4):** narrows, does not close, the part-B caveat for the ds composite at R = 20 vs 16. Says nothing about errors shared by all lazy radii (B3, B5), other functionals of Q, or half-times 15–18 / shells 17–20 (B9). A sampler-consistency control, not evidence about emergent spacetime.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE**; the EQUIVALENT verdict is unreviewed and not integrated.
+
+Next single informative step: **separate later-pass review of PR #123** (a different session from this producer): check commit order (freeze eff1a83 → chunk commits → a27ed11 → analyze 04b3ba0), hashes and seeds over all 140 files, byte-reproduce `result.json` from a clean eff1a83 worktree, and re-derive Welch/TOST with independent code that does not import the frozen script. On PASS, merge with an expected-head guard and integrate the scoped result here.
+
+Infrastructure:
+- Lease acquired, renewed nine times and released through local git commits pushed with `--force-with-lease` compare-and-swap. A REST git-data write (`POST git/blobs`) was refused by the session proxy (HTTP 403) before anything was created; the coordination ref did not move.
+- PR #123 description status line updated.
+- Compute: sandbox only. No deployments, paid APIs, Lightsail access or EatSleepFeel changes. This session did not subscribe to PR activity.
+
+Director run rd-claude-20261208T203922Z-4515c8028e91: start 2026-12-08T20:39:22Z, end 2026-12-08T23:28:11Z, duration 168 min
+
 ## Research Director handoff — PR #123 execution run 3: 125/140 chunks, lazy16 arm complete, no new caps; no analysis (2026-12-08, evening)
 
 **Main unchanged by research work:** f6f61ab (Main CI [48092492012](https://github.com/shaden7/emergence-lab/actions/runs/48092492012): completed-success). This entry is a separate process-only commit. Open PRs: **1** ([#123](https://github.com/shaden7/emergence-lab/pull/123), draft: preregistration plus partial execution; not reviewed, not merged). Open issue: #37.
