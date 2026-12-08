@@ -1,0 +1,73 @@
+# Issue #37 engineering: preregistered directional / equivalence check of the ds composite, lazy R = 20 vs lazy R = 16 (2026-12-08)
+
+**Status:** preregistration, **frozen before execution**. Engineering control of the design sampler; it is **not** an Issue #37 measurement and changes no verdict. Issue #37 remains **UNDECIDABLE**.
+
+**Frozen code:** `scripts/uipt_ds_directional_r20_r16.py` (tests: `tests/test_uipt_ds_directional_r20_r16.py`). The observables come from the frozen `transport_observables` of `scripts/uipt_return_prob_partb.py` (PR #122), imported unchanged. Every chunk records the sha256 of this script, of the part-B script and of `src/emergence_lab/uipt_peeling.py`; `analyze` refuses chunks whose hashes differ from the code that analyses them.
+
+## 1. Question and origin
+
+The PR #122 later-pass review ([record §9](ISSUE37_UIPT_QT_PARTB_PREREG_20261207.md)) found, **post hoc**, that the per-map mean of ds_2..ds_7 was lower at R = 20 than in both R = 16 arms (vs lazy16: SMD −0.156, Mann–Whitney p 0.016; vs stop_Rm1: SMD −0.165, p 0.014). That observation is hypothesis-generating only: the composite was chosen after seeing the SMD table, both comparisons share one lazy20 sample, and neither p reaches α = 0.01.
+
+**Proposition at stake (hypothesis):** under `fill="lazy"`, the composite C = mean(ds_2, …, ds_7), ds_s = −2 log₂(q_{2s}/q_s), has the same law at R = 20 as at R = 16. This follows from a correct lazy sampler, because `even_returns(t)` for t ≤ 14 needs complete endpoint degrees only within distance t < 16, which both radii guarantee. Any real difference is therefore a sampler error, whatever its size.
+
+**Why it matters for Issue #37:** a windows/power design using one root sample at R_sample = 20 relies on R = 20 transport being as valid as the R ≤ 16 transport that the full/lazy chain supports. Part B (PR #122) supports this only in the omnibus sense; it does not exclude ds shifts of about 0.1–0.2 SD.
+
+## 2. Design
+
+| arm | namespace | radius | sampler | role |
+|---|---|---|---|---|
+| `lazy16` | 65·10¹² | 16 | lazy | reference |
+| `lazy20` | 66·10¹² | 20 | lazy | design sampler |
+
+- Seeds: `base + radius·10⁶ + i`, i < 700. N = **700 per arm**. Caps `max_vertices = 200000`, `max_total_peel_steps = 1000000` (as in PR #122). Namespaces 65 and 66 have never been used (freeze §3.3 is updated in this PR).
+- **No part-B data enter any test.** The PR #122 rows are used only for the variance planning value in §3.
+- **Primary statistic:** the per-map composite C, in raw ds units; d = mean(C | lazy20) − mean(C | lazy16). Capped rows are recorded and excluded.
+  1. **Difference test:** Welch t, two-sided, α = 0.01. Two-sided, because a bias in either direction is a sampler error; the post-hoc direction is reported descriptively (one-sided p).
+  2. **Equivalence test:** TOST with Welch, margin **Δ = 0.10 ds units**, α = 0.05 per side, i.e. the 90 % Welch CI lies inside (−0.10, +0.10).
+- **Verdict rule:** INCOMPLETE if any of the 140 chunks is missing; else **BIAS_DETECTED** if test 1 rejects; else **EQUIVALENT** if test 2 rejects both one-sided nulls; else **INCONCLUSIVE**. More than 5 % caps in either arm labels the verdict **size-selected** (freeze §3.1).
+- **Descriptive only (never change the verdict):** Mann–Whitney p and Hodges–Lehmann shift of C; SMD of C; percentile-bootstrap 99 % CI of d (B = 2000, fixed seed); per-s Welch differences and SMDs of ds_1..ds_7; the one-sided Welch p for lazy20 < lazy16.
+- **No negative control arm.** Welch-t and TOST calibration are standard at this N, and the synthetic operating-characteristic test (size at the margin, power at zero) is part of the frozen test file. The PR #122 data already contain two R = 16 arms that agree on C (SMD +0.011, p 0.95). The compute is better spent on N.
+
+## 3. Choice of the margin and of N (frozen before any new sampling)
+
+**Margin Δ = 0.10 ds units.** Issue #37 has not yet frozen its control-derived decline margin δ or its windows (design memo §4–§5), so Δ cannot be derived from them. It is set from three considerations, none of which uses the post-hoc point estimate as a design target:
+1. **Physical scale.** 0.10 is 5 % of the asymptotic UIPT value d_s = 2 (Gwynne–Miller; an infinite-volume result, used here only as a unit of scale). A UV/IR decline that Issue #37 would call material is expected to be at least of this order; a systematic of that size is therefore the largest that could not, by itself, imitate or mask a material contrast. This is a planning judgment, not a derived bound.
+2. **Consistency with the rest of the transport chain.** The full/lazy Q(s) anchor at R = 12 (PR #120, N = 1250) resolved per-marginal shifts of about 0.2 SD. With the part-B per-map SD of C (≈ 0.54), 0.10 ds units is ≈ 0.18 SD, comparable to that resolution. Certifying one link of the chain much more tightly than the anchor would not reduce the total transport uncertainty.
+3. **Cost.** A margin of 0.05 would need about 2 800 maps per arm (≈ 60 CPU-h), beyond the budget of an engineering control.
+
+**Honest caveat stated in advance:** the post-hoc estimate on C, d ≈ −0.085 ds units, lies **inside** the margin. If the true shift is of that size, the expected outcome is INCONCLUSIVE or BIAS_DETECTED (difference-test power ≈ 0.6 at |d| = 0.085), **not** EQUIVALENT (probability ≈ 0.1). The margin was not chosen to make equivalence likely under the post-hoc estimate.
+
+**N = 700 per arm.** Planning SD σ_U = 0.566: the one-sided 95 % chi-square upper bound on the pooled per-map SD of C (0.543) in the PR #122 lazy20 and lazy16 arms (df 798). The bound assumes an approximately normal per-map law; C has skewness ≈ 0.5, which is harmless for Welch t at N = 700.
+- TOST power at true d = 0 (normal approximation): n = 2σ_U²(z₀.₉₅ + z₀.₉₅)²/Δ² = 693 → **700**, power ≈ 0.90.
+- Difference test power (two-sided α = 0.01, SE ≈ 0.030): ≈ 0.77 at |d| = 0.10, ≈ 0.92 at |d| = 0.12, ≈ 0.6 at |d| = 0.085.
+- The frozen test file checks the TOST operating characteristics by simulation at σ_U (size at the margin ≤ 0.09, nominal 0.05; power at zero ≥ 0.85).
+
+## 4. What each outcome means (stated in advance)
+
+- **BIAS_DETECTED:** a radius-dependent error in the lazy sampler (or in the transport code) is supported. This is a **FAIL of a sampler control** and reopens the freeze (§6.2). No windows/power preregistration may rely on R = 20 transport until the cause is found. The direction and per-s profile are reported for diagnosis.
+- **EQUIVALENT:** the ds composite at R = 20 agrees with R = 16 to within ±0.10 ds units (90 % CI). This narrows, but does not close, the part-B caveat. It says nothing about errors shared by all lazy radii (B3, B5), about other functionals of Q, or about half-times 15–18 / shells 17–20 (B9).
+- **INCONCLUSIVE:** neither a bias nor equivalence is shown. The windows design must then carry an explicit transport systematic for ds equal to the larger absolute end of the 90 % CI (and at least 0.10), alongside B9.
+- All reviews are AI-mediated, same model family; none is external peer review.
+
+## 5. Budget and execution protocol
+
+- **Compute location:** the isolated 2-vCPU Director sandbox (freeze §3.2). No deployment, no Lightsail, no paid resources.
+- **Cost estimate** from the PR #122 raw rows (mean wall per map: lazy20 63.8 s, lazy16 14.8 s): 700 × 78.6 s ≈ **15.3 CPU-h**, about 7.6 h wall with two workers, i.e. about 4 Director runs. The lazy20 tail is heavy (single maps up to 2305 s in PR #122; p99 ≈ 790 s).
+- **Restartable chunks:** 70 chunks of 10 consecutive seeds per arm, 140 in total, frozen interleaved order (lazy20, lazy16 per chunk index). Even ORDER indices are lazy20, odd are lazy16. A chunk is written atomically only when complete; an interrupted chunk is re-run in full and gives identical rows (rows are deterministic in seed, radius, fill and caps; caps consume no randomness).
+- **Workers:** `run <dir> <w> <n_workers> <budget_s>`. A worker starts a new chunk only while its elapsed time is below `budget_s`, which each Director chooses so that started chunks finish ≥ 30 min before its lease expires. Lanes may be split by ORDER index (e.g. `run <dir> 0 4` and `run <dir> 2 4` for lazy20, `run <dir> 1 2` for lazy16); this changes scheduling, not the sample.
+- **No peeking:** `run` prints only chunk ids, wall time and cap counts. Nobody computes or inspects observable values or statistics before all 140 chunks exist; `analyze` refuses to do so. Completed chunk files are committed to this PR's branch after each Director run.
+- **Stuck rule:** a chunk not completed after three Director attempts is reported as a blocker and the verdict stays INCOMPLETE; it is never replaced by other seeds.
+- **After completion:** run `analyze` once in a separate commit after the chunk commit, append the result to §6 unchanged; then a separate later-pass review checks commit order, hashes and seeds, and re-derives the statistics with independent code before merge.
+
+## 6. Results
+
+*(empty until all 140 chunks exist)*
+
+## 7. Pre-execution checks (engineering, no design-namespace data)
+
+- Unit tests: `tests/test_uipt_ds_directional_r20_r16.py` — frozen constants and fresh namespaces; Welch and TOST against `scipy.stats.ttest_ind`; TOST size at the margin and power at zero by simulation at σ_U; verdict logic EQUIVALENT / BIAS_DETECTED / INCONCLUSIVE / INCOMPLETE on synthetic chunk files; cap accounting; tamper detection; one real radius-16 smoke sample from reserved namespace 99e12.
+- Local run before the freeze commit: these 8 tests and the 8 part-B tests pass (Python 3.13.18, NumPy 2.5.3, SciPy 1.18.1).
+
+## 8. Execution log (no observable values)
+
+*(appended per Director run)*
