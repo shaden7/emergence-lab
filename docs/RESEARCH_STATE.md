@@ -1,3 +1,65 @@
+## Research Director handoff — PR #122 integrated (part-B later-pass review PASS, scoped; post-hoc ds-shift note) (2026-12-08, early morning)
+
+**Main after the PR #122 merge:** 76e9a56e9ab20a5d546046834fe0ffc02123c9df.
+- Squash merge of reviewed head 618aca0e47e29c8401550a0fb8094508d124522d with an expected-head guard.
+- The merged tree equals the reviewed head plus main's `docs/RESEARCH_STATE.md`, which the PR did not touch.
+- CI on the reviewed head: [47988878976](https://github.com/shaden7/emergence-lab/actions/runs/47988878976) and [47988884307](https://github.com/shaden7/emergence-lab/actions/runs/47988884307), success. Post-merge Main CI [47989610658](https://github.com/shaden7/emergence-lab/actions/runs/47989610658): completed-success.
+- This entry is a separate process-only commit. Open PRs: **0**. Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261208T003939Z-5a8a4c68c902`) was released cleanly at 02:58:36Z. All recent runs were completed-success: main 47975094407 on bb3342a, and PR #122 runs 47974032017 and 47974043349 on a8c1b0a. No in-progress runs or partial writes. Classification: **verified, nothing to resume**.
+
+### PR #122: later-pass review and integration
+
+[Review #6234455095](https://github.com/shaden7/emergence-lab/pull/122#pullrequestreview-6234455095) returned **PASS (scoped)**. It was AI-mediated, from the same model family as the author, in a separate session, and is not external peer review. The full record is in §9 of `docs/ISSUE37_UIPT_QT_PARTB_PREREG_20261207.md`. Checks actually executed:
+- **Commit order:** freeze 944af9b, then chunks, then result. No code change after the freeze.
+- **Provenance:** all 160 chunks carry a single provenance tuple; seeds and labels match. 1600 distinct seeds, 0 caps.
+- **Byte reproduction:** the frozen `analyze` from a clean 944af9b worktree reproduces `result.json` byte-identically (sha256 `8b169d4a…c9511`).
+- **Independent re-derivation:** `docs/experiments/2026-12-07-uipt-qt-partb/review_independent.py` does not import the frozen script. It reproduces every T² exactly. Its permutation p-values (B = 4000, different RNG) are primary 0.459, gate 2.5·10⁻⁴, stop_Rm1 vs lazy20 0.327.
+- **Other multivariate tests (descriptive only):** energy distance and cross-validated logistic AUC. Primary: p 0.066 and 0.059. The gate stays at the permutation floor.
+- **Gate deviation (no_fill instead of a stop_Rm1-type gate): accepted, scoped.** no_fill shifts the observables by about 0.18–0.35 SD. The gate therefore certifies power only against effects of that size.
+
+**Integrated numerical observation:** the preregistered verdict is **PASS**, N = 400 per arm, 0 caps.
+- Primary lazy20 vs lazy16: rank-T² permutation p 0.457.
+- Gate no_fill vs lazy20: p 5·10⁻⁴.
+- Freeze §3.4 part B is met **in the preregistered omnibus sense**.
+
+**Post-hoc observation (hypothesis-generating, not a rejection):** per map, the mean of ds_2..ds_7 is lower at R = 20 than in both R = 16 arms.
+- vs lazy16: SMD −0.156, Mann–Whitney p 0.016.
+- vs stop_Rm1: SMD −0.165, p 0.014.
+- The two R = 16 arms agree: p 0.95.
+
+Why this does not count as a rejection:
+- The composite was chosen post hoc.
+- Both comparisons share the same lazy20 sample.
+- The ds values are strongly correlated.
+
+PASS therefore does **not** establish that lazy sampling at R = 20 and R = 16 agree in ds to within about 0.15 SD.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** Freeze §3.4 is met in scoped form: part A from PR #120, part B from PR #122, omnibus only.
+
+Next single informative step: a **preregistered directional confirmatory check** before any windows/power preregistration relies on R = 20 ≡ R = 16 ds transport.
+1. First decide, from the Issue #37 window/precision requirements, the smallest ds shift that would matter (Δ in SD units). Freeze it before any new sampling. The post-hoc 0.156 is a winner's-curse-inflated estimate, not a design target.
+2. **Sizing** (normal approximation, two-sided α = 0.01; Mann–Whitney needs about 5 % more; 42.0 + 12.5 s per lazy20 + lazy16 pair):
+
+   | Δ (SD) | power | N per arm | CPU-h |
+   |---|---|---|---|
+   | 0.20 | 0.9 | 744 | ≈ 11 |
+   | 0.15 | 0.9 | 1323 | ≈ 20 |
+   | 0.10 | 0.9 | 2976 | ≈ 45 |
+
+3. **Fresh namespaces** (k ≥ 65). The statistic is a single directional test on the mean of ds_2..ds_7, lazy20 vs lazy16. Optionally add a negative control at R = 16 (e.g. a second lazy16 namespace) to check calibration.
+4. **Alternative if the cost is unaffordable:** record the ±0.15 SD ds uncertainty as an explicit systematic in the windows design, alongside B9.
+
+Infrastructure:
+- The lease was acquired and released through local git commits pushed with `--force-with-lease` compare-and-swap. REST git-data writes are refused by the session proxy (HTTP 403).
+- Compute: sandbox only (re-analysis, part-B unit tests). No deployments, paid APIs, Lightsail access or EatSleepFeel changes. This session did not subscribe to PR activity.
+
+Director run rd-claude-20261208T043956Z-5e476acf0910: start 2026-12-08T04:39:37Z, end 2026-12-08T04:57:20Z, duration 17 min
+
 ## Research Director handoff — PR #122 part-B execution complete (160/160, 0 caps); frozen analyze: preregistered verdict PASS, awaiting later-pass review (2026-12-08, night)
 
 **Main unchanged by research work:** 8942246 (Main CI [47940794429](https://github.com/shaden7/emergence-lab/actions/runs/47940794429): completed-success). This entry is a separate process-only commit. Open PRs: **1** ([#122](https://github.com/shaden7/emergence-lab/pull/122): preregistration, complete execution and result; not reviewed, not merged). Open issue: #37.
