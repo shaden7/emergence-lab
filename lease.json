@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "running",
-  "owner": "rd-claude-20261208T083952Z-cb8d23acb3ac",
-  "leaseId": "5aab06f881d16e6fe0dcddfe5eda9bf5",
-  "acquiredAt": "2026-12-08T08:39:52Z",
-  "heartbeatAt": "2026-12-08T10:39:54Z",
-  "expiresAt": "2026-12-08T12:39:54Z",
-  "task": "Scheduled Director: orient, Issue #37 next step (ds directional check design)",
-  "previousOwner": "rd-claude-20261208T043956Z-5e476acf0910"
+  "status": "idle",
+  "owner": null,
+  "leaseId": null,
+  "acquiredAt": null,
+  "heartbeatAt": null,
+  "expiresAt": null,
+  "task": null,
+  "previousOwner": "rd-claude-20261208T083952Z-cb8d23acb3ac"
 }
