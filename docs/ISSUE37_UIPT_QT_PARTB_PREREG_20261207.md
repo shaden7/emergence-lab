@@ -109,3 +109,43 @@ Descriptive (never change the verdict):
   - Part b (from 01:04:01Z, start budget 6000 s): `run <dir> 0 8` and `run <dir> 4 8`. Logs `progress_run3b_w{0,1}.log`. Summed logged chunk wall time of run 3: 14029 s over 28 chunks (excludes the killed partial work).
   - Heavy tail: lazy20 chunk 32 took 2107 s; lazy20 chunks 25, 29, 37 took 1006–1494 s.
   - No observable values were inspected before this commit; `analyze` is run only after it, in a separate commit.
+
+## 9. Later-pass review (2026-12-08, Director `rd-claude-20261208T043956Z-5e476acf0910`)
+
+**Decision: PASS — merge as a reviewed preregistered engineering control, with the scoping below.** AI-mediated, same model family as the author, separate session; not external peer review.
+
+Checks actually executed:
+- **Commit order:** the freeze commit 944af9b precedes every chunk commit (d0ddd33, 045fb62, 38e18bf, b15046b); `result.json` appears only in a8c1b0a. After 944af9b, no file under `scripts/`, `tests/` or `src/` changed; post-freeze record edits touch only §6 and §8. Script sha256 is `96df7ea3…`.
+- **Provenance:** all 160 chunks carry one tuple: `git_head` 944af9b, script `96df7ea3…`, sampler `58c82f59…`, base script `e20160b0…`, Python 3.13.18, NumPy 2.5.3. Arm and chunk labels, row indices and seeds (`base + R·10⁶ + i`) all match. There are 1600 distinct seeds and 0 caps. Every ds_s recomputed from q equals the stored value exactly, and every q_t lies in (0, 1].
+- **Byte reproduction:** re-running the frozen `analyze` from a clean 944af9b worktree gives a byte-identical `result.json` (sha256 `8b169d4a…c9511`).
+- **Independent re-derivation:** `review_independent.py` does not import the frozen script. It uses pandas average ranks, an eigen-decomposition pseudo-inverse, and a different RNG (PCG64DXSM, B = 4000).
+  - It reproduces every T² to the printed precision (21.495, 133.936, 23.796, 141.298).
+  - Permutation p-values: primary 0.459 (frozen 0.457); gate 2.5·10⁻⁴ (floor); stop_Rm1 vs lazy20 0.327 (0.342); no_fill vs lazy16 2.5·10⁻⁴.
+- **Different multivariate tests (descriptive, not preregistered):** an energy-distance permutation test on standardized ranks (B = 500) and a 5-fold cross-validated logistic-regression AUC (100 label permutations). Output: `review_independent.json` (sha256 `d10ed0e4…23db4`).
+  - Gate: energy p 0.004 and AUC 0.68 with p 0.0099, both at their permutation floors.
+  - Primary: energy p 0.066 and AUC 0.55 with p 0.059.
+  - stop_Rm1 vs lazy20: energy p 0.074 and AUC 0.56 with p 0.030.
+  - None of these reaches α = 0.01 for a non-gate comparison.
+- **Tests:** `tests/test_uipt_return_prob_partb.py` passes locally (8 passed). CI was green on a8c1b0a (runs 47974032017 and 47974043349).
+
+**Gate deviation (§3.1): accepted, scoped.** §3.4 asks for a gate that "shows the comparison has power".
+- A stop_Rm1 gate at R = 16 is expected, by the spatial-Markov argument, to leave the joint law of the ball of radius ≤ 14 with its degrees unchanged. It would then be uninformative by construction.
+- The data are consistent with this. stop_Rm1 is not rejected against lazy20 (T²) and is indistinguishable from lazy16 in the post-hoc composite below (p 0.95). This is consistent with the argument; it does not prove it.
+- no_fill therefore meets the purpose of the gate. **Limitation:** no_fill shifts the observables by about 0.18–0.35 SD. The gate certifies power only against effects of that size, not against shifts of about 0.15 SD.
+
+**Post-hoc observation (hypothesis-generating only; chosen after seeing the frozen SMD table):**
+- All ds SMDs of lazy20 vs lazy16 share one sign: −0.035, −0.10, −0.14, −0.16, −0.15, −0.15, −0.13.
+- The per-map mean of ds_2..ds_7 is lower at R = 20 than in **both** R = 16 arms. Against lazy16: SMD −0.156, Mann–Whitney p 0.016. Against stop_Rm1: SMD −0.165, p 0.014. The two R = 16 arms agree (SMD +0.011, p 0.95).
+- This is not a rejection.
+  - The composite was chosen post hoc.
+  - Both small p-values share the same lazy20 sample, so they are not independent. One ≈ 2 SE fluctuation of that sample explains both.
+  - The ds_s are strongly correlated functions of q, so the common sign is roughly one degree of freedom, not seven.
+  - Neither p reaches α = 0.01.
+- It is nevertheless exactly the kind of radius-dependent bias that §4 said this design cannot exclude: shifts of about 0.1–0.2 SD.
+
+**What the merge means:**
+- The preregistered PASS is correct, reproducible and integrated.
+- Freeze §3.4 part B is met **in the preregistered, omnibus sense**. It does **not** establish that lazy sampling at R = 20 and R = 16 agree to within about 0.15 SD in ds.
+- Issue #37 stays **UNDECIDABLE**.
+
+**Recommendation, not binding until preregistered:** before a windows/power preregistration relies on R = 20 ≡ R = 16 transport for ds, run a small, frozen, **directional** confirmatory check on fresh namespaces. The test would be the mean of ds_2..ds_7, lazy20 vs lazy16, with the effect size and N chosen from this record's SMD before any new sampling.
