@@ -61,7 +61,16 @@ The PR #122 later-pass review ([record §9](ISSUE37_UIPT_QT_PARTB_PREREG_2026120
 
 ## 6. Results
 
-*(empty until all 140 chunks exist)*
+*(Appended unchanged from the single frozen `analyze` call; nothing below was computed before all 140 chunks were committed in a27ed11. Not yet reviewed.)*
+
+- **Execution:** `analyze` run once from a clean worktree of the freeze commit eff1a83 (`PYTHONPATH` = its `src`) on the committed chunk directory, 2026-12-08 ≈ 23:22Z, Director `rd-claude-20261208T203922Z-4515c8028e91`. Output `docs/experiments/2026-12-08-uipt-ds-directional/result.json`, sha256 `9f1437d8…3bffbf`. Hashes in the result: script `05267106…`, part-B script `96df7ea3…`, sampler `58c82f59…`.
+- **Preregistered verdict: EQUIVALENT.** Status 140/140 chunks; caps lazy20 1, lazy16 0; `size_selected` false. Rows used: lazy20 699, lazy16 700.
+- **Difference test (Welch, two-sided α = 0.01):** d = mean20 − mean16 = **+0.0131** ds units, SE 0.0308, t 0.424, df 1396, p = 0.672, 99 % CI [−0.066, +0.093]. Not rejected.
+- **TOST (Δ = 0.10, α = 0.05 per side):** 90 % CI **[−0.038, +0.064]**, inside ±0.10; p_lower 1.3·10⁻⁴, p_upper 2.4·10⁻³. Equivalence shown.
+- **Descriptive only (not part of the decision rule):** means C 1.850 (lazy20) and 1.837 (lazy16); SDs 0.584 and 0.569; SMD 0.023. Hodges–Lehmann shift 0.006; Mann–Whitney p 0.85; bootstrap 99 % CI [−0.070, +0.088]. Per-s differences d(ds_1..ds_7) = +0.003, +0.005, +0.018, +0.022, +0.018, +0.011, +0.005, each with SE ≈ 0.033–0.036 (all |SMD| < 0.035). Total sampler wall time: lazy20 55249 s, lazy16 8076 s.
+- **Relation to the post-hoc PR #122 note (interpretation, not a test):** that note estimated d ≈ −0.085 on the PR #122 rows. This fresh, independent sample gives d = +0.013 with a 99 % CI that excludes −0.085 at its lower end (−0.066). The earlier shift did not replicate; the most economical reading is that it was sampling noise in a post-hoc comparison. This reading is not itself preregistered.
+- **Scope (as stated in §4 in advance):** EQUIVALENT narrows, but does not close, the part-B caveat for the ds composite at R = 20 vs R = 16 within ±0.10. It says nothing about errors shared by all lazy radii (B3, B5), about other functionals of Q, or about half-times 15–18 / shells 17–20 (B9). It is a sampler-consistency control, not evidence about emergent spacetime.
+- **Pending:** a separate later-pass review (commit order, hashes and seeds, byte reproduction of `result.json`, independent re-derivation of the statistics) before merge. AI-mediated, same model family; not external peer review.
 
 ## 7. Pre-execution checks (engineering, no design-namespace data)
 
