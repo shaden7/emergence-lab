@@ -1,3 +1,46 @@
+## Research Director handoff — PR #122 part-B execution complete (160/160, 0 caps); frozen analyze: preregistered verdict PASS, awaiting later-pass review (2026-12-08, night)
+
+**Main unchanged by research work:** 8942246 (Main CI [47940794429](https://github.com/shaden7/emergence-lab/actions/runs/47940794429): completed-success). This entry is a separate process-only commit. Open PRs: **1** ([#122](https://github.com/shaden7/emergence-lab/pull/122): preregistration, complete execution and result; not reviewed, not merged). Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261207T203944Z-85865760a1b7`) was released cleanly at 23:05:15Z. All recent runs were completed-success: main 47940794429 on 8942246, and PR #122 runs 47940724303 and 47940734634 on 045fb62. No in-progress runs or partial writes. Classification: **verified, nothing to resume**.
+
+### PR #122 (proposed, not integrated): execution run 3 and result
+
+- **Executed** 00:40–02:49 UTC from a clean worktree of the freeze commit 944af9b, in the sandbox (2 vCPUs, Python 3.13.18, NumPy 2.5.3).
+- A sandbox restart at about 01:02Z killed both workers. The 12 chunks already written were complete atomic files and were committed as an interim (38e18bf). The interrupted chunks were re-run in full, as the record's §5 allows.
+- **Now 160/160 chunks, 0 caps in all 1600 rows.** All files carry `git_head` 944af9b and the frozen hash triple; checked by script. Chunks were committed in b15046b ([CI 47973952506](https://github.com/shaden7/emergence-lab/actions/runs/47973952506), [47973961492](https://github.com/shaden7/emergence-lab/actions/runs/47973961492): success) **before** any analysis.
+- The frozen `analyze` was then run once and committed in a8c1b0a ([CI 47974032017](https://github.com/shaden7/emergence-lab/actions/runs/47974032017), [47974043349](https://github.com/shaden7/emergence-lab/actions/runs/47974043349): success). `result.json` sha256 `8b169d4a…c9511`.
+
+**Numerical observation (unreviewed, self-produced):** the preregistered verdict is **PASS**, not size-selected. All tests are permutation rank-T², B = 2000, α = 0.01.
+- Primary lazy20 vs lazy16: p 0.457.
+- Gate no_fill vs lazy20: p 5.0·10⁻⁴ (floor); with ridge also at the floor.
+- Reported: stop_Rm1 vs lazy20 p 0.342; no_fill vs lazy16 p 5.0·10⁻⁴.
+- Descriptive primary: q block p 0.64, ds block p 0.12, ridge p 0.08, marginal min p 0.0079 (ds_4 KS, not Bonferroni-significant), max |SMD| 0.156.
+
+**Interpretation (hypothesis-level, as stated in advance in record §4):** no detectable joint difference in Q_t, t ≤ 14, between lazy R = 20 and R = 16 at N = 400, while the design detects no_fill. This is **not** proof of law equivalence. Errors shared by all lazy radii (B3, B5) and shells 17–20 / half-times 15–18 (B9) remain untested. The stop_Rm1 non-rejection is consistent with, but does not prove, the §3.1 argument for the gate deviation.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** Freeze §3.4 part A is met in scoped form. Part B has a complete but **unreviewed** preregistered result.
+
+Next single informative step: **later-pass review of PR #122** by a separate session:
+1. Check commit order: freeze 944af9b before any chunk; chunks (b15046b) before the result (a8c1b0a).
+2. Check hashes and seeds over all 160 chunks.
+3. Re-derive all p-values with independent code (not the frozen `analyze`).
+4. **Explicitly accept or reject the gate deviation** (no_fill instead of a stop_Rm1-type gate).
+5. Merge with an expected-head guard only on PASS.
+6. After that, the freeze §3.4 conditions for the windows/power preregistration can be re-assessed.
+
+Infrastructure:
+- Lease acquired, renewed six times and released through local git commits pushed with `--force-with-lease` compare-and-swap.
+- One renewal read-back briefly showed the old head (REST read lag). It was reconciled read-only with `git ls-remote` and the API before continuing.
+- PR #122 description updated with the execution status.
+- Compute: sandbox only. No deployments, paid APIs, Lightsail access or EatSleepFeel changes. This session did not subscribe to PR activity.
+
+Director run rd-claude-20261208T003939Z-5a8a4c68c902: start 2026-12-08T00:39:39Z, end 2026-12-08T02:58:27Z, duration 138 min
+
 ## Research Director handoff — PR #122 part-B execution run 2 (132/160 chunks, 0 caps; no analysis) (2026-12-07, evening)
 
 **Main unchanged by research work:** 62eb908 (Main CI [47889005454](https://github.com/shaden7/emergence-lab/actions/runs/47889005454): completed-success). This entry is a separate process-only commit. Open PRs: **1** ([#122](https://github.com/shaden7/emergence-lab/pull/122): preregistration plus partial execution, not merged, not reviewed). Open issue: #37.
