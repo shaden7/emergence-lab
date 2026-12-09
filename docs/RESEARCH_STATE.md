@@ -1,3 +1,53 @@
+## Research Director handoff — PR #126 opened: non-gated UIPT pilot protocol frozen (D1 settled), execution 120/200 maps, not analysed (2026-12-09, evening)
+
+**Main unchanged by research work:** ef07194 (Main CI [48356333190](https://github.com/shaden7/emergence-lab/actions/runs/48356333190): completed-success). This entry is a separate process-only commit. Open PRs: **1** ([#126](https://github.com/shaden7/emergence-lab/pull/126): in progress, not reviewed, not merged). Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261209T163943Z-07efd746ce95`) was released cleanly. All recent runs were completed-success (main 48356333190 on ef07194, 48355035655 on 87fa3c3). There were 0 open PRs and no in-progress runs or partial writes. Classification: **verified, nothing to resume**.
+
+### PR #126 (proposed, not integrated): non-gated UIPT pilot
+
+Record `docs/ISSUE37_UIPT_NONGATED_PILOT_PROTOCOL_20261209.md`; script `scripts/uipt_nongated_pilot.py`; artifacts in `docs/experiments/2026-12-09-uipt-nongated-pilot/`.
+- **Freeze:** the protocol was pushed at 8ce1780 before any k = 70 seed was drawn. CI passed ([push 48401819065](https://github.com/shaden7/emergence-lab/actions/runs/48401819065), [PR 48401871374](https://github.com/shaden7/emergence-lab/actions/runs/48401871374)). Freeze §3.3 now assigns k = 70.
+- **Decision D1 (proposal for the preregistration):**
+  - The control family is deterministic planar lattices (triangular, square, honeycomb), run through the same estimator code, plus a resolution floor ρ = 0.10.
+  - Combination rule: δ = max(δ_lat, ρ).
+  - ρ_H is a convention: no comparison in d_H units exists.
+  - The lattices are not matched in disorder or root law. Exceeding δ would mean only "beyond lattice discretization and sampler resolution".
+- **Design:**
+  - Sampling: lazy R = 20, N = 200 maps.
+  - Grids: primary r ≤ 8, s ≤ 7; extension r ≤ 10, s ≤ 9 (B9).
+  - Windows: all contiguous UV/IR pairs of length ≥ 2. IR admissible iff the 95 % bootstrap CI of the IR drift lies inside ±0.2.
+  - Channel outcome: FEASIBLE, or UNDECIDABLE under available resources.
+  - Ceiling: 12 CPU-h.
+- **Deterministic control observation (exact; checked against closed forms):**
+  - On constant-dimension lattices, both dyadic estimators rise towards 2 from below (exception: triangular d_s at s = 1–2).
+  - Spurious UV declines on the primary grid reach 0.424 in d_H and 0.203 in d_s; on the extension grid, 0.445 and 0.216.
+  - This is an estimator property on controls, not a UIPT result. Any UIPT UV decline of that size is uninformative without this margin.
+- **Execution (cost only; no observable values inspected, `analyze` not run):**
+  - Chunks 0–10 and 12 are committed at ca6f9b4: 120/200 maps, 0 caps, 1.44 CPU-h, max wall 902 s per map.
+  - Chunk 14 was stopped at session end after more than 20 min with no file written (about 0.4 CPU-h counted toward the ceiling). It will be re-run from the same seeds.
+  - Remaining: chunks 11, 13 and 14–19.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** PR #126 is incomplete, unreviewed and not integrated.
+
+Next single informative step:
+1. Finish chunks 11, 13 and 14–19 within the 12 CPU-h ceiling.
+2. Run `analyze` once, then record §8 with the status, channel outcomes, σ_U and cost.
+3. Get a separate later-pass review of the D1 rationale, the admissibility rule and the analysis code, then merge.
+
+In parallel, the causal-set gate-1 restart is still on the critical path to 2027-03-31.
+
+Infrastructure:
+- The lease was acquired, renewed three times and released through local git commits pushed with `--force-with-lease` compare-and-swap.
+- Compute: sandbox only (2 workers, 45 min budget each; full test suite). Full suite: 1291 passed. 2 cs0 errors reproduce on unchanged main in this sandbox and are environment-specific.
+- No deployments, paid APIs, Lightsail access or EatSleepFeel changes. This session did not subscribe to PR activity.
+
+Director run rd-claude-20261209T203930Z-e7d3468a74e7: start 2026-12-09T20:39:30Z, end 2026-12-09T21:57:13Z, duration 78 min
+
 ## Research Director handoff — PR #125 integrated (B3 conditional-uniformity control, verdict PASS; later-pass review PASS, scoped) (2026-12-09, afternoon)
 
 **Main after the PR #125 merge:** 87fa3c3624d52a6fa70a00cb48d5ae3f11a88297.
