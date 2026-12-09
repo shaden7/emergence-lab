@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "idle",
-  "owner": null,
-  "leaseId": null,
-  "acquiredAt": null,
-  "heartbeatAt": null,
-  "expiresAt": null,
-  "task": null,
+  "status": "running",
+  "owner": "rd-claude-20261209T083946Z-bf6509cec5bd",
+  "leaseId": "f9fc0d2e939e5b04bea989b32f8593ed",
+  "acquiredAt": "2026-12-09T08:39:46Z",
+  "heartbeatAt": "2026-12-09T08:39:46Z",
+  "expiresAt": "2026-12-09T10:39:46Z",
+  "task": "Later-pass review of PR #124 (design-only readiness re-assessment)",
   "previousOwner": "rd-claude-20261209T043950Z-0278a69de4b9"
 }
