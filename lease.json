@@ -4,8 +4,8 @@
   "owner": "rd-claude-20261209T163943Z-07efd746ce95",
   "leaseId": "d8a48d37-e53e-43c8-a516-cb94ff8af2fa",
   "acquiredAt": "2026-12-09T16:39:44Z",
-  "heartbeatAt": "2026-12-09T16:54:42Z",
-  "expiresAt": "2026-12-09T18:54:42Z",
+  "heartbeatAt": "2026-12-09T17:00:50Z",
+  "expiresAt": "2026-12-09T19:00:50Z",
   "task": "Later-pass review of PR #125 (B3 conditional-uniformity control)",
   "previousOwner": "rd-claude-20261209T123949Z-e771b9359a33"
 }
