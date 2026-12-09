@@ -148,3 +148,21 @@ for base in ["docs/experiments/2026-12-08-uipt-ds-directional/chunks",
         print(base, arm, n, sum(r["outcome"] != "ok" for r in rs),
               q(.5), q(.9), q(.99), w[-1], sum(w) / 3600)
 ```
+
+## 7. Later-pass review (2026-12-09): PASS (scoped)
+
+Reviewer: Director `rd-claude-20261209T083946Z-bf6509cec5bd` (lease verified). This is a separate session from the producer, but the same model family; it is an AI-mediated later-pass review, not external peer review. Reviewed head 0c88bf1 against base 86d2d48 (one file added, no other changes).
+
+**Checks actually executed:**
+- **Cost table (§6):** the script, run at 86d2d48, reproduces every entry of the §3 B9 table exactly (N, caps, median, p90, p99, max, CPU-h). CPU-h ratios lazy20/lazy16 are 6.9 (PR #123) and 4.3 (PR #122), consistent with "about 4–7×". The planning figures in §4.2 (≈ 1.3 CPU-min per map; 200 maps ≈ 4.4 CPU-h) follow from the PR #123 row.
+- **Restricted grid (B9):** with memo §1.2, R_pair = max(2r, 2s + 1). For r ≤ 8, d_H needs B(16); for s ≤ 7, Q(2s) needs exposure 15. A7 (PR #116, 16 → 20) covers shells n_r for r ≤ 16, and part B (PR #122) covers Q(t), t ≤ 14, i.e. ds_1..ds_7. The claim "every shell and return time on the restricted grid has been checked marginally against a reference" holds, with B1 (joint law) and B4 (shared large-m kernel, m up to ≈ 1572 at R = 16) still open, as the record states.
+- **Causal-set gate status:** no commit since 2026-11-28 touches `src/emergence_lab/*causal*` or `tests/*causal*` on main; the latest is #98 (c38d89c, 2026-11-27). No record on main shows memo gates 1, 3 or 4 passed for the causal-set cells. The "draftable now: NO" decision follows.
+- **B3 machinery:** `tests/test_uipt_peeling_independent.py` does contain `_phi(n, m)`, support coverage for m = 1, n ≤ 2, and a loose 5-sigma equal-probability check for the four m = 1, n = 1 maps, as stated.
+- **B5 code argument** against `uipt_peeling.py` at sha256 `58c82f59…` (same blob on main), lines 860–1012: confirmed that
+  - lazy-only selection and stopping read distances only through `distance < radius` (`_first_inner_dart`, lines 892–903; boundary choice, lines 961–972);
+  - lazy steps use the same `free_transition_probabilities`, `_add_triangle` and `_close_empty_digon` as `_fill_free_component` (lines 613–635);
+  - a missed eligible hole cannot pass silently: it leaves an open hole with a vertex at distance < radius, which `_validate` rejects (lines 752–756); a double push fails loudly (KeyError on `waiting_vertices.pop`, or a missing face).
+
+**Clarification required by this review (wording, not a change of decision):** the record's dichotomy "a lazy-only law error depends on R − d, or is depth-independent" is not exhaustive. A third class would be an error in lazy-only code that depends on the hole perimeter m or on absolute depth d (perimeters grow with d), appears only beyond d = 12, and acts identically in lazy16 and lazy20 at the same d. Neither part A nor the reference-free checks would see it. The only lazy-only operation that touches the law and is not structurally validated is the **rotation of a finite hole to the chosen dart** before the free step (`_peel_hole_step`, lines 874–875). Full mode never rotates finite holes. The free law is invariant under the choice of peeled edge (the record's spatial-Markov premise; cited mathematics). The rotation is done by the same `_set_face` call that rotates the infinite boundary in **both** modes at m up to ≈ 1800. So this third class is narrow. It is a residual that is **not** tested, and it belongs with the B5 systematic. The B3 control (§4.1) could cover it cheaply at small m by peeling at a **random** dart via the lazy rotation path and comparing with the unrotated path.
+
+**Decision:** PASS (scoped). The record is accurate as a design-only decision record. Its proposals (restricted primary grid, pilot radius, B3 control, candidate δ control families, pilot size) remain **proposals** to be frozen in their own PRs. Nothing here is a measurement, window, margin or power result. Issue #37 remains UNDECIDABLE.
