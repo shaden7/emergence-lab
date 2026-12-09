@@ -74,6 +74,26 @@ k = 67, 68, 69 are assigned to this control and are added to the freeze §3.3 ex
 
 Command: `python scripts/uipt_b3_conditional_uniformity.py run docs/experiments/2026-12-09-uipt-b3-uniformity --workers 2`
 
-## 7. Results
+## 7. Results (added after execution; §1–§6 unchanged since freeze commit 01eaa78)
 
-*(added after execution)*
+**Execution.** Frozen script at commit `01eaa783575fac810054b46ff08094b44afa9b04` (script sha256 `1f8e7632…`, module sha256 `58c82f59…` = frozen blob), Python 3.13.18, sandbox, 2 workers, 503.6 s wall, 3 × 3 × 400,000 maps. Artifact: `docs/experiments/2026-12-09-uipt-b3-uniformity/results.json` (all statistics, size counts and manifest; the per-map code counts are not stored). Run once; no re-runs, no other seeds in k = 67–69 drawn.
+
+**Preregistered verdict: PASS.**
+- **Gate (mut25):** all 12 U tests rejected (largest p = 3.5·10^−101, U(1,4): χ² = 2925 on 1455 dof). Gate valid.
+- **Null:** 0 of 15 tests rejected at 6.67·10^−4. Smallest p = 0.083 (U(1, 2), χ² = 32.9 on 23 dof). Support size ≤ φ in all 18 (m, n ≤ 5) cells; coverage complete in all 11 coverage cells; structural checks passed for every completed map. Caps 3, 10, 11 of 400,000 (m = 1, 2, 3; max fraction 2.75·10^−5).
+
+| null test | χ² / dof | p |
+|---|---|---|
+| U(1,1) / U(1,2) / U(1,3) / U(1,4) | 1.20/3, 32.9/23, 170.5/175, 1423.8/1455 | 0.75, 0.083, 0.58, 0.72 |
+| U(2,0) / U(2,1) / U(2,2) / U(2,3) | 0.08/1, 12.3/14, 106.1/119, 1075.3/1039 | 0.78, 0.58, 0.79, 0.21 |
+| U(3,0) / U(3,1) / U(3,2) / U(3,3) | 4.32/4, 46.6/55, 545.8/559, 5414.6/5599 | 0.36, 0.78, 0.65, 0.96 |
+| S(1) / S(2) / S(3) | 24.7/29, 33.8/29, 21.1/29 | 0.70, 0.25, 0.86 |
+
+**Descriptive only (do not change the verdict):**
+- mut05 (f = 1/20): 9 of 12 U tests rejected (not U(1,3), U(1,4), U(3,3); p = 0.010, 0.16, 0.0032). At N = 400,000 the test resolves a mirrored split-mass shift of 5 % in the small cells; the n = 3–4 cells with ≈ 7 expected per map are weaker.
+- Mutant S(m): not rejected in either mutant arm (p ≥ 0.13), as expected from exact volume-law preservation.
+- Tail mass n ≥ 30 against the module's Z_m (null): z = +0.42, +0.38, −1.97 for m = 1, 2, 3. One |z| near 2 among 3 (and 9 across arms, all |z| < 2) is unremarkable; it is not a test.
+
+**Interpretation (bounded).** Numerical observation: for m ≤ 3 and the listed n, the shared free-filling path produces every rooted map of the cited Angel–Schramm support and is consistent with conditional uniformity given n, at a resolution that rejects a 25 % mirrored split-mass shift in every cell and a 5 % shift in most cells. B3 is narrowed for **small polygons and small n only**; errors confined to larger m or n, history-dependent errors that keep symmetry at the resolution here, and B4 remain open. The injectivity argument (§2.2) is a reasoned claim checked only indirectly (no support-size violation in any of 54 arm-cells). This is a sampler-correctness control, not evidence about emergent dimension; Issue #37 remains UNDECIDABLE.
+
+**Review status:** not yet reviewed. A separate later-pass session should check §2.2, the mutant construction, the test statistics and re-run a subset (e.g. the unit tests and a k = 99 smoke) before merge.
