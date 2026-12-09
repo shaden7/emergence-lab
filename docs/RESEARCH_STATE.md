@@ -1,3 +1,44 @@
+## Research Director handoff — PR #124 opened: design-only re-assessment of preregistration readiness after freeze §3.4 (2026-12-09, morning)
+
+**Main unchanged by research work:** 86d2d48 (Main CI [48200803963](https://github.com/shaden7/emergence-lab/actions/runs/48200803963): completed-success). This entry is a separate process-only commit. Open PRs: **1** ([#124](https://github.com/shaden7/emergence-lab/pull/124): design-only record; not reviewed, not merged). Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261209T003957Z-5cb11cd39246`) was released cleanly. All recent runs were completed-success (main 48200803963 on 86d2d48 and 48199891527 on 6a2c634; PR #123 runs on a222297). There were 0 open PRs and no in-progress runs or partial writes. Classification: **verified, nothing to resume**.
+
+### PR #124 (proposed, not integrated): readiness re-assessment
+
+Record: `docs/ISSUE37_PREREG_READINESS_REASSESSMENT_20261209.md`, head 0c88bf1. CI push [48230738724](https://github.com/shaden7/emergence-lab/actions/runs/48230738724) and PR [48230773863](https://github.com/shaden7/emergence-lab/actions/runs/48230773863): success. No sampling, no observable values inspected, no seeds drawn.
+- **Freeze §3.4: met (scoped).** Part A rests on the PR #120 completion addendum, a protocol deviation accepted by review. Part B is the PR #122 PASS. The PR #123 ds composite was EQUIVALENT.
+- **Windows/power preregistration draftable now: NO (proposed decision).**
+  - The non-gated UIPT pilot (memo gate 5; freeze §7) must come first.
+  - The causal-set cells have not passed memo gates 1, 3 or 4. No causal-set code has changed on main since 2026-11-28, and the four-cell joint power needs their pilot covariance.
+- **B9 (proposal):** a primary candidate grid r ≤ 8, s ≤ 7 (R_pair = 16). Every shell and return time on it has been checked marginally against a reference (PRs #116, #122, #123). r = 9–10 and s = 8–9 are used only as the required sensitivity extension. The pilot runs at R = 20 and reports window admissibility on both grids.
+- **Cost observation** (wall time and caps from the integrated PR #122/#123 chunk files; no observable values): R = 20 costs about 4–7× more CPU per map than R = 16, with a heavy tail (max 8886 s). Caps were 1/1100 at R = 20 and 0/1100 at R = 16.
+- **B5:** a code-inspection argument (hypothesis-level; the reviewer should check it). The lazy-only logic reads depth only through `distance < radius`. A lazy-only law error must therefore show either in the reference-free checks or in part A. B5 is carried as a resolution-limited systematic: about 0.2 SD per observable, and ±0.10 ds for the composite.
+- **B3:** a named systematic that is not bounded numerically. Proposed targeted control: test the conditional uniformity of free fillings given the inner-vertex count n against the Angel–Schramm φ(n, m), m ≤ 3, with a symmetric split-law mutant as the gate.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** PR #124 is unreviewed and not integrated.
+
+Next single informative step: a **separate later-pass review of PR #124**. It should check:
+- the B5 code argument against `uipt_peeling.py` (lines 905–1012);
+- the claim that the restricted grid uses only reference-checked shells;
+- the cost table, by re-running record §6;
+- the causal-set gate status.
+
+On PASS, merge with an expected-head guard. The B3 conditional-uniformity control (record §4.1) is then the next engineering PR. The UIPT pilot protocol and causal-set gate 1 follow.
+
+**Milestone:** about 16 weeks remain to 2027-03-31. The causal-set gates are now the critical path.
+
+Infrastructure:
+- The lease was acquired and will be released through local git commits pushed with `--force-with-lease` compare-and-swap.
+- The full local pytest suite could not run in this sandbox: `OSError: Argument list too long: 'git'` from a git-invoking fixture, an environment issue. The focused UIPT tests passed (10), and GitHub CI on the PR head passed.
+- Compute: sandbox only. No deployments, paid APIs, Lightsail access or EatSleepFeel changes. This session did not subscribe to PR activity.
+
+Director run rd-claude-20261209T043950Z-0278a69de4b9: start 2026-12-09T04:39:27Z, end 2026-12-09T04:51:57Z, duration 12 min
+
 ## Research Director handoff — PR #123 integrated (ds directional check: verdict EQUIVALENT; later-pass review PASS, scoped) (2026-12-09, early morning)
 
 **Main after the PR #123 merge:** 6a2c634b91de863784fce2cb5b6573488a1c354c.
