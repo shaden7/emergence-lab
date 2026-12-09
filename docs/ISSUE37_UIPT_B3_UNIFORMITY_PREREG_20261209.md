@@ -1,0 +1,79 @@
+# Issue #37 — B3 control: conditional uniformity of free Type-II polygon fillings (preregistration)
+
+**Status: FROZEN before execution** (this file and `scripts/uipt_b3_conditional_uniformity.py` are committed and pushed before any seed in namespaces k = 67–69 is drawn). The results section (§7) is added only after the run; §1–§6 must not change after the freeze commit.
+
+Issue #37 engineering control. It produces **no** evidence about emergent dimension and no Issue #37 verdict.
+
+## 1. Question
+
+Does the shared free-filling code path of the frozen sampler (`free_transition_probabilities`, `_add_triangle`, `_close_empty_digon`, `_fill_free_component` in `src/emergence_lab/uipt_peeling.py`, sha256 `58c82f59073b36b94d221b2baa813992e8fcafe4f3a921f6ca1a93484efd134f`) sample the free Boltzmann Type-II triangulation of an (m + 2)-gon **uniformly given its inner-vertex count n**, for m ∈ {1, 2, 3}? This is the B3 caveat of the design-sampler freeze (`docs/ISSUE37_UIPT_DESIGN_SAMPLER_FREEZE_20261206.md`), with the targeted control proposed in `docs/ISSUE37_PREREG_READINESS_REASSESSMENT_20261209.md` §4.1.
+
+**Established mathematics (cited, not tested here):** a free Boltzmann Type-II triangulation of an (m + 2)-gon with simple boundary gives each rooted map with n inner vertices probability α^(−n)/Z_m, α = 27/2 (Angel–Schramm). Given n it is uniform over the φ(n, m) = 2^(n+1)(2m+1)!(2m+3n)!/(m!² n!(2m+2n+2)!) rooted maps. The sampler does not use φ.
+
+**What the existing controls do not cover:** A3 (`tests/test_uipt_peeling_independent.py`) checks the 3-gon count law and support for n ≤ 2, and checks equal probabilities only loosely for (m, n) = (1, 1). The volume law and reflection symmetry are both blind to a split-position error that keeps the multiset of piece sizes (see §4).
+
+## 2. Design
+
+### 2.1 Arms and seeds
+
+Fresh namespaces (never used; `grep` for 67–69 × 10^12 on main finds nothing). seed = k·10^12 + m·10^9 + i, i = 0 … N − 1, N = **400,000** per (arm, m). One `random.Random(seed)` per map.
+
+| arm | k | kernel | role |
+|---|---|---|---|
+| null | 67 | unmodified module | **primary** |
+| mut25 | 68 | mirrored split-mass shift, f = 1/4 | **gate** |
+| mut05 | 69 | same shift, f = 1/20 | descriptive only |
+
+Caps: max_vertices = 5000, max_total_peel_steps = 10^6, max_boundary_parameter = 10^4. A capped map has n > 5000 − (m + 2), far beyond every tested n; caps are recorded, never reseeded, and cannot affect any test.
+
+### 2.2 Polygon construction and injectivity
+
+The root triangle leaves a 3-gon boundary (m = 1). For m = 2, 3 the script applies m − 1 deterministic `_add_triangle(boundary_face)` new-vertex steps, giving an (m + 2)-gon with m + 2 distinct vertices; then `_fill_free_component(boundary_face, rng)` runs unchanged. n = n_vertices − (m + 2).
+
+The rooted map is encoded by the BFS code of `tests/test_uipt_peeling_independent.py::_rooted_code` (sha256 of its repr is stored). **Injectivity argument (to be checked by review):** the fixed part (root triangle plus m − 1 added triangles) is a triangulated disk whose internal edges are never boundary edges, so `_close_empty_digon` never re-glues them. Each fixed dart is therefore reached from the root dart by the same face-successor/twin word in every final map. A rooted isomorphism between two final maps fixes the fixed part dart by dart and so restricts to an isomorphism of the fillings that fixes the polygon boundary pointwise. Hence distinct fillings give distinct codes, and the code count per n is at most φ(n, m) (hard-checked below).
+
+### 2.3 Mutant (frozen before any run)
+
+For every boundary parameter m ≥ 2 met during filling: p′(split 1) = (1 − f)·p(split 1), p′(split m) = p(split m) + f·p(split 1); all other outcomes unchanged. The null kernel is exactly mirror-symmetric (tested for m ≤ 8). Splits at i and m + 1 − i give the same pair of piece boundary parameters {i − 1, m − i}, so the law of the multiset of child boundaries — and hence the **inner-vertex law — is exactly preserved** (unit test compares the piece-size law exactly for m ≤ 8). Only the conditional law given n changes. The mutant breaks reflection symmetry; a history-dependent mutant that keeps both symmetry and the volume law (the other option named in the PR #124 handoff) is **not** used, so the gate shows power only against this asymmetric family.
+
+## 3. Tests (per arm)
+
+Family: K = 15 tests, α_family = 0.01, Bonferroni per-test α = 0.01/15 ≈ 6.67·10^−4.
+
+- **U(m, n) — conditional uniformity (12 tests).** χ² goodness of fit of the rooted-map counts against uniform over φ(n, m), conditional on the observed count c_n (expected c_n/φ per map; unobserved maps contribute their expected count; dof φ − 1). Cells are those with φ > 1 and predicted expected count per map N·α^(−n)/Z_m ≥ 5:
+
+| m | n (φ; predicted expected per map) |
+|---|---|
+| 1 | 1 (4; 17558), 2 (24; 1301), 3 (176; 96.3), 4 (1456; 7.14) |
+| 2 | 0 (2; 70233), 1 (15; 5202), 2 (120; 385), 3 (1040; 28.5) |
+| 3 | 0 (5; 15607), 1 (56; 1156), 2 (560; 85.6), 3 (5600; 6.34) |
+
+- **S(m) — Z-free size law (3 tests).** Counts of n = 0 … 29 conditional on n < 30, against probabilities ∝ φ(n, m)·α^(−n) (dof 29; smallest unconditional expected count 150, 453, 937 for m = 1, 2, 3). Independent of the module's Z_m.
+- **Support size (hard check).** For every arm and every n ≤ 5: number of distinct codes ≤ φ(n, m).
+- **Coverage.** Cells with predicted expected count per map ≥ 15 — m = 1: n ≤ 3; m = 2: n ≤ 3; m = 3: n ≤ 2 — must show every one of the φ(n, m) maps (null miss probability ≤ Σ φ·e^(−E) < 10^−9).
+- **Structure (hard check).** Every completed map is a closed spherical Type-II triangulation (only triangle faces; V − E + F = 2; 3F = 2E); the module's own loop check in `_add_edge` and `_rotation_system` run for every map with n ≤ 5.
+- **Descriptive only:** tail mass P(n ≥ 30) versus the module's Z_m (z-score); per-cell statistics of mut05; S(m) in the mutant arms (expected not rejected, as the mutant preserves the volume law); wall time.
+
+## 4. Verdict rules (frozen)
+
+1. **UNINFORMATIVE** if no U test of mut25 has p < α_family/K (gate not rejected).
+2. **FAIL** otherwise, if any null test has p < α_family/K, or a support-size violation, a missing map in a coverage cell, or a structural check fails in the null arm.
+3. **PASS** otherwise.
+
+Null-arm caps above 5 % would be reported (not expected: P(n > 4995) ≈ 10^−5 order).
+
+**Consequences.** FAIL reopens the freeze (freeze §6.2). PASS narrows B3 **for m ≤ 3 and the tested n only**: conditional uniformity at these sizes is consistent with the cited law at the stated resolution. Errors that appear only at larger m or n remain open, as does B4 (UIPT kernel at large m). PASS is a numerical observation about sampler correctness, not evidence about emergent dimension.
+
+## 5. Resources
+
+Sandbox, 2 worker processes; smoke timing ≈ 24 s per 10,000 maps per (arm, m) on one core, so ≈ 8 min wall on 2 vCPUs for the full 3.6 M maps. No Lightsail, no deployment, no paid services.
+
+## 6. Namespaces
+
+k = 67, 68, 69 are assigned to this control and are added to the freeze §3.3 exclusion list. Smoke tests use the already-used k = 99. None of these seeds or values may enter Issue #37 window selection, fitting, power or the target inventory.
+
+Command: `python scripts/uipt_b3_conditional_uniformity.py run docs/experiments/2026-12-09-uipt-b3-uniformity --workers 2`
+
+## 7. Results
+
+*(added after execution)*
