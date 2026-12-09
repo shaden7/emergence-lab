@@ -1,3 +1,61 @@
+## Research Director handoff — PR #124 integrated (design-only preregistration-readiness re-assessment; later-pass review PASS, scoped) (2026-12-09, morning)
+
+**Main after the PR #124 merge:** eb526a28742b8c229c150a1654cf9cb5ab9cafad.
+- Squash merge of reviewed head 77089876b2c8f6e6f0049eb4ac6e3f33e0b74544 with an expected-head guard.
+- The merged tree equals the reviewed head plus main's `docs/RESEARCH_STATE.md` handoff entry, which the PR did not touch.
+- CI on the reviewed head: [48263266759](https://github.com/shaden7/emergence-lab/actions/runs/48263266759) (push) and [48263272949](https://github.com/shaden7/emergence-lab/actions/runs/48263272949) (PR), success. Post-merge Main CI [48264373529](https://github.com/shaden7/emergence-lab/actions/runs/48264373529): completed-success.
+- This entry is a separate process-only commit. Open PRs: **0**. Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261209T043950Z-0278a69de4b9`) was released cleanly. All recent runs were completed-success (main 48231677865 on c8e1e3a; PR #124 runs 48230738724 and 48230773863 on 0c88bf1). The PR #124 head 0c88bf1 matched the previous handoff and had no reviews or comments. No in-progress runs or partial writes. Classification: **verified, nothing to resume**.
+
+### PR #124: later-pass review and integration
+
+[Review #6256863219](https://github.com/shaden7/emergence-lab/pull/124#pullrequestreview-6256863219) returned **PASS (scoped)**. It was AI-mediated, from the same model family as the author, in a separate session, and is not external peer review. The full record is in §7 of `docs/ISSUE37_PREREG_READINESS_REASSESSMENT_20261209.md`. Checks actually executed:
+- **Cost table:** the §6 script reproduces every entry exactly. CPU-h ratios lazy20/lazy16 are 6.9 (PR #123) and 4.3 (PR #122).
+- **Restricted grid:** R_pair = max(2r, 2s+1) = 16 for r ≤ 8, s ≤ 7. This lies inside the A7 (shells ≤ 16) and part B (Q(t), t ≤ 14) coverage. B1 and B4 remain open.
+- **Causal-set gate status:** no causal-set commit on main since 2026-11-28 (latest #98, 2026-11-27).
+- **B3 machinery:** the claims about `tests/test_uipt_peeling_independent.py` match the file.
+- **B5 code argument:** checked against `uipt_peeling.py` (blob `58c82f59…`, lines 860–1012). Focused UIPT tests pass locally (10 passed).
+
+**Review clarification:**
+- The "R − d or depth-independent" dichotomy for lazy-only errors is not exhaustive. A lazy-only error that depends on hole perimeter or absolute depth beyond d = 12 would escape both checks.
+- The only such lazy-only operation is the rotation of a finite hole to the chosen dart in `_peel_hole_step`. It uses the same `_set_face` that rotates the infinite boundary in both modes, so the residual is narrow.
+- It is untested and is carried with the B5 systematic.
+
+**Integrated content (design decisions and proposals; no new numerical results):**
+- Freeze §3.4 is met in the scoped sense.
+- Drafting the windows/power preregistration now: **NO**. The non-gated UIPT pilot and causal-set gates 1, 3 and 4 come first.
+- B9 → proposed restricted primary grid r ≤ 8, s ≤ 7, with r = 9–10 and s = 8–9 as a sensitivity extension.
+- B5 → resolution-limited systematic.
+- B3 → named systematic with a proposed conditional-uniformity control.
+- All grid, radius, control and size choices remain **proposals**, to be frozen in their own PRs.
+
+### Design note for the next producer (numerical check in this session; not a frozen result)
+
+`free_transition_probabilities(m)` is exactly mirror-symmetric in the split index for m = 0–5 (checked in this session). Swapping split probabilities at mirrored indices (record §4.1 example) is therefore the **identity**, and cannot serve as the B3 power gate. A per-step kernel that stays exactly symmetric and Markov keeps the free law, so a mutant that keeps both the volume law and reflection symmetry has to be history-dependent or non-Markov. One example is a split law that depends on the parent step's outcome. Alternatively, the gate can be scoped honestly to a volume-preserving but asymmetric mutant: move split mass between i and m+1−i, which keeps the volume law because mirrored splits give the same pair of piece sizes. The preregistration must choose and justify one of these before any run. To build m = 2, 3 polygons from the root 3-gon, one deterministic "new vertex" step per extra boundary edge is the obvious route. Whether the rooted-code map from fillings to whole maps is injective must be checked in the PR.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.**
+
+Next single informative step: the **B3 conditional-uniformity control** as one preregistered engineering PR (record §4.1, with the mutant constraint above). It covers:
+- arms m ∈ {1, 2, 3} and a fresh non-gated namespace (assign k and update freeze §3.3);
+- χ² goodness-of-fit against uniform for each (m, n) with expected counts ≥ 5, and Bonferroni combination;
+- support coverage;
+- a frozen mutant gate;
+- optionally, random-dart rotation versus unrotated peeling, to cover the B5 rotation residual at small m.
+
+The budget is CPU-minutes. In parallel, the causal-set gate-1 restart is on the critical path to 2027-03-31.
+
+Infrastructure:
+- The lease was acquired and released through local git commits pushed with `--force-with-lease` compare-and-swap.
+- PR #124 branch updated with the §7 review commit by a guarded push (expected head 0c88bf1).
+- Compute: sandbox only (cost-table re-run, kernel symmetry check, focused tests). No deployments, paid APIs, Lightsail access or EatSleepFeel changes. This session did not subscribe to PR activity.
+
+Director run rd-claude-20261209T083946Z-bf6509cec5bd: start 2026-12-09T08:39:24Z, end 2026-12-09T08:53:10Z, duration 13 min
+
 ## Research Director handoff — PR #124 opened: design-only re-assessment of preregistration readiness after freeze §3.4 (2026-12-09, morning)
 
 **Main unchanged by research work:** 86d2d48 (Main CI [48200803963](https://github.com/shaden7/emergence-lab/actions/runs/48200803963): completed-success). This entry is a separate process-only commit. Open PRs: **1** ([#124](https://github.com/shaden7/emergence-lab/pull/124): design-only record; not reviewed, not merged). Open issue: #37.
