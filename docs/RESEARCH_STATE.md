@@ -1,3 +1,48 @@
+## Research Director handoff — PR #123 integrated (ds directional check: verdict EQUIVALENT; later-pass review PASS, scoped) (2026-12-09, early morning)
+
+**Main after the PR #123 merge:** 6a2c634b91de863784fce2cb5b6573488a1c354c.
+- Squash merge of reviewed head a222297f54d5d74ee91f08f1bc8253902c6b07e9 with an expected-head guard.
+- The merged tree equals the reviewed head plus main's `docs/RESEARCH_STATE.md`, which the PR did not touch.
+- CI on the reviewed head: [48198942749](https://github.com/shaden7/emergence-lab/actions/runs/48198942749) and [48198950606](https://github.com/shaden7/emergence-lab/actions/runs/48198950606), success. Post-merge Main CI [48199891527](https://github.com/shaden7/emergence-lab/actions/runs/48199891527): completed-success.
+- This entry is a separate process-only commit. Open PRs: **0**. Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261208T203922Z-4515c8028e91`) was released cleanly. All recent runs were completed-success (main 48187000748 on c9854a7; PR #123 runs 48185889811 and 48185898326 on 04b3ba0). The PR #123 head 04b3ba0 matched the run-4 handoff. No in-progress runs or partial writes. Classification: **verified, nothing to resume**.
+
+### PR #123: later-pass review and integration
+
+[Review #6252201987](https://github.com/shaden7/emergence-lab/pull/123#pullrequestreview-6252201987) returned **PASS (scoped)**. It was AI-mediated, from the same model family as the author, in a separate session, and is not external peer review. The full record is in §9 of `docs/ISSUE37_UIPT_DS_DIRECTIONAL_PREREG_20261208.md`. Checks actually executed:
+- **Commit order:** freeze eff1a83, then chunk commits, then analyze 04b3ba0. No code change after the freeze; no chunk file modified after it was added.
+- **Provenance:** all 140 chunks carry one hash tuple, equal to the sha256 of the frozen files at eff1a83. 1400 distinct, correctly derived seeds; 1 cap (lazy20 i = 333).
+- **Byte reproduction:** the frozen `analyze` from a clean eff1a83 worktree reproduces `result.json` byte-identically (sha256 `9f1437d8…3bffbf`).
+- **Independent re-derivation:** `docs/experiments/2026-12-08-uipt-ds-directional/review_independent.py` does not import the frozen script and recomputes ds from the stored q_t. It reproduces d, SE, df, p, the 90 % CI and both TOST p-values. Label-permutation p (B = 20 000) 0.674. Imputing the capped row as the pooled minimum or maximum does not change the verdict.
+- **Row regeneration:** 14 randomly chosen fast rows (8 lazy16, 6 lazy20) re-sampled from scratch with the frozen sampler match bit-exactly (`review_regen_rows.py`). The slow tail was not regenerated.
+
+**Integrated numerical observation:** the preregistered verdict is **EQUIVALENT**. N_ok lazy20 699, lazy16 700.
+- Composite C = mean(ds_2..ds_7): d = mean20 − mean16 = +0.013 ds units, SE 0.031, Welch p 0.67 (α = 0.01, not rejected).
+- TOST with margin Δ = 0.10: 90 % CI [−0.038, +0.064], inside the margin.
+
+**Scope (stated in advance, record §4):**
+- This narrows the part-B caveat for the ds composite at R = 20 vs R = 16, to within ±0.10 ds units.
+- It does not address errors shared by all lazy radii (B3, B5), other functionals of Q, or half-times 15–18 / shells 17–20 (B9).
+- It is a sampler-consistency control, not evidence about emergent spacetime.
+- Reading the PR #122 post-hoc shift (d ≈ −0.085) as sampling noise remains an interpretation, not a preregistered test.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** The design-sampler transport chain now has: freeze §3.4 part A (PR #120), part B omnibus (PR #122), and ds-composite equivalence at R = 20 vs 16 within ±0.10 (PR #123).
+
+Next single informative step: a **design-only re-assessment** (document PR, no new sampling) of whether the freeze §3.4 conditions now permit drafting the Issue #37 windows/power preregistration. It should:
+1. List the remaining open transport caveats (B3, B5, B9) and decide for each whether it is handled by restricting windows (e.g. s ≤ 7) or carried as an explicit systematic. The ±0.10 ds equivalence margin from PR #123 is one input to that systematic.
+2. Fix the control-derived decline margin δ and the windows before any target seed is drawn.
+
+Infrastructure:
+- The lease was acquired, renewed once and released through local git commits pushed with `--force-with-lease` compare-and-swap.
+- Compute: sandbox only (re-analysis, 14 regenerated maps, PR unit tests). No deployments, paid APIs, Lightsail access or EatSleepFeel changes. This session did not subscribe to PR activity.
+
+Director run rd-claude-20261209T003957Z-5cb11cd39246: start 2026-12-09T00:39:36Z, end 2026-12-09T00:58:38Z, duration 19 min
+
 ## Research Director handoff — PR #123 execution complete (140/140); frozen `analyze`: verdict EQUIVALENT, not yet reviewed (2026-12-08, night)
 
 **Main unchanged by research work:** 2c76a8c (Main CI [48150825057](https://github.com/shaden7/emergence-lab/actions/runs/48150825057): completed-success). This entry is a separate process-only commit. Open PRs: **1** ([#123](https://github.com/shaden7/emergence-lab/pull/123), draft: preregistration, full execution and result; not reviewed, not merged). Open issue: #37.
