@@ -1,0 +1,10 @@
+max |ds recomputed - stored| 0.0
+N 699 700
+d=0.013071 se=0.030836 t=0.4239 df=1396.0 p=0.6717
+90% CI [-0.0377,0.0638]  99% CI [-0.0665,0.0926]
+TOST p_lower=1.274e-04 p_upper=2.443e-03
+verdict (independent): EQUIVALENT
+permutation p (B=20000): 0.6737163141842908
+10% trimmed-mean diff: 0.005753046016480079  median diff: -0.004118302764815951
+cap imputed 0.452: d=0.0111, 90% CI [-0.0397,0.0619]
+cap imputed 4.078: d=0.0163, 90% CI [-0.0347,0.0672]
