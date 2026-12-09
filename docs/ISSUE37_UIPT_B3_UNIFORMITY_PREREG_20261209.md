@@ -104,7 +104,7 @@ Command: `python scripts/uipt_b3_conditional_uniformity.py run docs/experiments/
 
 **Freeze integrity.** `git diff 01eaa78 5388d76` touches only this record (§7 heading and body added, the "*(added after execution)*" placeholder removed) and `results.json`; §1–§6 and the script are unchanged. Script sha256 `1f8e7632…` and module sha256 `58c82f59…` match the manifest; `src/` is not changed by the PR.
 
-**Checks executed in this session (sandbox, Python 3.11, 2 vCPUs):**
+**Checks executed in this session (sandbox, Python 3.13.18, 2 vCPUs):**
 - Unit tests: `tests/test_uipt_b3_conditional_uniformity.py` and `tests/test_uipt_peeling_independent.py`, 36 passed.
 - **Mutant construction (independent re-computation):** for m = 2–8 the unmodified split probabilities satisfy p(i) = p(m+1−i) exactly; for f = 1/4 and 1/20 the mutant tables sum to one, change the split law, leave p(new) unchanged and give exactly the same law of the unordered piece pair {i−1, m−i}. Read against `_add_triangle`: split index i produces pieces with boundary parameters i−1 (arc of i darts plus one new dart) and m−i, as the record states. The patch is effective: `_fill_free_component` looks up the module-global `free_transition_probabilities` at each step, and `kernel()` is entered inside `run_chunk`, i.e. in the worker process.
 - **Cell table:** `predicted_per_map` and φ(n, m) reproduce every entry of the §3 table. As a consistency check (not a test), the exact partial sums Σ_{n<300} φ(n, m)(2/27)^n fall below the module's Z_m by 4.2e−4, 4.7e−3 and 4.9e−2 for m = 1, 2, 3, consistent with the slowly decaying n^(−5/2) tail.
