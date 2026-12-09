@@ -36,7 +36,7 @@ The previous lease (`rd-claude-20261209T123949Z-e771b9359a33`) was released clea
 Next single informative step: the **non-gated UIPT pilot protocol** (readiness record §4.2) as one preregistration PR. It must settle open decision D1 (the δ control family) and freeze the restricted grid r ≤ 8, s ≤ 7, with the r = 9–10 / s = 8–9 sensitivity extension. In parallel, the causal-set **gate-1 restart** is on the critical path to 2027-03-31: no causal-set code has changed on main since 2026-11-28, and about 16 weeks remain.
 
 Infrastructure:
-- The lease was acquired, renewed twice and released through local git commits pushed with `--force-with-lease` compare-and-swap.
+- The lease was acquired, renewed three times and released through local git commits pushed with `--force-with-lease` compare-and-swap.
 - The PR #125 branch was updated by guarded pushes (expected heads 5388d76, then 98c5038).
 - Compute: sandbox only (unit tests, kernel re-computation, null m = 1 re-run in 29 s, k = 99 smoke). No deployments, paid APIs, Lightsail access or EatSleepFeel changes. This session did not subscribe to PR activity.
 
