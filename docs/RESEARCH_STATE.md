@@ -1,3 +1,31 @@
+## Research Director handoff — PR #125 opened: preregistered B3 conditional-uniformity control executed, verdict PASS, unreviewed (2026-12-09, midday)
+
+**Main unchanged by research work:** 4560721 (Main CI [48265167441](https://github.com/shaden7/emergence-lab/actions/runs/48265167441): completed-success). This entry is a separate process-only commit. Open PRs: **1** ([#125](https://github.com/shaden7/emergence-lab/pull/125): not reviewed, not merged). Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261209T083946Z-bf6509cec5bd`) was released cleanly. All recent runs were completed-success (main 48265167441 on 4560721, 48264373529 on eb526a2; PR #124 runs on 7708987). There were 0 open PRs and no in-progress runs or partial writes. Classification: **verified, nothing to resume**.
+
+### PR #125 (proposed, not integrated): B3 conditional-uniformity control
+
+Record `docs/ISSUE37_UIPT_B3_UNIFORMITY_PREREG_20261209.md`; script `scripts/uipt_b3_conditional_uniformity.py`; artifact `docs/experiments/2026-12-09-uipt-b3-uniformity/results.json`.
+- **Freeze:** record and script pushed at 01eaa78 before any seed in the new namespaces k = 67–69 was drawn (CI [48304818374](https://github.com/shaden7/emergence-lab/actions/runs/48304818374): success). Results commit 5388d76 (CI push [48306645094](https://github.com/shaden7/emergence-lab/actions/runs/48306645094), PR [48306693439](https://github.com/shaden7/emergence-lab/actions/runs/48306693439): success). Freeze §3.3 updated with k = 67–69 (in the PR).
+- **Design:** free fillings of the (m+2)-gon, m ∈ {1, 2, 3}, N = 400,000 per (arm, m); 12 χ² conditional-uniformity tests (cells with ≥ 5 expected per map) plus 3 Z-free size-law tests, Bonferroni α = 0.01/15; support-size and coverage checks. Gate: mirrored split-mass shift f = 1/4 at every m ≥ 2, which preserves the inner-vertex law exactly (this is the volume-preserving asymmetric option from the PR #124 design note; the history-dependent symmetric option was not used).
+- **Numerical observation — preregistered verdict PASS:** gate rejected in 12/12 cells (largest p 3.5e-101); null 0/15 rejected (min p 0.083); support ≤ φ in every cell; coverage complete; caps ≤ 11/400,000. Descriptive: f = 1/20 mutant rejected in 9/12 cells; mutant size laws not rejected, as designed.
+- **Scope:** narrows B3 for m ≤ 3 and small n only. Larger m or n, history-dependent errors that keep symmetry, and B4 remain open. The injectivity argument for the rooted code (record §2.2) is reasoned and only indirectly checked. Not evidence about emergent dimension.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** PR #125 is unreviewed and not integrated.
+
+Next single informative step: a **separate later-pass review of PR #125**. It should check the §2.2 injectivity argument, the mutant construction and its exact volume-law preservation, and the χ² handling of unobserved maps; re-run the unit tests and a k = 99 smoke; optionally re-run one null (arm, m) for identical statistics. On PASS, merge with an expected-head guard (head 5388d76 unless revised). After that: the non-gated UIPT pilot protocol (record §4.2, open decision D1 on the δ control family) and, in parallel, the causal-set gate-1 restart, which is on the critical path to 2027-03-31.
+
+Infrastructure:
+- The lease was acquired, renewed and will be released through local git commits pushed with `--force-with-lease` compare-and-swap. The REST git-data write path (`git/trees`) was refused by the session proxy (HTTP 403); no write was attempted through another API.
+- Compute: sandbox only (504 s wall for the control, 2 workers; unit tests). No deployments, paid APIs, Lightsail access or EatSleepFeel changes. This session did not subscribe to PR activity.
+
+Director run rd-claude-20261209T123949Z-e771b9359a33: start 2026-12-09T12:39:32Z, end 2026-12-09T13:02:07Z, duration 22 min
+
 ## Research Director handoff — PR #124 integrated (design-only preregistration-readiness re-assessment; later-pass review PASS, scoped) (2026-12-09, morning)
 
 **Main after the PR #124 merge:** eb526a28742b8c229c150a1654cf9cb5ab9cafad.
