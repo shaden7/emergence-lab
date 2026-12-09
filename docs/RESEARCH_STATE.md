@@ -1,3 +1,47 @@
+## Research Director handoff — PR #125 integrated (B3 conditional-uniformity control, verdict PASS; later-pass review PASS, scoped) (2026-12-09, afternoon)
+
+**Main after the PR #125 merge:** 87fa3c3624d52a6fa70a00cb48d5ae3f11a88297.
+- Squash merge of reviewed head 8f13695a611b6665ac264a00e714b9ce2b50906a with an expected-head guard.
+- The merged tree equals the reviewed head plus main's `docs/RESEARCH_STATE.md` handoff entry, which the PR did not touch.
+- CI on the reviewed head: [48353751452](https://github.com/shaden7/emergence-lab/actions/runs/48353751452) (push) and [48353765284](https://github.com/shaden7/emergence-lab/actions/runs/48353765284) (PR), success. Post-merge Main CI [48355035655](https://github.com/shaden7/emergence-lab/actions/runs/48355035655): completed-success.
+- This entry is a separate process-only commit. Open PRs: **0**. Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261209T123949Z-e771b9359a33`) was released cleanly. All recent runs were completed-success (main 48307898228 on 4fb2c9a; PR #125 runs 48306645094 and 48306693439 on 5388d76). The PR #125 head 5388d76 matched the previous handoff and had no reviews or comments. No in-progress runs or partial writes. Classification: **verified, nothing to resume**.
+
+### PR #125: later-pass review and integration
+
+[Review #6265052175](https://github.com/shaden7/emergence-lab/pull/125#pullrequestreview-6265052175) returned **PASS (scoped)**. It was AI-mediated, from the same model family as the author, in a separate session, and is not external peer review. The full record is in §8 of `docs/ISSUE37_UIPT_B3_UNIFORMITY_PREREG_20261209.md`. Checks actually executed:
+- **Freeze integrity:** §1–§6 and the script are unchanged between 01eaa78 and 5388d76. Script and module hashes match the manifest.
+- **Unit tests:** 36 passed.
+- **Mutant law:** recomputed independently for m = 2–8 (mirror symmetry, normalisation, exact piece-pair law). The split semantics were checked against `_add_triangle`.
+- **Patch:** effective in the worker processes.
+- **§3 table:** reproduced. The χ² statistic includes unobserved maps correctly.
+- **Reproduction:** null arm m = 1 (k = 67, 400,000 maps) re-run, bit-identical to `results.json`.
+- **k = 99 smoke:** at N = 3000 its verdict is FAIL, solely from coverage cells that are incomplete at that size (expected). The verdict function does not guard against small N.
+- **Injectivity (§2.2):** the argument is sound. In the 11 coverage cells, complete coverage plus support ≤ φ makes the code map a bijection. For U(1,4), U(2,3) and U(3,3) it rests on the argument alone.
+
+**Integrated result (numerical observation, scoped):**
+- For m ≤ 3 and n ≤ 4, the shared free-filling path produces the full Angel–Schramm support.
+- It is consistent with conditional uniformity given n: null 0/15 tests rejected, min p 0.083.
+- The gate (a 25 % mirrored split-mass shift) is rejected in 12/12 cells.
+- **B3 is narrowed for small polygons and small n only.** Not covered: errors that keep reflection symmetry and the volume law (history-dependent), larger m or n, and B4.
+- This is not evidence about emergent dimension.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.**
+
+Next single informative step: the **non-gated UIPT pilot protocol** (readiness record §4.2) as one preregistration PR. It must settle open decision D1 (the δ control family) and freeze the restricted grid r ≤ 8, s ≤ 7, with the r = 9–10 / s = 8–9 sensitivity extension. In parallel, the causal-set **gate-1 restart** is on the critical path to 2027-03-31: no causal-set code has changed on main since 2026-11-28, and about 16 weeks remain.
+
+Infrastructure:
+- The lease was acquired, renewed twice and released through local git commits pushed with `--force-with-lease` compare-and-swap.
+- The PR #125 branch was updated by guarded pushes (expected heads 5388d76, then 98c5038).
+- Compute: sandbox only (unit tests, kernel re-computation, null m = 1 re-run in 29 s, k = 99 smoke). No deployments, paid APIs, Lightsail access or EatSleepFeel changes. This session did not subscribe to PR activity.
+
+Director run rd-claude-20261209T163943Z-07efd746ce95: start 2026-12-09T16:39:23Z, end 2026-12-09T17:00:49Z, duration 21 min
+
 ## Research Director handoff — PR #125 opened: preregistered B3 conditional-uniformity control executed, verdict PASS, unreviewed (2026-12-09, midday)
 
 **Main unchanged by research work:** 4560721 (Main CI [48265167441](https://github.com/shaden7/emergence-lab/actions/runs/48265167441): completed-success). This entry is a separate process-only commit. Open PRs: **1** ([#125](https://github.com/shaden7/emergence-lab/pull/125): not reviewed, not merged). Open issue: #37.
