@@ -97,3 +97,27 @@ Command: `python scripts/uipt_b3_conditional_uniformity.py run docs/experiments/
 **Interpretation (bounded).** Numerical observation: for m ≤ 3 and the listed n, the shared free-filling path produces every rooted map of the cited Angel–Schramm support and is consistent with conditional uniformity given n, at a resolution that rejects a 25 % mirrored split-mass shift in every cell and a 5 % shift in most cells. B3 is narrowed for **small polygons and small n only**; errors confined to larger m or n, history-dependent errors that keep symmetry at the resolution here, and B4 remain open. The injectivity argument (§2.2) is a reasoned claim checked only indirectly (no support-size violation in any of 54 arm-cells). This is a sampler-correctness control, not evidence about emergent dimension; Issue #37 remains UNDECIDABLE.
 
 **Review status:** not yet reviewed. A separate later-pass session should check §2.2, the mutant construction, the test statistics and re-run a subset (e.g. the unit tests and a k = 99 smoke) before merge.
+
+## 8. Later-pass review (2026-12-09, afternoon)
+
+**Decision: PASS (scoped).** Reviewer: a separate scheduled Director session (`rd-claude-20261209T163943Z-07efd746ce95`), same model family as the author; AI-mediated, not external peer review. Reviewed head `5388d768f8e8ec5beeab5fc3971bbca2d89b9c3a`; CI on that head: push [48306645094](https://github.com/shaden7/emergence-lab/actions/runs/48306645094) and PR [48306693439](https://github.com/shaden7/emergence-lab/actions/runs/48306693439), success.
+
+**Freeze integrity.** `git diff 01eaa78 5388d76` touches only this record (§7 heading and body added, the "*(added after execution)*" placeholder removed) and `results.json`; §1–§6 and the script are unchanged. Script sha256 `1f8e7632…` and module sha256 `58c82f59…` match the manifest; `src/` is not changed by the PR.
+
+**Checks executed in this session (sandbox, Python 3.11, 2 vCPUs):**
+- Unit tests: `tests/test_uipt_b3_conditional_uniformity.py` and `tests/test_uipt_peeling_independent.py`, 36 passed.
+- **Mutant construction (independent re-computation):** for m = 2–8 the unmodified split probabilities satisfy p(i) = p(m+1−i) exactly; for f = 1/4 and 1/20 the mutant tables sum to one, change the split law, leave p(new) unchanged and give exactly the same law of the unordered piece pair {i−1, m−i}. Read against `_add_triangle`: split index i produces pieces with boundary parameters i−1 (arc of i darts plus one new dart) and m−i, as the record states. The patch is effective: `_fill_free_component` looks up the module-global `free_transition_probabilities` at each step, and `kernel()` is entered inside `run_chunk`, i.e. in the worker process.
+- **Cell table:** `predicted_per_map` and φ(n, m) reproduce every entry of the §3 table. As a consistency check (not a test), the exact partial sums Σ_{n<300} φ(n, m)(2/27)^n fall below the module's Z_m by 4.2e−4, 4.7e−3 and 4.9e−2 for m = 1, 2, 3, consistent with the slowly decaying n^(−5/2) tail.
+- **χ² handling of unobserved maps:** `uniformity_test` adds (φ − distinct)·E for unobserved maps and uses dof φ − 1 — the correct Pearson statistic over all φ cells.
+- **Reproduction:** the full null arm for m = 1 (k = 67, 400,000 maps, 2 workers, 29 s wall) was re-run. Size counts, caps (3), the four U(1, n) statistics and p-values, and S(1) are **bit-identical** to `results.json`.
+- **k = 99 smoke** (`run(..., 3000, 1, k_override=99)`): null arm 0 rejections (min p 0.12), gate already rejected in 5 cells, support ≤ φ everywhere. The smoke verdict is FAIL only because four coverage cells are incomplete at N = 3000 (e.g. m = 3, n = 2: 276/560 maps), which is expected: coverage is defined for N = 400,000. This is not a defect of the frozen run, but the verdict function does not guard against being called at a sample size the coverage rule was not designed for.
+- `results.json` values agree with every number quoted in §7.
+
+**Injectivity (§2.2).** The argument holds. The face successor equals twin∘σ, so every dart of the fixed disk (root triangle plus the m − 1 added triangles) is reached from the root dart by a fixed word in σ and twin through internal edges of the disk. `_close_empty_digon` re-twins only darts on the polygon boundary or inside the filling, never internal edges of the disk. A rooted isomorphism therefore fixes the disk dart by dart and restricts to a boundary-fixing isomorphism of the fillings, and such fillings have no non-trivial automorphisms. The evidence is also stronger than "indirect": in the 11 coverage cells, all φ(n, m) codes were observed. Since the sampler can produce at most φ(n, m) distinct fillings (structural checks) and the code count cannot exceed the filling count, the code map is a bijection on those cells. For U(1,4), U(2,3) and U(3,3), injectivity rests on the argument alone.
+
+**Counterexample attempts and residual limitations.**
+- The gate shows power only against a reflection-breaking split error. An error that keeps the volume law and reflection symmetry (history-dependent or non-Markov) is not covered, as §2.3 states.
+- The sparse cells (≈ 6–7 expected per map in U(1,4) and U(3,3)) rely on the large-dof χ² approximation. They are not decisive for the verdict: the null passes every cell, and the gate is rejected at p ≤ 3.5e−101.
+- B3 is narrowed for m ≤ 3 and n ≤ 4 only. B4, larger m or n, and the UIPT kernel remain open.
+
+No revision required. Merge eligible with an expected-head guard on the head that carries this section, once CI on that head is green.
