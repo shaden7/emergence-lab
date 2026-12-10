@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "running",
-  "owner": "rd-claude-20261210T003936Z-33c6c43f2583",
-  "leaseId": "c77f4f7c-2bf8-4480-8be0-3bece9e4d50c",
-  "acquiredAt": "2026-12-10T00:39:58Z",
-  "heartbeatAt": "2026-12-10T01:57:02Z",
-  "expiresAt": "2026-12-10T03:57:02Z",
-  "task": "Director run: continue PR #126 non-gated UIPT pilot (remaining chunks / analysis / review)",
-  "previousOwner": "rd-claude-20261209T203930Z-e7d3468a74e7"
+  "status": "idle",
+  "owner": null,
+  "leaseId": null,
+  "acquiredAt": null,
+  "heartbeatAt": null,
+  "expiresAt": null,
+  "task": null,
+  "previousOwner": "rd-claude-20261210T003936Z-33c6c43f2583"
 }
