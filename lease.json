@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "running",
-  "owner": "rd-claude-20261210T083948Z-f97f675cda36",
-  "leaseId": "bc29604c9cc091cc90f22ac48f0ea276",
-  "acquiredAt": "2026-12-10T08:40:00Z",
-  "heartbeatAt": "2026-12-10T08:40:00Z",
-  "expiresAt": "2026-12-10T10:40:00Z",
-  "task": "Scheduled Research Director run: review open PRs/issues, integrate or advance next preregistered step",
-  "previousOwner": "rd-claude-20261210T043936Z-e5069d87ade8"
+  "status": "idle",
+  "owner": null,
+  "leaseId": null,
+  "acquiredAt": null,
+  "heartbeatAt": null,
+  "expiresAt": null,
+  "task": null,
+  "previousOwner": "rd-claude-20261210T083948Z-f97f675cda36"
 }
