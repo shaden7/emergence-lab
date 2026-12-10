@@ -17,7 +17,7 @@ New module `src/emergence_lab/causal_set_scalable.py`. The dense oracle modules 
   - The sign of dt is exact for binary64 subtraction.
   - The interval q = dt² − dx² − dy² is recomputed exactly whenever |q| ≤ 2⁻⁴⁹·S (S = dt² + dx² + dy²) or S < 2⁻⁹⁰⁰.
   - Coordinates above 2⁵⁰⁰ in absolute value are rejected (overflow guard).
-  - The rounding-error bound (≈ 6u·S, filter margin 8×) is a **standard argument, not a formal proof** in this repository.
+  - The rounding-error bound (≈ 6u·S with u = 2⁻⁵³; the threshold 2⁻⁴⁹·S = 16u·S gives a margin of about 2.7×, corrected from "8×" in the PR #128 review, §7) is a **standard argument, not a formal proof** in this repository.
 - `minimal_antichain_packed`, `suspended_volumes_packed`, `minimum_common_future_witnesses_packed` and `side_boundary_censor_mask_packed` follow the oracle's definitions.
   - The witness routine keeps all tied minimizers, with no index tie-break.
   - The witness routine accepts an optional `pairs=` subset, intended for the central-restricted measurement.
@@ -76,3 +76,26 @@ Preregister and freeze (before drawing seeds) a **central-restricted P3/P4 measu
 - set an explicit restriction radius and T;
 - reuse the Mecke control on side-safe minimal elements as the pipeline control;
 - set a compute budget sized from §4.
+
+## 7. Later-pass review (2026-12-10, evening): PASS (scoped)
+
+AI-mediated review by a separate Research Director session (`rd-claude-20261210T203951Z-ec071a6d7661`), same model family as the producer. It is **not** external peer review. Reviewed head 3d64e5e. Reviewer scripts and output: `docs/experiments/2026-12-10-causal-set-scalable-timing/review-pr128/` (`review128.py`, `filter_stress.py`, `review128_out.json`). Reviewer engineering seeds: `SeedSequence([20261210, 37, 2, 7000 + k, rep])` and `[20261210, 37, 2, 7100]`, disjoint from the PR's validation and timing namespaces. No Issue-37 gated or measurement seed was drawn.
+
+Checks actually executed (sandbox, Python 3.13.18, NumPy 2.5.3):
+- **Provenance.** Module and script sha256 at 3d64e5e equal the `manifest.json` values recorded at fb9ffa1 (fb9ffa1 → 3d64e5e adds only docs and artifacts). `timing.json` sha256 matches §4. The dense oracle modules are unchanged against 248a37e.
+- **Tests at the exact head.** `tests/test_causal_set_scalable.py`: 11 passed. Full suite: 1302 passed; 2 errors in `test_cs0_engineering.py` / `test_cs0_supervisor.py` (`OSError: [Errno 7] Argument list too long` from a parametrized oversize-argument case). These files are untouched by the PR, the errors are a property of this sandbox, and CI on the exact head (48598029440, 48598095262) passed.
+- **Oracle equality on fresh seeds.** 48 new sprinklings at N ≤ 256 (6 slab shapes × 8 reps), including three **non-square** slabs (Lx ≠ Ly), which the PR's tests did not cover. Sample, relation, antichain, volumes, the full witness dict and the side mask were all equal.
+- **Independent reimplementation above the oracle cap.** Reviewer code (not importing the module; relation by float evaluation with a different, looser 10⁻⁶·S exact-recheck filter) rebuilt the relation, minimal antichain, volumes, tied minimum witnesses and side mask:
+  - N ≈ 1.0·10³ (2 square + 2 non-square sprinklings): all antichain pairs (≈ 3.4–3.6·10⁴ each), with 853–1019 tied-witness pairs per sprinkling. All equal.
+  - N ≈ 3·10³ (2 sprinklings): ≈ 4·10³ random pairs each, passed to `pairs=` in reversed order to exercise normalization. All equal.
+- **Timing counts reproduced.** N, n_A, pair count and exact-fallback count for all 6 rows of `timing.json` (N ≈ 10³, 3·10³, 10⁴) match exactly. Wall times were not re-measured.
+- **Filter error argument.** Re-derived: |q̂ − q| ≤ 3u·dt² + 4u·r² + u·|q| + O(u²) ≤ 5u·S + O(u²), u = 2⁻⁵³, so the stated "≈ 6u·S" bound holds. Stress test: 448 000 ordered pairs placed within a few ulp of the null cone at scales 2⁻⁴⁴⁰…2⁴⁴⁰ — **0 mismatches** against exact rational arithmetic (10 679 exact fallbacks). Mutation sensitivity of that stress test: threshold 0 → 214 mismatches; threshold u → 7 mismatches; thresholds 2u, 4u, 8u, 16u (shipped) → 0.
+- **Tie / ordering semantics.** Witness tuples are ascending global indices of all minimizers; keys are ascending (a_i, a_j); pairs without common future map to `()`. This matches `minimum_common_future_witnesses` on every checked pair.
+
+Finding, corrected in this review (no behaviour change): the docstring and §2 called the filter margin "8×". With u = 2⁻⁵³ the threshold 2⁻⁴⁹·S = 16u·S is about **2.7×** the ≈ 6u·S bound. The wording was corrected; the module's code is unchanged, so its sha256 now differs from the `manifest.json` value only by this docstring edit.
+
+Non-blocking notes:
+- `side_boundary_censor_mask_packed` trusts that `rel` was built from `points` (size check only), as §2 states. Callers in a frozen protocol should build both in the same step.
+- Above N = 256 equality is now checked against an independent reimplementation up to N ≈ 3·10³, not only structurally. It is still not a proof.
+
+Decision: **PASS (scoped)** as an engineering tool. It establishes no physics result. Gate 1 is **not** passed; Issue #37 remains UNDECIDABLE.

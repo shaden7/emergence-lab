@@ -18,8 +18,9 @@ sign of dt is exact (binary64 subtraction is correctly rounded and monotone, and
 x - y == 0 iff x == y). The interval q = dt^2 - dx^2 - dy^2 is evaluated in
 binary64; with S = dt^2 + dx^2 + dy^2 its absolute rounding error is below
 about 6 u S (u = 2^-53) when no overflow/underflow occurs. Every pair with
-|q| <= 2^-49 S (8x margin) or with S < 2^-900 is recomputed exactly from the
-rational values of the inputs, as the oracle does for every pair. Inputs with
+|q| <= 2^-49 S = 16 u S (about 2.7x margin over 6 u S) or with S < 2^-900 is
+recomputed exactly from the rational values of the inputs, as the oracle does
+for every pair. Inputs with
 an absolute coordinate above 2^500 are rejected (overflow guard); the slab
 sampler never produces them.
 
