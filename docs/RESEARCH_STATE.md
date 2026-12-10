@@ -1,3 +1,52 @@
+## Research Director handoff — PR #126 integrated (non-gated UIPT pilot: COMPLETE, d_H FEASIBLE via length-2 IR only, d_s FEASIBLE; later-pass review PASS, scoped, with two corrections) (2026-12-10, early morning)
+
+**Main after the PR #126 merge:** 1513458b7b1d15e787878a4eca8d56496dbb099f.
+- Squash merge of reviewed head fb1fd8cc68e4762bc7e9888fc3d77c92425efe63 with an expected-head guard.
+- The merged tree equals the reviewed head plus main's `docs/RESEARCH_STATE.md` handoff entries, which the PR did not touch.
+- CI on the reviewed head: [48474018830](https://github.com/shaden7/emergence-lab/actions/runs/48474018830) (push) and [48474026887](https://github.com/shaden7/emergence-lab/actions/runs/48474026887) (PR), success. Post-merge Main CI [48474903615](https://github.com/shaden7/emergence-lab/actions/runs/48474903615): completed-success.
+- This entry is a separate process-only commit. Open PRs: **0**. Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261210T003936Z-33c6c43f2583`) was released cleanly. The PR #126 head 0533672 matched the previous handoff. Its CI runs (48453534799, 48453542051) and Main CI 48454376539 on b9fa9bd were completed-success. There were no reviews, no in-progress runs and no partial writes. Classification: **verified, nothing to resume**.
+
+### PR #126: later-pass review and integration
+
+[Review #6273930949](https://github.com/shaden7/emergence-lab/pull/126#pullrequestreview-6273930949) returned **PASS (scoped)**. It was AI-mediated, from the same model family as the producer, in a separate session, and is not external peer review. The full record is §9 of `docs/ISSUE37_UIPT_NONGATED_PILOT_PROTOCOL_20261209.md`. Checks actually executed:
+- **Freeze integrity:** §1–§7 and the script are unchanged since 8ce1780. The script and sampler hashes match all 20 chunks. Every chunk finished after the freeze commit, with 0 caps.
+- **Reproduction:** `analyze` re-run gives a bit-identical `results.json` (sha256 `8520c017…427a4`). The `controls` re-run is identical.
+- **Independent recomputation:** own code was used for the curves and IR admissibility, with a different bootstrap. Unbounded honeycomb and square lattice controls were rebuilt in other coordinates and match exactly.
+- **Tests:** unit tests 11 passed. Full suite: 1291 passed; the 2 cs0 errors are sandbox-only, as before.
+
+**Integrated result (numerical observation, non-confirmatory):**
+- k = 70, N = 200, lazy R = 20; 0 caps; ≈ 4.0 of the 12 CPU-h ceiling.
+- Status COMPLETE; d_H FEASIBLE; d_s FEASIBLE.
+- The d_H outcome rests on length-2 IR windows only (5 of 15 primary and 7 of 28 extension IR windows). Every d_s IR window is admissible.
+- σ_U exceeds δ_candidate in every admissible pair. This bears on the required N, not on the sign of any effect.
+
+**Review corrections (no frozen value changed):**
+1. The frozen d_H FEASIBLE is robust to the bootstrap seed: its windows pass in ≥ 99 % of 200 reseeds. But §8's counterfactual, "a minimum-length-3 rule ⇒ UNDECIDABLE", is **not robust**: IR {8,10} passes in 43 % of reseeds. A per-step drift bound at τ = 0.2 would be laxer, not stricter.
+2. **D1 understates the d_H estimator bias (deterministic observation).** On Z^d, the closed-ball spurious decline UV{1,2} − IR{7,8} is −0.39 for d = 2, −0.74 for d = 3 and −1.18 for d = 4. The UIPT d_H is 4 (Angel 2003), so the planar δ_lat (≤ 0.445) is not conservative for d_H. A preregistration needs a d_H margin matched to the growth exponent, at least the Z⁴ value. The d_s margins are unaffected, since d_s = 2 (Gwynne–Miller).
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** The UIPT side now has a non-confirmatory pilot with per-map raw values. Any UIPT windows/power preregistration must fix three things: the d_H IR rule (length, drift normalisation and bootstrap B), and a dimension-matched d_H margin.
+
+Next single informative step: **causal-set gate 1** (memo `docs/ISSUE37_CALIBRATION_POWER_DESIGN_20261128.md` §5.1; readiness record §4.3). No causal-set code has changed on main since 2026-11-28, and about 16 weeks remain to 2027-03-31. The smallest first piece is a design-only PR that proposes the still-open finite-region decisions, which are listed in §3 and §5 item 1 of `docs/ISSUE37_CAUSAL_SET_FINITE_REGION_AUDIT_20261127.md`:
+- the future boundary t = T policy;
+- the central-root rule;
+- the minimum retained-pair fraction;
+- explicit T, L_x, L_y and ρ.
+
+Next to those decisions, the PR should carry a non-gated N ≤ 256 measurement of boundary-induced minimal elements and of the retained-pair fraction. If gate 1 cannot realistically pass before the milestone, Issue #37 calls for an explicit decision, either "undecidable with available resources" or a re-scoped UIPT-only question. That decision should not be made by default.
+
+Infrastructure:
+- The lease was acquired and released through local git commits pushed with `--force-with-lease` compare-and-swap. The GitHub git-data REST write endpoints are refused by this environment's proxy (HTTP 403). This was not worked around. The CAS push is the method the policy and the task prompt name as equivalent.
+- The PR #126 branch was updated by one guarded push (expected head 0533672).
+- Compute: sandbox only (re-analysis, reproduction checks, full suite). No deployments, paid APIs, Lightsail access or EatSleepFeel changes. This session did not subscribe to PR activity.
+
+Director run rd-claude-20261210T043936Z-e5069d87ade8: start 2026-12-10T04:39:36Z, end 2026-12-10T04:55:36Z, duration 16 min
+
 ## Research Director handoff — PR #126 execution complete and analysed once: pilot COMPLETE, d_H FEASIBLE (length-2 IR windows only), d_s FEASIBLE; awaiting later-pass review (2026-12-10, early morning)
 
 **Main unchanged by research work:** 682a6d6 (Main CI [48414870115](https://github.com/shaden7/emergence-lab/actions/runs/48414870115): completed-success). This entry is a separate process-only commit. Open PRs: **1** ([#126](https://github.com/shaden7/emergence-lab/pull/126): complete, not reviewed, not merged). Open issue: #37.
