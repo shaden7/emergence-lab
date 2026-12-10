@@ -103,3 +103,57 @@ k = 70 is assigned to this pilot. Its seeds and values are excluded from any Iss
 ## 7. Next step
 
 Execute the 20 chunks in successive Director sessions within the 12 CPU-h ceiling, then run `analyze` once and record the outcome here (§8, to be added after execution), followed by a later-pass review. In parallel, the causal-set gate-1 restart remains on the critical path to 2027-03-31.
+
+## 8. Execution and pilot outcome (added after execution; §1–§7 unchanged)
+
+**Execution record.**
+- Chunks 0–10 and 12: Director run rd-claude-20261209T203930Z-e7d3468a74e7, committed at ca6f9b4.
+- Chunks 11, 13–17 and 19: Director run rd-claude-20261210T003936Z-33c6c43f2583, committed at 1b5f308. Chunk 18 was committed at 36107a5 before `analyze` was run.
+- In the second run each chunk was launched as a single-chunk job, `run <dir> c 20 <budget>`; with 20 workers, worker c selects exactly chunk c. `run_chunk(c)` and the seeds are unchanged.
+- The earlier stopped attempt at chunk 14 left no file. Chunk 14 was re-run from its frozen seeds, as planned.
+- All 20 chunk files carry the frozen script hash `7985a543…` and sampler hash `58c82f59…` (checked by `analyze`). Environment: Python 3.13.18, NumPy 2.5.3, sandbox (2 vCPU), no Lightsail.
+- No observable values were inspected before `analyze`. `analyze` was run **once**, on 36107a5. Output: `results.json`, sha256 `8520c017004ee9f51442ba9503871ddab2aab4439dbee01e1896e5e890e427a4`.
+
+**Cost (numerical observation).**
+
+| quantity | value |
+|---|---|
+| maps / caps | 200 / 0 (Clopper–Pearson 95 % upper bound on the cap rate 0.015) |
+| recorded CPU | 3.59 CPU-h, plus ≈ 0.4 CPU-h from the abandoned first chunk-14 attempt, so ≈ 4.0 of the 12 CPU-h ceiling |
+| wall per map | median 10.2 s, p90 89 s, p99 913 s, max 2927 s |
+| memory / size | max ru_maxrss 722 MiB; max 148,204 vertices |
+
+Chunk wall times are heavy-tailed: chunk 14 took 2430 s and chunk 18 took 3783 s, against 43–684 s for the other chunks in this run.
+
+**Pilot status (frozen rule): COMPLETE.** Channel outcomes: **d_H FEASIBLE, d_s FEASIBLE.**
+
+| grid | channel | window pairs | admissible (τ = 0.2) | τ = 0.1 | τ = 0.4 | σ_U range (all pairs) | admissible pairs with σ_U < δ_candidate |
+|---|---|---|---|---|---|---|---|
+| primary | d_H | 70 | 35 | 0 | 65 | 0.63 – 1.12 | 0 |
+| primary | d_s | 35 | 35 | 34 | 35 | 0.30 – 0.89 | 0 |
+| extension | d_H | 210 | 84 | 28 | 191 | 0.54 – 1.21 | 0 |
+| extension | d_s | 126 | 126 | 125 | 126 | 0.23 – 1.00 | 0 |
+
+- σ_U is the per-map upper SD of Δ. Largest leave-one-map-out shift of a mean Δ over the admissible pairs: 0.018 (d_H) and 0.014 (d_s).
+- Mean Δ values are in `results.json`. They are **not** summarised here and must not be used to choose windows (§3).
+
+**What the d_H "FEASIBLE" rests on (numerical observation; flagged for review).**
+- Only **length-2 IR windows** are admissible for d_H: {3,4} up to {7,8} on the primary grid, and up to {9,10} on the extension grid.
+- Every d_H IR window of length ≥ 3 fails. The upper ends of their drift CIs are 0.201–0.59; the closest miss is {8,10} at 0.201.
+- The across-map mean of d_H(r) is still increasing at r = 10: 1.94, 2.56, 2.77, 2.89, 3.03, 3.16, 3.27, 3.36, 3.43, 3.49 for r = 1..10.
+- The frozen drift statistic of a length-L window compares half-means ⌊L/2⌋ points apart. It is not normalised per scale step, so a 2-point window passes with a one-step rise of up to about 0.19.
+- The d_H outcome is therefore **FEASIBLE under the frozen rule only**. Substantively, no d_H plateau of length ≥ 3 is observed at R = 20 on this grid. A preregistration that uses a d_H IR reference must address this, for example with a per-step drift bound or a minimum IR length of 3. Such a rule may be stricter than the frozen one, never laxer, and here it would turn d_H into UNDECIDABLE.
+
+**d_s (numerical observation).** All d_s window pairs are admissible at τ = 0.2. The across-map mean d_s(s) for s = 1..9 is 2.49, 2.15, 1.89, 1.83, 1.83, 1.84, 1.86, 1.87, 1.88. The per-curve-point SD is 0.59–0.70. IR drift CIs for windows inside s = 4..9 lie within ±0.09.
+
+**Literature context (established results, not tested here).** For the UIPT, the Hausdorff (volume-growth) dimension is 4 (Angel 2003) and the spectral dimension is 2 (Gwynne–Miller, Theorem 1.6, which covers Type II). Sources: Angel (2003), https://arxiv.org/abs/math/0208123; Gwynne–Miller, https://arxiv.org/abs/1711.00836. Both pilot curves are finite-range estimates at R = 20 and differ from these asymptotic values. The pilot neither tests nor contradicts these theorems, and the gap is not evidence of scale dependence of the UIPT itself.
+
+**Evidence classification.**
+- *Numerical observations:* the cost figures, admissibility counts, σ_U ranges and curve moments above, for seeds k = 70, i = 0..199, with the frozen code.
+- *Not established:* any window, Δ*, sample size or verdict on Issue #37. σ_U exceeds δ_candidate in every admissible pair. This is a per-map dispersion: a preregistration needs N large enough that σ_U/√N is small relative to δ. It is not a negative result.
+- **Issue #37 remains UNDECIDABLE.** The pilot is non-confirmatory.
+
+**Producer self-review (same session, not a later-pass review).**
+- Freeze integrity: §1–§7 and the script are unchanged since 8ce1780 (diff limited to chunk files, `results.json` and this §8).
+- Unit tests: `tests/test_uipt_nongated_pilot.py` 11 passed. Full suite: 1291 passed; the 2 cs0 errors are the known sandbox-specific OSError and also occur on main.
+- Open for the later-pass review: the length-2 admissibility issue above, the D1 rationale, `ir_drift` and the bootstrap code, and a re-run of `analyze` to check the hash.
