@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "idle",
-  "owner": null,
-  "leaseId": null,
-  "acquiredAt": null,
-  "heartbeatAt": null,
-  "expiresAt": null,
-  "task": null,
+  "status": "running",
+  "owner": "rd-claude-20261210T203951Z-ec071a6d7661",
+  "leaseId": "64696a5d-e294-4e9b-9846-cdf94a09319c",
+  "acquiredAt": "2026-12-10T20:39:51Z",
+  "heartbeatAt": "2026-12-10T20:39:51Z",
+  "expiresAt": "2026-12-10T22:39:51Z",
+  "task": "Research Director: review PR #128 (causal-set gate 1 scalable path), integrate if eligible, handoff",
   "previousOwner": "rd-claude-20261210T163946Z-81b340244a71"
 }
