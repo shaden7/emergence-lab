@@ -68,4 +68,82 @@ None of these numbers is a dimension estimate, a window, a margin or a power inp
 
 ## 5. Result (one execution)
 
-_To be filled after the single execution of the frozen script._
+Executed at the freeze commit dfe27b4 (sandbox, 2 vCPU, 736 s wall, peak RSS 523 MB). Artifacts are in `docs/experiments/2026-12-10-causal-set-central-restricted/`:
+- `summary.json` (sha256 `2d46fc1f…1f64`);
+- `rows.json.gz` (decompresses to `rows.json`, sha256 `a64e4328…3483` as in `manifest.json`; gzip -9 -n);
+- `manifest.json`: script sha256 `df2938fd…81e8`, scalable module `5aa4c8e1…f436` (= main f346117).
+
+All 500 sprinklings ran: 0 refusals, 0 exact-fallback pairs, and no structural-check abort.
+
+**Execution note.** A first launch of the same frozen script was killed after 10 min by the session's tool timeout, before it wrote any output. Nothing from it was seen. The script was then run once more, unchanged, in the background; that run is the one reported. The seeds are deterministic, so both launches drew the same sprinklings.
+
+### 5.1 Analytic control — PASS
+
+| config | T | L | mean N | mean \|A\| | E[n_safe] (Mecke) | mean n_safe (sd) | z | P2 roots: mean (min) |
+|---|---|---|---|---|---|---|---|---|
+| k0 | 3.5 | 17.0 | 1015.3 | 259.8 | 225.64 | 225.79 (11.57) | +0.13 | 64.4 (52) |
+| k1 | 3.5 | 29.25 | 2995.4 | 762.5 | 702.41 | 704.71 (18.04) | +1.28 | 187.1 (166) |
+| k2 | 3.5 | 53.5 | 10015.4 | 2537.2 | 2424.54 | 2430.41 (42.21) | +1.39 | 631.3 (585) |
+| k3 | 4.5 | 47.0 | 9953.3 | 1956.9 | 1861.48 | 1862.36 (28.97) | +0.30 | 484.6 (448) |
+| k4 | 5.5 | 42.5 | 9941.4 | 1594.9 | 1515.20 | 1509.97 (26.88) | −1.95 | 396.0 (368) |
+
+All |z| < 3, so the outputs below may be used.
+
+### 5.2 Side retention under the central restriction (numerical observations)
+
+Pooled retained(g = 1) fraction by bin (s < 1 / 1 ≤ s < 2 / 2 ≤ s < 3). With g = 1 the P3 rule removes almost nothing (§5.3), so this column mainly shows the side and no-common-future censoring. Per-sprinkling minima are in brackets.
+
+| config | R = 2 | R = 4 | R = 6 |
+|---|---|---|---|
+| k0 (N ≈ 10³) | 0.994 / 0.991 / 0.979 [0.93 / 0.96 / 0.92] | 0.856 / 0.821 / 0.780 [0.75 / 0.72 / 0.68] | 0.697 / 0.657 / 0.612 [0.57 / 0.56 / 0.53] |
+| k1 (N ≈ 3·10³) | 1.000 / 1.000 / 0.991 [1.00 / 1.00 / 0.98] | 1.000 / 0.999 / 0.989 [0.99 / 0.99 / 0.98] | 0.980 / 0.972 / 0.953 [0.96 / 0.94 / 0.93] |
+| k2 (N ≈ 10⁴, T = 3.5) | 1.000 / 1.000 / 0.990 [≥ 0.983] | 1.000 / 1.000 / 0.990 [≥ 0.983] | 1.000 / 1.000 / 0.990 [≥ 0.985] |
+| k3, k4 (N ≈ 10⁴, T = 4.5, 5.5) | 1.000 in every bin and sprinkling | same | same |
+
+- The side-censored fraction is 0.000 at every R ≤ 6 in k2–k4. It is 0.020–0.037 at R = 6 in k1, and 0.14–0.38 at R ≥ 4 in k0.
+- The remaining loss at T = 3.5 for 2 ≤ s < 3 is about 0.5 % no-common-future pairs plus about 0.6 % removed by g = 1. In k3 and k4 the no-common-future fraction is 0.000.
+- At R ≤ 4, k1 and k2 agree to within 0.002 in every bin.
+- Per-sprinkling retained(g = 1) is below 0.95 in 0 of 100 sprinklings for k2–k4 (all R, all bins), and for k1 at R ≤ 4. At R = 6 in k1 it is below 0.95 in 0, 1 and 35 sprinklings (by bin). In k0 it is below 0.95 in 2–100 sprinklings, depending on R and bin.
+
+### 5.3 P3 removal fraction 1 − fs(g) (numerical observations)
+
+Pooled over candidate pairs (s < 1 / 1 ≤ s < 2 / 2 ≤ s < 3), shown for R = 6 (k2 for T = 3.5). Across R and across k0–k2, the values differ by at most 0.011.
+
+| T | g = 1 | g = 2 | g = 3 |
+|---|---|---|---|
+| 3.5 (k0–k2) | 0.000 / 0.000 / 0.006 | 0.021 / 0.210 / 0.821 | 0.90 / 1.00 / 1.00 |
+| 4.5 (k3) | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 / 0.006 | 0.020 / 0.207 / 0.818 |
+| 5.5 (k4) | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 / 0.007 |
+
+The removal depends on T − g only: the rows are shifted copies of each other.
+
+### 5.4 Witness gap and height at R = 6 (numerical observations)
+
+Pooled pair-level quantiles (pairs within a sprinkling are correlated; no interval is given). The range covers k0–k4.
+
+| bin | gap q50 | gap q95 | gap q99 | gap max | t_c q50 | t_c q99 |
+|---|---|---|---|---|---|---|
+| s < 1 | 0.83 | 1.46–1.49 | 1.73–1.79 | 2.39–2.63 | 1.68–1.69 | 2.79–2.93 |
+| 1 ≤ s < 2 | 0.76 | 1.36–1.39 | 1.61–1.66 | 2.36–2.51 | 2.04–2.05 | 3.07–3.16 |
+| 2 ≤ s < 3 | 0.70 | 1.24–1.27 | 1.46–1.51 | 2.12–2.27 | 2.47–2.48 | 3.38–3.47 |
+
+The gap distribution does not change visibly between T = 3.5 and T = 5.5 or between N ≈ 10³ and 10⁴. The gap medians agree with the N ≤ 256 values for c1/c2 (≈ 0.8, PR #127 §5.3).
+
+### 5.5 Reading under §4 (pre-declared uses only)
+
+- **Revised P4 is reachable at N ≈ 10⁴.** With roots restricted by P2 and pairs restricted to R ≤ 6 of a single root, k2–k4 keep ≥ 0.98 of s < 3 pairs in every sprinkling (g = 1). For T ≥ 4.5 they keep all of them. So side censoring is not binding there. At N ≈ 3·10³ this holds only for R ≤ 4, and at N ≈ 10³ only partly at R = 2. Compared with N ≤ 256 (pooled 0.28–0.41), the restriction plus the larger L removes the obstacle **within the measured envelope** (s < 3, R ≤ 6).
+- **P3 at ≤ 1 % removal**, on the measured grid, holds when T − g ≥ 2.5 for s < 3 pairs: T = 3.5 allows g = 1, T = 4.5 allows g = 2, and T = 5.5 allows g = 3. It fails at T − g = 1.5, and values between 1.5 and 2.5 were not measured.
+- **Candidate g_q (descriptive).** The gap q99 is 1.5–1.8 and the max is 2.1–2.6. A g_q = 2 lies above every q99 and below the observed maxima.
+- **One measured configuration meets both thresholds.** k3 (T = 4.5, N ≈ 10⁴) with g = 2 removes ≤ 0.6 % and retains ≥ 0.994 pooled; no sprinkling is below 0.95. This is one measured configuration, not a frozen choice.
+- **Roots:** about 400–630 P2 roots per sprinkling at N ≈ 10⁴, compared with 8–20 at N ≤ 256.
+- **Not decided here:** s_e and R_an (they follow from d_m and d_c, which are still open), g_q, T, L, and whether 0.95 / 1 % are the right thresholds. If s_e ≥ 3 or R_an + s_e > 6, this measurement does not cover it.
+
+## 6. Evidence classification
+
+- **Mathematical facts:**
+  - the Mecke expectation;
+  - gap ≥ 0 (PR #127 §7);
+  - the fs(g) fraction depends only on the minimal elements' heights and separations, not on witnesses.
+- **Numerical observations (non-gated):** §5.1–5.4, for these five configurations, one execution, S = 100 each.
+- **Interpretation (hypothesis-level):** the observed dependence on T − g only (§5.3), and the weak N- and T-dependence of the gap distribution (§5.4), suggest that the minimal-element height distribution and the witness gap are bulk properties once L is large. This was not tested beyond these configurations.
+- **Not established:** any frozen P1–P5 choice, s_e, R_an, d_m, d_c, a gate-1 pass, or any Issue-37 outcome. Issue #37 remains **UNDECIDABLE**.
