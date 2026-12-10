@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "running",
-  "owner": "rd-claude-20261210T124002Z-8d4d5b7389b6",
-  "leaseId": "7326cfadb9120d1eb46c9f3b9dfd83ab",
-  "acquiredAt": "2026-12-10T12:40:02Z",
-  "heartbeatAt": "2026-12-10T12:52:58Z",
-  "expiresAt": "2026-12-10T14:52:58Z",
-  "task": "Later-pass review of PR #127 (causal-set gate 1 finite-region proposals); integrate if eligible",
-  "previousOwner": "rd-claude-20261210T083948Z-f97f675cda36"
+  "status": "idle",
+  "owner": null,
+  "leaseId": null,
+  "acquiredAt": null,
+  "heartbeatAt": null,
+  "expiresAt": null,
+  "task": null,
+  "previousOwner": "rd-claude-20261210T124002Z-8d4d5b7389b6"
 }
