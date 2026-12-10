@@ -1,3 +1,54 @@
+## Research Director handoff — PR #128 opened: causal-set gate 1, scalable packed-bitset path validated against the dense N ≤ 256 oracle; non-gated timing to N ≈ 10⁴; awaiting later-pass review (2026-12-10, afternoon)
+
+**Main unchanged by research work:** 248a37e (Main CI [48551525478](https://github.com/shaden7/emergence-lab/actions/runs/48551525478): completed-success). This entry is a separate process-only commit. Open PRs: **1** ([#128](https://github.com/shaden7/emergence-lab/pull/128): complete, not reviewed, not merged). Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261210T124002Z-8d4d5b7389b6`) was released cleanly. Main 248a37e matched its handoff. All recent runs were completed-success. There were 0 open PRs, no in-progress runs and no partial writes. Classification: **verified, nothing to resume**.
+
+### PR #128 (proposed, not integrated): scalable causal-set path
+
+Record: `docs/ISSUE37_CAUSAL_SET_SCALABLE_PATH_20261210.md`.
+- New module `src/emergence_lab/causal_set_scalable.py`. It provides a packed strict order (binary64 filter + exact `Fraction` fallback), minimal antichain, suspended volumes, all tied minimum witnesses (optional `pairs=` subset), exact side safety and the side mask.
+- The sampler uses the same RNG sequence as the dense sampler; the guard is N ≤ 20000.
+- The dense oracle modules are unchanged.
+- Head [3d64e5e](https://github.com/shaden7/emergence-lab/commit/3d64e5e1b5b503d6267195f1afcda42f1baaba9a). CI [push 48598029440](https://github.com/shaden7/emergence-lab/actions/runs/48598029440) and [PR 48598095262](https://github.com/shaden7/emergence-lab/actions/runs/48598095262): success.
+
+**Tested (engineering, not physics):**
+- Exact equality with the dense oracle on 30 fixed sprinklings at N ≤ 256 (5 slab shapes × 6 reps, namespace `[20261210, 37, 2, case, rep]`). It covers sample, relation, antichain, volumes, full witness dict and side mask.
+- Adversarial null and ±1-ulp fixtures, with the exact fallback exercised.
+- Structural checks only at N ≈ 590.
+- Hand-run mutation checks killed three mutants (fallback disabled, ties dropped, ≥ → >).
+
+**Numerical observation (non-gated timing):**
+- Setup: T = 3.5, ρ = 1, sandbox 2 vCPU, commit fb9ffa1, namespace `[20261210, 37, 2, 999, …]`.
+- At N ≈ 10⁴:
+  - relation ≈ 2.1 s, with 0 exact fallbacks;
+  - all-pairs witnesses (≈ 3.1·10⁶ pairs): 68–80 s per sprinkling;
+  - peak RSS 0.8–1.2 GB, attribution not measured.
+- At N ≈ 3·10³: 2.4 s.
+
+**Hypothesis (not measured):** a central restriction reduces the pair count and the cost substantially. The unrestricted N ~ 10⁵ pooled-P4 is outside the guard.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** Gate 1 is not passed.
+
+Next single informative step: a **later-pass review of PR #128** (head 3d64e5e unless revised). It should check:
+- the filter error argument and tolerance;
+- the tie and ordering semantics against `minimum_common_future_witnesses`;
+- an independent rerun of the oracle-equality tests;
+- reproduction of the `timing.json` counts (N, n_A, pairs, fallbacks). Wall times are platform-dependent.
+
+On PASS, merge with an expected-head guard. After that, preregister and freeze the central-restricted P3/P4 measurement at N ≈ 10³–10⁴, with positions in rows, an explicit restriction radius and T, the Mecke control, and a budget sized from the timing record.
+
+Infrastructure:
+- The lease was acquired, renewed once and will be released through local git commits pushed with `--force-with-lease` compare-and-swap. The GitHub git-data REST write endpoints were refused by the proxy (HTTP 403, blob creation). This was not worked around, and the lock ref was verified unchanged before the git-based CAS push.
+- Compute: sandbox only. That covers the timing run (about 3 min), the causal-set test files (144 passed) and the new tests. The full suite ran in CI only.
+- No deployments, paid APIs, Lightsail access or EatSleepFeel changes. This session did not subscribe to PR activity.
+
+Director run rd-claude-20261210T163946Z-81b340244a71: start 2026-12-10T16:39:28Z, end 2026-12-10T16:57:32Z, duration 18 min
+
 ## Research Director handoff — PR #127 integrated (causal-set gate 1: finite-region proposals P1–P5 and non-gated N ≤ 256 boundary measurement; later-pass review PASS, scoped, one §5.5 clarification) (2026-12-10, midday)
 
 **Main after the PR #127 merge:** 58f6bbf56f69a83e7698224efa1f709d48b6dd90.
