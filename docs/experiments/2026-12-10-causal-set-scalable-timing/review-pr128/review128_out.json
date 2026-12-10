@@ -1,0 +1,181 @@
+{
+ "oracle_equality_fresh_seeds": {
+  "sprinklings": 48,
+  "cases": [
+   [
+    2.0,
+    9.5,
+    9.5
+   ],
+   [
+    3.0,
+    7.75,
+    7.75
+   ],
+   [
+    4.5,
+    6.25,
+    6.25
+   ],
+   [
+    2.5,
+    12.0,
+    6.0
+   ],
+   [
+    3.5,
+    5.0,
+    11.0
+   ],
+   [
+    1.5,
+    16.0,
+    8.0
+   ]
+  ],
+  "reps": 8,
+  "result": "all equal"
+ },
+ "independent_reimplementation_above_cap": [
+  {
+   "T": 3.5,
+   "Lx": 17.0,
+   "Ly": 17.0,
+   "rep": 0,
+   "N": 1001,
+   "n_A": 261,
+   "pairs_checked": 33930,
+   "pairs_with_ties": 853,
+   "pairs_no_common_future": 27715,
+   "ref_exact_rechecks": 0,
+   "packed_exact_fallbacks": 0,
+   "wall_s": 0.3
+  },
+  {
+   "T": 3.5,
+   "Lx": 17.0,
+   "Ly": 17.0,
+   "rep": 1,
+   "N": 1035,
+   "n_A": 267,
+   "pairs_checked": 35511,
+   "pairs_with_ties": 1019,
+   "pairs_no_common_future": 28697,
+   "ref_exact_rechecks": 0,
+   "packed_exact_fallbacks": 0,
+   "wall_s": 0.3
+  },
+  {
+   "T": 3.5,
+   "Lx": 24.0,
+   "Ly": 12.0,
+   "rep": 0,
+   "N": 1049,
+   "n_A": 270,
+   "pairs_checked": 36315,
+   "pairs_with_ties": 980,
+   "pairs_no_common_future": 29559,
+   "ref_exact_rechecks": 0,
+   "packed_exact_fallbacks": 0,
+   "wall_s": 0.3
+  },
+  {
+   "T": 3.5,
+   "Lx": 24.0,
+   "Ly": 12.0,
+   "rep": 1,
+   "N": 1015,
+   "n_A": 267,
+   "pairs_checked": 35511,
+   "pairs_with_ties": 898,
+   "pairs_no_common_future": 28933,
+   "ref_exact_rechecks": 0,
+   "packed_exact_fallbacks": 0,
+   "wall_s": 0.3
+  },
+  {
+   "T": 3.5,
+   "Lx": 29.25,
+   "Ly": 29.25,
+   "rep": 0,
+   "N": 2968,
+   "n_A": 747,
+   "pairs_checked": 3964,
+   "pairs_with_ties": 47,
+   "pairs_no_common_future": 3666,
+   "ref_exact_rechecks": 0,
+   "packed_exact_fallbacks": 0,
+   "wall_s": 0.4
+  },
+  {
+   "T": 3.5,
+   "Lx": 29.25,
+   "Ly": 29.25,
+   "rep": 1,
+   "N": 3035,
+   "n_A": 731,
+   "pairs_checked": 3968,
+   "pairs_with_ties": 30,
+   "pairs_no_common_future": 3710,
+   "ref_exact_rechecks": 0,
+   "packed_exact_fallbacks": 0,
+   "wall_s": 0.5
+  }
+ ],
+ "timing_counts_reproduction": [
+  {
+   "nominal_N": 1000,
+   "rep": 0,
+   "N": 1070,
+   "n_A": 259,
+   "pairs": 33411,
+   "exact_fallback_pairs": 0,
+   "match": true
+  },
+  {
+   "nominal_N": 1000,
+   "rep": 1,
+   "N": 990,
+   "n_A": 247,
+   "pairs": 30381,
+   "exact_fallback_pairs": 0,
+   "match": true
+  },
+  {
+   "nominal_N": 3000,
+   "rep": 0,
+   "N": 2984,
+   "n_A": 748,
+   "pairs": 279378,
+   "exact_fallback_pairs": 0,
+   "match": true
+  },
+  {
+   "nominal_N": 3000,
+   "rep": 1,
+   "N": 3011,
+   "n_A": 764,
+   "pairs": 291466,
+   "exact_fallback_pairs": 0,
+   "match": true
+  },
+  {
+   "nominal_N": 10000,
+   "rep": 0,
+   "N": 10032,
+   "n_A": 2516,
+   "pairs": 3163870,
+   "exact_fallback_pairs": 0,
+   "match": true
+  },
+  {
+   "nominal_N": 10000,
+   "rep": 1,
+   "N": 9939,
+   "n_A": 2476,
+   "pairs": 3064050,
+   "exact_fallback_pairs": 0,
+   "match": true
+  }
+ ]
+}
