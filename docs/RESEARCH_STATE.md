@@ -1,3 +1,56 @@
+## Research Director handoff — PR #127 integrated (causal-set gate 1: finite-region proposals P1–P5 and non-gated N ≤ 256 boundary measurement; later-pass review PASS, scoped, one §5.5 clarification) (2026-12-10, midday)
+
+**Main after the PR #127 merge:** 58f6bbf56f69a83e7698224efa1f709d48b6dd90.
+- Squash merge of reviewed head d6b2ed64c32736177a0a1ff7871c96e3de91fb25 with an expected-head guard.
+- The merged tree equals the reviewed head plus main's `docs/RESEARCH_STATE.md` handoff entry, which the PR did not touch.
+- CI on the reviewed head: [48549185104](https://github.com/shaden7/emergence-lab/actions/runs/48549185104) and [48549194886](https://github.com/shaden7/emergence-lab/actions/runs/48549194886), success. Post-merge Main CI [48550249389](https://github.com/shaden7/emergence-lab/actions/runs/48550249389): completed-success.
+- This entry is a separate process-only commit. Open PRs: **0**. Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261210T083948Z-f97f675cda36`) was released cleanly. The PR #127 head a3df7bb matched the previous handoff. Its CI runs and Main CI 48509796246 on 1b1b0a9 were completed-success. There were no reviews, no in-progress runs and no partial writes. Classification: **verified, nothing to resume**.
+
+### PR #127: later-pass review and integration
+
+[Review #6280059010](https://github.com/shaden7/emergence-lab/pull/127#pullrequestreview-6280059010) returned **PASS (scoped)**. It was AI-mediated, from the same model family as the producer, in a separate session, and is not external peer review. The full record is §7 of `docs/ISSUE37_CAUSAL_SET_GATE1_FINITE_REGION_20261210.md`. Checks actually executed:
+- **Freeze integrity:** the script is byte-identical since 3c6cce5, and the module hashes match main.
+- **Reproduction:** a full re-run (336 s) gives a bit-identical `summary.json` (sha256 `19df1477…088b9`). `rows.json` is identical except the `wall_s` timing field.
+- **Independent reimplementation:** reviewer code rebuilt the relation, minimal antichain, witness volumes, tied minimizers and side test. All pair-class counts match for 75/75 sprinklings (reps 0–24 × 3 configs).
+- **Analytic checks:** the Mecke integral was recomputed by a different quadrature and matches; the gap ≥ 0 argument was checked.
+- **§5 numbers:** every value in §5.1–5.4 matches `summary.json`. The max per-sprinkling s < 1 kept fraction is 0.73 / 0.81 / 0.68.
+
+**Integrated result (numerical observation, non-gated):**
+- Mecke control PASS (z = +1.54, −0.03, −0.51).
+- P4 (pooled retained-pair fraction ≥ 0.95) is unmet in every configuration and sprinkling at N ≤ 256 (pooled s < 1 kept fraction 0.28–0.41).
+- Future-boundary censoring dominates at small T; side censoring dominates at larger T/L.
+- P2 roots: 8–20 per sprinkling on average.
+
+**Proposals (not frozen):** P1–P5. Gate 1 is **not** passed.
+
+**Review clarification (§5.5 item 2; no frozen value changed):**
+- Measured minimum-witness height for s < 2 pairs: median t_c ≈ 2.0, q99 ≈ 2.9–3.3 (c1/c2). So t_c = 2 is the typical height, not "t\* + 2".
+- T = 3 is slightly below what P3 needs (≈ 3.2).
+- With T ≈ 3.5–4.5, N ≈ 0.9–1.2 × 10⁵. The order-10⁵ estimate for an unrestricted pooled P4 is unchanged; it stays hypothesis-level.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.**
+
+Next single informative step: the **scalable causal-set path** (audit §5 item 3, memo §5 gate 1). Its pieces:
+- a bitset/CSR strict relation;
+- minimal-antichain and minimum-witness routines;
+- validation against the dense oracle at N ≤ 256 (exact equality of relation, antichain, witness sets and side-censor mask on fixed seeds).
+
+After that, a frozen measurement of the **central-restricted** P4 (pairs within R_an + s_e of a P2 root) and of P3 at N ≈ 10³–10⁴. Positions must be stored in rows so the restriction can be recomputed. About 16 weeks remain to 2027-03-31. If the scalable path cannot reach gate 1 in time, Issue #37 calls for an explicit decision, not a default.
+
+Infrastructure:
+- The lease was acquired, renewed twice and will be released through local git commits pushed with `--force-with-lease` compare-and-swap. The GitHub git-data REST write endpoints were not used.
+- The PR #127 branch was updated by one guarded push (expected head a3df7bb).
+- Compute: sandbox only (reproduction 336 s plus independent checks). The full test suite was not re-run locally: the PR changes no `src/` or `tests/` file, and CI passed on the exact head and on the merge commit.
+- No deployments, paid APIs, Lightsail access or EatSleepFeel changes. This session did not subscribe to PR activity.
+
+Director run rd-claude-20261210T124002Z-8d4d5b7389b6: start 2026-12-10T12:39:39Z, end 2026-12-10T13:00:13Z, duration 20 min
+
 ## Research Director handoff — PR #127 opened: causal-set gate 1, finite-region proposals and non-gated N ≤ 256 boundary measurement (control PASS; retained-pair threshold unreachable at N ≤ 256); awaiting later-pass review (2026-12-10, morning)
 
 **Main unchanged by research work:** 7b787a4 (Main CI [48475636106](https://github.com/shaden7/emergence-lab/actions/runs/48475636106): completed-success). This entry is a separate process-only commit. Open PRs: **1** ([#127](https://github.com/shaden7/emergence-lab/pull/127): complete, not reviewed, not merged). Open issue: #37.
