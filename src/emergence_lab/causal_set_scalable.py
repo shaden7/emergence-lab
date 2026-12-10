@@ -289,20 +289,18 @@ def minimum_common_future_witnesses_packed(
         partners = {k: np.unique(np.asarray(v, dtype=np.int64)) for k, v in sorted(tmp.items())}
 
     result: dict[tuple[int, int], tuple[int, ...]] = {}
-    for p, others in partners.items():
-        if others.size == 0:
-            continue
-        common = np.unpackbits(
-            rel.rows[others] & rel.rows[p], axis=1, count=rel.n, bitorder="little"
-        ).astype(np.bool_)
-        vmin = np.where(common, volumes[None, :], big).min(axis=1)
-        for k, q in enumerate(others):
-            if vmin[k] == big:
-                result[(p, int(q))] = ()
-            else:
-                result[(p, int(q))] = tuple(
-                    int(c) for c in np.flatnonzero(common[k] & (volumes == vmin[k]))
-                )
+    for p, all_others in partners.items():
+        # Chunk partners so temporaries stay O(_BLOCK * n) (bounded memory).
+        for k0 in range(0, all_others.size, _BLOCK):
+            others = all_others[k0:k0 + _BLOCK]
+            common = np.unpackbits(
+                rel.rows[others] & rel.rows[p], axis=1, count=rel.n, bitorder="little"
+            ).astype(np.bool_)
+            vmin = np.where(common, volumes[None, :], big).min(axis=1)
+            rr, cc = np.nonzero(common & (volumes[None, :] == vmin[:, None]))
+            splits = np.split(cc, np.searchsorted(rr, np.arange(1, others.size)))
+            for k, q in enumerate(others):
+                result[(p, int(q))] = tuple(int(c) for c in splits[k])
     return result
 
 
