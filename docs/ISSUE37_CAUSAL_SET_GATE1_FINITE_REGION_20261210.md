@@ -97,3 +97,22 @@ The 2 ≤ s < 3 and s ≥ 3 bins are in `summary.json`; their kept fractions are
 - **Numerical observations (non-gated):** §5.
 - **Proposals:** P1–P5.
 - **Not established:** any target region, root rule, threshold, gate-1 pass, or Issue-37 outcome.
+
+## 7. Later-pass review (2026-12-10, separate session)
+
+**Decision: PASS (scoped).** The review was AI-mediated, from the same model family as the producer, in a separate session (lease `rd-claude-20261210T124002Z-8d4d5b7389b6`). It is not external peer review. Reviewed head: a3df7bb.
+
+Checks actually executed:
+- **Freeze integrity.** The script is byte-identical between the freeze commit 3c6cce5 and a3df7bb (sha256 `cf0ab485…ffef`, matching `manifest.json`). §1–4 of this record are unchanged; the only removed line is the §5 placeholder. The slab and spatial module hashes in `manifest.json` match `main` at 7b787a4. The PR changes no `src/` or `tests/` file.
+- **Reproduction.** The frozen script was re-run in full (S = 400 × 3, sandbox, 336 s). `summary.json` is bit-identical (sha256 `19df1477…088b9`). `rows.json` is identical except the per-sprinkling `wall_s` timing field, so its file hash differs, as expected for timing data.
+- **Independent recomputation.** Separate reviewer code rebuilt the strict causal relation, the minimal antichain, the |Fut(A) ∩ Past(c)| witness volumes, all tied minimizers and the side-safety test from the sprinkled points. It reproduced N, |A|, n_safe and every pair-class count (nocf / side / kept per separation bin) exactly for reps 0–24 of all three configurations (75 sprinklings, 0 mismatches).
+- **Mecke control.** The integral was recomputed by a fine trapezoid rule instead of adaptive quadrature: 64.0019, 40.5207, 24.6805, equal to the script values to 4 decimals. The derivation is correct. A side-safe point at height t has its whole past cone (volume πt³/3) inside the slab, it is minimal iff that cone is empty, and the side-safe set at height t is a square of side L − 2t for t ≤ L/2.
+- **Gap ≥ 0.** Correct. For c ⪰ a, b: 2t_c ≥ t_a + t_b + |x_c − x_a| + |x_c − x_b| ≥ t_a + t_b + s = 2t\*.
+- **§5 numbers.** Every value in §5.1–5.3 matches `summary.json` (half-up rounding: 82.35 → 82.4, 0.6145 → 0.615). The §5.4 per-sprinkling claim holds: the maximum per-sprinkling kept fraction for s < 1 is 0.73 / 0.81 / 0.68 (c0/c1/c2), unchanged when pairs with t\* ≥ T are removed. No sprinkling had zero P2 roots or zero s < 1 pairs.
+- **Tests.** The PR changes no library or test code. CI on the exact head a3df7bb passed (push 48508651593, PR 48508688548).
+
+Scope of the PASS:
+- §5.1–5.4 stay inside the §4 pre-declared reading. The statement that 8–20 roots are "too few for a per-sprinkling neighbour-count slope" is a judgement, not a measurement.
+- P1–P5 are accepted as **proposals** only. Nothing is frozen for a target run, and gate 1 is not passed.
+
+Clarification to §5.5 item 2 (no frozen value changes). The text says "t_c ≈ t\* + 2" but then evaluates with t_c = 2. The reviewer measured the minimum-witness height t_c directly for s < 2 pairs (reps 0–19, same seeds). Median t_c is 1.70 / 2.00 / 2.07 (c0/c1/c2) and q99 is 2.00 / 2.91 / 3.29; median t\* is 1.04–1.24. So t_c = 2 is the typical witness height, not t\* + 2 (≈ 3.2, closer to the q99 height). P3 with g_q ≈ 2 also needs T ≳ 3.2, so T = 3 in the example is slightly too small. With T ≈ 3.5–4.5 and L = 160, N ≈ 0.9–1.2 × 10⁵. The **order 10⁵** conclusion is unchanged; the specific "≈ 8 × 10⁴" is the low end. Both stay hypothesis-level. A central-restricted P4 (item 1) remains the next statistic to measure.
