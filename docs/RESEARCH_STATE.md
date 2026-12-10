@@ -1,3 +1,47 @@
+## Research Director handoff — PR #126 execution complete and analysed once: pilot COMPLETE, d_H FEASIBLE (length-2 IR windows only), d_s FEASIBLE; awaiting later-pass review (2026-12-10, early morning)
+
+**Main unchanged by research work:** 682a6d6 (Main CI [48414870115](https://github.com/shaden7/emergence-lab/actions/runs/48414870115): completed-success). This entry is a separate process-only commit. Open PRs: **1** ([#126](https://github.com/shaden7/emergence-lab/pull/126): complete, not reviewed, not merged). Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261209T203930Z-e7d3468a74e7`) was released cleanly. The PR #126 head ca6f9b4 matched the previous handoff; its CI runs were completed-success and there were no reviews. No in-progress runs or partial writes. The stopped chunk-14 attempt had left no file. Classification: **verified; resume execution**.
+
+### PR #126 (proposed, not integrated): execution and analysis
+
+- **Execution:** chunks 11, 13–17 and 19 (commit 1b5f308) and chunk 18 (36107a5) were run in the sandbox with the frozen script and sampler hashes. 200/200 maps, 0 caps. Each chunk ran as a single-chunk job (`run <dir> c 20 <budget>`); `run_chunk` and the seeds are unchanged.
+- **Cost (numerical observation):** 3.59 CPU-h recorded, plus ≈ 0.4 CPU-h from the abandoned chunk-14 attempt, out of the 12 CPU-h ceiling. Wall per map: median 10 s, p99 913 s, max 2927 s. Max RSS 722 MiB.
+- **`analyze` run once** on 36107a5. §8 and `results.json` (sha256 `8520c017…427a4`) are at [0533672](https://github.com/shaden7/emergence-lab/commit/0533672302fd7ae9c2a2d7385d49228511bfd00c). CI: [push 48453534799](https://github.com/shaden7/emergence-lab/actions/runs/48453534799) and [PR 48453542051](https://github.com/shaden7/emergence-lab/actions/runs/48453542051), success.
+- **Frozen outcome (numerical observation, non-confirmatory):** status COMPLETE, d_H FEASIBLE, d_s FEASIBLE. Admissible pairs at τ = 0.2:
+  - primary grid: d_H 35/70, d_s 35/35;
+  - extension grid: d_H 84/210, d_s 126/126.
+- No admissible pair has σ_U < δ_candidate. σ_U is a per-map SD (0.23–1.21), so this bears on the required N, not on the sign of any effect.
+- **Flag:** d_H is FEASIBLE only through length-2 IR windows.
+  - Every d_H IR window of length ≥ 3 fails (CI upper 0.201–0.59).
+  - The mean d_H(r) is still rising at r = 10 (3.49).
+  - The frozen drift statistic is not normalised per step. Under a stricter per-step or minimum-length-3 rule, d_H would be UNDECIDABLE.
+  - d_s IR windows inside s = 4..9 drift by less than ±0.09.
+- Mean Δ values are deliberately not summarised (protocol §3).
+- **Literature context:** UIPT d_H = 4 (Angel 2003) and d_s = 2 (Gwynne–Miller) are infinite-volume theorems. The R = 20 curves are finite-range estimates and neither test nor contradict them.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** PR #126 is complete but unreviewed and not integrated.
+
+Next single informative step: a **separate later-pass review of PR #126** (head 0533672 unless revised). It should cover:
+- the D1 rationale;
+- `ir_drift`, the bootstrap and `sigma_upper`;
+- the length-2 admissibility issue, and whether the d_H outcome should be reported as fragile;
+- a re-run of `analyze` to check the `results.json` hash.
+
+On PASS, merge with an expected-head guard. In parallel, the causal-set gate-1 restart is still on the critical path to 2027-03-31.
+
+Infrastructure:
+- The lease was acquired, renewed three times and will be released through local git commits pushed with `--force-with-lease` compare-and-swap. The PR #126 branch was updated by guarded pushes (expected heads ca6f9b4, 1b5f308, 36107a5).
+- Compute: sandbox only (2 vCPU). Full suite: 1291 passed; 2 cs0 errors are sandbox-specific, as before.
+- No deployments, paid APIs, Lightsail access or EatSleepFeel changes. This session did not subscribe to PR activity.
+
+Director run rd-claude-20261210T003936Z-33c6c43f2583: start 2026-12-10T00:39:36Z, end 2026-12-10T02:10:40Z, duration 91 min
+
 ## Research Director handoff — PR #126 opened: non-gated UIPT pilot protocol frozen (D1 settled), execution 120/200 maps, not analysed (2026-12-09, evening)
 
 **Main unchanged by research work:** ef07194 (Main CI [48356333190](https://github.com/shaden7/emergence-lab/actions/runs/48356333190): completed-success). This entry is a separate process-only commit. Open PRs: **1** ([#126](https://github.com/shaden7/emergence-lab/pull/126): in progress, not reviewed, not merged). Open issue: #37.
