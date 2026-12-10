@@ -45,7 +45,51 @@ None of them is a dimension estimate, a window, a margin or a power input. A con
 
 ## 5. Result (one execution)
 
-*To be filled after the single execution of the frozen script.*
+Executed once at the freeze commit 3c6cce5 (sandbox, 1 core, 276 s wall). Artifacts: `docs/experiments/2026-12-10-causal-set-gate1-boundary/` with `summary.json` (sha256 `19df1477…088b9`), `rows.json.gz` (decompresses to `rows.json`, sha256 `500131dd…63e21` as recorded in `manifest.json`; gzip -9 -n), and `manifest.json` (script sha256 `cf0ab485…ffef`; slab and spatial modules unchanged from main). 1200/1200 sprinklings, 0 refusals.
+
+### 5.1 Analytic control — PASS
+
+| config | T | L | mean N | E[n_safe] (Mecke) | mean n_safe (sd) | z |
+|---|---|---|---|---|---|---|
+| c0 | 2.0 | 9.5 | 180.7 | 64.00 | 64.47 (6.06) | +1.54 |
+| c1 | 3.0 | 7.75 | 180.9 | 40.52 | 40.51 (5.00) | −0.03 |
+| c2 | 4.5 | 6.25 | 176.4 | 24.68 | 24.58 (4.16) | −0.51 |
+
+All |z| < 3, so the pipeline outputs below may be used. The structural check (every witness gap > 0) raised no error.
+
+### 5.2 Antichain and roots (numerical observations)
+
+| config | mean \|A\| | exposed fraction (pooled) | P2 roots: mean (min) | sprinklings with 0 roots |
+|---|---|---|---|---|
+| c0 | 82.4 | 0.217 | 20.1 (11) | 0 |
+| c1 | 55.1 | 0.264 | 13.4 (6) | 0 |
+| c2 | 35.9 | 0.316 | 8.5 (1) | 0 |
+
+### 5.3 Pair classes by spatial separation s (pooled fractions)
+
+| config | bin | pairs | no common future | side-censored | kept | t* ≥ T | witness gap q50 / q99 |
+|---|---|---|---|---|---|---|---|
+| c0 | s < 1 | 34,701 | 0.244 | 0.343 | 0.413 | 0.001 | 0.74 / 1.40 |
+| c0 | 1 ≤ s < 2 | 111,012 | 0.522 | 0.225 | 0.252 | 0.011 | 0.57 / 1.12 |
+| c1 | s < 1 | 22,372 | 0.006 | 0.615 | 0.380 | 0.000 | 0.84 / 1.88 |
+| c1 | 1 ≤ s < 2 | 70,237 | 0.018 | 0.673 | 0.309 | 0.000 | 0.77 / 1.64 |
+| c2 | s < 1 | 14,237 | 0.000 | 0.725 | 0.275 | 0.000 | 0.86 / 1.97 |
+| c2 | 1 ≤ s < 2 | 42,570 | 0.000 | 0.807 | 0.193 | 0.000 | 0.78 / 1.85 |
+
+The 2 ≤ s < 3 and s ≥ 3 bins are in `summary.json`; their kept fractions are lower still (≤ 0.23). In c0 the gap quantiles are right-censored by T (only witnesses below T are seen), so c1/c2 are the better gap estimates.
+
+### 5.4 Reading under §4 (pre-declared uses only)
+
+- **P4 is not met at N ≤ 256 in any configuration or bin.** The pooled kept fraction for s < 1 is 0.28–0.41, against the proposed 0.95. In every one of the 1200 sprinklings, the per-sprinkling kept fraction for s < 1 is below 0.95, even after removing pairs with t* ≥ T from the denominator.
+- **The two boundaries trade off.** At small T (c0) the future boundary dominates: 24 % of s < 1 pairs and 52 % of 1 ≤ s < 2 pairs have no common future. At larger T/L (c1, c2) the side censor dominates: 62–81 % of short pairs. No configuration that fits under N ≤ 256 avoids both.
+- **Witness height (candidate g_q for P3).** Minimum-volume witnesses sit well above the continuum apex t*: median ≈ 0.8, q99 ≈ 1.6–2.0 in units of ρ^(−1/3) (c1/c2, s < 2). P3 therefore needs T ≥ t* + ≈ 2 ρ^(−1/3) at the edge scale. This is a descriptive value at this size, to be re-measured at the target scale.
+- **Roots.** P2 yields at least one root in every sprinkling, but only 8–20 on average. That is too few for a per-sprinkling neighbour-count slope, so N ≤ 256 cannot host the gate-1 root sample.
+
+### 5.5 Design implications (post-hoc; not frozen, not measured here)
+
+1. **P4 as worded is the wrong statistic.** It pools pairs over the whole antichain, including pairs near the sides that no central root can reach within the analysis radius. The natural revision restricts P4 to pairs whose endpoints both lie within R_an + s_e of some P2 root, where R_an is the largest neighbour radius used. That fraction needs its own frozen measurement; it cannot be recomputed from these rows, which do not store positions.
+2. **Rough size scale (back-of-envelope, hypothesis-level).** A witness at height t_c is side-safe only within the inner square of side L − 2t_c. With t_c ≈ t* + 2 and pooled 95 % retention, L must be roughly 80 t_c or more. That implies N = ρTL² of order 10⁵ (≈ 8 × 10⁴ for t_c = 2, T = 3). This is the same order as the published ESV 3D example (N = 75,510; audit §1), but it is an order-of-magnitude argument, not a measurement. A central-restricted P4 (item 1) should need much less.
+3. **Gate 1 needs the scalable path first.** A finite-region contract cannot be checked at a size where the contract's own thresholds are unreachable. The next step is the bitset/CSR relation, minimal-antichain and witness routines, validated against the dense oracle for N ≤ 256 (audit §5 item 3, memo §5 gate 1). Then the central-restricted P4 and P3 can be measured at N ≈ 10³–10⁴.
 
 ## 6. Evidence classification
 
