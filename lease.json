@@ -4,8 +4,8 @@
   "owner": "rd-claude-20261210T203951Z-ec071a6d7661",
   "leaseId": "64696a5d-e294-4e9b-9846-cdf94a09319c",
   "acquiredAt": "2026-12-10T20:39:51Z",
-  "heartbeatAt": "2026-12-10T20:39:51Z",
-  "expiresAt": "2026-12-10T22:39:51Z",
-  "task": "Research Director: review PR #128 (causal-set gate 1 scalable path), integrate if eligible, handoff",
+  "heartbeatAt": "2026-12-10T20:52:59Z",
+  "expiresAt": "2026-12-10T22:52:59Z",
+  "task": "Research Director: PR #128 merged; drafting central-restricted P3/P4 measurement (Issue #37 gate 1); handoff",
   "previousOwner": "rd-claude-20261210T163946Z-81b340244a71"
 }
