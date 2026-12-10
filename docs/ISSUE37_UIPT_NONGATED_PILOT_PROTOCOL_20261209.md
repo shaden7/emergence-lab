@@ -157,3 +157,38 @@ Chunk wall times are heavy-tailed: chunk 14 took 2430 s and chunk 18 took 3783 s
 - Freeze integrity: §1–§7 and the script are unchanged since 8ce1780 (diff limited to chunk files, `results.json` and this §8).
 - Unit tests: `tests/test_uipt_nongated_pilot.py` 11 passed. Full suite: 1291 passed; the 2 cs0 errors are the known sandbox-specific OSError and also occur on main.
 - Open for the later-pass review: the length-2 admissibility issue above, the D1 rationale, `ir_drift` and the bootstrap code, and a re-run of `analyze` to check the hash.
+
+## 9. Later-pass review (2026-12-10; §1–§8 unchanged)
+
+**Reviewer:** Director run rd-claude-20261210T043936Z-e5069d87ade8, in a separate session from the producer. It is AI-mediated, from the same model family as the producer, and is not external peer review. **Reviewed head:** 0533672.
+
+**Decision: PASS (scoped).** The pilot may be integrated as a **non-confirmatory feasibility record** with the frozen outcome (COMPLETE; d_H FEASIBLE; d_s FEASIBLE). Two corrections to §8's interpretation, and one carry-forward limitation of D1, are recorded below. They do not change any frozen value.
+
+**Checks actually executed (sandbox, Python 3.13.18, NumPy 2.5.3, SciPy 1.18.1):**
+- **Freeze integrity.** `git diff 8ce1780 0533672` outside the chunk files touches only this document (additions only, §8) and `results.json`. Script sha256 `7985a543…` and sampler sha256 `58c82f59…` match the working tree and all 20 chunk files. `src/` is unchanged against main. Every chunk's `finished_utc` (20:56Z on 2026-12-09 or later) postdates the freeze commit (20:48:07Z). Chunks 0–10 and 12 record git head 8ce1780; the others record ca6f9b4 or 1b5f308. All 20 chunks have 0 caps.
+- **Unit tests:** `tests/test_uipt_nongated_pilot.py` 11 passed.
+- **Reproduction:** `controls` re-run gives identical lattice records. `analyze` re-run on the committed chunks gives a **bit-identical** `results.json` (sha256 `8520c017…427a4`).
+- **Independent recomputation** (own code; reads only `per_map`): d_H(r) and d_s(s) means match the stored curves. IR admissibility at τ = 0.2 was recomputed with a different bootstrap (seed 12345, B = 4000). Independent lattice controls were built with different coordinates on the unbounded honeycomb (two-sublattice axial) and square lattices, with exact walk propagation and no patch. B(0..20) is equal and q_1..q_18 agree to ≤ 2·10⁻¹⁵ relative. The square q_t matches (C(2t,t)/4^t)². This also confirms that the radius-22 patch is complete for every quantity used.
+- **Code review:** `curves` index mapping (q list position t−1 ↔ q_t; d_s uses q_{2s}/q_s), `ir_drift` halves, the common bootstrap index matrix, the one-sided χ² upper bound `sd·sqrt((n−1)/χ²_{0.05,n−1})`, `delta_lat` and the outcome logic are correct as specified in §3. Admissibility depends only on the IR window, so the admissible-pair counts in §8 multiply each admissible IR window by its number of compatible UV windows. The number of distinct admissible IR windows is the more informative count: for d_H, 5 of 15 (primary) and 7 of 28 (extension), all of length 2; for d_s, 10 of 10 and 21 of 21.
+
+**Correction 1 — the d_H counterfactual in §8 is not robust (numerical observation).**
+- The frozen d_H outcome is robust to bootstrap Monte-Carlo error. The worst length-2 windows, {3,4} and {4,5}, have a CI upper bound ≤ 0.2 in 100 % and 99 % of 200 re-seeded bootstraps (B = 2000). Their medians are 0.193 and 0.195.
+- The §8 statement "under a minimum-length-3 rule, d_H would be UNDECIDABLE" is **not robust**. The only near-miss, extension IR {8,10}, has a CI upper bound of 0.2007 under the frozen seed. Over 200 bootstrap seeds the median is 0.2006, the 5–95 % range is 0.197–0.204, and 43 % of seeds give ≤ 0.2. Under that rule the outcome is a bootstrap coin flip, not UNDECIDABLE.
+- The §8 suggestion of a "per-step drift bound" is **laxer, not stricter**, if τ = 0.2 is kept. Normalising the {8,10} drift by its 2-step half-centre gap gives an upper bound of 0.099. A per-step rule is stricter only with a per-step τ well below 0.1.
+- Substantive reading, unchanged: the across-map mean d_H(r) rises by 0.06–0.07 per step at r = 8–10, and no d_H plateau of length ≥ 3 is clearly established at R = 20. A preregistration that uses a d_H IR reference must fix the window length, the drift normalisation and the bootstrap size B. With B large enough, the quantile Monte-Carlo error must be small relative to the distance from τ. The pilot's per-map raw values are enough to do this without re-sampling.
+
+**Correction 2 — D1 understates estimator bias for d_H (deterministic observation; limitation carried forward).** For the closed-ball estimator d_H(r) = log2(B(2r)/B(r)) on Z^d, using the exact L1-ball counts Σ_k 2^k C(d,k) C(r,k):
+
+| control | d_H(1) | d_H(8) | d_H(10) | Δ(UV {1,2} − IR {7,8}) | Δ(UV {1,2} − IR {9,10}) |
+|---|---|---|---|---|---|
+| Z² (= square, §1.1) | 1.379 | 1.910 | 1.928 | −0.386 | −0.406 |
+| Z³ | 1.837 | 2.853 | 2.884 | −0.739 | −0.775 |
+| Z⁴ | 2.188 | 3.778 | 3.828 | −1.181 | −1.239 |
+
+- The spurious UV decline grows roughly in proportion to the target dimension.
+- The UIPT volume-growth dimension is 4 (Angel 2003). The pilot's mean d_H curve (1.94 → 3.49) is closer in shape to Z⁴ than to any planar lattice.
+- The planar-lattice δ_lat for d_H (≤ 0.445) is calibrated for a dimension-2 target, so it likely **understates** the estimator's own finite-r bias for a dimension-4 object by a factor of about 3.
+- Z^d is also unmatched in disorder and root law, so this is not a replacement control. It is a demonstration that D1's d_H margin is not conservative.
+- Consequence for the preregistration: a d_H δ must come from a control with the matching asymptotic growth exponent, or be at least the Z⁴ value. Freeze §1 point 3 allows δ only to grow. Until then, a d_H UV−IR contrast at R = 20 is not interpretable even as "beyond lattice discretization". The d_s margins are unaffected, because d_s = 2 for the UIPT (Gwynne–Miller) and the planar lattices match that target dimension.
+
+**Not changed by this review:** the frozen status and channel outcomes, every number in §8, and the classification. Issue #37 remains **UNDECIDABLE**. No observable value was used to choose windows.
