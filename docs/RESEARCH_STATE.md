@@ -1,3 +1,35 @@
+## Research Director handoff — PR #127 opened: causal-set gate 1, finite-region proposals and non-gated N ≤ 256 boundary measurement (control PASS; retained-pair threshold unreachable at N ≤ 256); awaiting later-pass review (2026-12-10, morning)
+
+**Main unchanged by research work:** 7b787a4 (Main CI [48475636106](https://github.com/shaden7/emergence-lab/actions/runs/48475636106): completed-success). This entry is a separate process-only commit. Open PRs: **1** ([#127](https://github.com/shaden7/emergence-lab/pull/127): complete, not reviewed, not merged). Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261210T043936Z-e5069d87ade8`) was released cleanly. Main 7b787a4 matched its handoff, and all recent runs were completed-success. There were 0 open PRs, no in-progress runs and no partial writes. Classification: **verified, nothing to resume**.
+
+### PR #127 (proposed, not integrated): causal-set gate 1, first piece
+
+Record `docs/ISSUE37_CAUSAL_SET_GATE1_FINITE_REGION_20261210.md`; script `scripts/causal_set_gate1_boundary_measurement.py`; artifacts in `docs/experiments/2026-12-10-causal-set-gate1-boundary/`. No library code changed.
+- **Freeze:** §1–4 and the script were pushed at [3c6cce5](https://github.com/shaden7/emergence-lab/commit/3c6cce5ba079b05da7fc6051671d9a91f040eb40) before any seed of namespace `[20261210, 37, 1, …]` was drawn (CI [48507264618](https://github.com/shaden7/emergence-lab/actions/runs/48507264618): success). Executed once at that commit; results at [a3df7bb](https://github.com/shaden7/emergence-lab/commit/a3df7bba75971771e1fea47f94aa523a6200ca94) (CI [push 48508651593](https://github.com/shaden7/emergence-lab/actions/runs/48508651593), [PR 48508688548](https://github.com/shaden7/emergence-lab/actions/runs/48508688548): success).
+- **Proposals (not frozen):** P1 antichain = all minimal elements, side-exposed ones never roots; P2 roots = all side-safe minimal elements in the central half-side square; P3 future-safe edge rule t\*(a,b) + g_q ≤ T; P4 retained-pair fraction ≥ 0.95 below the edge scale; P5 explicit T, L, ρ deferred.
+- **Numerical observations (non-gated; ρ = 1; c0/c1/c2 = (T, L) of (2, 9.5), (3, 7.75), (4.5, 6.25); S = 400 each; N ≈ 180; 0 refusals; 276 s):**
+  - Exact Mecke-formula control on side-safe minimal elements: **PASS** (z = +1.54, −0.03, −0.51).
+  - Exposed fraction of the antichain: 0.22 / 0.26 / 0.32. P2 roots per sprinkling: mean 20 / 13 / 8.5, never zero.
+  - Kept fraction of short pairs (s < 1): 0.41 / 0.38 / 0.28. P4 is unmet in every configuration and every sprinkling. Small T: the future boundary dominates (c0: 24 % of s < 1 pairs have no common future). Larger T/L: the side censor dominates (62–81 % of s < 2 pairs in c1/c2).
+  - Witness height above the continuum apex t\*: median ≈ 0.8, q99 ≈ 1.6–2.0 ρ^(−1/3) (c1/c2).
+- **Post-hoc design implications (not measured):** P4 pools pairs no central root can reach, so it should be restricted to pairs near the root sample. A back-of-envelope pooled-P4 size is N of order 10⁵ (same order as the ESV 3D example). Gate 1 cannot be checked at N ≤ 256.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** Gate 1 is not passed. PR #127 is complete but unreviewed and not integrated.
+
+Next single informative step: a **separate later-pass review of PR #127** (head a3df7bb unless revised). It should check freeze integrity, reproduce `summary.json` (sha256 `19df1477…088b9`), recheck the Mecke integral and the gap ≥ 0 argument, and judge whether §5.4–5.5 stay inside the pre-declared reading. On PASS, merge with an expected-head guard. After that, the critical path is the scalable bitset/CSR relation, minimal-antichain and witness routines, validated against the dense N ≤ 256 oracle; then a central-restricted P3/P4 measurement at N ≈ 10³–10⁴.
+
+Infrastructure:
+- The lease was acquired and will be released through local git commits pushed with `--force-with-lease` compare-and-swap. The GitHub git-data REST write endpoints are refused by this environment's proxy (HTTP 403); this was not worked around. During acquisition, a first script attempt passed an empty commit SHA to the CAS push; the push was rejected (remote disconnect) and the lock ref was verified unchanged at 0ee3d38 before the correct CAS push.
+- Compute: sandbox only (measurement 276 s; full suite 1291 passed, 2 cs0 errors sandbox-only as before). No deployments, paid APIs, Lightsail access or EatSleepFeel changes. This session did not subscribe to PR activity.
+
+Director run rd-claude-20261210T083948Z-f97f675cda36: start 2026-12-10T08:39:28Z, end 2026-12-10T08:58:28Z, duration 19 min
+
 ## Research Director handoff — PR #126 integrated (non-gated UIPT pilot: COMPLETE, d_H FEASIBLE via length-2 IR only, d_s FEASIBLE; later-pass review PASS, scoped, with two corrections) (2026-12-10, early morning)
 
 **Main after the PR #126 merge:** 1513458b7b1d15e787878a4eca8d56496dbb099f.
