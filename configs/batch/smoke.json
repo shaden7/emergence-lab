@@ -1,0 +1,11 @@
+{
+  "name": "smoke",
+  "description": "Engineering smoke test of .github/workflows/batch-run.yml. Not an experiment; draws no project experiment seeds (namespace batch-smoke-v1 only). Repeatable (once: false).",
+  "script": "scripts/batch_smoke.py",
+  "args": ["--seed-namespace", "batch-smoke-v1", "--items", "10"],
+  "chunks": 3,
+  "max_parallel": 3,
+  "timeout_minutes": 10,
+  "once": false,
+  "seed_namespace": "batch-smoke-v1"
+}

@@ -15,7 +15,7 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 1. Later-pass review of PR #132.
 2. Write target-scale statements for both arms: the causal-set N needed for ℓ ≈ 24, and the UIPT R needed for the d_s windows, each with its projected cost on a GitHub-hosted runner.
 3. Then either a preregistered count-convention test at fixed sprinklings, or the larger-N causal-set path, sized from that statement.
-4. Implement a reusable dispatch-only batch workflow on the `s1b-run.yml` pattern.
+4. The reusable dispatch-only batch workflow (`.github/workflows/batch-run.yml`, [BATCH_RUNS.md](BATCH_RUNS.md)) is implemented in PR #134. It is unit-tested only; it needs a post-merge smoke dispatch of `configs/batch/smoke.json` to be verified.
 
 **Completed calibration (scoped; see [research-plan.md](research-plan.md)):**
 - Phase 0: 2D Ising, scoped GO.
@@ -44,6 +44,13 @@ None of these is evidence about physical spacetime.
 - AGENTS.md, WORKFLOW_POLICY.md, RESEARCH_DIRECTOR.md and README.md now point to the script.
 
 **Dogfooding:** this session's lease `rd-claude-20261211T204519Z-bc1bcff101c7` was acquired with the script; the remote head was read back and verified.
+
+**Batch workflow (added to PR #134, user-requested; lease `rd-claude-20261211T210116Z-2a1365bebb8f`):**
+- New dispatch-only `.github/workflows/batch-run.yml` implementing §3a item 5: jobs plan → tests (full pytest on the exact commit) → marker → chunk matrix → collect. Docs: [BATCH_RUNS.md](BATCH_RUNS.md).
+- Spec `configs/batch/<name>.json`, validated by `src/emergence_lab/batch_spec.py` (stdlib; unknown keys, path traversal and bounds rejected). Chunk contract `chunk_slice` gives disjoint, covering, balanced slices. Runner and collector in `src/emergence_lab/batch_run.py`: `manifest.json` is COMPLETE only if every chunk succeeded, otherwise INCOMPLETE with failed or missing chunks listed.
+- Once-only specs: dispatch from main only; release `batch-<name>` created after the tests and before any chunk; existing or unverifiable tag fails closed; re-runs refused; results attached to the release.
+- Engineering smoke spec `configs/batch/smoke.json` with `scripts/batch_smoke.py` (namespace `batch-smoke-v1`, no project seeds).
+- Evidence level: implemented and unit-tested locally (new tests in `tests/test_batch_spec.py`, `tests/test_batch_run.py`, `tests/test_batch_run_workflow.py`; shell steps executed against fake `git`/`gh`; actionlint with shellcheck clean). **Not run on GitHub**: dispatch becomes possible only after merge to main.
 
 **Compute:** sandbox, seconds. No deployments, Lightsail access or paid APIs.
 

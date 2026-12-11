@@ -1,0 +1,289 @@
+name: Batch run (dispatch only, committed spec)
+
+# Reusable batch path for frozen runs above ~1 CPU-h (docs/WORKFLOW_POLICY.md §3a item 5).
+# Spec format, chunk contract and once-only semantics: docs/BATCH_RUNS.md.
+# Generalizes the locked-run pattern of s1b-run.yml: guard, exact-commit tests,
+# once-only release marker created BEFORE any chunk draws a seed, archived manifest.
+# GitHub-hosted runners only (NOT Lightsail); no secrets beyond the job token.
+# Dispatch inputs reach shell steps only through env: variables, never interpolated.
+on:
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: 'Committed batch spec, configs/batch/<name>.json'
+        required: true
+      confirm:
+        description: 'Type the spec name to confirm (once-only specs consume their seeds)'
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: batch-run-${{ inputs.spec }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      name: ${{ steps.spec.outputs.name }}
+      once: ${{ steps.spec.outputs.once }}
+      tag: ${{ steps.spec.outputs.tag }}
+      chunk_count: ${{ steps.spec.outputs.chunk_count }}
+      matrix: ${{ steps.spec.outputs.matrix }}
+      max_parallel: ${{ steps.spec.outputs.max_parallel }}
+      step_timeout: ${{ steps.spec.outputs.step_timeout }}
+      job_timeout: ${{ steps.spec.outputs.job_timeout }}
+      spec_sha256: ${{ steps.spec.outputs.spec_sha256 }}
+      started_at: ${{ steps.spec.outputs.started_at }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GIT_SHA: ${{ github.sha }}
+      SPEC: ${{ inputs.spec }}
+      CONFIRM: ${{ inputs.confirm }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Guard - hosted runner, exact commit, committed spec path
+        run: |
+          test "$RUNNER_ENVIRONMENT" = github-hosted || { echo 'GitHub-hosted runner required'; exit 1; }
+          test "$(git rev-parse HEAD)" = "$GIT_SHA" || { echo 'checkout is not the dispatched commit'; exit 1; }
+          [[ "$SPEC" =~ ^configs/batch/[A-Za-z0-9_.-]+\.json$ ]] || { echo 'spec must match configs/batch/<name>.json'; exit 1; }
+          git ls-files --error-unmatch -- "$SPEC" >/dev/null || { echo 'spec is not committed at this revision'; exit 1; }
+      - name: Install (no seeds touched)
+        run: pip install -e '.[test]'
+      - name: Validate spec, confirmation and once-only status; emit chunk matrix
+        id: spec
+        run: |
+          test -z "$(git status --porcelain)" || { echo 'working tree not clean'; exit 1; }
+          name="$(python -m emergence_lab.batch_spec validate --spec "$SPEC" --field name)"
+          test "$CONFIRM" = "$name" || { echo 'confirmation text mismatch: type the spec name'; exit 1; }
+          once="$(python -m emergence_lab.batch_spec validate --spec "$SPEC" --field once)"
+          tag="$(python -m emergence_lab.batch_spec validate --spec "$SPEC" --field tag)"
+          if [ "$once" = true ]; then
+            test "$GITHUB_REF" = refs/heads/main || { echo 'once-only specs run only from main'; exit 1; }
+            test "$GITHUB_RUN_ATTEMPT" = 1 || { echo 'once-only batch: re-runs are refused'; exit 1; }
+            set +e
+            git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null
+            rc=$?
+            set -e
+            test "$rc" = 2 || { echo "Tag $tag exists or cannot be checked (rc=$rc): seeds consumed or unverifiable; refusing"; exit 1; }
+            if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              echo "Release $tag exists: seeds already consumed; refusing any rerun"; exit 1
+            fi
+          fi
+          python -m emergence_lab.batch_spec validate --spec "$SPEC" --github-output "$GITHUB_OUTPUT"
+          echo "started_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Batch plan"
+            echo "- spec: \`$SPEC\` (sha256 \`$(sha256sum "$SPEC" | cut -d ' ' -f 1)\`)"
+            echo "- commit: \`$GIT_SHA\`, ref: \`$GITHUB_REF\`, once: $once"
+            echo "- run: $RUN_URL"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  tests:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    env:
+      GIT_SHA: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: |
+          test "$(git rev-parse HEAD)" = "$GIT_SHA"
+          pip install -e '.[test]'
+      - name: Full test suite on the exact commit
+        run: pytest -q
+
+  marker:
+    needs: [plan, tests]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      created: ${{ steps.marker.outputs.created }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GIT_SHA: ${{ github.sha }}
+      SPEC: ${{ inputs.spec }}
+      ONCE: ${{ needs.plan.outputs.once }}
+      TAG: ${{ needs.plan.outputs.tag }}
+      SPEC_SHA256: ${{ needs.plan.outputs.spec_sha256 }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Consume seeds - create the once-only marker before any chunk runs
+        id: marker
+        run: |
+          if [ "$ONCE" != true ]; then
+            echo 'once: false - repeatable spec, no marker'
+            echo 'created=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          set +e
+          git ls-remote --exit-code --tags "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "refs/tags/$TAG" >/dev/null
+          rc=$?
+          set -e
+          test "$rc" = 2 || { echo "Tag $TAG exists or cannot be checked (rc=$rc); refusing"; exit 1; }
+          printf 'Batch once-only marker. STARTED by %s at commit %s, spec %s (sha256 %s).\nSeeds are consumed from this point; a missing or INCOMPLETE batch_manifest.json asset means an incomplete run. Never rerun.\n' \
+            "$RUN_URL" "$GIT_SHA" "$SPEC" "$SPEC_SHA256" > "$RUNNER_TEMP/started.txt"
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GIT_SHA" \
+            --title "Batch $TAG (once only)" --notes-file "$RUNNER_TEMP/started.txt" --latest=false
+          # Only the invocation that created the marker may later attach results to it.
+          echo 'created=true' >> "$GITHUB_OUTPUT"
+
+  chunk:
+    needs: [plan, tests, marker]
+    name: chunk ${{ matrix.chunk }}
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ fromJSON(needs.plan.outputs.job_timeout) }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.plan.outputs.max_parallel) }}
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      GIT_SHA: ${{ github.sha }}
+      SPEC: ${{ inputs.spec }}
+      ONCE: ${{ needs.plan.outputs.once }}
+      SPEC_SHA256: ${{ needs.plan.outputs.spec_sha256 }}
+      MARKER_CREATED: ${{ needs.marker.outputs.created }}
+      CHUNK_INDEX: ${{ matrix.chunk }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: pip install -e '.[test]'
+      - name: Guard - hosted runner, exact commit and spec, clean tree, no once-only re-run
+        run: |
+          test "$RUNNER_ENVIRONMENT" = github-hosted || { echo 'GitHub-hosted runner required'; exit 1; }
+          test "$(git rev-parse HEAD)" = "$GIT_SHA" || { echo 'checkout is not the dispatched commit'; exit 1; }
+          test -z "$(git status --porcelain)" || { echo 'working tree not clean'; exit 1; }
+          test "$(sha256sum "$SPEC" | cut -d ' ' -f 1)" = "$SPEC_SHA256" || { echo 'spec differs from plan'; exit 1; }
+          if [ "$ONCE" = true ]; then
+            test "$GITHUB_RUN_ATTEMPT" = 1 || { echo 'once-only batch: re-running a chunk is refused'; exit 1; }
+            test "$MARKER_CREATED" = true || { echo 'once-only marker was not created by this run'; exit 1; }
+          fi
+      - name: Run chunk (outputs under --out; wall time, exit status, runner info recorded)
+        timeout-minutes: ${{ fromJSON(needs.plan.outputs.step_timeout) }}
+        run: python -m emergence_lab.batch_run run-chunk --spec "$SPEC" --chunk-index "$CHUNK_INDEX" --dest "$RUNNER_TEMP/chunk"
+      - name: Upload chunk directory (always, including failures)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: batch-chunk-${{ matrix.chunk }}
+          path: ${{ runner.temp }}/chunk
+          retention-days: 90
+          if-no-files-found: warn
+
+  collect:
+    needs: [plan, tests, marker, chunk]
+    if: ${{ always() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GIT_SHA: ${{ github.sha }}
+      SPEC: ${{ inputs.spec }}
+      ONCE: ${{ needs.plan.outputs.once }}
+      TAG: ${{ needs.plan.outputs.tag }}
+      STARTED_AT: ${{ needs.plan.outputs.started_at }}
+      MARKER_CREATED: ${{ needs.marker.outputs.created }}
+      TESTS_RESULT: ${{ needs.tests.result }}
+      MARKER_RESULT: ${{ needs.marker.result }}
+      CHUNK_RESULT: ${{ needs.chunk.result }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: |
+          test "$(git rev-parse HEAD)" = "$GIT_SHA"
+          pip install -e '.[test]'
+      - name: Download all chunk artifacts
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: batch-chunk-*
+          path: ${{ runner.temp }}/chunks
+      - name: Write combined manifest (COMPLETE only if every chunk succeeded)
+        id: collect
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/chunks" "$RUNNER_TEMP/release"
+          python -m emergence_lab.batch_run collect --spec "$SPEC" --chunks "$RUNNER_TEMP/chunks" \
+            --out "$RUNNER_TEMP/batch" --commit "$GIT_SHA" --github-output "$GITHUB_OUTPUT" \
+            --meta "run_url=$RUN_URL" --meta "ref=$GITHUB_REF" --meta "repository=$GITHUB_REPOSITORY" \
+            --meta "run_id=$GITHUB_RUN_ID" --meta "run_attempt=$GITHUB_RUN_ATTEMPT" \
+            --meta "started_at=$STARTED_AT" --meta "tests_result=$TESTS_RESULT" \
+            --meta "marker_result=$MARKER_RESULT" --meta "marker_created_by_this_run=$MARKER_CREATED" \
+            --meta "chunk_jobs_result=$CHUNK_RESULT"
+          cd "$RUNNER_TEMP/release"
+          tar -C "$RUNNER_TEMP" -czf batch_results.tar.gz batch
+          cp "$RUNNER_TEMP/batch/manifest.json" batch_manifest.json
+          sha256sum batch_results.tar.gz batch_manifest.json > batch_results.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: batch-result
+          path: ${{ runner.temp }}/release
+          retention-days: 90
+          if-no-files-found: warn
+      - name: Archive to the once-only release (non-overwriting, this invocation only)
+        if: always()
+        run: |
+          if [ "$ONCE" != true ]; then
+            echo 'once: false - results kept as the batch-result workflow artifact only'
+            exit 0
+          fi
+          if [ "$MARKER_CREATED" != true ]; then
+            echo 'This invocation did not create the marker; release archival forbidden'
+            exit 0
+          fi
+          # Verify remote marker identity, not mere tag existence, before uploading any asset.
+          marker_body="$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json body --jq .body)"
+          printf '%s\n' "$marker_body" | grep -Fq "STARTED by $RUN_URL at commit $GIT_SHA," || {
+            echo "Release marker belongs to another invocation or revision"; exit 1;
+          }
+          cd "$RUNNER_TEMP/release"
+          test -s batch_results.tar.gz || exit 1
+          for file in batch_results.tar.gz batch_manifest.json batch_results.sha256; do
+            local_hash="$(sha256sum "$file" | cut -d ' ' -f 1)"
+            remote_hash="$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq ".assets[] | select(.name == \"$file\") | .digest")"
+            if [ -n "$remote_hash" ]; then
+              test "$remote_hash" = "sha256:$local_hash" || { echo "Digest conflict: $file"; exit 1; }
+            else
+              gh release upload "$TAG" "$file" --repo "$GITHUB_REPOSITORY"
+            fi
+          done
+          mkdir -p downloaded
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir downloaded --pattern 'batch_*'
+          (cd downloaded && sha256sum --check batch_results.sha256)
+      - name: Fail unless COMPLETE (incomplete runs stay archived, never silently dropped)
+        if: always()
+        env:
+          STATUS: ${{ steps.collect.outputs.status }}
+        run: |
+          echo "Batch status: ${STATUS:-not written}"
+          test "$STATUS" = COMPLETE
