@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "running",
-  "owner": "rd-claude-20261211T203946Z-807047a4bb7d",
-  "leaseId": "4350d5dc-648d-4c99-8b99-584a997c1afc",
-  "acquiredAt": "2026-12-11T20:39:54Z",
-  "heartbeatAt": "2026-12-11T20:39:54Z",
-  "expiresAt": "2026-12-11T22:39:54Z",
-  "task": "Research Director scheduled run: recovery audit, PR review/integration",
-  "previousOwner": "rd-claude-20261211T172529Z-fa3f2312c262"
+  "status": "idle",
+  "owner": null,
+  "leaseId": null,
+  "acquiredAt": null,
+  "heartbeatAt": null,
+  "expiresAt": null,
+  "task": null,
+  "previousOwner": "rd-claude-20261211T203946Z-807047a4bb7d"
 }
