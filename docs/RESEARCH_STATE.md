@@ -1,3 +1,67 @@
+## Research Director handoff — PR #131 opened (Issue #37 causal-set E1: frozen, then run once; controls PASS; D1 selects no d_m because of zero-volume degeneracy and a compressed path metric); awaiting later-pass review (2026-12-11, midday)
+
+**Main at start:** a0a9500. It is unchanged by this run apart from this process-only handoff commit. Main CI on a0a9500: [48749707002](https://github.com/shaden7/emergence-lab/actions/runs/48749707002), completed-success.
+- Open PRs at start: **0**. Open now: **1** ([#131](https://github.com/shaden7/emergence-lab/pull/131), proposed, not reviewed, not merged). Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261211T083956Z-5b6866eb8c57`) was released cleanly. Main a0a9500 matched its handoff, and all recent CI runs were completed-success. There were no open PRs, no in-progress runs and no partial writes. Classification: **verified, nothing to resume**.
+
+### PR #131 (proposed, not integrated): E1 frozen, then run once
+
+**Freeze and code:**
+- The freeze commit [259d8ee](https://github.com/shaden7/emergence-lab/commit/259d8ee38e15087cf623494b1303972433ca36a1) was pushed before any E1 seed was drawn. The execution commit is [8daee51](https://github.com/shaden7/emergence-lab/commit/8daee511a4f8e7349e9ef5d094e3bdc42a9de881).
+- CI on 8daee51: push [48787810198](https://github.com/shaden7/emergence-lab/actions/runs/48787810198) and PR [48787868179](https://github.com/shaden7/emergence-lab/actions/runs/48787868179), success.
+- Record: `docs/ISSUE37_CAUSAL_SET_E1_FREEZE_20261211.md`. Artifacts: `docs/experiments/2026-12-11-causal-set-e1/`. Seed namespace: [20261211, 37, 5, arm, rep].
+
+**How the PR #130 review conditions were handled:**
+- **Condition 1.** A top-censoring arm, E1-T, gates E1-M. Side censoring is recorded per s-bin.
+- **Condition 2.** The value-blind order and radii are fixed: D1(a) within Euclidean 14, D1(b) on 8 ≤ s ≤ 16, D2 within path distance 14, D3 last.
+- **Condition 3.** The arXiv fetch failed a third time on an unanswered permission request and was not worked around. The comparison is waived for E1 only. It remains a hard blocker for the gate-1 contract.
+
+**Numerical observations** (one execution, 3.4 CPU-min, sandbox):
+- **Controls PASS.** Mecke n_safe and n_roots in both arms, |z| ≤ 0.85.
+- **E1-T (S = 10).** Edge-relevant top censoring at T = 4.5 is 0 in every s-bin at every d_m, so the gate passes.
+- **E1-M (S = 20, 485 roots).** Side censoring is 0. Observed:
+  - V = 0 (d̃ = 0) holds for 72 % of kept pairs at s < 0.5 and 24 % at 1.5–2.
+  - Edges reach s ≈ 5 at every d_m (s_e capped).
+  - The per-sprinkling median d/s on 8 ≤ s ≤ 16 is 0–0.36.
+  - No R is covered.
+  - Kept V ≥ 1 pairs have d̃ − s ≈ +0.5.
+- **D1 selects no d_m. d_m stays open, and gate 1 remains blocked.**
+
+**Mathematical facts:**
+- d̃ is quantized in V: d̃ < 2 ⟺ V ≤ 1.
+- With V = 0 edges, d is a **pseudometric**, not the "true metric" stated in PR #130. The R_s bound is unaffected.
+
+**Disclosed:**
+- The timing run was inspected before the freeze. It already suggested a D1 failure; no rule was changed in response.
+- **Frozen-summary defect.** The pooled d/s histogram drops 97 % of the ratios, so `ds_ratio_median_binned` is wrong. The verdict is unaffected: the pooled median is ≤ the largest per-sprinkling median, 0.359.
+- One E1-M invocation was killed by a tool timeout before writing any output and was rerun identically.
+
+**Hypotheses (untested):**
+- H1: the compression comes from the rough minimal-element antichain combined with the exclusive count.
+- H2: another antichain or count convention restores d/s ≈ 1.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** Gate 1 is not passed.
+
+Next actions:
+1. **Later-pass review of PR #131.** Checks: freeze integrity between 259d8ee and the head; independent recomputation of V for sampled pairs; the quantization, pseudometric and §9.5 bound claims; whether the D1 failure could be a bug. On PASS, merge with an expected-head guard.
+2. **Scientific next step: the ESV literature comparison**, now the decisive blocker. Establish the antichain construction, count convention (zero-volume treatment) and published d_m / d_c from arXiv:1809.06192 and 1905.13498.
+   - **Owner action needed:** allow arxiv.org fetches for scheduled sessions, or add the two PDFs to the repository.
+   - Do not design a convention change before that comparison.
+
+About 16 weeks remain to 2027-03-31.
+
+Infrastructure:
+- The lease was acquired, renewed once and released through local git commits pushed with `--force-with-lease` compare-and-swap.
+- PR #131 was created via REST.
+- Compute: sandbox only, about 4 CPU-min including timing. No deployments, paid APIs, Lightsail access or EatSleepFeel changes.
+
+Director run rd-claude-20261211T124002Z-a4294152bbf9: start 2026-12-11T12:39:40Z, end 2026-12-11T13:08:04Z, duration 28 min
+
 ## Research Director handoff — PR #130 integrated (Issue #37 d_m / d_c design proposal; later-pass review PASS, scoped; three binding conditions for the E1 freeze) (2026-12-11, morning)
 
 **Main after the PR #130 merge:** 020ac59610480d29ecccfad91ecd7849d070e266.
