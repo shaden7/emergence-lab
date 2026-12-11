@@ -1,0 +1,166 @@
+{
+  "cap_geometry": {
+    "4.5": {
+      "L_max": 66.66666666666667,
+      "R_an_max_for_r_root_5_s_e_3_h_3": 22.333333333333336,
+      "packed_relation_MiB_at_cap": 47.6837158203125
+    },
+    "5.5": {
+      "L_max": 60.30226891555272,
+      "R_an_max_for_r_root_5_s_e_3_h_3": 19.15113445777636,
+      "packed_relation_MiB_at_cap": 47.6837158203125
+    }
+  },
+  "geometry_radius": {
+    "1.5": {
+      "R_H": 3.0,
+      "fits_PR129_envelope_with_s_e_2": true
+    },
+    "2.0": {
+      "R_H": 4.0,
+      "fits_PR129_envelope_with_s_e_2": true
+    },
+    "4.0": {
+      "R_H": 8.0,
+      "fits_PR129_envelope_with_s_e_2": false
+    },
+    "8.0": {
+      "R_H": 16.0,
+      "fits_PR129_envelope_with_s_e_2": false
+    }
+  },
+  "lambda_side_safe_minimal_per_area_exact": 0.8793571286253409,
+  "neighbour_counts_heuristic": {
+    "0.5": {
+      "n_bar": 1.6906454737927965,
+      "p_isolated": 0.5012524193233301
+    },
+    "1.0": {
+      "n_bar": 3.7625818951711856,
+      "p_isolated": 0.06312856642434266
+    },
+    "1.5": {
+      "n_bar": 7.215809264135167,
+      "p_isolated": 0.0019975991107956123
+    },
+    "16.0": {
+      "n_bar": 708.2209651638235,
+      "p_isolated": 7.208374523256946e-308
+    },
+    "2.0": {
+      "n_bar": 12.050327580684742,
+      "p_isolated": 1.5881945759989654e-05
+    },
+    "3.0": {
+      "n_bar": 25.86323705654067,
+      "p_isolated": 1.592330977723317e-11
+    },
+    "4.0": {
+      "n_bar": 45.20131032273897,
+      "p_isolated": 6.36231011570903e-20
+    },
+    "8.0": {
+      "n_bar": 177.80524129095588,
+      "p_isolated": 1.638548632104474e-77
+    }
+  },
+  "transport": {
+    "1.5": {
+      "1": {
+        "Q_2sigma_heuristic": 0.18676250317475634,
+        "R_s_heuristic_1pct": 3.5,
+        "exact_support_radius": 3.0
+      },
+      "16": {
+        "Q_2sigma_heuristic": 0.011672656448422272,
+        "R_s_heuristic_1pct": 17.0,
+        "exact_support_radius": 25.5
+      },
+      "2": {
+        "Q_2sigma_heuristic": 0.09338125158737817,
+        "R_s_heuristic_1pct": 5.5,
+        "exact_support_radius": 4.5
+      },
+      "32": {
+        "Q_2sigma_heuristic": 0.005836328224211136,
+        "R_s_heuristic_1pct": 25.0,
+        "exact_support_radius": 49.5
+      },
+      "4": {
+        "Q_2sigma_heuristic": 0.046690625793689086,
+        "R_s_heuristic_1pct": 8.0,
+        "exact_support_radius": 7.5
+      },
+      "8": {
+        "Q_2sigma_heuristic": 0.023345312896844543,
+        "R_s_heuristic_1pct": 11.5,
+        "exact_support_radius": 13.5
+      }
+    },
+    "2.0": {
+      "1": {
+        "Q_2sigma_heuristic": 0.09868440974624564,
+        "R_s_heuristic_1pct": 5.5,
+        "exact_support_radius": 4.0
+      },
+      "16": {
+        "Q_2sigma_heuristic": 0.006167775609140352,
+        "R_s_heuristic_1pct": 24.0,
+        "exact_support_radius": 34.0
+      },
+      "2": {
+        "Q_2sigma_heuristic": 0.04934220487312282,
+        "R_s_heuristic_1pct": 7.5,
+        "exact_support_radius": 6.0
+      },
+      "32": {
+        "Q_2sigma_heuristic": 0.003083887804570176,
+        "R_s_heuristic_1pct": 35.0,
+        "exact_support_radius": 66.0
+      },
+      "4": {
+        "Q_2sigma_heuristic": 0.02467110243656141,
+        "R_s_heuristic_1pct": 11.5,
+        "exact_support_radius": 10.0
+      },
+      "8": {
+        "Q_2sigma_heuristic": 0.012335551218280704,
+        "R_s_heuristic_1pct": 16.5,
+        "exact_support_radius": 18.0
+      }
+    },
+    "3.0": {
+      "1": {
+        "Q_2sigma_heuristic": 0.04183767471593304,
+        "R_s_heuristic_1pct": 8.5,
+        "exact_support_radius": 6.0
+      },
+      "16": {
+        "Q_2sigma_heuristic": 0.002614854669745815,
+        "R_s_heuristic_1pct": 38.5,
+        "exact_support_radius": 51.0
+      },
+      "2": {
+        "Q_2sigma_heuristic": 0.02091883735796652,
+        "R_s_heuristic_1pct": 12.5,
+        "exact_support_radius": 9.0
+      },
+      "32": {
+        "Q_2sigma_heuristic": 0.0013074273348729075,
+        "R_s_heuristic_1pct": 56.0,
+        "exact_support_radius": 99.0
+      },
+      "4": {
+        "Q_2sigma_heuristic": 0.01045941867898326,
+        "R_s_heuristic_1pct": 18.0,
+        "exact_support_radius": 15.0
+      },
+      "8": {
+        "Q_2sigma_heuristic": 0.00522970933949163,
+        "R_s_heuristic_1pct": 26.5,
+        "exact_support_radius": 27.0
+      }
+    }
+  },
+  "units": "rho=1, lengths in rho^(-1/3)"
+}
