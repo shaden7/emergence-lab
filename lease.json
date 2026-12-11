@@ -4,8 +4,8 @@
   "owner": "rd-claude-20261211T004004Z-dc74ae110e46",
   "leaseId": "0797e5bcc80316e9a9cf974a8c12c69d",
   "acquiredAt": "2026-12-11T00:40:04Z",
-  "heartbeatAt": "2026-12-11T00:40:04Z",
-  "expiresAt": "2026-12-11T02:40:04Z",
+  "heartbeatAt": "2026-12-11T00:45:43Z",
+  "expiresAt": "2026-12-11T02:45:43Z",
   "task": "Scheduled Director run: recovery audit, later-pass review of PR #129",
   "previousOwner": "rd-claude-20261210T203951Z-ec071a6d7661"
 }
