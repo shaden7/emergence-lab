@@ -96,18 +96,18 @@ Pooled retained(g = 1) fraction by bin (s < 1 / 1 ≤ s < 2 / 2 ≤ s < 3). With
 | config | R = 2 | R = 4 | R = 6 |
 |---|---|---|---|
 | k0 (N ≈ 10³) | 0.994 / 0.991 / 0.979 [0.93 / 0.96 / 0.92] | 0.856 / 0.821 / 0.780 [0.75 / 0.72 / 0.68] | 0.697 / 0.657 / 0.612 [0.57 / 0.56 / 0.53] |
-| k1 (N ≈ 3·10³) | 1.000 / 1.000 / 0.991 [1.00 / 1.00 / 0.98] | 1.000 / 0.999 / 0.989 [0.99 / 0.99 / 0.98] | 0.980 / 0.972 / 0.953 [0.96 / 0.94 / 0.93] |
+| k1 (N ≈ 3·10³) | 1.000 / 1.000 / 0.991 [1.00 / 1.00 / 0.97] | 1.000 / 0.999 / 0.989 [0.99 / 0.99 / 0.98] | 0.980 / 0.972 / 0.953 [0.95 / 0.94 / 0.93] |
 | k2 (N ≈ 10⁴, T = 3.5) | 1.000 / 1.000 / 0.990 [≥ 0.983] | 1.000 / 1.000 / 0.990 [≥ 0.983] | 1.000 / 1.000 / 0.990 [≥ 0.985] |
 | k3, k4 (N ≈ 10⁴, T = 4.5, 5.5) | 1.000 in every bin and sprinkling | same | same |
 
 - The side-censored fraction is 0.000 at every R ≤ 6 in k2–k4. It is 0.020–0.037 at R = 6 in k1, and 0.14–0.38 at R ≥ 4 in k0.
 - The remaining loss at T = 3.5 for 2 ≤ s < 3 is about 0.5 % no-common-future pairs plus about 0.6 % removed by g = 1. In k3 and k4 the no-common-future fraction is 0.000.
 - At R ≤ 4, k1 and k2 agree to within 0.002 in every bin.
-- Per-sprinkling retained(g = 1) is below 0.95 in 0 of 100 sprinklings for k2–k4 (all R, all bins), and for k1 at R ≤ 4. At R = 6 in k1 it is below 0.95 in 0, 1 and 35 sprinklings (by bin). In k0 it is below 0.95 in 2–100 sprinklings, depending on R and bin.
+- Per-sprinkling retained(g = 1) is below 0.95 in 0 of 100 sprinklings for k2–k4 (all R, all bins), and for k1 at R ≤ 5. At R = 6 in k1 it is below 0.95 in 0, 1 and 35 sprinklings (by bin). In k0 it is below 0.95 in 0–100 sprinklings, depending on R and bin (R = 2: 2 / 0 / 3; R = 3: 21 / 45 / 87; R ≥ 4: 100 in every bin).
 
 ### 5.3 P3 removal fraction 1 − fs(g) (numerical observations)
 
-Pooled over candidate pairs (s < 1 / 1 ≤ s < 2 / 2 ≤ s < 3), shown for R = 6 (k2 for T = 3.5). Across R and across k0–k2, the values differ by at most 0.011.
+Pooled over candidate pairs (s < 1 / 1 ≤ s < 2 / 2 ≤ s < 3), shown for R = 6 (k2 for T = 3.5). Across R and across k0–k2, the values differ by at most 0.015 (largest spread: g = 2, 1 ≤ s < 2).
 
 | T | g = 1 | g = 2 | g = 3 |
 |---|---|---|---|
@@ -127,11 +127,11 @@ Pooled pair-level quantiles (pairs within a sprinkling are correlated; no interv
 | 1 ≤ s < 2 | 0.76 | 1.36–1.39 | 1.61–1.66 | 2.36–2.51 | 2.04–2.05 | 3.07–3.16 |
 | 2 ≤ s < 3 | 0.70 | 1.24–1.27 | 1.46–1.51 | 2.12–2.27 | 2.47–2.48 | 3.38–3.47 |
 
-The gap distribution does not change visibly between T = 3.5 and T = 5.5 or between N ≈ 10³ and 10⁴. The gap medians agree with the N ≤ 256 values for c1/c2 (≈ 0.8, PR #127 §5.3).
+The gap distribution does not change visibly between T = 3.5 and T = 5.5 or between N ≈ 10³ and 10⁴. **Limitation (later-pass review):** a witness must lie in the slab (t_c < T), so for pairs with t\* close to T the gap is right-censored at T − t\*. For 2 ≤ s < 3 the gap q99 is 1.46 at T = 3.5 (k1, k2) and 1.49 at T = 4.5, 5.5 (k3, k4), consistent with a small censoring effect (≈ 0.03). An uncensored g_q estimate should use the largest T or only pairs with t\* + g_max ≤ T. The gap medians agree with the N ≤ 256 values for c1/c2 (≈ 0.8, PR #127 §5.3).
 
 ### 5.5 Reading under §4 (pre-declared uses only)
 
-- **Revised P4 is reachable at N ≈ 10⁴.** With roots restricted by P2 and pairs restricted to R ≤ 6 of a single root, k2–k4 keep ≥ 0.98 of s < 3 pairs in every sprinkling (g = 1). For T ≥ 4.5 they keep all of them. So side censoring is not binding there. At N ≈ 3·10³ this holds only for R ≤ 4, and at N ≈ 10³ only partly at R = 2. Compared with N ≤ 256 (pooled 0.28–0.41), the restriction plus the larger L removes the obstacle **within the measured envelope** (s < 3, R ≤ 6).
+- **Revised P4 is reachable at N ≈ 10⁴.** With roots restricted by P2 and pairs restricted to R ≤ 6 of a single root, k2–k4 keep ≥ 0.98 of s < 3 pairs in every sprinkling (g = 1). For T ≥ 4.5 they keep all of them. So side censoring is not binding there. At N ≈ 3·10³ every sprinkling stays ≥ 0.95 for R ≤ 5 (per-sprinkling minimum 0.968; 0.975 for R ≤ 4), but not ≥ 0.98 in the 2 ≤ s < 3 bin; at N ≈ 10³ ≥ 0.95 holds only partly at R = 2. Compared with N ≤ 256 (pooled 0.28–0.41), the restriction plus the larger L removes the obstacle **within the measured envelope** (s < 3, R ≤ 6).
 - **P3 at ≤ 1 % removal**, on the measured grid, holds when T − g ≥ 2.5 for s < 3 pairs: T = 3.5 allows g = 1, T = 4.5 allows g = 2, and T = 5.5 allows g = 3. It fails at T − g = 1.5, and values between 1.5 and 2.5 were not measured.
 - **Candidate g_q (descriptive).** The gap q99 is 1.5–1.8 and the max is 2.1–2.6. A g_q = 2 lies above every q99 and below the observed maxima.
 - **One measured configuration meets both thresholds.** k3 (T = 4.5, N ≈ 10⁴) with g = 2 removes ≤ 0.6 % and retains ≥ 0.994 pooled; no sprinkling is below 0.95. This is one measured configuration, not a frozen choice.
@@ -147,3 +147,20 @@ The gap distribution does not change visibly between T = 3.5 and T = 5.5 or betw
 - **Numerical observations (non-gated):** §5.1–5.4, for these five configurations, one execution, S = 100 each.
 - **Interpretation (hypothesis-level):** the observed dependence on T − g only (§5.3), and the weak N- and T-dependence of the gap distribution (§5.4), suggest that the minimal-element height distribution and the witness gap are bulk properties once L is large. This was not tested beyond these configurations.
 - **Not established:** any frozen P1–P5 choice, s_e, R_an, d_m, d_c, a gate-1 pass, or any Issue-37 outcome. Issue #37 remains **UNDECIDABLE**.
+
+## 7. Later-pass review (2026-12-11)
+
+**Decision: PASS (scoped).** AI-mediated review from the same model family as the producer, in a separate scheduled session (lease `rd-claude-20261211T004004Z-dc74ae110e46`); not external peer review. Reviewed head 9426990. Reviewer code and output: `docs/experiments/2026-12-10-causal-set-central-restricted/review-pr129/`.
+
+Checks actually executed:
+- **Freeze integrity.** §1–4 of this record are byte-identical between the freeze commit dfe27b4 and 9426990; the script sha256 is `df2938fd…81e8` at both; `causal_set_scalable.py` and `causal_set_slab.py` on main f346117 match the manifest hashes; `rows.json` (after gunzip) and `summary.json` match the manifest sha256. NumPy 2.5.3 / SciPy 1.18.1 as recorded.
+- **Independent recomputation of every sprinkling (500/500).** Positions were regenerated from the recorded seeds with the merged sampler (oracle-checked in the PR #128 review). Everything downstream is reviewer code that does not import the scalable module: chunked float relation with exact `Fraction` rechecks within 10⁻⁶·S of the light cone (311 rechecks in total), minimal elements, suspended volumes, exact `Fraction` side safety, brute-force pair enumeration over A (no KD-tree), brute-force ρ_min over all roots, floor binning, witness classes, t\* and fs(g). N, |A|, n_safe, n_roots, candidate-pair count and **every per-(R, s-bin) count matched exactly in all 500 sprinklings** (4.47·10⁶ pair-at-R6 evaluations).
+- **Summary from rows.** All 750 pooled fractions and per-sprinkling minima, all count-below-0.95 values and the Mecke control were recomputed from `rows.json`; the Mecke integral was recomputed with an independent trapezoid rule. Maximum absolute discrepancy 2.7·10⁻⁹; control z values agree.
+- **"Same root" semantics.** ρ_min ≤ R (both endpoints within R of one root) is the definition frozen in §2 before seeds were drawn, and the implementation matches it (reproduced exactly above). It is stricter than "each endpoint within R of some root"; the looser reading was not measured.
+- **§5 against `summary.json`.** All table values were checked. Corrected in this review (wording only; no number in the artifacts changed): two k1 per-sprinkling minima in the §5.2 table (0.9749 → 0.97, 0.9546 → 0.95); the k0 count-below-0.95 range (0–100, not 2–100) and k1 extent (R ≤ 5); the §5.3 spread across R and k0–k2 (0.015, not 0.011); the §5.5 statement for N ≈ 3·10³ (≥ 0.95, not ≥ 0.98, in every sprinkling). Added a right-censoring limitation to §5.4.
+- **§5 stays within §4.** The readings use only the pre-declared outputs; no window, margin, power input or gate-1 decision is drawn. The hypothesis-level reading in §6 is labelled as such.
+
+**Not checked:** whether the slab-restricted global minimum witness coincides with the witness in unbounded Minkowski space (this is what P3 is meant to ensure and is a separate question); the looser ρ_min reading; T − g between 1.5 and 2.5.
+
+**Integrated as:** a non-gated engineering measurement that supplies numbers for later choices of T, L, R and g_q. Gate 1 is not passed; Issue #37 remains **UNDECIDABLE**.
+
