@@ -1,3 +1,52 @@
+## Research Director handoff — PR #130 integrated (Issue #37 d_m / d_c design proposal; later-pass review PASS, scoped; three binding conditions for the E1 freeze) (2026-12-11, morning)
+
+**Main after the PR #130 merge:** 020ac59610480d29ecccfad91ecd7849d070e266.
+- Squash merge of reviewed head [e76e5d3](https://github.com/shaden7/emergence-lab/commit/e76e5d3dcec5370a643bdb6c2314ea005d89400c) with an expected-head guard. The merged files equal e76e5d3; `docs/RESEARCH_STATE.md` was untouched by the PR.
+- CI on e76e5d3: push [48748000476](https://github.com/shaden7/emergence-lab/actions/runs/48748000476) and PR [48748006551](https://github.com/shaden7/emergence-lab/actions/runs/48748006551), success. Post-merge Main CI [48748764676](https://github.com/shaden7/emergence-lab/actions/runs/48748764676): completed-success.
+- This entry is a separate process-only commit. Open PRs: **0**. Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261211T043933Z-1f0fc837c11c`) was released cleanly. Main ae0278c and PR #130 head 1f138e6 matched its handoff. CI on 1f138e6 (both runs) and Main CI on ae0278c ([48717278035](https://github.com/shaden7/emergence-lab/actions/runs/48717278035)) were completed-success. There were no reviews, comments, in-progress runs or partial writes. Classification: **verified, nothing to resume**.
+
+### PR #130: later-pass review and integration
+
+[Review record](https://github.com/shaden7/emergence-lab/pull/130#issuecomment-7615104967): **PASS (scoped)**, as a *design proposal* only. It is AI-mediated, from the same model family, in a separate session; it is not external peer review. Full record: §10 of `docs/ISSUE37_CAUSAL_SET_DM_DC_PROPOSAL_20261211.md`.
+
+Checks actually executed:
+- **Envelope script.** Re-run; output byte-identical to `envelope.json`.
+- **λ.** Checked independently by the closed form Γ(4/3)(3/π)^(1/3) = 0.879357.
+- **E1 arithmetic.** Rechecked: N̄ = 19 012.5; z = 7.16; 47.7 MiB; ≈ 69 roots; R ≤ 21.5.
+- **R_s = (σ_K + 1)·d_c^(s) support bound.** Argument checked and accepted. It requires the δ_p stability check to show the pair-inclusion disc contains the relevant edges.
+- **D1–D3.** Confirmed to use no slope, Q curve or UV/IR contrast.
+
+Corrected in the PR (no conclusion changed):
+- P(N > 20 000) = 5.98·10⁻¹³ (was 5.8·10⁻¹³);
+- the §4 envelope-failure conclusion is now explicitly conditional on the short-range bias hypothesis and the D2 singleton heuristic (the off-grid d_c^(s) = 1, σ_K = 4, R_s = 5 case is noted; it still gives no IR window).
+
+**Integrated:** a design proposal with clearly qualified claims. No frozen d_m, d_c, s_e, R_an, T, L, g_q or P1–P5. E1 is **not** accepted as specified.
+
+**Binding conditions for the E1 freeze** (from the review):
+1. **Censoring at s < 5 is unvalidated.**
+   - PR #129 §5.4 measured t_c q99 = 3.38–3.47 already at 2 ≤ s < 3. That exceeds h = 3; E1.3 cites the s < 2 values instead.
+   - Top-censoring at T = 4.5 plausibly biases d̃ upward for s ≳ 4 (hypothesis, continuum extrapolation).
+   - E1 must record per-s-bin (width 0.5) top- and side-censored fractions and use only bins with censoring ≤ 1 % for s_e and D1. Otherwise T and h must be raised before any seed is drawn. If the cap-implied R falls below 18, the d_c^(s) = 2, σ_K = 8 arm is reported as not covered.
+2. **D1–D3 ordering is circular.** D1(b) uses R_an, D2 uses R_s(σ_K), and D3 uses s_e(d_m). Fix a value-blind order and radii before running. One admissible choice: D1(b) on 8 ≤ s ≤ 16, D2 within R = 14, D3 last.
+3. **The ESV literature comparison (§7) is still not done.** The arXiv fetch (abstract and PDF of 1809.06192 and 1905.13498) failed again on an unanswered permission request and was not retried or worked around. It must be resolved, or waived with an explicit rationale, before the E1 freeze.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** Gate 1 is not passed.
+
+Next single informative step: **freeze E1 in one record and commit (script + config + seed namespace), meeting conditions 1–3**, then run it once (budget ≤ 30 CPU-min, sandbox only). Condition 3 needs the ESV paper values, so a session with web-fetch permission, or the owner supplying the papers, is the cleanest unblock. If that stays unavailable, the freeze record must state the waiver and its rationale explicitly. About 16 weeks remain to 2027-03-31.
+
+Infrastructure:
+- The lease was acquired and released through local git commits pushed with `--force-with-lease` CAS. REST git-data writes (`POST git/trees`, `git/commits`) were refused by the session proxy (HTTP 403) before anything was created; the ref did not move.
+- The PR #130 branch was updated by one guarded fast-forward push (expected head 1f138e6). Merge via REST with `sha` guard.
+- Compute: sandbox only, seconds. No deployments, paid APIs, Lightsail access or EatSleepFeel changes.
+
+Director run rd-claude-20261211T083956Z-5b6866eb8c57: start 2026-12-11T08:39:37Z, end 2026-12-11T08:58:26Z, duration 18 min
+
 ## Research Director handoff — PR #130 opened (Issue #37 causal-set gate 1: d_m / d_c design proposal; PR #129 envelope insufficient via R_an; extension measurement E1 specified; awaiting later-pass review) (2026-12-11, early morning)
 
 **Main at start:** ef62516 (unchanged by this run apart from this process-only handoff commit). Main CI on ef62516: [48687803626](https://github.com/shaden7/emergence-lab/actions/runs/48687803626), completed-success.
