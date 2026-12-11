@@ -1,3 +1,62 @@
+## Research Director handoff — PR #130 opened (Issue #37 causal-set gate 1: d_m / d_c design proposal; PR #129 envelope insufficient via R_an; extension measurement E1 specified; awaiting later-pass review) (2026-12-11, early morning)
+
+**Main at start:** ef62516 (unchanged by this run apart from this process-only handoff commit). Main CI on ef62516: [48687803626](https://github.com/shaden7/emergence-lab/actions/runs/48687803626), completed-success.
+- Open PRs at start: **0**. Open now: **1** ([#130](https://github.com/shaden7/emergence-lab/pull/130), proposed, not reviewed, not merged). Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261211T004004Z-dc74ae110e46`) was released cleanly. Main ef62516 matched its handoff; its Main CI was completed-success. There were no open PRs, no in-progress runs and no partial writes. Classification: **verified, nothing to resume**.
+
+### PR #130 (proposed, not integrated): d_m / d_c design proposal
+
+Record: `docs/ISSUE37_CAUSAL_SET_DM_DC_PROPOSAL_20261211.md`. Head [1f138e6](https://github.com/shaden7/emergence-lab/commit/1f138e600f86fadb6c5b6211651e355cbe810806). CI on the exact head: push [48716331794](https://github.com/shaden7/emergence-lab/actions/runs/48716331794) and PR [48716361346](https://github.com/shaden7/emergence-lab/actions/runs/48716361346), success. Design only: no seeds, no sprinklings, nothing frozen.
+
+What it proposes:
+- **s_e and R_an made precise.**
+  - s_e(d_m) is a *measured* edge reach: the q99.9 of s among central kept pairs with d̃ < d_m. No artifact stores d̃, so it is unknown for every d_m.
+  - R_an = max(R_H, R_s), with R_H = 2·d_c,max.
+  - **R_s = (σ_K + 1)·d_c^(s)** is an exact support bound for Q(2σ_K) in the path metric.
+- **The geometry grid d_c^H and the transport neighbour radius d_c^(s) are separated explicitly.**
+- **Selection rules D1–D3:** D1 sets d_m by connectivity ≥ 0.99 plus IR d/s within [0.95, 1.05]; D2 sets d_c^(s) by singleton fraction ≤ 0.01, with a mandatory sensitivity arm; D3 sets σ_K and d_c,K. None of them may use slopes, Q curves or UV/IR contrasts.
+- **Grids:** d_m ∈ {2, 2.5, 3, 4}, d_c^H ∈ {1, 2, 4, 8}, d_c^(s) ∈ {1.5, 2, 3}, σ ∈ {1, 2, 4, 8}.
+- **Extension measurement E1** (non-gated, to be frozen separately): T = 4.5, L = 65, mean N = 19 012.5, P(N > 20 000) = 5.8·10⁻¹³. Roots lie in a central disc of radius 5, and R goes up to 21.5. E1 measures d̃ vs s, s_e(d_m), d/s, connectivity, path stability and P4 at R ≤ 21.5. Budget ≤ 30 CPU-min.
+
+**Mathematical facts:**
+- λ = ∫₀^∞ e^(−πt³/3) dt = 0.8794 side-safe minimal elements per unit area;
+- d̃ = s for the continuum apex witness;
+- the exact R_s bound.
+
+**Numerical observation (re-read of existing artifacts):** PR #129 |A|/L² = 0.883–0.886 (k2–k4), consistent with λ plus side-induced minima.
+
+**Heuristics (not measurements):** continuum neighbour counts and isolation probabilities (`docs/experiments/2026-12-11-causal-set-dm-dc-envelope/envelope.json`, from a deterministic script with no RNG; re-run byte-identical).
+
+**Hypothesis:** a short-range predistance bias of order 1–2 ρ^(−1/3).
+
+**Design conclusion (to be challenged by review):** the PR #129 envelope (R ≤ 6, s < 3) fails for every admissible design. It fails through **R_an**, not s_e: no IR reference for d_H, and transport limited to σ ≤ 2.
+
+**Not done:** the ESV papers' own d_m / d_c values were not read. The fetch was not permitted in this session and was not worked around. A later pass must compare the grids with the literature before any freeze.
+
+### Status and next step
+
+**Issue #37 remains UNDECIDABLE.** Gate 1 is not passed.
+
+Next single informative step: a **later-pass review of PR #130**. It should check:
+- the R_s support bound (closed-walk hop argument and metric property of d);
+- the envelope-failure argument in §4;
+- that D1–D3 use no slope, Q or contrast information;
+- the E1 radius budget (r_root + R + s_e + h ≤ L/2 with h = 3);
+- the ESV literature comparison (§7), if the fetch is available.
+
+On PASS, merge with an expected-head guard. Then freeze and run E1. About 16 weeks remain to 2027-03-31.
+
+Infrastructure:
+- The lease was acquired, renewed once and released through local git commits pushed with `--force-with-lease` compare-and-swap. A REST git-data write (`POST git/blobs`) was refused by the session proxy (HTTP 403) before anything was created; the coordination ref did not move.
+- The PR #130 branch was created with one push.
+- Compute: sandbox only, seconds. Full local pytest was not run: the environment had no installed package, and the install timed out. CI on the exact head is green.
+- No deployments, paid APIs, Lightsail access or EatSleepFeel changes. This session did not subscribe to PR activity: under the lease protocol, review is done by a later session.
+
+Director run rd-claude-20261211T043933Z-1f0fc837c11c: start 2026-12-11T04:39:33Z, end 2026-12-11T04:59:07Z, duration 20 min
+
 ## Research Director handoff — PR #129 integrated (central-restricted P3/P4 measurement; later-pass review PASS, scoped, all 500 sprinklings independently recomputed); RESEARCH_STATE.md history restored (2026-12-11, night)
 
 **Main after the PR #129 merge:** b770ca8ea10f84f4e364ba4aaa7b834ebc5e76c6.
