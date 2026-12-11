@@ -153,3 +153,126 @@ The ESV papers (arXiv:1809.06192, 1905.13498) could not be read. The fetch faile
 ---
 
 *Sections 8 onwards (results) are added only after the frozen run.*
+
+## 8. Execution (one run of each arm, on the frozen commit)
+
+- **Code:** freeze commit [259d8ee](https://github.com/shaden7/emergence-lab/commit/259d8ee38e15087cf623494b1303972433ca36a1). Script sha256 `22e8ea86…a90f`; scalable and slab module hashes are in the manifests.
+- **Environment:** Python 3, numpy 2.5.3, scipy 1.18.1, sandbox, 1 process.
+- **Artifacts:** `docs/experiments/2026-12-11-causal-set-e1/`:
+  - `rows_T.json`, `summary_T.json`, `manifest_T.json`;
+  - `rows_M.json`, `summary_M.json`, `manifest_M.json`.
+  Positions can be regenerated exactly from the recorded seeds.
+- **E1-T:** 20.8 CPU-s, S = 10, 0 refusals.
+- **E1-M:** 183.8 CPU-s, S = 20, 0 refusals, peak RSS 546 MB.
+- **Total:** ≈ 3.4 CPU-min, against a budget of 30.
+- **Execution incident:** the first E1-M invocation was killed by the tool's 120 s timeout before writing any output. It was rerun identically with a longer timeout. Seeds are deterministic, so the rerun draws the same sprinklings and there is no selection.
+
+## 9. Results
+
+### 9.1 Controls: PASS
+
+| Arm | Control | Mean | Expected | z |
+|---|---|---|---|---|
+| E1-T | n_safe | 1207.2 | 1204.53 | +0.23 |
+| E1-T | n_roots | 24.6 | 24.86 | −0.21 |
+| E1-M | n_safe | 3602.35 | 3602.75 | −0.04 |
+| E1-M | n_roots | 24.25 | 24.86 | −0.85 |
+
+E1-M has 485 pooled roots. The E1-T structural identities held in all 10 sprinklings (no abort).
+
+### 9.2 E1-T: top censoring (condition 1): gate PASS
+
+The edge-censored fraction is **0** in every s-bin at every d_m. Every bin is top-usable.
+
+The fraction of pairs whose V changes at all is:
+- 0 for s < 3.5;
+- 0.0001 for 3.5–4;
+- 0.0011 for 4–4.5;
+- 0.0058 for 4.5–5.
+
+These changes are nocf → finite at large V, never at an edge.
+
+**Numerical observation (S = 10):** at T = 4.5 the d_m ≤ 4 edge set and its weights for pairs with s < 5 are unaffected by truncation. The §3.1 heuristic is borne out. E1-M was run as frozen.
+
+### 9.3 E1-M: pair-level observations (pooled, S = 20, both ends in disc_in)
+
+Side-censored fraction: **0** in every bin, so all bins are side-usable. The nocf fraction is ≤ 0.0045.
+
+| s-bin | kept pairs | V = 0 | V = 1 | median d̃ − s (median over sprinklings) | future-unsafe g = 2 |
+|---|---|---|---|---|---|
+| 0–0.5 | 7132 | 0.721 | 0.158 | −0.31 | 0.000 |
+| 0.5–1 | 33893 | 0.566 | 0.229 | −0.58 | 0.000 |
+| 1–1.5 | 60367 | 0.396 | 0.254 | +0.65 | 0.000 |
+| 1.5–2 | 83447 | 0.239 | 0.225 | +0.56 | 0.000 |
+| 2–2.5 | 106047 | 0.117 | 0.159 | +0.54 | 0.001 |
+| 2.5–3 | 128052 | 0.047 | 0.088 | +0.54 | 0.013 |
+| 3–3.5 | 149054 | 0.015 | 0.036 | +0.53 | 0.081 |
+| 3.5–4 | 170103 | 0.003 | 0.011 | +0.51 | 0.297 |
+| 4–4.5 | 189966 | 0.001 | 0.003 | +0.50 | 0.666 |
+| 4.5–5 | 209241 | 0.000 | 0.000 | +0.46 | 0.947 |
+
+- **Zero-volume degeneracy is pervasive at short range.**
+  - 72 % of kept pairs with s < 0.5 have V = 0 (d̃ = 0).
+  - So do 24 % at 1.5 ≤ s < 2.
+  - V = 0 still occurs at 4 ≤ s < 4.5.
+  - Zero-weight edges: 4261–5231 per sprinkling, among about 1790 disc_in vertices.
+- **Kept pairs with V ≥ 1 have d̃ − s ≈ +0.5** for s ≥ 1.5. This is the upward short-range bias hypothesized in PR #130 §8, but smaller than the 1–2 assumed there.
+- **Post-hoc diagnostic, one sprinkling** (E1-M rep 0, d_m = 2; not frozen, not pooled): the V = 0 graph has 515 clusters, the largest 232 of 1922 vertices.
+
+### 9.4 E1-M: selection inputs per d_m
+
+| d_m | edges (disc_in) | s_e | stable roots (every R) | connected E14 | per-sprinkling median d/s (8 ≤ s ≤ 16) | singletons d_c^(s) = 1.5 / 2 / 3 | D1 |
+|---|---|---|---|---|---|---|---|
+| 2 | 168 650 | capped (max 4.97) | 0.060 | 0.00 | 0.00–0.36 | 0.149 / 0.0009 / 0.0009 | **fail** (a, b, c) |
+| 2.5 | 242 347 | capped (4.98) | 0.033 | 0.00 | 0.00–0.34 | 0.188 / 0.045 / 0.0005 | **fail** (a, b, c) |
+| 3 | 309 078 | capped (4.98) | 0.014 | 0.00 | 0.00–0.34 | 0.202 / 0.063 / 0.0002 | **fail** (a, b, c) |
+| 4 | 587 526 | capped (5.00) | 0.000 | 0.51 | 0.00–0.33 | 0.216 / 0.079 / 0.017 | **fail** (a, b, c) |
+
+Notes on the table:
+- 96 448 of the edges at each d_m have zero weight.
+- At d_m = 2 and 4, three sprinklings have per-sprinkling median d/s exactly 0.
+- The per-sprinkling q95 of d/s is ≤ 0.65 at every d_m.
+
+**D1 selects no d_m.** Per the frozen rule, D2 and D3 are not evaluated, and no threshold is relaxed. **No R is covered at any d_m:** the stable fraction is the same at every R from 6 to 21.5, because path balls of radius 6 already reach the disc_in boundary.
+
+P4 (kept and future-safe g = 2), pooled at every d_m and R:
+- ≥ 0.996 for s < 3, with per-sprinkling minimum ≥ 0.992;
+- 0.46–0.50 for 3 ≤ s < 5, from future-unsafety at T = 4.5.
+
+### 9.5 Defect in the frozen summary code (D1(b) verdict unaffected)
+
+`summarize_main` pools the d/s ratios in a histogram on [0.5, 2.5]. np.histogram **drops values outside that range**, and 97 % of the ratios fall below 0.5. The pooled "binned median" in `summary_M.json` (0.555–0.595) is therefore **wrong**, biased upward, and must not be used.
+
+The D1(b) verdict does not depend on it:
+- every per-sprinkling median is ≤ 0.359;
+- the median of a union of sets cannot exceed the largest component median;
+- so the true pooled median is ≤ 0.359 < 0.95.
+
+D1(a) and the s_e cap fail independently in any case. The artifact is kept unedited; this section is the correction.
+
+## 10. Interpretation and evidence classification
+
+- **Numerical observations** (this configuration only: ρ = 1, T = 4.5, L = 65, A = all minimal elements, exclusive count, S = 20):
+  - zero-volume pairs are pervasive at s ≲ 2;
+  - edges with V ≤ 1 reach s ≈ 5 (s_e ≥ 4.95 at every d_m ∈ [2, 4]);
+  - the meso-cutoff path metric is strongly compressed relative to Euclidean separation (per-sprinkling median d/s 0–0.36 on 8 ≤ s ≤ 16);
+  - root path balls of radius 6 reach Euclidean ≈ 25.
+- **Mathematical fact:** d̃ is quantized in V. d̃ < 2 ⟺ V ≤ 1, and d̃ < 4 ⟺ V ≤ 8.
+- **Engineering conclusion (within the frozen rules):** no d_m on the proposed grid passes D1. **d_m stays open; gate 1 remains blocked.**
+- **Hypotheses, not tested here:**
+  - (H1) the compression comes from the rough minimal-element antichain (heights up to ≈ 1.6) combined with the exclusive count: many antichain pairs share a nearby common link;
+  - (H2) a different antichain (e.g. a thin-slice maximal antichain) or a count convention without zero-volume pairs would restore d/s ≈ 1.
+
+  Which convention ESV used is exactly what the literature comparison (§7) must establish.
+- **Not established:** any Issue-37 outcome. The kinematical d_H channel is not shown invalid in general, only on this antichain/convention combination and this grid.
+
+## 11. Next single informative step
+
+**Resolve §7, the ESV literature comparison.** It is now the decisive blocker, because E1 shows the merged convention gives a degenerate path metric. Read arXiv:1809.06192 and 1905.13498 for:
+- (i) the antichain construction;
+- (ii) the count convention, including how zero-volume pairs are treated;
+- (iii) the published d_m and d_c values.
+
+That needs either a session with web-fetch permission for arxiv.org, or the owner adding the PDFs to the repository.
+
+Do not design a convention change before that comparison. A small sensitivity measurement on an alternative antichain would be a new preregistered design, not a relaxation of E1.
