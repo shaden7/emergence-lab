@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "idle",
-  "owner": null,
-  "leaseId": null,
-  "acquiredAt": null,
-  "heartbeatAt": null,
-  "expiresAt": null,
-  "task": null,
+  "status": "running",
+  "owner": "rd-claude-20261211T043933Z-1f0fc837c11c",
+  "leaseId": "d57b99f4-9b3b-4481-b371-43867ab853ef",
+  "acquiredAt": "2026-12-11T04:39:52Z",
+  "heartbeatAt": "2026-12-11T04:39:52Z",
+  "expiresAt": "2026-12-11T06:39:52Z",
+  "task": "scheduled Research Director run: review open PRs / next preregistered step",
   "previousOwner": "rd-claude-20261211T004004Z-dc74ae110e46"
 }
