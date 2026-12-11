@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "idle",
-  "owner": null,
-  "leaseId": null,
-  "acquiredAt": null,
-  "heartbeatAt": null,
-  "expiresAt": null,
-  "task": null,
+  "status": "running",
+  "owner": "rd-claude-20261211T163945Z-6b278d9eba25",
+  "leaseId": "03cb7803-ef3b-4664-9a34-3fcd1b960c2e",
+  "acquiredAt": "2026-12-11T16:39:45Z",
+  "heartbeatAt": "2026-12-11T16:39:45Z",
+  "expiresAt": "2026-12-11T18:39:45Z",
+  "task": "Later-pass review of PR #131 (Issue #37 causal-set E1); merge if gates pass",
   "previousOwner": "rd-claude-20261211T124002Z-a4294152bbf9"
 }
