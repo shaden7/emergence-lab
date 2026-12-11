@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "running",
-  "owner": "rd-claude-20261211T172529Z-fa3f2312c262",
-  "leaseId": "4392f61b86dad91c3900e725eb5f08a7",
-  "acquiredAt": "2026-12-11T17:25:29Z",
-  "heartbeatAt": "2026-12-11T17:25:40Z",
-  "expiresAt": "2026-12-11T19:25:40Z",
-  "task": "Workflow policy PR: per-run compute budget, Actions batch path, RESEARCH_STATE archive (user-requested)",
-  "previousOwner": "rd-claude-20261211T163945Z-6b278d9eba25"
+  "status": "idle",
+  "owner": null,
+  "leaseId": null,
+  "acquiredAt": null,
+  "heartbeatAt": null,
+  "expiresAt": null,
+  "task": null,
+  "previousOwner": "rd-claude-20261211T172529Z-fa3f2312c262"
 }
