@@ -71,9 +71,9 @@ Continuum heuristic (if d were s), from `envelope.json`:
 | 2 | 6 | 10 | 18 | 34 |
 | 3 | 9 | 15 | 27 | 51 |
 
-With R ≤ 6 − s_e, only σ_K ≤ 2 at d_c^(s) ≤ 1.5 fits. That leaves at most the slope points σ ∈ {1, 2}, with no IR window.
+With R ≤ 6 − s_e, only σ_K ≤ 2 at d_c^(s) ≤ 1.5 fits. That leaves at most the slope points σ ∈ {1, 2}, with no IR window. (Review note, §10: the off-grid value d_c^(s) = 1 would allow σ_K = 4, R_s = 5; it is excluded only by the D2 singleton heuristic, P_iso ≈ 0.063 > 0.01, and would still give no IR window.)
 
-**Conclusion:** the envelope check **fails** for every admissible combination. It fails through R_an; s_e < 3 alone is not the binding condition. An extension measurement is therefore required (§6).
+**Conclusion (conditional on the short-range bias hypothesis of §8 and the D2 heuristic; see §10):** the envelope check **fails** for every admissible combination. It fails through R_an; s_e < 3 alone is not the binding condition. An extension measurement is therefore required (§6).
 
 ## 5. Proposed selection rules (proposals; frozen only in a later reviewed contract)
 
@@ -111,7 +111,7 @@ If no grid value passes, d_m stays open and gate 1 stays blocked. Thresholds are
 
 E1 is **non-gated**. Its script, configuration and seed namespace must be frozen in a separate commit before any seed is drawn, as was done for PR #127/#129. This record does not freeze it.
 
-**E1.1 Region.** Slab T = 4.5, L = 65. The Poisson mean is 19 012.5. P(N > 20 000) = 5.8·10⁻¹³ (exact Poisson tail; z ≈ 7.2), so cap refusals are negligible; any refusal is recorded, not redrawn. The packed relation needs about 48 MiB at the cap.
+**E1.1 Region.** Slab T = 4.5, L = 65. The Poisson mean is 19 012.5. P(N > 20 000) = 6.0·10⁻¹³ (exact Poisson tail, 5.98·10⁻¹³; corrected in the §10 review from 5.8·10⁻¹³; z ≈ 7.2), so cap refusals are negligible; any refusal is recorded, not redrawn. The packed relation needs about 48 MiB at the cap.
 
 **E1.2 Roots.** P2 roots restricted to the central disc |x| ≤ r_root = 5. That gives about λπ·25 ≈ 69 roots per sprinkling (heuristic). The disc replaces the L/4 square so that R can grow.
 
@@ -160,3 +160,42 @@ A later pass must compare the grids in §5 with the published choices and their 
 ## 9. Next single informative step
 
 Freeze E1 (§6) as a script and record in one commit, run it once, and fill a §5-style result section. If D1 passes, that yields s_e(d_m) and the d/s calibration. Only then can the gate-1 contract (P1–P5 with d_m, d_c^H, d_c^(s), σ_K, T, L, g_q) be written for review.
+
+## 10. Later-pass review (2026-12-11, Director run rd-claude-20261211T083956Z-5b6866eb8c57)
+
+**Decision: PASS (scoped)** for integration as a **design proposal**. This is not acceptance of any frozen value, and not of E1 as specified. The review was AI-mediated, from the same model family as the producer, in a separate session. It is not external peer review. Reviewed head: 1f138e6. CI on that head: push 48716331794 and PR 48716361346, both success.
+
+**Checks actually executed:**
+- **Script reproduction.** `scripts/causal_set_dm_dc_envelope.py` was re-run. Its output is byte-identical to `envelope.json`.
+- **λ, independently.** The closed form Γ(4/3)·(3/π)^(1/3) = 0.879357 agrees with the quadrature to 2·10⁻¹⁶.
+- **E1 arithmetic.**
+  - Poisson mean 19 012.5.
+  - P(N > 20 000) = 5.98·10⁻¹³ (scipy `poisson.sf`). This **corrects** the 5.8·10⁻¹³ in §6, E1.1; no conclusion changes.
+  - z = 7.16; packed relation 47.7 MiB; roots ≈ 69.1; R ≤ 65/2 − 5 − 3 − 3 = 21.5.
+  - The R_s table entries were confirmed.
+- **R_s support bound (argument checked; accepted).**
+  - A closed walk of length 2σ_K reaches hop at most σ_K.
+  - By the triangle inequality, that vertex is within σ_K·d_c^(s) of the root.
+  - Its transition law needs only the membership of its own d ≤ d_c^(s) neighbours, which lie within (σ_K + 1)·d_c^(s).
+  - Dijkstra distances ≤ R are determined by the subgraph of vertices at d ≤ R, so the ball itself is computable exactly. This holds provided the pair-inclusion disc contains every edge of that subgraph, which is exactly what the E1.4 δ_p stability check must establish.
+- **No slope / Q / contrast use in D1–D3.** Confirmed: D1(a), D1(b), D2 and D3 use only connectivity, d/s, singleton fractions and P4 retention.
+- **Envelope argument (§4).** Accepted as **conditional**. It relies on two hypotheses: the short-range bias hypothesis (§8), and the D2 singleton heuristic, which excludes the off-grid d_c^(s) = 1 (σ_K = 4 would fit R_s = 5). Neither changes the conclusion that the PR #129 envelope has no IR window, but the wording in §4 is now marked conditional. The decision it supports, to measure a larger region, is low-risk: E1 is a superset of the PR #129 envelope.
+
+**Findings that bind the later E1 freeze** (not fixed here, because E1 is to be frozen in its own record):
+1. **Censoring at s < 5 is not validated.**
+   - T = 4.5 and h = 3 rest on witness heights measured only for s < 3. The PR #129 record itself (§5.4) gives t_c q99 = 3.38–3.47 already for 2 ≤ s < 3. That is above h = 3, and §6 E1.3 cites the smaller s < 2 values (2.9–3.3).
+   - Continuum extrapolation (hypothesis, not a measurement): t\* ≈ (t_a + t_b + s)/2 ≈ 3 at s = 5, plus a gap q99 ≈ 1.5. This places q99 witnesses at or above T = 4.5 for s ≳ 4.
+   - Top-censored witnesses bias V and hence d̃ **upward**. That would bias s_e, connectivity (D1(a)) and d/s (D1(b)).
+   - **Required at freeze:** E1 must record top- and side-censored pair fractions per s-bin (width 0.5) and use for s_e and D1 only bins with censoring ≤ 1 %. Otherwise T and h must be raised, and the cap-implied R reduced, **before** any seed is drawn. If R then falls below R_s = 18, the d_c^(s) = 2, σ_K = 8 arm is reported as not covered rather than truncated.
+2. **Circular ordering in D1–D3.**
+   - D1(b) uses the band R_an/2 ≤ s ≤ R_an, but R_an depends on D2/D3.
+   - D2 uses "within R_s of a root", but R_s depends on σ_K from D3.
+   - D3 uses s_e(d_m) from D1.
+   - **Required at freeze:** a fixed, value-blind evaluation order and radii. One admissible choice:
+     1. D1(b) on a fixed Euclidean band 8 ≤ s ≤ 16;
+     2. D2 on all vertices within the fixed radius R = 14 of a root;
+     3. D3 last.
+   The chosen values must be written before E1 runs.
+3. **Literature comparison (§7) still not done.** The arXiv fetch was attempted again in this run, for abstract and PDF of both papers. It failed on an unanswered permission request and was not retried or worked around. The §5 grids remain unchecked against the published ESV choices. This must be resolved (or explicitly waived with rationale) before the E1 freeze.
+
+**Not changed:** no grid, rule or E1 number other than the Poisson tail figure. Issue #37 remains **UNDECIDABLE**; gate 1 is not passed.
