@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "running",
-  "owner": "rd-claude-20261211T124002Z-a4294152bbf9",
-  "leaseId": "13f74f5e-05d8-43bf-99df-66c5541316ec",
-  "acquiredAt": "2026-12-11T12:40:02Z",
-  "heartbeatAt": "2026-12-11T12:53:07Z",
-  "expiresAt": "2026-12-11T14:53:07Z",
-  "task": "Research Director run: orient, E1 freeze assessment for Issue #37, handoff",
-  "previousOwner": "rd-claude-20261211T083956Z-5b6866eb8c57"
+  "status": "idle",
+  "owner": null,
+  "leaseId": null,
+  "acquiredAt": null,
+  "heartbeatAt": null,
+  "expiresAt": null,
+  "task": null,
+  "previousOwner": "rd-claude-20261211T124002Z-a4294152bbf9"
 }
