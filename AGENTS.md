@@ -33,7 +33,7 @@ Read [docs/OVERVIEW.md](docs/OVERVIEW.md) for the scientific scope, [docs/RESEAR
 - Keep code changes modular, tested and reproducible. CI and smoke experiments before reporting a change as verified.
 - Treat each hourly invocation as a new, accountable Research Director, not a continuous process. Default to sequential work; use tool-backed subagents only when actually available and beneficial. Follow `docs/RESEARCH_DIRECTOR.md` and the binding `docs/WORKFLOW_POLICY.md`.
 - Agents own routine PR review and eligible merges: independently challenge claims where feasible, run exact-commit tests and analytic/negative controls, record review outcome, and integrate work that satisfies `docs/WORKFLOW_POLICY.md`. **No routine human review or merge action is required**. Do not automatically deploy unreviewed code or high-risk infrastructure changes.
-- Enforce compute time, CPU, memory, storage and network limits. Do not disrupt EatSleepFeel on shared Lightsail.
+- Enforce compute time, CPU, memory, storage and network limits. Do not disrupt EatSleepFeel on shared Lightsail. Size runs from the target scale and the executing host, not from Lightsail-era defaults; use the GitHub Actions batch path for frozen runs above ~1 CPU-h ([WORKFLOW_POLICY.md §3a](docs/WORKFLOW_POLICY.md)).
 - No paid LLM API usage, exposed credentials, new infrastructure spending, or irreversible changes without explicit authorization. Never commit secrets.
 - Use GitHub for canonical artifacts and documentation; store large raw data outside Git history with stable references.
 

@@ -42,6 +42,24 @@ At policy creation there were **eight open PRs**:
 - Issue **#4** remains a later dimension-estimator calibration question.
 This enumeration is a **historical handoff, not an everlasting priority list**. Status changes must be verified, not inferred.
 
+### PR granularity within a milestone (adopted 2026-12-11)
+
+- A milestone **stage** (e.g. "sampler engineering", "resource sizing", "frozen design run") is one PR. Do not open a separate PR, and do not schedule a separate later-pass review session, for each cost-only or engineering increment.
+- Cost-only changes whose outputs are byte-identical under existing tests (caches, fused loops, indexes) may be **batched in one PR and covered by one later-pass review**. A change that alters a sampled law, an estimator or a frozen protocol still needs its own explicit review record inside that PR.
+- Motivating record: Issue #37 used about 45 PRs (#88–#132), including eleven consecutive engineering/resource-pilot PRs (#103–#113), each reviewed and integrated separately.
+
+## 3a. Compute budget and run sizing (adopted 2026-12-11)
+
+**Rationale (observation, 2026-12-11):** 129 logged Director sessions averaged about 28 min of wall time, while recent sessions recorded only about 3–6 CPU-minutes of experiment compute on a 4-vCPU / 15 GB sandbox. Resource caps sized for the shared 4 GB Lightsail host (e.g. 512 MiB process envelope, 64 MiB table cache, 300 s per-sample timeout) were applied to sandbox runs; the largest Issue #37 batch (12 CPU-h ceiling) was chunked across 3–4 sessions with a handoff commit per chunk. Several Issue #37 measurements were structurally unable to reach the scale their question needs (UIPT capped at R ≤ 20; causal-set slabs at N ≤ 20 000 cannot host the published ESV cutoff ℓ ≈ 24–42). No Director session has used Lightsail since its single deployment on 2026-10-10 (the nightly cron's output remains uninspected). This section changes **how much** is run per decision; it does **not** relax freezing, controls, seeds, preregistration or review rules.
+
+1. **Size from the target, not upward from the last pilot.** Before a sequence of pilots in a milestone, record a short *target-scale statement* in the milestone's design doc: the scale (N, R, sample count, chain length) a discriminating result needs, its source (literature scale, power calculation or effect-size assumption), and the projected cost on the intended host. Every later pilot states whether it moves toward that scale. A run that cannot reach the target scale is labelled **feasibility-only** in its title and gives no verdict on the scientific question. At most **one** resource pilot per stage precedes a design run, unless the previous pilot's result changed the projected cost by more than 2×.
+2. **Caps follow the executing host.** Memory, cache, vertex and timeout caps are set from the host that actually runs the job (record `nproc`, RAM and host class in the manifest). Lightsail limits (shared 4 GB, EatSleepFeel co-tenant) bind **only on Lightsail**. The 512 MiB process envelope and similar Lightsail-era values are not defaults for sandbox or GitHub-hosted runs. Leave at least 25 % headroom below the host's RAM.
+3. **Censoring is reported, not avoided by shrinking.** When a cap can bind, report the cap-hit fraction per stratum and handle it in the frozen analysis (e.g. choose scales where it essentially never binds, or bound the censoring effect). Do not lower the target scale only to keep caps from binding without stating that this changes the question.
+4. **Use the session's compute.** A Director session may run up to **4 h wall**, renewing the lease heartbeat at least every 30 min ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)). While a frozen job runs in the background on all but one core, the Director does review, analysis or design work. Idle cores during a session with a runnable frozen job are a planning failure worth noting in the handoff.
+5. **Batch path for frozen runs above ~1 CPU-h.** Execute them as a `workflow_dispatch` GitHub Actions job on GitHub-hosted runners (the repository is public, so standard runners incur no charge; check this before relying on it), following the existing locked-run pattern (`.github/workflows/s1b-run.yml`: guard, exact-commit tests, once-only marker, archived manifest and artifacts). Split seeds across a job matrix so each job stays under the 6 h hosted-job limit. The dispatching session records the run ID; a later session verifies completion and analyses. Do **not** chunk one frozen run across several interactive sessions with a handoff commit per chunk when the batch path is available.
+6. **Paid compute remains out of scope** without explicit owner authorization (§4, risk escalation). Lightsail remains reserved for bounded jobs that respect the shared-host limits; its nightly cron is not altered by this section.
+7. **Frequency follows throughput.** More frequent Director sessions are useful once most sessions dispatch, verify or analyse adequately sized runs. Until then, prefer longer sessions to more frequent ones. The scheduler configuration lives outside Git; record any change to it in `docs/RESEARCH_STATE.md`.
+
 ## 4. Autonomous review and merge gates
 
 The agent performing integration is accountable for evidence, not for producing an optimistic review narrative.
@@ -89,6 +107,12 @@ An upstream failure is not a reason to create another downstream PR. It is a rea
 4. If the objective gates pass, **merge autonomously** using the available GitHub tool, respecting branch protection and no-auto-deploy safeguards; otherwise revise the existing PR or state exactly what fails.
 5. Keep `docs/RESEARCH_STATE.md` representative of `main`, using traceable commit/config/artifact IDs. Link to the review/merge decisions.
 6. Leave one short handoff describing **tested, reviewed, merged, merely proposed**, specific blockers and next discriminating action.
+
+### Handoff economy and RESEARCH_STATE size (adopted 2026-12-11)
+
+- One handoff entry per session, normally **≤ 40 lines**; link the PR or review record for detail instead of restating it.
+- `docs/RESEARCH_STATE.md` holds a **Current state** section (kept up to date by each session that changes it) and only the **five most recent** handoff entries. Older entries move verbatim to `docs/RESEARCH_STATE_ARCHIVE.md` (newest first) in the same commit. Nothing is deleted; the archive is part of the audit trail.
+- The handoff states compute actually used, the executing host class and, where caps could bind, the cap-hit fraction (§3a).
 
 This policy is **operational guidance, not proof that the platform provides CI enforcement, dedicated reviewer agents, or guaranteed 60-minute runtime**. Verify what tools and permissions each invocation actually has. Automation frequency does not entail success.
 
