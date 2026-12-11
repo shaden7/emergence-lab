@@ -17,13 +17,13 @@ A normal hourly cycle is:
 1. **Orient (read only):** Read `AGENTS.md`, `docs/WORKFLOW_POLICY.md`, `docs/OVERVIEW.md`, `docs/RESEARCH_STATE.md`, `README.md`. Inspect recent commits, all open issues/PRs, CI results, deployment status, and actual artifact references.
 2. **Deconflict:** If an ongoing task or PR concerns the same files/model, review or continue it rather than starting a competing change. Do not assume another research session is idle. If overlap is uncertain, restrict this cycle to read-only analysis or an issue comment.
 3. **Select:** When the open-PR backlog exceeds the policy WIP limit, choose a review, correction, reproducibility check or integration action **before new features**. Otherwise choose *one* scientifically valuable step. A no-change iteration is acceptable.
-4. **Execute:** Reuse the relevant existing PR/branch first. Create a new branch only for a genuinely new, permissible task. Run checks on the actual candidate revision; preserve outputs/manifests.
+4. **Execute:** Reuse the relevant existing PR/branch first. Create a new branch only for a genuinely new, permissible task. Run checks on the actual candidate revision; preserve outputs/manifests. Size runs by [WORKFLOW_POLICY.md §3a](WORKFLOW_POLICY.md): caps follow the executing host, a session may run up to 4 h with heartbeats, a runnable frozen job uses the session's spare cores in the background, and frozen runs above ~1 CPU-h go to the GitHub Actions batch path rather than being chunked across sessions.
 5. **Critique:** Challenge assumptions, numerical uncertainty, alternative explanations, known literature, and test leakage. Use a genuinely separate reviewer/subagent only if the current execution environment supports it; otherwise perform and label a nonindependent self-review.
 6. **Review / integrate / handoff:** Record PASS / REVISE / BLOCKED / REJECT with evidence. **Autonomously merge** eligible tested PRs as the policy permits, even if the owner is unavailable; do not require routine human reviews. When gates fail, correct the same PR or record a precise blocker. Update `docs/RESEARCH_STATE.md` for verified merged results. Never claim success just because a job was configured.
 
 ### Prioritization
 
-Prefer work that has: (a) a precisely testable macro-observable; (b) a clear baseline, null model or counterexample; (c) a chance to falsify or distinguish hypotheses; (d) modest compute cost; and (e) no duplication of in-flight tasks.
+Prefer work that has: (a) a precisely testable macro-observable; (b) a clear baseline, null model or counterexample; (c) a chance to falsify or distinguish hypotheses; (d) compute cost proportionate to its discriminating power, within the host and budget limits (one adequately sized run is preferred over a sequence of runs that cannot reach the scale the question needs); and (e) no duplication of in-flight tasks.
 
 A bug fix that repairs an invalid measurement takes precedence over launching more simulations. A negative result that eliminates a hypothesis is progress. Documentation-only work is valuable when it prevents methodological mistakes, but should not become the default output of every hour.
 
@@ -79,7 +79,8 @@ For high-impact or counterintuitive conclusions, request an independent reviewer
 - Do not run or deploy experimental changes merely because a scheduled Director woke up.
 - No unattended paid LLM API calls without explicit authorization and configured spend caps.
 - Existing hourly ChatGPT scheduling and the VM's nightly cron are **different mechanisms**. The cron performs numerical runs; the Director chooses/reviews research. Either can be active while the other is unavailable.
-- All experiment configurations must make budget and stopping conditions explicit.
+- All experiment configurations must make budget and stopping conditions explicit, and record the executing host class, `nproc` and RAM.
+- GitHub-hosted Actions runners are the default host for frozen runs above ~1 CPU-h (no charge while the repository is public; verify before relying on it). Lightsail limits bind only on Lightsail.
 
 ## Minimal handoff record
 
@@ -91,6 +92,7 @@ Scope / baseline / falsification test:
 Changed paths / commit / config:
 Actually executed (test or experiment):
 Evidence artifacts and uncertainty:
+Compute used / host class / cap-hit fraction:
 Outcome (assumption | hypothesis | numerical | theorem | empirical):
 Limitations / counterarguments:
 Deployment status:
