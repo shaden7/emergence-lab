@@ -11,7 +11,7 @@ This is the prerequisite named in the PR #127 handoff (audit §5 item 3; memo §
 ## 2. What was implemented
 
 New module `src/emergence_lab/causal_set_scalable.py`. The dense oracle modules are **unchanged**: frozen scripts record their hashes.
-- `PackedRelation`: the strict order as packed bit rows (uint8, little bit order). It uses N·⌈N/8⌉ bytes: 12.5 MB at N = 10⁴. The allocation guard is `SCALABLE_MAX_ELEMENTS = 20000` (50 MB).
+- `PackedRelation`: the strict order as packed bit rows (uint8, little bit order). It uses N·⌈N/8⌉ bytes: 12.5 MB at N = 10⁴. The allocation guard is `SCALABLE_MAX_ELEMENTS = 20000` (50 MB). Since 2026-12-12 this is the default only: an explicit `max_elements` up to `SCALABLE_HARD_MAX_ELEMENTS = 150000` is accepted, sized from the host with `max_elements_for_memory` ([target-scale statement](ISSUE37_CAUSAL_SET_TARGET_SCALE_20261212.md)).
 - `poisson_sprinkle_minkowski_slab_scalable`: the same RNG call sequence and post-processing as the dense sampler. Only the guard differs.
 - `minkowski_slab_relation_packed`: a binary64 filter with exact `Fraction` fallback.
   - The sign of dt is exact for binary64 subtraction.
