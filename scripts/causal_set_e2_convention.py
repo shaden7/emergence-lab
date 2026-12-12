@@ -302,7 +302,8 @@ def summarize(rows: list[dict], T: float, L: float, n_expected: int) -> dict:
             ch = sum(r["conv"][name]["per_bin"][k]["core_edge_changed_trunc"] for r in ok)
             cn = sum(r["conv"][name]["per_bin"][k]["core_n"] for r in ok)
             bins.append({"core_n": cn, "core_edges": ce, "changed": ch,
-                         "frac": ch / cn if cn else 0.0})
+                         "frac": ch / cn if cn else 0.0,
+                         "changed_per_edge": ch / ce if ce else None})   # descriptive, no gate
         top[name] = {"bins": bins,
                      "pass": all(bb["frac"] <= TOP_GATE_MAX for bb in bins if bb["core_edges"] > 0)}
     out["top_gate"] = top

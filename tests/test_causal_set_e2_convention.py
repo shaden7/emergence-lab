@@ -138,6 +138,8 @@ def test_summary_rules():
     s = e2.summarize(rows, e2.T_FROZEN, e2.L_FROZEN, 10)
     assert s["controls"]["pass"] and s["verdict"] == "CONVENTION-SENSITIVE"
     assert s["primary"]["sign_test_p"] == pytest.approx(2 / 1024)
+    b0 = s["top_gate"]["closed"]["bins"][0]
+    assert b0["frac"] == 0.0 and b0["changed_per_edge"] == 0.0 and b0["core_n"] == 100
     rows = [row(k, 0.9, 0.9 + (0.01 if k % 2 else -0.01), ns=int(round(exp))) for k in range(10)]
     assert e2.summarize(rows, e2.T_FROZEN, e2.L_FROZEN, 10)["verdict"] == "EFFECT-BELOW-0.2"
     assert e2.summarize(rows[:9], e2.T_FROZEN, e2.L_FROZEN, 10)["verdict"] == "INCOMPLETE"
