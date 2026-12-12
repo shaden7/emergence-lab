@@ -22,7 +22,7 @@ For a finite strict partial order `prec[i, j] == True` iff `i ≺ j`, choose the
 
 This is the paper's initial/past antichain, not a greedy maximal-antichain heuristic. In a finite poset it is an inextendible antichain: every nonminimal element has a finite descending chain that terminates at a minimal element. The implementation also accepts a caller-supplied antichain only after checking pairwise incomparability and that every other element is strictly to its future; mere maximality by inclusion is insufficient for this initial-surface construction.
 
-ESV's numerical construction uses the antichain to the past of all other elements and assumes that, at sufficiently high sprinkling density, it hugs the initial boundary of the finite Minkowski region. That approximation is not guaranteed for an arbitrary finite poset. For its flat \(K=0\), three-spacetime-dimensional example, Appendix A reports \(L_t=L_x=L_y=60\), \(N=75{,}510\), and \(|\mathcal A|=1{,}571\). Those are **published paper parameters**, not project measurements.
+ESV's numerical construction uses the antichain to the past of all other elements and assumes that, at sufficiently high sprinkling density, it hugs the initial boundary of the finite Minkowski region. That approximation is not guaranteed for an arbitrary finite poset. For its flat \(K=0\), three-spacetime-dimensional example, Appendix A reports \(L_t=L_x=L_y=60\), \(N=75{,}510\), and \(|\mathcal A|=1{,}571\). Those are **published paper parameters**, not project measurements. **[2026-12-12]** These Appendix A numbers were read only in summary, and N = 75 510 is arithmetically inconsistent with a 60³ coordinate box at ρ = 1 (mean 216 000); do not size designs from them ([ESV record](ISSUE37_ESV_LITERATURE_COMPARISON_20261211.md) §2.1).
 
 The paper also explicitly warns that its finite region is not causally convex and has edge effects; such effects become more important in higher spacetime dimensions. A future target generator must therefore freeze the finite region, count law, initial boundary, antichain rule, root/edge censoring and future-cap convention before any seeds are drawn. The existing `causal_set_mm.sprinkle_diamond` is fixed-\(N\) conditional sampling in a causal diamond; it is not the paper's unconditioned Poisson sprinkling into its finite slab and must not be silently substituted.
 
@@ -59,6 +59,8 @@ In spacetime dimension \(n\),
 \]
 
 The selected Issue-37 spatial model is \(2+1\)-dimensional Minkowski, so \(n=3\) and \(\zeta_3=\pi/3\). `Fut` and `Past` are exclusive: neither the antichain elements nor the candidate \(c\) are counted as interior elements. This matters at finite cardinality and is not interchangeable with inclusive intervals.
+
+> **Correction (2026-12-12, after PR #132).** The exclusive convention is a **project choice**, sourced to Surya's review conventions. The verbatim ESV texts (arXiv:1809.06192, 1905.13498) contain no sentence that fixes the discrete inclusion convention or a V = 0 rule ([ESV record](ISSUE37_ESV_LITERATURE_COMPARISON_20261211.md) §2.2 and §3). The closed-set alternative is tested in [E2](ISSUE37_CAUSAL_SET_E2_CONVENTION_PREREG_20261212.md).
 
 Two finite-boundary/degeneracy outcomes are kept explicit:
 
@@ -136,7 +138,7 @@ Do not conflate the two scales: (d_m) is the strict (widetilde d < d_m) cutoff i
 ## Evidence classification
 
 - **Mathematical fact:** minimal elements of a finite poset form an inextendible antichain; Dijkstra computes the minimum path sum for nonnegative edge weights.
-- **Literature definition:** the exclusive suspended count, minimum-common-future predistance and meso-cutoff path metric above.
+- **Literature definition:** the minimum-common-future predistance and meso-cutoff path metric above. **Project choice (corrected 2026-12-12):** the exclusive count with V = 0 kept; ESV do not state the discrete convention.
 - **Engineering observation (merged code):** PR #97's 1,099-test + 65-subtest CI passed on exact push, PR merge-ref and post-merge Main runs. The downloaded Main artifact contains 55 files and 12 manifests; all manifests pin the exact merge commit. These checks validate implementation and provenance, not continuum geometry.
 - **Deterministic engineering observations from merged PR #98:** exact small embedded fixtures exhibit (i) two tied global minimizers with one safe and one unsafe witness, and (ii) an unsafe global minimum with a safe but higher-volume candidate. The rule retains the first pair and censors the second; these are deterministic controls, not target measurements.
 - **Not established:** that a generated antichain hugs the intended continuum boundary, that the distance converges to the continuum metric for a selected finite region, or that any UV dimensional reduction is robust.

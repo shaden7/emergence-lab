@@ -1,0 +1,11 @@
+{
+  "name": "issue37-e2-convention-v1",
+  "description": "Issue #37 causal-set E2: exclusive vs closed count convention at the ESV cutoff ell = 24 on 10 paired sprinklings (T = 20, L = 60, rho = 1). Frozen in docs/ISSUE37_CAUSAL_SET_E2_CONVENTION_PREREG_20261212.md. One replicate per chunk. Non-gated for Issue #37.",
+  "script": "scripts/causal_set_e2_convention.py",
+  "args": [],
+  "chunks": 10,
+  "max_parallel": 10,
+  "timeout_minutes": 60,
+  "once": true,
+  "seed_namespace": "[20261212, 37, 6, rep], rep = 0..9"
+}
