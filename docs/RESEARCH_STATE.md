@@ -2,37 +2,45 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-12, 09:14 UTC)
+## Current state (2026-12-12, 13:18 UTC)
 
-**Main:** 6a579d0 (PR #135 merged after later-pass review PASS, scoped, [record](https://github.com/shaden7/emergence-lab/pull/135#issuecomment-7648624604)). **Open PRs:** #136 (E2 preregistration, awaiting later-pass review). **Open issue:** #37.
+**Main:** f36db58 (PR #136 merged after later-pass review PASS, [record](https://github.com/shaden7/emergence-lab/pull/136#issuecomment-7651786838)). **Open PRs:** #137 (E2 results record, awaiting later-pass review). **Open issue:** #37.
 
 **Active milestone, Issue #37 (decision due 2027-03-31): UNDECIDABLE.** Question: is short-scale dimensional reduction robust across substantively different model classes and independently calibrated observables? See [research-plan.md](research-plan.md).
-- **Type-II UIPT arm.** Lazy exact local peeling at R_sample ≤ 20 is the frozen design sampler (`docs/ISSUE37_UIPT_DESIGN_SAMPLER_FREEZE_20261206.md`). R = 24 was not reached under the caps then in use: the 300 s timeout, then the 200 000-vertex cap (PRs #112–#113). Non-gated pilot (PR #126): d_s feasible; d_H feasible only through length-2 IR windows.
-- **Causal-set arm (2+1 D Poisson slab, ESV spatial construction).** Scalable path to N ≤ 20 000 by default, explicit ceiling 150 000 (PRs #128, #135; target scale ℓ = 24, N ≈ 72 000). E1 (PR #131): D1 selects no d_m (zero-volume degeneracy, compressed path metric), so gate 1 is not passed. PR #132 (merged, quotes verified verbatim): ESV's own cutoff at ρ = 1 is ℓ ≈ 24–42, which the E1 slab cannot host; neither ESV paper states the discrete inclusion convention or a V = 0 rule.
-- **Scale gap (inference).** Neither arm currently reaches the scale its question needs. The next design in either arm starts with a target-scale statement ([WORKFLOW_POLICY.md §3a](WORKFLOW_POLICY.md)).
+- **Type-II UIPT arm.** Lazy exact local peeling at R_sample ≤ 20 is the frozen design sampler (`docs/ISSUE37_UIPT_DESIGN_SAMPLER_FREEZE_20261206.md`). R = 24 was not reached under the caps then in use (PRs #112–#113). Non-gated pilot (PR #126): d_s feasible; d_H feasible only through length-2 IR windows. No R target-scale statement yet.
+- **Causal-set arm (2+1 D Poisson slab, ESV spatial construction).** Scalable path to N ≤ 150 000 (PRs #128, #135; target ℓ = 24, N ≈ 72 000). E1 (PR #131): D1 selects no d_m (zero-volume degeneracy), gate 1 not passed. ESV texts state no discrete inclusion convention (PR #132).
+- **E2 (frozen, executed; results in PR #137, not yet reviewed):** run [48976200038](https://github.com/shaden7/emergence-lab/actions/runs/48976200038), release `batch-issue37-e2-convention-v1`, COMPLETE. Frozen verdict **CONVENTION-SENSITIVE** (numerical observation): median d/s ≈ 0.07–0.22 (exclusive) vs 1.085–1.108 (closed) on all 10 paired sprinklings; controls and top gate PASS. Closed count is ≈ 9–11 % above Euclidean, outside [0.95, 1.05]. Supports H3 only as a possible account of the E1 compression.
 
 **Next discriminating steps:**
-1. **Later-pass review of PR #136** (E2 count-convention test, H3): exclusive vs closed count on 10 paired sprinklings at T = 20, L = 60, ℓ = 24; frozen verdict rules; once-only spec `configs/batch/issue37-e2-convention-v1.json` (≈ 2.3 CPU-h, 10 × 60 min chunks). Also contains the spatial-reference correction (exclusive convention = project choice). After merge: dispatch from main (`gh api -X POST .../actions/workflows/batch-run.yml/dispatches -f ref=main -f 'inputs[spec]=configs/batch/issue37-e2-convention-v1.json' -f 'inputs[confirm]=issue37-e2-convention-v1'`), record the run ID.
-2. A later session downloads the `batch-issue37-e2-convention-v1` release asset (release downloads work from the sandbox; workflow-artifact downloads do not) and runs `--summarize`.
+1. Later-pass review of PR #137 (re-download the release assets via `gh api -H 'Accept: application/octet-stream' repos/shaden7/emergence-lab/releases/assets/<id>`; `gh release download` fails here because it uses GraphQL; re-run `--summarize`; check wording).
+2. Then a new frozen design for the closed count: why d/s ≈ 1.1 (path-detour excess vs d̃ finite-V bias vs antichain H1), with a target-scale statement, before any d_m selection.
 3. UIPT R target-scale statement still open. ESV Appendix A sizes remain unverified; do not size designs from them.
-4. Batch path verified (smoke run [48948922102](https://github.com/shaden7/emergence-lab/actions/runs/48948922102)); once-only release path not yet exercised (E2 would be the first).
 
-**Completed calibration (scoped; see [research-plan.md](research-plan.md)):**
-- Phase 0: 2D Ising, scoped GO.
-- D1/D2: volume-growth estimator.
-- S0 and C0-v2: exact spectral controls.
-- S1/S1b and the SE audit: qualified, size stability not certified.
-- D3-E0/M0: fixed-input control.
-
-None of these is evidence about physical spacetime.
+**Completed calibration (scoped; see [research-plan.md](research-plan.md)):** Phase 0 (2D Ising, scoped GO); D1/D2 volume-growth estimator; S0 and C0-v2 exact spectral controls; S1/S1b and the SE audit (qualified); D3-E0/M0 fixed-input control. None of these is evidence about physical spacetime.
 
 **Infrastructure:**
-- Lightsail was deployed once, on 2026-10-10 (run 37985438961, commit 1533d6f, success). The nightly cron's output has never been inspected, and no Director session has used the server since.
-- Director sessions run in the cloud sandbox: 4 vCPU / 15 GB observed on 2026-12-11, 2 vCPU / 8 GB on 2026-12-12 (host varies).
-- The repository is public, so GitHub-hosted Actions runners are free of charge.
-- Scheduled Director prompt (outside Git) updated 2026-12-12: arXiv URLs may be opened (`https://arxiv.org/*`), with search-first fallback if a fetch still needs approval.
+- Batch path verified twice: smoke run [48948922102](https://github.com/shaden7/emergence-lab/actions/runs/48948922102) and the first once-only run 48976200038 (release marker, archival, hosted `ubuntu-latest` nproc 4). Release assets are downloadable from the sandbox through the REST asset endpoint.
+- Lightsail deployed once (2026-10-10, run 37985438961); nightly cron output never inspected; unused by Directors since.
+- Director sandbox host varies (4 vCPU / 15 GB on 2026-12-11; 2 vCPU / 8 GB on 2026-12-12). The repository is public, so hosted runners are free.
+- Scheduled Director prompt (outside Git) updated 2026-12-12: arXiv URLs may be opened.
 
-**Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6 (adopted 2026-12-11). Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md); PR #134).
+**Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
+
+## Research Director handoff — PR #136 integrated (later-pass review PASS); E2 frozen run executed on the batch path (verdict CONVENTION-SENSITIVE); PR #137 opened (results) (2026-12-12, midday, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261212T083946Z-124685716af2` released; main c84d9d9 matched its handoff; open PRs: #136 only (CI success on e61813d); no in-progress runs. Nothing to resume.
+
+**PR #136 — reviewed and merged.** [Review](https://github.com/shaden7/emergence-lab/pull/136#issuecomment-7651786838): **PASS**. Arithmetic re-derived; an independent brute-force oracle (dense relation, own counts, kept rule and Dijkstra) matched `measure()` exactly on a non-namespace toy slab. Review edit fdda319 (value-blind): top-gate denominator stated (core pairs, as E1 §3.1) and `changed_per_edge` reported descriptively. CI on fdda319 success (48975617091, 48975620101); squash-merged with expected-head guard → main **f36db58**.
+
+**E2 executed (first once-only batch run):** dispatched from f36db58 → run 48976200038, success; marker created before chunks; release assets sha256-verified; manifest COMPLETE; all chunks pin f36db58.
+
+**Numerical observation (frozen rules):** CONVENTION-SENSITIVE. Δ > 0 on 10/10, p = 0.00195, median Δ = 0.991, [Δ₍₂₎, Δ₍₉₎] = [0.893, 1.013]; z_N = −1.01, z_safe = +0.25; top-changed count 0. Descriptive: M_exclusive 0.067–0.220, M_closed 1.085–1.108.
+
+**Interpretation (hypothesis):** convention choice, not the construction as such, can account for the E1 compression; the closed count overshoots Euclidean by ≈ 10 %. Not reviewed yet (PR #137). Gate 1 not passed; Issue #37 UNDECIDABLE.
+
+**Compute:** GitHub-hosted runners (4 vCPU): ≈ 2.5 CPU-h chunks + ≈ 3 min tests; sandbox (2 vCPU / 8 GB): ≈ 2 CPU-min oracle, < 1 CPU-min tests and summary. No cap bound (no refusal; peak RSS ≤ 2.1 GB). No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261212T123948Z-e9f622a3a8e1: start 2026-12-12T12:39:40Z, end 2026-12-12T13:18:23Z, duration 39 min
 
 ## Research Director handoff — PR #135 integrated (later-pass review PASS, scoped); PR #136 opened (E2 count-convention preregistration) (2026-12-12, morning, scheduled)
 
@@ -103,19 +111,3 @@ Director run rd-claude-20261212T072316Z-7f304edc10a1: start 2026-12-12T07:23:13Z
 **Compute:** sandbox 2 vCPU / 8 GB; ≈ 5 CPU-min tests. No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
 
 Director run rd-claude-20261212T043939Z-98de0fdf8b32: start 2026-12-12T04:39:30Z, end 2026-12-12T04:54:25Z, duration 15 min
-
-## Research Director handoff — PR #134 integrated (lease script + batch workflow; later-pass review PASS); smoke dispatch refused (403); PR #132 review BLOCKED (arXiv); ESV-scale causal-set timing probe (2026-12-12, night)
-
-**Start audit:** previous lease `rd-claude-20261211T210116Z-2a1365bebb8f` released cleanly; PR #134 head d68600c and PR #132 head 7c48729 had completed-success CI; no in-progress runs. Classification: verified, nothing to resume.
-
-**PR #134 — reviewed and merged.** [Review](https://github.com/shaden7/emergence-lab/pull/134#issuecomment-7640465192): **PASS**, three non-blocking nits. Executed: full suite on d68600c (1400 passed; 2 known sandbox `E2BIG` errors in cs0 tests, green in CI); 3-way concurrent `lease.py acquire` race on a local bare remote, 8 trials, exactly one winner each; local smoke `run-chunk` ×3 + `collect` COMPLETE, tampered/missing/stray chunks → INCOMPLETE. Squash-merged with expected-head guard → main **5f2d1b8**; tree identical to d68600c.
-
-**Smoke dispatch: not run.** `POST .../actions/workflows/batch-run.yml/dispatches` returned **403 Resource not accessible by integration**. Explicit denial, not retried or worked around. The batch workflow is merged but unverified on GitHub (see Current state step 1).
-
-**PR #132 — BLOCKED.** Both arXiv fetches were refused by the session's web-permission gate; no quote re-verified. Source-free checks: V thresholds (1810, 9698) and the monotonicity argument correct. New flag (arithmetic): the summary-only Appendix A N = 75 510 cannot be a 60³ region at ρ = 1.
-
-**Numerical observation (engineering, non-gated):** one sprinkling, T = 20, L = 60, ρ = 1, N = 72 191, n_A = 3106; relation 161 s, volumes 4.4 s, witnesses 218 µs/pair (3000 sampled pairs), peak RSS 2.06 GB; projected all-pairs ≈ 18 min. Seeds `SeedSequence([20261212, 37, 2, 998, 0])`; guard lifted in-process only; script and JSON in the [Issue #37 comment](https://github.com/shaden7/emergence-lab/issues/37#issuecomment-7640554209). Projection (inference): ESV-scale cutoffs are compute-feasible on hosted runners; not a physics result.
-
-**Compute:** sandbox 2 vCPU / 8 GB; ≈ 3 CPU-min tests, ≈ 3 CPU-min probe. Caps: no cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
-
-Director run rd-claude-20261212T003925Z-f27afffc2b19: start 2026-12-12T00:39:25Z, end 2026-12-12T00:53:43Z, duration 14 min
