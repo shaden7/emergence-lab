@@ -90,3 +90,35 @@ Target scale (PR #135): ℓ = 24 at N ≈ 72 000, unchanged; E3 moves no scale. 
 ---
 
 *Sections 8 onwards (execution, results) are added only after the frozen run.*
+
+## 8. Execution (2026-12-12)
+
+- Later-pass review of the preregistration: **PASS** ([record](https://github.com/shaden7/emergence-lab/pull/138#issuecomment-7659482921)); squash-merged with expected-head guard → main **5971e72**. The review recorded, before dispatch and from merged E2 data only, that VERTEX-BELOW was a live competing outcome (kept exclusive V = 0 edges at s < 6 get vertex weight d̃(1) ≈ 1.97).
+- Dispatched from main 5971e72 by Director session `rd-claude-20261212T203938Z-2165fc7432b4` → Actions run [49023828248](https://github.com/shaden7/emergence-lab/actions/runs/49023828248), attempt 1, completed-success (plan, tests on the exact commit, once-only marker before any chunk, 10 chunks, collect). Release [`batch-issue37-e3-vertex-count-v1`](https://github.com/shaden7/emergence-lab/releases/tag/batch-issue37-e3-vertex-count-v1): `batch_results.tar.gz` sha256 cfc8f3dd… (matches `batch_results.sha256`), `batch_manifest.json` sha256 379a232c…; manifest status **COMPLETE**.
+- All 10 chunk manifests record code_revision 5971e72 and script sha256 761bf058… (equal to the script on main). Host: GitHub-hosted `ubuntu-latest`, nproc 4. Per chunk: wall 1206–1920 s (≈ 4.0 h total), peak RSS 2.06–2.09 GB. No refusal (N 71 552–72 214 < 90 000); no cap bound; no chunk near the 90 min timeout.
+- Summary: `python scripts/causal_set_e3_vertex_count.py --summarize <chunks> --out <dir>` on main 5971e72 in the Director sandbox, after downloading the assets through the REST asset endpoint. Copies: [`summary.json`](experiments/2026-12-12-causal-set-e3-vertex-count/summary.json), [`batch_manifest.json`](experiments/2026-12-12-causal-set-e3-vertex-count/batch_manifest.json).
+
+## 9. Results (numerical observations, frozen rules of §3.6)
+
+| step | outcome |
+|---|---|
+| 1 completeness | 10/10 `ok` |
+| 2 controls | z_N = −1.16, z_safe-minimal = +0.11 → PASS |
+| 3 top gate | top-changed count **0** in every bin, all three conventions → PASS |
+| 4–6 primary | median M_vertex = **0.871**, [M₍₂₎, M₍₉₎] = [0.863, 0.875]; M₍₉₎ < 0.95 |
+| **verdict** | **VERTEX-BELOW** |
+
+**Secondary (H_A prediction):** Δ_A = M_closed − M_vertex > 0 on 10/10, sign test p = 0.00195, median Δ_A = **0.226** (range 0.219–0.231), outside the predicted [0.04, 0.12] → `prediction_met` = **false**.
+
+**Descriptive only (no gate):**
+- Per-replicate M_vertex 0.858–0.879 (sub-bands [12, 24): 0.871–0.893; [24, 36]: 0.843–0.863); no zero distance, no unreachable pair, no zero-weight edge.
+- Fresh-seed replication of E2's descriptive ranges: M_exclusive 0.085–0.261 (E2: 0.067–0.220), 10.2 % of pooled band pairs at d = 0 (E2: 22 %); M_closed 1.087–1.104 (E2: 1.085–1.108). No convention has every M in [0.95, 1.05].
+- Median over replicates of the per-bin median d̃ − s (kept pairs): vertex +1.18 at s ∈ [0, 2), +0.49 at [4, 6), +0.07 at [24, 26); closed +2.78 → +1.84 over the same bins; exclusive +0.54 → +0.07.
+- Largest edge separation: 25.5–25.8 (exclusive, vertex), 23.8–24.1 (closed).
+
+## 10. Interpretation (hypotheses, not established)
+
+- **Observation:** removing the V = 0 degeneracy alone (vertex count) moves the median core-band d/s from ≈ 0.1–0.26 to ≈ 0.87 on 10 fresh sprinklings, still ≈ 13 % below Euclidean; adding the antichain area term (closed) moves it a further ≈ 0.23 to ≈ 1.09–1.10. Euclidean distance lies between the two counts at this density, antichain and cutoff.
+- **H_A is not supported as stated.** Its second part (the area term accounts for the closed excess with a one-or-two-edge path picture) predicted Δ_A ∈ [0.04, 0.12]; the observed 0.226 is about twice the upper end. Its first part (the exclusive compression comes mainly from V = 0 edges) is consistent with the large jump from exclusive to vertex, but the vertex count still compresses. Candidate reasons, untested: Dijkstra selects the lowest-weight route among many candidate edges, so the lower tail of d̃/s (not the per-bin median d̃ − s, which is positive for the vertex count) sets path length, and paths may use more hops than the one-or-two-edge picture, so per-edge offsets add up differently; antichain height scatter.
+- Agreement with Euclidean distance would need a count between the vertex and closed readings, or a path-level correction; choosing one now would be fitting the estimator to these data. No count convention is calibrated by E1–E3.
+- Gate 1 is not passed; no d_m is selected; nothing here concerns physical spacetime. Issue #37 remains **UNDECIDABLE**.
