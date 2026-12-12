@@ -41,7 +41,7 @@ See [deployment instructions](docs/deployment.md). Open **Actions → Deploy to 
 
 ## Exclusive Research Director sessions
 
-Research Director invocations (manual or scheduled) coordinate through the independent `coordination/research-lock` GitHub branch. The operational [exclusive lease protocol](docs/RESEARCH_LOCK.md), including guarded atomic acquisition, heartbeat, two-hour crash recovery and guarded release, is binding via [AGENTS.md](AGENTS.md) and [workflow policy](docs/WORKFLOW_POLICY.md) on `main`. This lease serializes cooperating sessions; it does not launch new ChatGPT sessions or change their minimum hourly scheduling interval. The Lightsail nightly cron is separate.
+Research Director invocations (manual or scheduled) coordinate through the independent `coordination/research-lock` GitHub branch. The operational [exclusive lease protocol](docs/RESEARCH_LOCK.md) (`scripts/lease.py acquire | renew | release | status`, compare-and-swap pushes, two-hour expiry) is binding via [AGENTS.md](AGENTS.md) and [workflow policy](docs/WORKFLOW_POLICY.md) on `main`. This lease serializes cooperating sessions; it does not launch new ChatGPT sessions or change their minimum hourly scheduling interval. The Lightsail nightly cron is separate.
 
 ## Research safeguards
 

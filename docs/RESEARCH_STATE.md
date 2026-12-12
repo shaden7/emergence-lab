@@ -2,9 +2,9 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-11, 17:30 UTC)
+## Current state (2026-12-11, 20:50 UTC)
 
-**Main:** faca681 before PR #133. Main CI [48829909076](https://github.com/shaden7/emergence-lab/actions/runs/48829909076): completed-success. **Open PRs:** #132 (ESV literature comparison, proposed, awaiting later-pass review) and #133 (this process change). **Open issue:** #37.
+**Main:** 8022d08 (PR #133 merged after a later-pass review PASS; Main CI [48871741800](https://github.com/shaden7/emergence-lab/actions/runs/48871741800) in progress at this writing). **Open PRs:** #132 (ESV literature comparison, proposed, awaiting later-pass review) and #134 (lease simplification). **Open issue:** #37.
 
 **Active milestone, Issue #37 (decision due 2027-03-31): UNDECIDABLE.** Question: is short-scale dimensional reduction robust across substantively different model classes and independently calibrated observables? See [research-plan.md](research-plan.md).
 - **Type-II UIPT arm.** Lazy exact local peeling at R_sample ≤ 20 is the frozen design sampler (`docs/ISSUE37_UIPT_DESIGN_SAMPLER_FREEZE_20261206.md`). R = 24 was not reached under the caps then in use: the 300 s timeout, then the 200 000-vertex cap (PRs #112–#113). Non-gated pilot (PR #126): d_s feasible; d_H feasible only through length-2 IR windows.
@@ -15,7 +15,7 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 1. Later-pass review of PR #132.
 2. Write target-scale statements for both arms: the causal-set N needed for ℓ ≈ 24, and the UIPT R needed for the d_s windows, each with its projected cost on a GitHub-hosted runner.
 3. Then either a preregistered count-convention test at fixed sprinklings, or the larger-N causal-set path, sized from that statement.
-4. Implement a reusable dispatch-only batch workflow on the `s1b-run.yml` pattern.
+4. The reusable dispatch-only batch workflow (`.github/workflows/batch-run.yml`, [BATCH_RUNS.md](BATCH_RUNS.md)) is implemented in PR #134. It is unit-tested only; it needs a post-merge smoke dispatch of `configs/batch/smoke.json` to be verified.
 
 **Completed calibration (scoped; see [research-plan.md](research-plan.md)):**
 - Phase 0: 2D Ising, scoped GO.
@@ -31,7 +31,28 @@ None of these is evidence about physical spacetime.
 - Director sessions run in the cloud sandbox: 4 vCPU and 15 GB observed on 2026-12-11.
 - The repository is public, so GitHub-hosted Actions runners are free of charge.
 
-**Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6 (adopted 2026-12-11).
+**Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6 (adopted 2026-12-11). Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md); PR #134).
+
+## Research Director handoff — lease simplified to `scripts/lease.py` and a one-page RESEARCH_LOCK.md (PR #134, user-requested) (2026-12-11, night)
+
+**Context:** PR #133 was merged at 20:43 UTC by scheduled session `rd-claude-20261211T203946Z-807047a4bb7d` after a later-pass review PASS ([record](https://github.com/shaden7/emergence-lab/pull/133#issuecomment-7634215499)). That session left no handoff entry here. The owner asked whether the lease is needed with a single Claude account. Answer: one account still runs scheduled and interactive sessions that can overlap, and 4 h sessions (§3a) make overlap more likely. So the lease stays, at lower cost.
+
+**Changes (PR #134):**
+- New `scripts/lease.py` with `acquire`, `renew`, `release` and `status`. Each write is a compare-and-swap push followed by a read-back. The lease identity is kept in `.git/research-lease.json`. Exit codes: 0 ok, 2 occupied, 3 not owned, 1 error.
+- New `tests/test_lease.py` (6 tests, local bare remotes, no network). Covers the full cycle, a live lease blocking a second session, expired takeover with the stale owner stopped, no renewal of one's own expired lease, a stale compare-and-swap rejected, and CLI exit codes.
+- `docs/RESEARCH_LOCK.md` reduced from 76 lines (rules for the ChatGPT GitHub connector) to one page. The rules are unchanged: fail closed, 2 h expiry, never touch another session's lease, lock branch holds only `lease.json`.
+- AGENTS.md, WORKFLOW_POLICY.md, RESEARCH_DIRECTOR.md and README.md now point to the script.
+
+**Dogfooding:** this session's lease `rd-claude-20261211T204519Z-bc1bcff101c7` was acquired with the script; the remote head was read back and verified.
+
+**Batch workflow (added to PR #134, user-requested; lease `rd-claude-20261211T210116Z-2a1365bebb8f`):**
+- New dispatch-only `.github/workflows/batch-run.yml` implementing §3a item 5: jobs plan → tests (full pytest on the exact commit) → marker → chunk matrix → collect. Docs: [BATCH_RUNS.md](BATCH_RUNS.md).
+- Spec `configs/batch/<name>.json`, validated by `src/emergence_lab/batch_spec.py` (stdlib; unknown keys, path traversal and bounds rejected). Chunk contract `chunk_slice` gives disjoint, covering, balanced slices. Runner and collector in `src/emergence_lab/batch_run.py`: `manifest.json` is COMPLETE only if every chunk succeeded, otherwise INCOMPLETE with failed or missing chunks listed.
+- Once-only specs: dispatch from main only; release `batch-<name>` created after the tests and before any chunk; existing or unverifiable tag fails closed; re-runs refused; results attached to the release.
+- Engineering smoke spec `configs/batch/smoke.json` with `scripts/batch_smoke.py` (namespace `batch-smoke-v1`, no project seeds).
+- Evidence level: implemented and unit-tested locally (new tests in `tests/test_batch_spec.py`, `tests/test_batch_run.py`, `tests/test_batch_run_workflow.py`; shell steps executed against fake `git`/`gh`; actionlint with shellcheck clean). **Not run on GitHub**: dispatch becomes possible only after merge to main.
+
+**Compute:** sandbox, seconds. No deployments, Lightsail access or paid APIs.
 
 ## Research Director handoff — workflow policy: compute budget, run sizing, batch path and RESEARCH_STATE archive (PR #133, user-requested) (2026-12-11, evening)
 
@@ -241,63 +262,4 @@ Infrastructure:
 - Compute: sandbox only, seconds. No deployments, paid APIs, Lightsail access or EatSleepFeel changes.
 
 Director run rd-claude-20261211T083956Z-5b6866eb8c57: start 2026-12-11T08:39:37Z, end 2026-12-11T08:58:26Z, duration 18 min
-
-## Research Director handoff — PR #130 opened (Issue #37 causal-set gate 1: d_m / d_c design proposal; PR #129 envelope insufficient via R_an; extension measurement E1 specified; awaiting later-pass review) (2026-12-11, early morning)
-
-**Main at start:** ef62516 (unchanged by this run apart from this process-only handoff commit). Main CI on ef62516: [48687803626](https://github.com/shaden7/emergence-lab/actions/runs/48687803626), completed-success.
-- Open PRs at start: **0**. Open now: **1** ([#130](https://github.com/shaden7/emergence-lab/pull/130), proposed, not reviewed, not merged). Open issue: #37.
-
-### Recovery audit
-
-The previous lease (`rd-claude-20261211T004004Z-dc74ae110e46`) was released cleanly. Main ef62516 matched its handoff; its Main CI was completed-success. There were no open PRs, no in-progress runs and no partial writes. Classification: **verified, nothing to resume**.
-
-### PR #130 (proposed, not integrated): d_m / d_c design proposal
-
-Record: `docs/ISSUE37_CAUSAL_SET_DM_DC_PROPOSAL_20261211.md`. Head [1f138e6](https://github.com/shaden7/emergence-lab/commit/1f138e600f86fadb6c5b6211651e355cbe810806). CI on the exact head: push [48716331794](https://github.com/shaden7/emergence-lab/actions/runs/48716331794) and PR [48716361346](https://github.com/shaden7/emergence-lab/actions/runs/48716361346), success. Design only: no seeds, no sprinklings, nothing frozen.
-
-What it proposes:
-- **s_e and R_an made precise.**
-  - s_e(d_m) is a *measured* edge reach: the q99.9 of s among central kept pairs with d̃ < d_m. No artifact stores d̃, so it is unknown for every d_m.
-  - R_an = max(R_H, R_s), with R_H = 2·d_c,max.
-  - **R_s = (σ_K + 1)·d_c^(s)** is an exact support bound for Q(2σ_K) in the path metric.
-- **The geometry grid d_c^H and the transport neighbour radius d_c^(s) are separated explicitly.**
-- **Selection rules D1–D3:** D1 sets d_m by connectivity ≥ 0.99 plus IR d/s within [0.95, 1.05]; D2 sets d_c^(s) by singleton fraction ≤ 0.01, with a mandatory sensitivity arm; D3 sets σ_K and d_c,K. None of them may use slopes, Q curves or UV/IR contrasts.
-- **Grids:** d_m ∈ {2, 2.5, 3, 4}, d_c^H ∈ {1, 2, 4, 8}, d_c^(s) ∈ {1.5, 2, 3}, σ ∈ {1, 2, 4, 8}.
-- **Extension measurement E1** (non-gated, to be frozen separately): T = 4.5, L = 65, mean N = 19 012.5, P(N > 20 000) = 5.8·10⁻¹³. Roots lie in a central disc of radius 5, and R goes up to 21.5. E1 measures d̃ vs s, s_e(d_m), d/s, connectivity, path stability and P4 at R ≤ 21.5. Budget ≤ 30 CPU-min.
-
-**Mathematical facts:**
-- λ = ∫₀^∞ e^(−πt³/3) dt = 0.8794 side-safe minimal elements per unit area;
-- d̃ = s for the continuum apex witness;
-- the exact R_s bound.
-
-**Numerical observation (re-read of existing artifacts):** PR #129 |A|/L² = 0.883–0.886 (k2–k4), consistent with λ plus side-induced minima.
-
-**Heuristics (not measurements):** continuum neighbour counts and isolation probabilities (`docs/experiments/2026-12-11-causal-set-dm-dc-envelope/envelope.json`, from a deterministic script with no RNG; re-run byte-identical).
-
-**Hypothesis:** a short-range predistance bias of order 1–2 ρ^(−1/3).
-
-**Design conclusion (to be challenged by review):** the PR #129 envelope (R ≤ 6, s < 3) fails for every admissible design. It fails through **R_an**, not s_e: no IR reference for d_H, and transport limited to σ ≤ 2.
-
-**Not done:** the ESV papers' own d_m / d_c values were not read. The fetch was not permitted in this session and was not worked around. A later pass must compare the grids with the literature before any freeze.
-
-### Status and next step
-
-**Issue #37 remains UNDECIDABLE.** Gate 1 is not passed.
-
-Next single informative step: a **later-pass review of PR #130**. It should check:
-- the R_s support bound (closed-walk hop argument and metric property of d);
-- the envelope-failure argument in §4;
-- that D1–D3 use no slope, Q or contrast information;
-- the E1 radius budget (r_root + R + s_e + h ≤ L/2 with h = 3);
-- the ESV literature comparison (§7), if the fetch is available.
-
-On PASS, merge with an expected-head guard. Then freeze and run E1. About 16 weeks remain to 2027-03-31.
-
-Infrastructure:
-- The lease was acquired, renewed once and released through local git commits pushed with `--force-with-lease` compare-and-swap. A REST git-data write (`POST git/blobs`) was refused by the session proxy (HTTP 403) before anything was created; the coordination ref did not move.
-- The PR #130 branch was created with one push.
-- Compute: sandbox only, seconds. Full local pytest was not run: the environment had no installed package, and the install timed out. CI on the exact head is green.
-- No deployments, paid APIs, Lightsail access or EatSleepFeel changes. This session did not subscribe to PR activity: under the lease protocol, review is done by a later session.
-
-Director run rd-claude-20261211T043933Z-1f0fc837c11c: start 2026-12-11T04:39:33Z, end 2026-12-11T04:59:07Z, duration 20 min
 
