@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "idle",
-  "owner": null,
-  "leaseId": null,
-  "acquiredAt": null,
-  "heartbeatAt": null,
-  "expiresAt": null,
-  "task": null,
+  "status": "running",
+  "owner": "rd-claude-20261212T043939Z-98de0fdf8b32",
+  "leaseId": "646a9b3802676d466890eec696fd85a7",
+  "acquiredAt": "2026-12-12T04:39:39Z",
+  "heartbeatAt": "2026-12-12T04:39:39Z",
+  "expiresAt": "2026-12-12T06:39:39Z",
+  "task": "scheduled director: PR/backlog check, batch-path status, next Issue #37 step",
   "previousOwner": "rd-claude-20261212T003925Z-f27afffc2b19"
 }
