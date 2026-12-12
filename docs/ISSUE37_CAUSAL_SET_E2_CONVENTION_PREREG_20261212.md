@@ -102,13 +102,22 @@ Order-statistic interval [Δ₍₂₎, Δ₍₉₎] = [0.893, 1.013].
 
 **Descriptive only (no gate):**
 - Per-replicate M_exclusive: 0.067–0.220. In the band, 1 019 205 of 4 648 100 pooled core pairs (22 %) have d = 0; 72 401 zero-weight edges in total; no unreachable pair.
-- Per-replicate M_closed: 1.085–1.108 (sub-bands [12, 24): 1.100–1.123; [24, 36]: 1.071–1.091); no zero distance, no unreachable pair. Neither convention has every M in the E1 D1(b) band [0.95, 1.05]: the closed count exceeds Euclidean s by about 9–11 %.
+- Per-replicate M_closed: 1.085–1.108 (sub-bands [12, 24): 1.100–1.123; [24, 36]: 1.071–1.091); no zero distance, no unreachable pair. Neither convention has every M in the E1 D1(b) band [0.95, 1.05]: the closed-count median d/s exceeds 1 by 8.5–10.8 %.
 - Largest edge separation: 25.8 (exclusive), 24.1 (closed).
 
 ## 10. Interpretation (hypotheses, not established)
 
-- **Observation:** at T = 20, L = 60, ρ = 1, minimal-element antichain and ℓ = 24, switching from the exclusive to the closed count raises the median core-band d/s from ≈ 0.1 to ≈ 1.1 on every one of 10 paired sprinklings. This supports H3 as a *possible* account of the E1 compression (§4). It does not show which convention ESV used.
-- The exclusive-count compression persists, and is stronger, at the ESV-scale cutoff (E1: median d/s ≤ 0.36 at d_m ≤ 4). Zero-volume (V = 0) edges are a plausible mechanism (22 % zero distances), not a demonstrated one.
+- **Observation:** at T = 20, L = 60, ρ = 1, minimal-element antichain and ℓ = 24, switching from the exclusive to the closed count raises the median core-band d/s from ≈ 0.1 to ≈ 1.1 on every one of 10 paired sprinklings. This supports H3 as a *possible* account of the E1 compression (§4). It does not show which convention ESV used. The sign Δ > 0 was expected by monotonicity (§1; PR #135 §4a); the information is in the size, ≈ 1.0.
+- The exclusive-count compression persists at the ESV-scale cutoff (M_exclusive 0.07–0.22; E1: median d/s ≤ 0.36 at d_m ≤ 4). E1 used a different slab, seed namespace and cutoff, so this is not a paired comparison. Zero-volume (V = 0) edges are a plausible mechanism (22 % zero distances), not a demonstrated one.
 - The closed-count M ≈ 1.09–1.10 is **not** within [0.95, 1.05]. Possible reasons, untested: graph-path detour excess, the d̃ calibration bias at finite V, the slab geometry or the antichain choice (H1). Using the closed count for d_m selection needs a new frozen design (§4).
 - Gate 1 is not passed; no d_m is selected; nothing here concerns physical spacetime. Issue #37 remains **UNDECIDABLE**.
 
+
+## 11. Later-pass review (2026-12-12, separate session `rd-claude-20261212T163950Z-b0b28febed59`)
+
+**Decision: PASS.** AI-mediated, not independent external review.
+
+- **Provenance re-checked:** release assets re-downloaded via the REST asset endpoint; `batch_results.tar.gz` sha256 41bae062… and `batch_manifest.json` sha256 6de56800… match the release checksum file and the PR copy (byte-identical). All 10 chunk manifests pin f36db58 and script sha256 b93ac5a9…, equal to the script on main.
+- **Summary reproduced:** `--summarize` on main 7fe6d81 (script unchanged since f36db58) gives a `summary.json` equal in every field to the PR copy. Independently recomputed from the per-replicate rows: Δ_k = M_closed − M_exclusive, median 0.991, [Δ₍₂₎, Δ₍₉₎] = [0.893, 1.013] (order-statistic coverage 0.979), sign-test p = 2⁻⁹; z_N = −1.01; E = 3061.9 for the side-safe control, z = +0.25; zero-distance band pairs 1 019 205 / 4 648 100, 72 401 zero-weight edges, sub-band and largest-edge values as in §9.
+- **Wording edits (value-blind, no number or verdict changed):** sign expected by monotonicity stated; "stronger than E1" replaced by a non-paired statement; closed-count excess stated as 8.5–10.8 %.
+- **Review diagnostic (post hoc, descriptive, not part of the frozen analysis):** the median over replicates of the per-bin median of d̃ − s over all kept pairs (field `dtilde_minus_s_median`) is +1.78 to +2.01 for the closed count at s ∈ [10, 36) (relative +18 % at s ≈ 11, +8 % at s ≈ 23), against +0.07 to +0.25 for the exclusive count. Most of the closed-count path excess is therefore already present in single-edge weights, not only in path detours. **Heuristic (hypothesis):** the closed count adds |A ∩ Past(c)| ≈ (n_A/L²)·π(s/2)², an area term; with n_A/L² ≈ 0.88 it raises d̃ by ≈ +1.55 to +1.65 at s = 12–24, about 90 % of the observed closed-minus-exclusive edge offset (≈ +1.75). If this holds, the closed count is a biased length estimator at this density and cutoff rather than evidence of a geometric detour. A frozen design on the closed count should test this term (e.g. subtracting or varying the antichain contribution) before any d_m selection.
