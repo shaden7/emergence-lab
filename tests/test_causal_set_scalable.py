@@ -8,6 +8,7 @@ import pytest
 
 from emergence_lab.causal_set_mm import check_partial_order
 from emergence_lab.causal_set_scalable import (
+    SCALABLE_HARD_MAX_ELEMENTS,
     SCALABLE_MAX_ELEMENTS,
     PackedRelation,
     minimal_antichain_packed,
@@ -183,7 +184,52 @@ def test_antichain_validation_and_guards():
     with pytest.raises(ValueError):
         poisson_sprinkle_minkowski_slab_scalable(
             np.random.default_rng(0), density=1.0, time_extent=1.0, x_extent=1.0,
-            y_extent=1.0, max_elements=SCALABLE_MAX_ELEMENTS + 1,
+            y_extent=1.0, max_elements=SCALABLE_HARD_MAX_ELEMENTS + 1,
         )
     assert packed_memory_bytes(20000) == 20000 * 2500
     assert isinstance(packed, PackedRelation)
+
+
+def test_explicit_guard_above_default_and_default_unchanged():
+    """Default guard stays 20000; an explicit guard up to the hard ceiling works
+    and leaves the random-number call sequence unchanged (same points)."""
+    from emergence_lab.causal_set_slab import PoissonDrawExceedsLimit
+
+    kw = dict(density=1.0, time_extent=2.0, x_extent=110.0, y_extent=110.0)  # mean 24200
+    with pytest.raises(PoissonDrawExceedsLimit):
+        poisson_sprinkle_minkowski_slab_scalable(np.random.default_rng(5), **kw)
+    big = poisson_sprinkle_minkowski_slab_scalable(
+        np.random.default_rng(5), max_elements=30000, **kw
+    )
+    assert SCALABLE_MAX_ELEMENTS < big.shape[0] <= 30000
+    small_kw = dict(density=1.0, time_extent=1.0, x_extent=10.0, y_extent=10.0)
+    a = poisson_sprinkle_minkowski_slab_scalable(np.random.default_rng(9), **small_kw)
+    b = poisson_sprinkle_minkowski_slab_scalable(
+        np.random.default_rng(9), max_elements=SCALABLE_HARD_MAX_ELEMENTS, **small_kw
+    )
+    assert np.array_equal(a, b)
+    # No relation is built here: a packed relation above 20000 elements would
+    # raise this process's peak RSS and trip later RSS-budget tests (ru_maxrss
+    # is monotone per process).
+
+
+def test_max_elements_for_memory():
+    from emergence_lab.causal_set_scalable import (
+        PEAK_RSS_FACTOR,
+        max_elements_for_memory,
+    )
+
+    assert max_elements_for_memory(0) == 0
+    n = max_elements_for_memory(8 * 2**30)  # 8 GiB sandbox host
+    budget = 0.75 * 8 * 2**30 / PEAK_RSS_FACTOR
+    assert packed_memory_bytes(n) <= budget < packed_memory_bytes(n + 1)
+    assert 72191 < n < SCALABLE_HARD_MAX_ELEMENTS
+    # hosted ubuntu-latest (16 GiB) is clipped at the hard ceiling
+    assert max_elements_for_memory(16 * 2**30) == SCALABLE_HARD_MAX_ELEMENTS
+    assert max_elements_for_memory(10**15) == SCALABLE_HARD_MAX_ELEMENTS
+    with pytest.raises(ValueError):
+        max_elements_for_memory(-1)
+    with pytest.raises(ValueError):
+        max_elements_for_memory(10, headroom=1.0)
+    with pytest.raises(TypeError):
+        max_elements_for_memory(True)

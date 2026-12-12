@@ -45,7 +45,16 @@ from .causal_set_slab import (
 )
 
 # Memory guard: the packed relation needs N * ceil(N / 8) bytes (50 MB at 20000).
+# SCALABLE_MAX_ELEMENTS is the *default* allocation guard; every frozen caller
+# written before 2026-12-12 relies on it and its behaviour is unchanged.
 SCALABLE_MAX_ELEMENTS = 20000
+# Hard ceiling for an *explicit* max_elements (WORKFLOW_POLICY.md section 3a:
+# caps follow the executing host). The packed relation is 2.8 GB at 150000; the
+# observed peak RSS of the full pipeline was about 3.2x the relation at N = 72191
+# (non-gated probe, 2026-12-12). Callers above the default must size their own
+# max_elements from the host's RAM with >= 25 % headroom (see
+# docs/ISSUE37_CAUSAL_SET_TARGET_SCALE_20261212.md).
+SCALABLE_HARD_MAX_ELEMENTS = 150000
 _FILTER_REL = 2.0 ** -49
 _FILTER_ABS = 2.0 ** -900
 _COORD_LIMIT = 2.0 ** 500
@@ -113,10 +122,11 @@ def poisson_sprinkle_minkowski_slab_scalable(
         not isinstance(max_elements, (int, np.integer))
         or isinstance(max_elements, (bool, np.bool_))
         or max_elements < 0
-        or max_elements > SCALABLE_MAX_ELEMENTS
+        or max_elements > SCALABLE_HARD_MAX_ELEMENTS
     ):
         raise ValueError(
-            f"max_elements must be a nonnegative integer no greater than {SCALABLE_MAX_ELEMENTS}"
+            "max_elements must be a nonnegative integer no greater than "
+            f"{SCALABLE_HARD_MAX_ELEMENTS}"
         )
     t = _positive_finite("time_extent", time_extent)
     lx = _positive_finite("x_extent", x_extent)
@@ -367,3 +377,33 @@ def side_boundary_censor_mask_packed(
 def packed_memory_bytes(n: int) -> int:
     """Bytes of the packed relation for n elements (planning aid)."""
     return int(n) * math.ceil(int(n) / 8)
+
+
+# Planning factor: observed peak RSS / packed-relation bytes at N = 72191
+# (2.06 GB / 0.652 GB, non-gated probe 2026-12-12), rounded up.
+PEAK_RSS_FACTOR = 3.5
+
+
+def max_elements_for_memory(available_bytes: int, *, headroom: float = 0.25) -> int:
+    """Largest N whose projected peak RSS fits ``(1 - headroom) * available_bytes``.
+
+    Projection: PEAK_RSS_FACTOR * packed_memory_bytes(N). A planning aid for
+    choosing an explicit ``max_elements``; the result is clipped to
+    SCALABLE_HARD_MAX_ELEMENTS. It is not a guarantee: record the host's RAM
+    and the measured peak RSS in the run manifest.
+    """
+    if isinstance(available_bytes, bool) or not isinstance(available_bytes, (int, np.integer)):
+        raise TypeError("available_bytes must be an integer")
+    if available_bytes < 0:
+        raise ValueError("available_bytes must be nonnegative")
+    if not (0.0 <= float(headroom) < 1.0):
+        raise ValueError("headroom must lie in [0, 1)")
+    budget = (1.0 - float(headroom)) * int(available_bytes) / PEAK_RSS_FACTOR
+    lo, hi = 0, SCALABLE_HARD_MAX_ELEMENTS
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        if packed_memory_bytes(mid) <= budget:
+            lo = mid
+        else:
+            hi = mid - 1
+    return lo
