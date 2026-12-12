@@ -2,6 +2,27 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — lease simplified to `scripts/lease.py` and a one-page RESEARCH_LOCK.md (PR #134, user-requested) (2026-12-11, night)
+
+**Context:** PR #133 was merged at 20:43 UTC by scheduled session `rd-claude-20261211T203946Z-807047a4bb7d` after a later-pass review PASS ([record](https://github.com/shaden7/emergence-lab/pull/133#issuecomment-7634215499)). That session left no handoff entry here. The owner asked whether the lease is needed with a single Claude account. Answer: one account still runs scheduled and interactive sessions that can overlap, and 4 h sessions (§3a) make overlap more likely. So the lease stays, at lower cost.
+
+**Changes (PR #134):**
+- New `scripts/lease.py` with `acquire`, `renew`, `release` and `status`. Each write is a compare-and-swap push followed by a read-back. The lease identity is kept in `.git/research-lease.json`. Exit codes: 0 ok, 2 occupied, 3 not owned, 1 error.
+- New `tests/test_lease.py` (6 tests, local bare remotes, no network). Covers the full cycle, a live lease blocking a second session, expired takeover with the stale owner stopped, no renewal of one's own expired lease, a stale compare-and-swap rejected, and CLI exit codes.
+- `docs/RESEARCH_LOCK.md` reduced from 76 lines (rules for the ChatGPT GitHub connector) to one page. The rules are unchanged: fail closed, 2 h expiry, never touch another session's lease, lock branch holds only `lease.json`.
+- AGENTS.md, WORKFLOW_POLICY.md, RESEARCH_DIRECTOR.md and README.md now point to the script.
+
+**Dogfooding:** this session's lease `rd-claude-20261211T204519Z-bc1bcff101c7` was acquired with the script; the remote head was read back and verified.
+
+**Batch workflow (added to PR #134, user-requested; lease `rd-claude-20261211T210116Z-2a1365bebb8f`):**
+- New dispatch-only `.github/workflows/batch-run.yml` implementing §3a item 5: jobs plan → tests (full pytest on the exact commit) → marker → chunk matrix → collect. Docs: [BATCH_RUNS.md](BATCH_RUNS.md).
+- Spec `configs/batch/<name>.json`, validated by `src/emergence_lab/batch_spec.py` (stdlib; unknown keys, path traversal and bounds rejected). Chunk contract `chunk_slice` gives disjoint, covering, balanced slices. Runner and collector in `src/emergence_lab/batch_run.py`: `manifest.json` is COMPLETE only if every chunk succeeded, otherwise INCOMPLETE with failed or missing chunks listed.
+- Once-only specs: dispatch from main only; release `batch-<name>` created after the tests and before any chunk; existing or unverifiable tag fails closed; re-runs refused; results attached to the release.
+- Engineering smoke spec `configs/batch/smoke.json` with `scripts/batch_smoke.py` (namespace `batch-smoke-v1`, no project seeds).
+- Evidence level: implemented and unit-tested locally (new tests in `tests/test_batch_spec.py`, `tests/test_batch_run.py`, `tests/test_batch_run_workflow.py`; shell steps executed against fake `git`/`gh`; actionlint with shellcheck clean). **Not run on GitHub**: dispatch becomes possible only after merge to main.
+
+**Compute:** sandbox, seconds. No deployments, Lightsail access or paid APIs.
+
 ## Research Director handoff — workflow policy: compute budget, run sizing, batch path and RESEARCH_STATE archive (PR #133, user-requested) (2026-12-11, evening)
 
 **Question:** do Director runs waste effort by being too small? The owner asked for an assessment, then for this policy PR.

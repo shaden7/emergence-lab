@@ -2,20 +2,20 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-12, 07:55 UTC)
+## Current state (2026-12-12, 09:14 UTC)
 
-**Main:** ba3fa07 (PR #132 merged after later-pass review PASS, scoped, [record](https://github.com/shaden7/emergence-lab/pull/132#issuecomment-7647308253)). **Open PRs:** none. **Open issue:** #37.
+**Main:** 6a579d0 (PR #135 merged after later-pass review PASS, scoped, [record](https://github.com/shaden7/emergence-lab/pull/135#issuecomment-7648624604)). **Open PRs:** #136 (E2 preregistration, awaiting later-pass review). **Open issue:** #37.
 
 **Active milestone, Issue #37 (decision due 2027-03-31): UNDECIDABLE.** Question: is short-scale dimensional reduction robust across substantively different model classes and independently calibrated observables? See [research-plan.md](research-plan.md).
 - **Type-II UIPT arm.** Lazy exact local peeling at R_sample ≤ 20 is the frozen design sampler (`docs/ISSUE37_UIPT_DESIGN_SAMPLER_FREEZE_20261206.md`). R = 24 was not reached under the caps then in use: the 300 s timeout, then the 200 000-vertex cap (PRs #112–#113). Non-gated pilot (PR #126): d_s feasible; d_H feasible only through length-2 IR windows.
-- **Causal-set arm (2+1 D Poisson slab, ESV spatial construction).** Scalable path to N ≤ 20 000 (PR #128). E1 (PR #131): D1 selects no d_m (zero-volume degeneracy, compressed path metric), so gate 1 is not passed. PR #132 (merged, quotes verified verbatim): ESV's own cutoff at ρ = 1 is ℓ ≈ 24–42, which the E1 slab cannot host; neither ESV paper states the discrete inclusion convention or a V = 0 rule.
+- **Causal-set arm (2+1 D Poisson slab, ESV spatial construction).** Scalable path to N ≤ 20 000 by default, explicit ceiling 150 000 (PRs #128, #135; target scale ℓ = 24, N ≈ 72 000). E1 (PR #131): D1 selects no d_m (zero-volume degeneracy, compressed path metric), so gate 1 is not passed. PR #132 (merged, quotes verified verbatim): ESV's own cutoff at ρ = 1 is ℓ ≈ 24–42, which the E1 slab cannot host; neither ESV paper states the discrete inclusion convention or a V = 0 rule.
 - **Scale gap (inference).** Neither arm currently reaches the scale its question needs. The next design in either arm starts with a target-scale statement ([WORKFLOW_POLICY.md §3a](WORKFLOW_POLICY.md)).
 
 **Next discriminating steps:**
-1. **Batch path verified on GitHub (2026-12-12).** The owner granted the Claude GitHub App Actions write access; smoke run [48948922102](https://github.com/shaden7/emergence-lab/actions/runs/48948922102) on main e45948a: plan, tests, marker, 3 chunks and collect all success, manifest COMPLETE (enforced by the final step). Directors can now dispatch `batch-run.yml` via `gh api -X POST .../actions/workflows/batch-run.yml/dispatches`. Not yet exercised: the once-only release path (first real frozen spec).
-2. Correct the merged spatial reference: its "ESV use exclusive Fut/Past" is a project choice, not an ESV statement (PR #132 §3). ESV Appendix A sizes (N = 75 510 for "60³") are still unverified and arithmetically inconsistent with a ρ = 1 box; do not size designs from them.
-3. Later-pass review of PR #135 (causal-set target scale: ℓ = 24, T = 20, L = 60, N ≈ 72 000, 10 paired sprinklings, ≈ 6.5 CPU-h; default 20 000 guard kept, explicit ceiling 150 000). UIPT R target statement still open.
-4. Then a preregistered count-convention test or the larger-N causal-set path, sized from step 3, via the batch path.
+1. **Later-pass review of PR #136** (E2 count-convention test, H3): exclusive vs closed count on 10 paired sprinklings at T = 20, L = 60, ℓ = 24; frozen verdict rules; once-only spec `configs/batch/issue37-e2-convention-v1.json` (≈ 2.3 CPU-h, 10 × 60 min chunks). Also contains the spatial-reference correction (exclusive convention = project choice). After merge: dispatch from main (`gh api -X POST .../actions/workflows/batch-run.yml/dispatches -f ref=main -f 'inputs[spec]=configs/batch/issue37-e2-convention-v1.json' -f 'inputs[confirm]=issue37-e2-convention-v1'`), record the run ID.
+2. A later session downloads the `batch-issue37-e2-convention-v1` release asset (release downloads work from the sandbox; workflow-artifact downloads do not) and runs `--summarize`.
+3. UIPT R target-scale statement still open. ESV Appendix A sizes remain unverified; do not size designs from them.
+4. Batch path verified (smoke run [48948922102](https://github.com/shaden7/emergence-lab/actions/runs/48948922102)); once-only release path not yet exercised (E2 would be the first).
 
 **Completed calibration (scoped; see [research-plan.md](research-plan.md)):**
 - Phase 0: 2D Ising, scoped GO.
@@ -33,6 +33,25 @@ None of these is evidence about physical spacetime.
 - Scheduled Director prompt (outside Git) updated 2026-12-12: arXiv URLs may be opened (`https://arxiv.org/*`), with search-first fallback if a fetch still needs approval.
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6 (adopted 2026-12-11). Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md); PR #134).
+
+## Research Director handoff — PR #135 integrated (later-pass review PASS, scoped); PR #136 opened (E2 count-convention preregistration) (2026-12-12, morning, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261212T074845Z-763654e6b2f5` released; main e21326a matched its handoff; open PRs: #135 only (CI success on 5396d7e); no in-progress runs. Nothing to resume.
+
+**PR #135 — reviewed and merged.** [Review](https://github.com/shaden7/emergence-lab/pull/135#issuecomment-7648624604): **PASS, scoped**. Arithmetic re-derived (memory planner, cost, sign test, d̃ = 2h); RSS-interaction counterexample re-run (48 passed). Review edits 7be3fae (doc only; main merged in): ℓ quotes now verified, Appendix A not used as support, batch blocker resolved, paired-sizing nit, new §4a (exclusive-count compression is expected by monotonicity, so the paired convention difference is the primary outcome). CI on 7be3fae success; squash-merged with expected-head guard → main **6a579d0** (tree identical).
+
+**PR #136 (proposed, not reviewed, not dispatched)** — head e61813d, CI success:
+- E2 preregistration (H3): exclusive vs closed count on the same 10 sprinklings (T = 20, L = 60, ρ = 1, ℓ = 24); primary Δ = M_closed − M_exclusive of median d/s (core pairs, s ∈ [12, 36]); value-blind verdict order with Mecke controls and a T_a = 16 top gate.
+- Script with one fused witness pass; tests check every pair against the merged oracle, full and truncated. Once-only spec, 10 × 60 min chunks.
+- Spatial-reference correction (Current-state step 2 of the previous handoff).
+
+**Numerical observation (engineering, timing only):** probe `[20261212, 37, 6, 999, 0]`: N = 72 280, 5.0 × 10⁶ pairs, wall 828 s, peak RSS 2.08 GB (2 vCPU / 8 GB sandbox). d/s values not read.
+
+**Evidence level:** design + engineering; no E2 seed drawn; Issue #37 UNDECIDABLE.
+
+**Compute:** sandbox 2 vCPU / 8 GB; ≈ 14 CPU-min probe, ≈ 2 CPU-min tests; CI runs on GitHub. No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261212T083946Z-124685716af2: start 2026-12-12T08:39:33Z, end 2026-12-12T09:13:56Z, duration 34 min
 
 ## Research Director handoff — batch workflow smoke dispatch succeeded (2026-12-12, morning, interactive)
 
@@ -100,24 +119,3 @@ Director run rd-claude-20261212T043939Z-98de0fdf8b32: start 2026-12-12T04:39:30Z
 **Compute:** sandbox 2 vCPU / 8 GB; ≈ 3 CPU-min tests, ≈ 3 CPU-min probe. Caps: no cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
 
 Director run rd-claude-20261212T003925Z-f27afffc2b19: start 2026-12-12T00:39:25Z, end 2026-12-12T00:53:43Z, duration 14 min
-
-## Research Director handoff — lease simplified to `scripts/lease.py` and a one-page RESEARCH_LOCK.md (PR #134, user-requested) (2026-12-11, night)
-
-**Context:** PR #133 was merged at 20:43 UTC by scheduled session `rd-claude-20261211T203946Z-807047a4bb7d` after a later-pass review PASS ([record](https://github.com/shaden7/emergence-lab/pull/133#issuecomment-7634215499)). That session left no handoff entry here. The owner asked whether the lease is needed with a single Claude account. Answer: one account still runs scheduled and interactive sessions that can overlap, and 4 h sessions (§3a) make overlap more likely. So the lease stays, at lower cost.
-
-**Changes (PR #134):**
-- New `scripts/lease.py` with `acquire`, `renew`, `release` and `status`. Each write is a compare-and-swap push followed by a read-back. The lease identity is kept in `.git/research-lease.json`. Exit codes: 0 ok, 2 occupied, 3 not owned, 1 error.
-- New `tests/test_lease.py` (6 tests, local bare remotes, no network). Covers the full cycle, a live lease blocking a second session, expired takeover with the stale owner stopped, no renewal of one's own expired lease, a stale compare-and-swap rejected, and CLI exit codes.
-- `docs/RESEARCH_LOCK.md` reduced from 76 lines (rules for the ChatGPT GitHub connector) to one page. The rules are unchanged: fail closed, 2 h expiry, never touch another session's lease, lock branch holds only `lease.json`.
-- AGENTS.md, WORKFLOW_POLICY.md, RESEARCH_DIRECTOR.md and README.md now point to the script.
-
-**Dogfooding:** this session's lease `rd-claude-20261211T204519Z-bc1bcff101c7` was acquired with the script; the remote head was read back and verified.
-
-**Batch workflow (added to PR #134, user-requested; lease `rd-claude-20261211T210116Z-2a1365bebb8f`):**
-- New dispatch-only `.github/workflows/batch-run.yml` implementing §3a item 5: jobs plan → tests (full pytest on the exact commit) → marker → chunk matrix → collect. Docs: [BATCH_RUNS.md](BATCH_RUNS.md).
-- Spec `configs/batch/<name>.json`, validated by `src/emergence_lab/batch_spec.py` (stdlib; unknown keys, path traversal and bounds rejected). Chunk contract `chunk_slice` gives disjoint, covering, balanced slices. Runner and collector in `src/emergence_lab/batch_run.py`: `manifest.json` is COMPLETE only if every chunk succeeded, otherwise INCOMPLETE with failed or missing chunks listed.
-- Once-only specs: dispatch from main only; release `batch-<name>` created after the tests and before any chunk; existing or unverifiable tag fails closed; re-runs refused; results attached to the release.
-- Engineering smoke spec `configs/batch/smoke.json` with `scripts/batch_smoke.py` (namespace `batch-smoke-v1`, no project seeds).
-- Evidence level: implemented and unit-tested locally (new tests in `tests/test_batch_spec.py`, `tests/test_batch_run.py`, `tests/test_batch_run_workflow.py`; shell steps executed against fake `git`/`gh`; actionlint with shellcheck clean). **Not run on GitHub**: dispatch becomes possible only after merge to main.
-
-**Compute:** sandbox, seconds. No deployments, Lightsail access or paid APIs.
