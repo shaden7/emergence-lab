@@ -2,7 +2,7 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-12, 07:40 UTC)
+## Current state (2026-12-12, 07:55 UTC)
 
 **Main:** ba3fa07 (PR #132 merged after later-pass review PASS, scoped, [record](https://github.com/shaden7/emergence-lab/pull/132#issuecomment-7647308253)). **Open PRs:** none. **Open issue:** #37.
 
@@ -12,7 +12,7 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 - **Scale gap (inference).** Neither arm currently reaches the scale its question needs. The next design in either arm starts with a target-scale statement ([WORKFLOW_POLICY.md §3a](WORKFLOW_POLICY.md)).
 
 **Next discriminating steps:**
-1. **Owner action (blocker, re-confirmed 2026-12-12 04:4x UTC):** Director sessions get HTTP 403 "Resource not accessible by integration" on `workflow_dispatch`. Either grant the Claude GitHub App *Actions: write* on this repo, or dispatch the smoke run manually: Actions → "Batch run" → spec `configs/batch/smoke.json`, confirm `smoke`. Until one happens the batch path is merged but **unverified and not usable by Directors**.
+1. **Batch path verified on GitHub (2026-12-12).** The owner granted the Claude GitHub App Actions write access; smoke run [48948922102](https://github.com/shaden7/emergence-lab/actions/runs/48948922102) on main e45948a: plan, tests, marker, 3 chunks and collect all success, manifest COMPLETE (enforced by the final step). Directors can now dispatch `batch-run.yml` via `gh api -X POST .../actions/workflows/batch-run.yml/dispatches`. Not yet exercised: the once-only release path (first real frozen spec).
 2. Correct the merged spatial reference: its "ESV use exclusive Fut/Past" is a project choice, not an ESV statement (PR #132 §3). ESV Appendix A sizes (N = 75 510 for "60³") are still unverified and arithmetically inconsistent with a ρ = 1 box; do not size designs from them.
 3. Later-pass review of PR #135 (causal-set target scale: ℓ = 24, T = 20, L = 60, N ≈ 72 000, 10 paired sprinklings, ≈ 6.5 CPU-h; default 20 000 guard kept, explicit ceiling 150 000). UIPT R target statement still open.
 4. Then a preregistered count-convention test or the larger-N causal-set path, sized from step 3, via the batch path.
@@ -30,8 +30,23 @@ None of these is evidence about physical spacetime.
 - Lightsail was deployed once, on 2026-10-10 (run 37985438961, commit 1533d6f, success). The nightly cron's output has never been inspected, and no Director session has used the server since.
 - Director sessions run in the cloud sandbox: 4 vCPU / 15 GB observed on 2026-12-11, 2 vCPU / 8 GB on 2026-12-12 (host varies).
 - The repository is public, so GitHub-hosted Actions runners are free of charge.
+- Scheduled Director prompt (outside Git) updated 2026-12-12: arXiv URLs may be opened (`https://arxiv.org/*`), with search-first fallback if a fetch still needs approval.
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6 (adopted 2026-12-11). Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md); PR #134).
+
+## Research Director handoff — batch workflow smoke dispatch succeeded (2026-12-12, morning, interactive)
+
+**Trigger:** the owner accepted the Claude GitHub App's new permission request (Actions and workflows: read/write). The 403 on `workflow_dispatch` is resolved.
+
+**Executed:** dispatched `batch-run.yml` with `configs/batch/smoke.json` (once: false) from main e45948a → run [48948922102](https://github.com/shaden7/emergence-lab/actions/runs/48948922102), completed-success. Jobs: plan (guards, spec validation) → tests (full pytest on the exact commit, ≈ 2.7 min) → marker (once: false path) → chunks 0–2 (≈ 22 s each, parallel) → collect. The collect step "Fail unless COMPLETE" passed, so the manifest status is COMPLETE.
+
+**Not inspected here:** the `batch-result` artifact contents. The sandbox's network settings block the artifact storage host (`*.blob.core.windows.net`); the download was refused and not worked around. Runner `nproc`/RAM therefore not read back by this session.
+
+**Not yet exercised:** once-only release marker and archival (first real frozen spec).
+
+**Compute:** GitHub-hosted runners only (free, public repo), ≈ 4 job-minutes. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261212T074845Z-763654e6b2f5: start 2026-12-12T07:48:44Z, end 2026-12-12T07:53:33Z, duration 5 min
 
 ## Research Director handoff — PR #132 integrated (ESV literature record; later-pass review PASS, scoped, with arXiv access) (2026-12-12, morning, interactive)
 
@@ -106,37 +121,3 @@ Director run rd-claude-20261212T003925Z-f27afffc2b19: start 2026-12-12T00:39:25Z
 - Evidence level: implemented and unit-tested locally (new tests in `tests/test_batch_spec.py`, `tests/test_batch_run.py`, `tests/test_batch_run_workflow.py`; shell steps executed against fake `git`/`gh`; actionlint with shellcheck clean). **Not run on GitHub**: dispatch becomes possible only after merge to main.
 
 **Compute:** sandbox, seconds. No deployments, Lightsail access or paid APIs.
-
-## Research Director handoff — workflow policy: compute budget, run sizing, batch path and RESEARCH_STATE archive (PR #133, user-requested) (2026-12-11, evening)
-
-**Question:** do Director runs waste effort by being too small? The owner asked for an assessment, then for this policy PR.
-
-**Observations (from git and handoff history):**
-- 129 logged sessions, mean 28 min wall.
-- Recent sessions used about 3–6 CPU-min of experiment compute on a 4-vCPU / 15 GB sandbox.
-- Lightsail-era caps (512 MiB envelope, 64 MiB cache, 300 s per sample) were applied to sandbox runs.
-- The 12 CPU-h part-B batch was chunked across 3–4 sessions.
-- Issue #37 has used about 45 PRs, eleven of them consecutive engineering or resource pilots (#103–#113).
-- Neither Issue #37 arm reaches its question's scale (UIPT R ≤ 20; causal set N ≤ 20 000 against ESV ℓ ≈ 24–42).
-- 204 of 658 commits are handoff or process docs, and this file had grown to 5 892 lines.
-
-**Changes (process only, no code or experiments):**
-- WORKFLOW_POLICY §3: one PR per milestone stage; byte-identical cost-only changes are batched and reviewed together.
-- §3a, compute budget:
-  - target-scale statement before pilot ladders, with at most one resource pilot per stage;
-  - caps follow the executing host;
-  - cap-hit fractions are reported;
-  - sessions may run up to 4 h with heartbeats, with background jobs on spare cores;
-  - frozen runs above ~1 CPU-h go to the GitHub Actions batch path;
-  - session frequency follows throughput.
-- §6 handoff economy: handoffs of about 40 lines or fewer; this file keeps the Current state section plus the five most recent handoffs.
-- RESEARCH_DIRECTOR.md and AGENTS.md now point to §3a.
-- Handoffs older than the five most recent moved verbatim to `docs/RESEARCH_STATE_ARCHIVE.md`.
-
-**Unchanged:** freezing before gated data, controls, seed namespaces, the evidence labels, later-pass review for science claims, the paid-compute prohibition, and Lightsail and EatSleepFeel limits.
-
-**Lease:** `rd-claude-20261211T172529Z-fa3f2312c262`. The first acquisition commit (c99811c) had an empty leaseId because a shell tool was missing. The session corrected it within seconds by a guarded update of its own commit (57bbf6c).
-
-**Compute:** sandbox, seconds. No deployments, Lightsail access or paid APIs.
-
-**Next:** see Current state.

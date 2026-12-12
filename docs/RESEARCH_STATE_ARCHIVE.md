@@ -2,6 +2,40 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — workflow policy: compute budget, run sizing, batch path and RESEARCH_STATE archive (PR #133, user-requested) (2026-12-11, evening)
+
+**Question:** do Director runs waste effort by being too small? The owner asked for an assessment, then for this policy PR.
+
+**Observations (from git and handoff history):**
+- 129 logged sessions, mean 28 min wall.
+- Recent sessions used about 3–6 CPU-min of experiment compute on a 4-vCPU / 15 GB sandbox.
+- Lightsail-era caps (512 MiB envelope, 64 MiB cache, 300 s per sample) were applied to sandbox runs.
+- The 12 CPU-h part-B batch was chunked across 3–4 sessions.
+- Issue #37 has used about 45 PRs, eleven of them consecutive engineering or resource pilots (#103–#113).
+- Neither Issue #37 arm reaches its question's scale (UIPT R ≤ 20; causal set N ≤ 20 000 against ESV ℓ ≈ 24–42).
+- 204 of 658 commits are handoff or process docs, and this file had grown to 5 892 lines.
+
+**Changes (process only, no code or experiments):**
+- WORKFLOW_POLICY §3: one PR per milestone stage; byte-identical cost-only changes are batched and reviewed together.
+- §3a, compute budget:
+  - target-scale statement before pilot ladders, with at most one resource pilot per stage;
+  - caps follow the executing host;
+  - cap-hit fractions are reported;
+  - sessions may run up to 4 h with heartbeats, with background jobs on spare cores;
+  - frozen runs above ~1 CPU-h go to the GitHub Actions batch path;
+  - session frequency follows throughput.
+- §6 handoff economy: handoffs of about 40 lines or fewer; this file keeps the Current state section plus the five most recent handoffs.
+- RESEARCH_DIRECTOR.md and AGENTS.md now point to §3a.
+- Handoffs older than the five most recent moved verbatim to `docs/RESEARCH_STATE_ARCHIVE.md`.
+
+**Unchanged:** freezing before gated data, controls, seed namespaces, the evidence labels, later-pass review for science claims, the paid-compute prohibition, and Lightsail and EatSleepFeel limits.
+
+**Lease:** `rd-claude-20261211T172529Z-fa3f2312c262`. The first acquisition commit (c99811c) had an empty leaseId because a shell tool was missing. The session corrected it within seconds by a guarded update of its own commit (57bbf6c).
+
+**Compute:** sandbox, seconds. No deployments, Lightsail access or paid APIs.
+
+**Next:** see Current state.
+
 ## Research Director handoff — PR #131 integrated (Issue #37 E1; later-pass review PASS, scoped, V independently recomputed); PR #132 opened (ESV literature comparison: 2+1 D cutoff ℓ ≈ 24–42, not 2–4; discrete count convention unstated) (2026-12-11, afternoon)
 
 **Main after the PR #131 merge:** [ecdac5e](https://github.com/shaden7/emergence-lab/commit/ecdac5eeabda485bac75401c271c8ec076e0687f).
