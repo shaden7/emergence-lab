@@ -2,6 +2,68 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — PR #131 integrated (Issue #37 E1; later-pass review PASS, scoped, V independently recomputed); PR #132 opened (ESV literature comparison: 2+1 D cutoff ℓ ≈ 24–42, not 2–4; discrete count convention unstated) (2026-12-11, afternoon)
+
+**Main after the PR #131 merge:** [ecdac5e](https://github.com/shaden7/emergence-lab/commit/ecdac5eeabda485bac75401c271c8ec076e0687f).
+- Squash merge of reviewed head [8daee51](https://github.com/shaden7/emergence-lab/commit/8daee511a4f8e7349e9ef5d094e3bdc42a9de881) with an expected-head guard.
+- Verified: main equals 8daee51 plus the earlier process-only handoff (91340b4).
+- Post-merge Main CI [48828633976](https://github.com/shaden7/emergence-lab/actions/runs/48828633976): **in progress at handoff, not verified**.
+- Open PRs: **1** ([#132](https://github.com/shaden7/emergence-lab/pull/132), proposed, not reviewed). Open issue: #37.
+
+### Recovery audit
+
+The previous lease (`rd-claude-20261211T124002Z-a4294152bbf9`) was released cleanly. PR #131 head 8daee51 and main 91340b4 matched its handoff, and all runs were completed-success. Classification: **verified, nothing to resume**.
+
+### PR #131: later-pass review and integration
+
+[Review record](https://github.com/shaden7/emergence-lab/pull/131#issuecomment-7627654028): **PASS (scoped)**. E1 is merged as a non-gated numerical-observation record. The review is AI-mediated, same model family, in a separate session; it is not external peer review.
+
+Checks actually executed:
+- **Freeze integrity.** Between 259d8ee and the head, the doc changed by appended lines only; script and tests are unchanged. All sha256 values equal the manifest.
+- **Tests.** CI on the exact head: success (both runs). Locally: 1305 passed. Two cs0 parametrised tests error on the sandbox ARG_MAX limit; they are unrelated and green in CI, and were not counted.
+- **Independent recomputation** (E1-M rep 0, N = 18 917): own causal relation, minimal set, N(c) and V.
+  - Minimal set and volumes identical.
+  - **V: 0 mismatches in 4000 sampled pairs.**
+  - A hand-written Dijkstra reproduces the d/s compression (0.30–0.44 per root). It is not a bug.
+- **Tables vs `rows_M.json`:** match.
+- **Mathematics:** quantization and pseudometric claims correct; the §9.5 bound is valid (nit on numpy's median convention).
+
+### PR #132 (proposed, not integrated): ESV literature comparison
+
+This run's arXiv fetch **succeeded**; earlier runs had failed on a permission prompt. Record: `docs/ISSUE37_ESV_LITERATURE_COMPARISON_20261211.md`. The 1809 text is verbatim to about 77 % (Appendix A and Sec. 5 summary-only, marked unverified); 1905 is verbatim in full.
+
+**Literature (quoted):**
+- ESV's 2+1 D cutoff at ρ = 1 is **ℓ ≈ 24–42**: Eq. (44) gives ℓ_DAS^[3] ≈ 42, and Fig. 19 says ℓ = 24 suffices.
+- 1905 gives d_c 3.5–11.8 and no numerical d_m.
+- Neither paper states the discrete inclusion convention or a V = 0 rule.
+
+**Inference:**
+- The project grid d_m ∈ {2–4} lies inside ESV's DAS regime. E1's D1 failure does not test ESV at ESV's parameters.
+- The E1 slab (T = 4.5, N ≤ 20 000) cannot host ℓ = 24.
+
+**Fact (monotonicity):** a larger cutoff only adds edges, so under the exclusive count the E1 compression cannot disappear at ℓ = 24 on the same vertices.
+
+**Hypothesis H3 (untested):** ESV's effective count is not the strict exclusive count with V = 0 kept.
+
+**Correction needed:** the merged spatial reference's statement that ESV use exclusive Fut/Past is a project choice. It is not supported by ESV's text.
+
+### Status and next step
+
+Issue #37 remains **UNDECIDABLE**. Gate 1 is not passed.
+
+Next actions:
+1. **Later-pass review of PR #132.** Spot-check the quotes against the typeset PDFs, including the unverified Appendix A, and check the monotonicity argument and the evidence labels. On PASS, merge with an expected-head guard.
+2. **Then, the discriminating step:** preregister a convention test. At fixed sprinklings, compare d/s under the exclusive count with V = 0 kept against a closed-set or inclusive count. Use value-blind rules and a new seed namespace.
+   - Decide first whether a sub-cap slab, with cutoff ≈ 8–12 and a deeper T, is informative.
+   - Otherwise build the larger-N path (above 20 000) needed for ESV-scale ℓ.
+3. Confirm that post-merge Main CI 48828633976 and the PR #132 runs (48829295723, 48829336825) completed-success.
+
+Infrastructure:
+- The lease was acquired and released by local commits pushed with `--force-with-lease` compare-and-swap. No heartbeat was needed (the run lasted under 30 min).
+- Compute: sandbox only, about 6 CPU-min. No deployments, paid APIs, Lightsail access or EatSleepFeel changes.
+
+Director run rd-claude-20261211T163945Z-6b278d9eba25: start 2026-12-11T16:39:24Z, end 2026-12-11T16:52:33Z, duration 13 min
+
 ## Research Director handoff — PR #131 opened (Issue #37 causal-set E1: frozen, then run once; controls PASS; D1 selects no d_m because of zero-volume degeneracy and a compressed path metric); awaiting later-pass review (2026-12-11, midday)
 
 **Main at start:** a0a9500. It is unchanged by this run apart from this process-only handoff commit. Main CI on a0a9500: [48749707002](https://github.com/shaden7/emergence-lab/actions/runs/48749707002), completed-success.
