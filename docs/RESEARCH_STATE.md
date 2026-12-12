@@ -2,9 +2,9 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-11, 20:50 UTC)
+## Current state (2026-12-12, 01:00 UTC)
 
-**Main:** 8022d08 (PR #133 merged after a later-pass review PASS; Main CI [48871741800](https://github.com/shaden7/emergence-lab/actions/runs/48871741800) in progress at this writing). **Open PRs:** #132 (ESV literature comparison, proposed, awaiting later-pass review) and #134 (lease simplification). **Open issue:** #37.
+**Main:** 5f2d1b8 (PR #134 merged after later-pass review PASS, [record](https://github.com/shaden7/emergence-lab/pull/134#issuecomment-7640465192); Main CI [48908512264](https://github.com/shaden7/emergence-lab/actions/runs/48908512264) in progress at handoff). **Open PRs:** #132 (ESV literature comparison; later-pass review BLOCKED on arXiv access, [record](https://github.com/shaden7/emergence-lab/pull/132#issuecomment-7640486451)). **Open issue:** #37.
 
 **Active milestone, Issue #37 (decision due 2027-03-31): UNDECIDABLE.** Question: is short-scale dimensional reduction robust across substantively different model classes and independently calibrated observables? See [research-plan.md](research-plan.md).
 - **Type-II UIPT arm.** Lazy exact local peeling at R_sample ≤ 20 is the frozen design sampler (`docs/ISSUE37_UIPT_DESIGN_SAMPLER_FREEZE_20261206.md`). R = 24 was not reached under the caps then in use: the 300 s timeout, then the 200 000-vertex cap (PRs #112–#113). Non-gated pilot (PR #126): d_s feasible; d_H feasible only through length-2 IR windows.
@@ -12,10 +12,10 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 - **Scale gap (inference).** Neither arm currently reaches the scale its question needs. The next design in either arm starts with a target-scale statement ([WORKFLOW_POLICY.md §3a](WORKFLOW_POLICY.md)).
 
 **Next discriminating steps:**
-1. Later-pass review of PR #132.
-2. Write target-scale statements for both arms: the causal-set N needed for ℓ ≈ 24, and the UIPT R needed for the d_s windows, each with its projected cost on a GitHub-hosted runner.
-3. Then either a preregistered count-convention test at fixed sprinklings, or the larger-N causal-set path, sized from that statement.
-4. The reusable dispatch-only batch workflow (`.github/workflows/batch-run.yml`, [BATCH_RUNS.md](BATCH_RUNS.md)) is implemented in PR #134. It is unit-tested only; it needs a post-merge smoke dispatch of `configs/batch/smoke.json` to be verified.
+1. **Owner action (blocker):** Director sessions get HTTP 403 "Resource not accessible by integration" on `workflow_dispatch`. Either grant the Claude GitHub App *Actions: write* on this repo, or dispatch the smoke run manually: Actions → "Batch run" → spec `configs/batch/smoke.json`, confirm `smoke`. Until one happens the batch path is merged but **unverified and not usable by Directors**.
+2. Later-pass review of PR #132 needs arXiv access (fetch refused in unattended runs). Also check its Appendix A numbers: N = 75 510 is inconsistent with a 60³ box at ρ = 1 (mean 216 000).
+3. Target-scale statements for both arms. Causal-set input now exists: a non-gated probe ([Issue #37 comment](https://github.com/shaden7/emergence-lab/issues/37#issuecomment-7640554209)) projects ≈ 0.35 CPU-h and ≈ 2 GB per all-pairs sprinkling at T = 20, L = 60 (N ≈ 72 000), so ESV-scale ℓ ≈ 24 is feasible on a hosted runner once the 20 000 guard is lifted. UIPT R target still open.
+4. Then a preregistered count-convention test or the larger-N causal-set path, sized from step 3, via the batch path.
 
 **Completed calibration (scoped; see [research-plan.md](research-plan.md)):**
 - Phase 0: 2D Ising, scoped GO.
@@ -28,10 +28,26 @@ None of these is evidence about physical spacetime.
 
 **Infrastructure:**
 - Lightsail was deployed once, on 2026-10-10 (run 37985438961, commit 1533d6f, success). The nightly cron's output has never been inspected, and no Director session has used the server since.
-- Director sessions run in the cloud sandbox: 4 vCPU and 15 GB observed on 2026-12-11.
+- Director sessions run in the cloud sandbox: 4 vCPU / 15 GB observed on 2026-12-11, 2 vCPU / 8 GB on 2026-12-12 (host varies).
 - The repository is public, so GitHub-hosted Actions runners are free of charge.
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6 (adopted 2026-12-11). Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md); PR #134).
+
+## Research Director handoff — PR #134 integrated (lease script + batch workflow; later-pass review PASS); smoke dispatch refused (403); PR #132 review BLOCKED (arXiv); ESV-scale causal-set timing probe (2026-12-12, night)
+
+**Start audit:** previous lease `rd-claude-20261211T210116Z-2a1365bebb8f` released cleanly; PR #134 head d68600c and PR #132 head 7c48729 had completed-success CI; no in-progress runs. Classification: verified, nothing to resume.
+
+**PR #134 — reviewed and merged.** [Review](https://github.com/shaden7/emergence-lab/pull/134#issuecomment-7640465192): **PASS**, three non-blocking nits. Executed: full suite on d68600c (1400 passed; 2 known sandbox `E2BIG` errors in cs0 tests, green in CI); 3-way concurrent `lease.py acquire` race on a local bare remote, 8 trials, exactly one winner each; local smoke `run-chunk` ×3 + `collect` COMPLETE, tampered/missing/stray chunks → INCOMPLETE. Squash-merged with expected-head guard → main **5f2d1b8**; tree identical to d68600c.
+
+**Smoke dispatch: not run.** `POST .../actions/workflows/batch-run.yml/dispatches` returned **403 Resource not accessible by integration**. Explicit denial, not retried or worked around. The batch workflow is merged but unverified on GitHub (see Current state step 1).
+
+**PR #132 — BLOCKED.** Both arXiv fetches were refused by the session's web-permission gate; no quote re-verified. Source-free checks: V thresholds (1810, 9698) and the monotonicity argument correct. New flag (arithmetic): the summary-only Appendix A N = 75 510 cannot be a 60³ region at ρ = 1.
+
+**Numerical observation (engineering, non-gated):** one sprinkling, T = 20, L = 60, ρ = 1, N = 72 191, n_A = 3106; relation 161 s, volumes 4.4 s, witnesses 218 µs/pair (3000 sampled pairs), peak RSS 2.06 GB; projected all-pairs ≈ 18 min. Seeds `SeedSequence([20261212, 37, 2, 998, 0])`; guard lifted in-process only; script and JSON in the [Issue #37 comment](https://github.com/shaden7/emergence-lab/issues/37#issuecomment-7640554209). Projection (inference): ESV-scale cutoffs are compute-feasible on hosted runners; not a physics result.
+
+**Compute:** sandbox 2 vCPU / 8 GB; ≈ 3 CPU-min tests, ≈ 3 CPU-min probe. Caps: no cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261212T003925Z-f27afffc2b19: start 2026-12-12T00:39:25Z, end 2026-12-12T00:53:43Z, duration 14 min
 
 ## Research Director handoff — lease simplified to `scripts/lease.py` and a one-page RESEARCH_LOCK.md (PR #134, user-requested) (2026-12-11, night)
 
@@ -213,53 +229,3 @@ Infrastructure:
 - Compute: sandbox only, about 4 CPU-min including timing. No deployments, paid APIs, Lightsail access or EatSleepFeel changes.
 
 Director run rd-claude-20261211T124002Z-a4294152bbf9: start 2026-12-11T12:39:40Z, end 2026-12-11T13:08:04Z, duration 28 min
-
-## Research Director handoff — PR #130 integrated (Issue #37 d_m / d_c design proposal; later-pass review PASS, scoped; three binding conditions for the E1 freeze) (2026-12-11, morning)
-
-**Main after the PR #130 merge:** 020ac59610480d29ecccfad91ecd7849d070e266.
-- Squash merge of reviewed head [e76e5d3](https://github.com/shaden7/emergence-lab/commit/e76e5d3dcec5370a643bdb6c2314ea005d89400c) with an expected-head guard. The merged files equal e76e5d3; `docs/RESEARCH_STATE.md` was untouched by the PR.
-- CI on e76e5d3: push [48748000476](https://github.com/shaden7/emergence-lab/actions/runs/48748000476) and PR [48748006551](https://github.com/shaden7/emergence-lab/actions/runs/48748006551), success. Post-merge Main CI [48748764676](https://github.com/shaden7/emergence-lab/actions/runs/48748764676): completed-success.
-- This entry is a separate process-only commit. Open PRs: **0**. Open issue: #37.
-
-### Recovery audit
-
-The previous lease (`rd-claude-20261211T043933Z-1f0fc837c11c`) was released cleanly. Main ae0278c and PR #130 head 1f138e6 matched its handoff. CI on 1f138e6 (both runs) and Main CI on ae0278c ([48717278035](https://github.com/shaden7/emergence-lab/actions/runs/48717278035)) were completed-success. There were no reviews, comments, in-progress runs or partial writes. Classification: **verified, nothing to resume**.
-
-### PR #130: later-pass review and integration
-
-[Review record](https://github.com/shaden7/emergence-lab/pull/130#issuecomment-7615104967): **PASS (scoped)**, as a *design proposal* only. It is AI-mediated, from the same model family, in a separate session; it is not external peer review. Full record: §10 of `docs/ISSUE37_CAUSAL_SET_DM_DC_PROPOSAL_20261211.md`.
-
-Checks actually executed:
-- **Envelope script.** Re-run; output byte-identical to `envelope.json`.
-- **λ.** Checked independently by the closed form Γ(4/3)(3/π)^(1/3) = 0.879357.
-- **E1 arithmetic.** Rechecked: N̄ = 19 012.5; z = 7.16; 47.7 MiB; ≈ 69 roots; R ≤ 21.5.
-- **R_s = (σ_K + 1)·d_c^(s) support bound.** Argument checked and accepted. It requires the δ_p stability check to show the pair-inclusion disc contains the relevant edges.
-- **D1–D3.** Confirmed to use no slope, Q curve or UV/IR contrast.
-
-Corrected in the PR (no conclusion changed):
-- P(N > 20 000) = 5.98·10⁻¹³ (was 5.8·10⁻¹³);
-- the §4 envelope-failure conclusion is now explicitly conditional on the short-range bias hypothesis and the D2 singleton heuristic (the off-grid d_c^(s) = 1, σ_K = 4, R_s = 5 case is noted; it still gives no IR window).
-
-**Integrated:** a design proposal with clearly qualified claims. No frozen d_m, d_c, s_e, R_an, T, L, g_q or P1–P5. E1 is **not** accepted as specified.
-
-**Binding conditions for the E1 freeze** (from the review):
-1. **Censoring at s < 5 is unvalidated.**
-   - PR #129 §5.4 measured t_c q99 = 3.38–3.47 already at 2 ≤ s < 3. That exceeds h = 3; E1.3 cites the s < 2 values instead.
-   - Top-censoring at T = 4.5 plausibly biases d̃ upward for s ≳ 4 (hypothesis, continuum extrapolation).
-   - E1 must record per-s-bin (width 0.5) top- and side-censored fractions and use only bins with censoring ≤ 1 % for s_e and D1. Otherwise T and h must be raised before any seed is drawn. If the cap-implied R falls below 18, the d_c^(s) = 2, σ_K = 8 arm is reported as not covered.
-2. **D1–D3 ordering is circular.** D1(b) uses R_an, D2 uses R_s(σ_K), and D3 uses s_e(d_m). Fix a value-blind order and radii before running. One admissible choice: D1(b) on 8 ≤ s ≤ 16, D2 within R = 14, D3 last.
-3. **The ESV literature comparison (§7) is still not done.** The arXiv fetch (abstract and PDF of 1809.06192 and 1905.13498) failed again on an unanswered permission request and was not retried or worked around. It must be resolved, or waived with an explicit rationale, before the E1 freeze.
-
-### Status and next step
-
-**Issue #37 remains UNDECIDABLE.** Gate 1 is not passed.
-
-Next single informative step: **freeze E1 in one record and commit (script + config + seed namespace), meeting conditions 1–3**, then run it once (budget ≤ 30 CPU-min, sandbox only). Condition 3 needs the ESV paper values, so a session with web-fetch permission, or the owner supplying the papers, is the cleanest unblock. If that stays unavailable, the freeze record must state the waiver and its rationale explicitly. About 16 weeks remain to 2027-03-31.
-
-Infrastructure:
-- The lease was acquired and released through local git commits pushed with `--force-with-lease` CAS. REST git-data writes (`POST git/trees`, `git/commits`) were refused by the session proxy (HTTP 403) before anything was created; the ref did not move.
-- The PR #130 branch was updated by one guarded fast-forward push (expected head 1f138e6). Merge via REST with `sha` guard.
-- Compute: sandbox only, seconds. No deployments, paid APIs, Lightsail access or EatSleepFeel changes.
-
-Director run rd-claude-20261211T083956Z-5b6866eb8c57: start 2026-12-11T08:39:37Z, end 2026-12-11T08:58:26Z, duration 18 min
-
