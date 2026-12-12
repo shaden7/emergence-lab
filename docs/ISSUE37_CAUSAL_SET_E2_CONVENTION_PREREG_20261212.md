@@ -81,3 +81,34 @@ Single-replicate timing probe on the 2 vCPU / 8 GB sandbox (namespace 999; only 
 ---
 
 *Sections 8 onwards (execution, results) are added only after the frozen run.*
+
+## 8. Execution (2026-12-12)
+
+- Dispatched from main **f36db58** (PR #136 merge) by Director session `rd-claude-20261212T123948Z-e9f622a3a8e1` → Actions run [48976200038](https://github.com/shaden7/emergence-lab/actions/runs/48976200038), attempt 1, completed-success. Once-only marker created at 12:52:36 UTC before any chunk ran; release [`batch-issue37-e2-convention-v1`](https://github.com/shaden7/emergence-lab/releases/tag/batch-issue37-e2-convention-v1) holds `batch_manifest.json` (sha256 6de56800…), `batch_results.tar.gz` (sha256 41bae062…, matches `batch_results.sha256`). Manifest status **COMPLETE**, no failed chunks, no unexpected artifacts.
+- Every chunk manifest records code_revision f36db58 and script sha256 b93ac5a9… (equal to the script on main). Host: GitHub-hosted `ubuntu-latest`, nproc 4. Per replicate: wall 804–1399 s, peak RSS 2.06–2.10 GB; total ≈ 2.5 CPU-h. No refusal (N 71 399–72 455 < 90 000); no cap bound.
+- Summary: `python scripts/causal_set_e2_convention.py --summarize <chunks> --out <dir>` on main f36db58, run in the Director sandbox after downloading the release assets through the REST asset endpoint. Copies: [`summary.json`](experiments/2026-12-12-causal-set-e2-convention/summary.json), [`batch_manifest.json`](experiments/2026-12-12-causal-set-e2-convention/batch_manifest.json).
+
+## 9. Results (numerical observations, frozen rules of §3.6)
+
+| step | outcome |
+|---|---|
+| 1 completeness | 10/10 `ok` |
+| 2 controls | z_N = −1.01, z_safe-minimal = +0.25 → PASS |
+| 3 top gate | top-changed count **0** in every bin, both conventions → PASS |
+| 4 primary | Δ_k > 0 for 10/10, sign test p = 0.00195; median Δ = **0.991** ≥ 0.2 |
+| **verdict** | **CONVENTION-SENSITIVE** |
+
+Order-statistic interval [Δ₍₂₎, Δ₍₉₎] = [0.893, 1.013].
+
+**Descriptive only (no gate):**
+- Per-replicate M_exclusive: 0.067–0.220. In the band, 1 019 205 of 4 648 100 pooled core pairs (22 %) have d = 0; 72 401 zero-weight edges in total; no unreachable pair.
+- Per-replicate M_closed: 1.085–1.108 (sub-bands [12, 24): 1.100–1.123; [24, 36]: 1.071–1.091); no zero distance, no unreachable pair. Neither convention has every M in the E1 D1(b) band [0.95, 1.05]: the closed count exceeds Euclidean s by about 9–11 %.
+- Largest edge separation: 25.8 (exclusive), 24.1 (closed).
+
+## 10. Interpretation (hypotheses, not established)
+
+- **Observation:** at T = 20, L = 60, ρ = 1, minimal-element antichain and ℓ = 24, switching from the exclusive to the closed count raises the median core-band d/s from ≈ 0.1 to ≈ 1.1 on every one of 10 paired sprinklings. This supports H3 as a *possible* account of the E1 compression (§4). It does not show which convention ESV used.
+- The exclusive-count compression persists, and is stronger, at the ESV-scale cutoff (E1: median d/s ≤ 0.36 at d_m ≤ 4). Zero-volume (V = 0) edges are a plausible mechanism (22 % zero distances), not a demonstrated one.
+- The closed-count M ≈ 1.09–1.10 is **not** within [0.95, 1.05]. Possible reasons, untested: graph-path detour excess, the d̃ calibration bias at finite V, the slab geometry or the antichain choice (H1). Using the closed count for d_m selection needs a new frozen design (§4).
+- Gate 1 is not passed; no d_m is selected; nothing here concerns physical spacetime. Issue #37 remains **UNDECIDABLE**.
+

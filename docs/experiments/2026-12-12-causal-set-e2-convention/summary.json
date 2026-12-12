@@ -1,0 +1,354 @@
+{
+ "M": {
+  "closed": [
+   1.08898850914024,
+   1.0967789174574392,
+   1.0854983899501964,
+   1.091399598254101,
+   1.098296009107841,
+   1.0974332581418067,
+   1.1075135907841007,
+   1.088598139827727,
+   1.0892553335375665,
+   1.0996455900734556
+  ],
+  "exclusive": [
+   0.07626593278912625,
+   0.09804312332549765,
+   0.192231097918273,
+   0.134504970342724,
+   0.06748586356771862,
+   0.10182631237818653,
+   0.22028678466387677,
+   0.12104179979734998,
+   0.1032622235488735,
+   0.09678830022012899
+  ]
+ },
+ "controls": {
+  "N": -1.0089934199319204,
+  "n_safe_minimal": 0.24605642946292186,
+  "pass": true
+ },
+ "delta": [
+  1.0127225763511138,
+  0.9987357941319415,
+  0.8932672920319235,
+  0.9568946279113769,
+  1.0308101455401224,
+  0.9956069457636202,
+  0.887226806120224,
+  0.9675563400303769,
+  0.985993109988693,
+  1.0028572898533266
+ ],
+ "descriptive_D1b": {
+  "closed": false,
+  "exclusive": false
+ },
+ "n_ok": 10,
+ "n_refused": 0,
+ "n_rows": 10,
+ "primary": {
+  "ci_x2_x9": [
+   0.8932672920319235,
+   1.0127225763511138
+  ],
+  "median_delta": 0.9908000278761566,
+  "n_nonzero": 10,
+  "n_positive": 10,
+  "sign_test_p": 0.001953125
+ },
+ "reps": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "timing_only": false,
+ "top_gate": {
+  "closed": {
+   "bins": [
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 57182,
+     "core_n": 57182,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 166941,
+     "core_n": 166941,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 258765,
+     "core_n": 258765,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 332756,
+     "core_n": 332756,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 392570,
+     "core_n": 392570,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 439116,
+     "core_n": 439116,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 471376,
+     "core_n": 471376,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 489642,
+     "core_n": 489646,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 496698,
+     "core_n": 496748,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 492075,
+     "core_n": 492575,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 425436,
+     "core_n": 481104,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 70559,
+     "core_n": 457357,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": null,
+     "core_edges": 0,
+     "core_n": 422553,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": null,
+     "core_edges": 0,
+     "core_n": 381003,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": null,
+     "core_edges": 0,
+     "core_n": 331077,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": null,
+     "core_edges": 0,
+     "core_n": 273824,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": null,
+     "core_edges": 0,
+     "core_n": 210594,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": null,
+     "core_edges": 0,
+     "core_n": 140243,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": null,
+     "core_edges": 0,
+     "core_n": 164499,
+     "frac": 0.0
+    }
+   ],
+   "pass": true
+  },
+  "exclusive": {
+   "bins": [
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 57182,
+     "core_n": 57182,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 166941,
+     "core_n": 166941,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 258765,
+     "core_n": 258765,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 332756,
+     "core_n": 332756,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 392570,
+     "core_n": 392570,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 439116,
+     "core_n": 439116,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 471376,
+     "core_n": 471376,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 489642,
+     "core_n": 489646,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 496695,
+     "core_n": 496748,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 492173,
+     "core_n": 492575,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 479523,
+     "core_n": 481104,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 373950,
+     "core_n": 457357,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 39021,
+     "core_n": 422553,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": null,
+     "core_edges": 0,
+     "core_n": 381003,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": null,
+     "core_edges": 0,
+     "core_n": 331077,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": null,
+     "core_edges": 0,
+     "core_n": 273824,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": null,
+     "core_edges": 0,
+     "core_n": 210594,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": null,
+     "core_edges": 0,
+     "core_n": 140243,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": null,
+     "core_edges": 0,
+     "core_n": 164499,
+     "frac": 0.0
+    }
+   ],
+   "pass": true
+  }
+ },
+ "verdict": "CONVENTION-SENSITIVE"
+}
