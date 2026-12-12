@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "idle",
-  "owner": null,
-  "leaseId": null,
-  "acquiredAt": null,
-  "heartbeatAt": null,
-  "expiresAt": null,
-  "task": null,
+  "status": "running",
+  "owner": "rd-claude-20261212T203938Z-2165fc7432b4",
+  "leaseId": "e6f65cfd5adf73023551f062f6dfb0ae",
+  "acquiredAt": "2026-12-12T20:39:38Z",
+  "heartbeatAt": "2026-12-12T20:39:38Z",
+  "expiresAt": "2026-12-12T22:39:38Z",
+  "task": "review PR #138 (E3 vertex-count prereg), merge, dispatch E3",
   "previousOwner": "rd-claude-20261212T163950Z-b0b28febed59"
 }
