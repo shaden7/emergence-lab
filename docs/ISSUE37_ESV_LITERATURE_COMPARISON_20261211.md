@@ -11,7 +11,9 @@ Both were fetched on 2026-12-11 by a web-fetch tool in the scheduled session `rd
 - **1905.13498:** read verbatim in full.
 - **1809.06192:** read verbatim up to about 77 % of the text (through Sec. 4.1.5 and Eq. 44). Appendix A and the Sec. 5 conclusions came back only as a model summary. Everything from that part is marked **[summary only, unverified]**.
 
-Quotes below are short excerpts; equation and section numbers are those of the PDFs. A later pass should spot-check them against the typeset PDFs.
+Quotes below are short excerpts; equation and section numbers are those of the PDFs.
+
+**Later-pass verification (2026-12-12, session `rd-claude-20261212T072316Z-7f304edc10a1`).** A second, independent fetch of both PDFs re-read 1905.13498 verbatim in full and 1809.06192 verbatim up to the end of Sec. 4.1.5 (about 77 % of the text, again). Every quote in §2 from those parts was found verbatim. Corrections from that pass are marked **[corrected 2026-12-12]**. Appendix A and Sec. 5 of 1809 were again returned only as a summary and remain **[summary only, unverified]**.
 
 ## 2. Findings (literature, quoted)
 
@@ -19,12 +21,14 @@ Quotes below are short excerpts; equation and section numbers are those of the P
 
 - Units (1809, Sec. 4): "the sprinkling density is set to one, i.e., ρ=1 such that we implicitly work in Planckian units."
 - Eq. (41): ℓ_DAS^[n] = 2(V_AS/ζ_n)^{1/n}. **Eq. (44): ℓ_DAS^[3] ≈ 42**, derived from "V_AS = ζ_2 (ℓ_DAS^[2])^2 ≈ 199^2 ζ_2".
+  - **[corrected 2026-12-12]** ζ_n is defined in Sec. 2, Eq. (5): ζ_n = π^{(n−1)/2} / (n Γ((n+1)/2)), so ζ_2 = 1 and ζ_3 = π/3 (arithmetic). Inverting Eq. (41) gives V_AS = ζ_2 (ℓ^[2]/2)^2; with ℓ^[2] = 199 this reproduces ℓ^[3] ≈ 42.3. The printed intermediate step omits the factor 1/4 (taken literally it gives ≈ 67), and Eq. (43) states "ζ_3 > ζ_2 > 1" although ζ_2 = 1. These are typos in the paper; the final value 42 is consistent. The paper does not say why 199 (the largest cutoff in Fig. 12) is used as ℓ_DAS^[2]; Sec. 4.1.2 separately quotes "ℓ_DAS ≈ 33" in 2 D.
 - Sec. 4.1.3 (flat 2+1 D): "ℓ=42 lies well outside of the DAS regime."
 - Fig. 19 caption: "the line ℓ = 42 … lies on top of ℓ = 24 …, indicating that the latter already suffices as a cut-off in 3 dimensions."
 - Sec. 3: "At small d_h(p,q) this leads to a significant overestimation of d_h(p,q) by d_ℓ(p,q). Accordingly, ℓ should not be made too small."
 - Sec. 4.1.1 (2 D): "for ℓ ∼ ℓ_DAS, the deviation from the continuum becomes significant not only for small distances, but also for large distances."
-- 1905 Sec. II: v_m = ζ_n d_m^n. **No numerical d_m is given** in 1905. The graph cutoffs d_c used there are 3.5, 3.9, 4.3, 5.9, 7.9, 9.8 and 11.8 (Fig. 2). The antichains have "an average of 1600 points". Fig. 3 uses r_0 = 2.166, "the critical distance above which an element has more than one nearest neighbour".
+- 1905 Sec. II: v_m = ζ_n d_m^n. **No numerical d_m is given** in 1905. The graph cutoffs d_c used there are 3.5, 3.9, 4.3, 5.9, 7.9, 9.8 and 11.8 across Figs. 2, 5, 6, 8 and 9 (**[corrected 2026-12-12]**: Fig. 2 itself shows only 4.3, 7.9 and 11.8). The antichains have "an average of 1600 points". Fig. 3 uses r_0 = 2.166, "the critical distance above which an element has more than one nearest neighbour".
 - [summary only, unverified] Appendix A, n = 3, K = 0: L_t = L_x = L_y = 60, N = 75 510, |A| = 1571. These are the numbers already quoted in the merged [spatial reference](ISSUE37_CAUSAL_SET_SPATIAL_REFERENCE_20261127.md).
+  - **[added 2026-12-12] Consistency flag (arithmetic).** A 60 × 60 × 60 coordinate box at ρ = 1 has Poisson mean 216 000, not 75 510 (ratio ≈ 0.35). The 2 D row of the same summary (400 × 400, N = 58 674) shows the same mismatch (mean 160 000). Either the region is not a coordinate box or the L's mean something else; the verbatim text read does not say. **These sizes must not be used to size any design** until Appendix A is read verbatim.
 
 ### 2.2 Volume definition: the discrete inclusion convention is not stated
 
@@ -32,7 +36,8 @@ Quotes below are short excerpts; equation and section numbers are those of the P
 - 1809 Eq. (28): V(a,b) = inf over c ∈ F(a,b) of V(c), F(a,b) = fut(a) ∩ fut(b). The infimum runs over the whole common future, as in the merged spatial reference.
 - 1905 Eq. (4): V(e) ≡ inf over r ∈ F(p,q) of Vol(J^−(r) ∩ J^+(A)), F(p,q) = J^+(p) ∩ J^+(q). In the continuum, J^± conventionally denotes the *closed* causal future and past.
 - Zero volume (1809 Sec. 3): "Unlike in the continuum, null related events in C almost surely do not exist." On the bias direction: "V(e) is almost surely 'too large', so that the beam … overestimates the spatial distance." **No rule for V = 0 is stated in either paper** (no +1, no exclusion).
-- Antichain (1809, Sec. 4 / App. A, [summary only, unverified]): "the antichain to the past of all other elements". 1905 does not say how its antichain was extracted.
+- Antichain (1809, Sec. 4 opening, **verbatim, [corrected 2026-12-12]**): "we choose A to be the antichain to the past of all other elements in the causal sets, with the assumption that for sufficiently high sprinkling density it will \"hug\" the initial boundary." 1905 does not say how its antichain was extracted.
+- 1809 Sec. 2 defines J^+(p) ≡ {r | p ≺ r} and J^−(p) ≡ {s | s ≺ p} without saying whether ≺ is strict. 1905 defines J^+(A) as ∪_{i∈A} J^+(i), again without an inclusivity statement, and notes separately (graph neighbourhoods, Eq. 8) "we include e itself as one of its nearest neighbours" — a statement about N_c(e), not about the volume count.
 
 ## 3. Comparison with the project's design (inferences, labelled)
 
@@ -56,7 +61,8 @@ Quotes below are short excerpts; equation and section numbers are those of the P
 ## 5. Evidence classification
 
 - **Literature (quoted):** §2.1, and the verbatim parts of §2.2.
-- **Literature [summary only, unverified]:** Appendix A sizes; the 1809 antichain sentence.
+- **Literature [summary only, unverified]:** Appendix A sizes (and they are arithmetically inconsistent with a 60³ box at ρ = 1); Sec. 5 of 1809.
+- **Literature (verified verbatim by a later pass, 2026-12-12):** all other quotes in §2, including the antichain sentence.
 - **Arithmetic:** the V thresholds in §3.
 - **Inference (well supported):** Mismatches 1 and 2.
 - **Hypothesis (untested):** H3 / Mismatch 3.
