@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "running",
-  "owner": "rd-claude-20261212T050006Z-c2687fe5b97c",
-  "leaseId": "b58a386474484ac8a9bcc392a92dd1a6",
-  "acquiredAt": "2026-12-12T05:00:06Z",
-  "heartbeatAt": "2026-12-12T05:00:06Z",
-  "expiresAt": "2026-12-12T07:00:06Z",
-  "task": "fix CI on own PR #135 (test RSS side effect)",
-  "previousOwner": "rd-claude-20261212T043939Z-98de0fdf8b32"
+  "status": "idle",
+  "owner": null,
+  "leaseId": null,
+  "acquiredAt": null,
+  "heartbeatAt": null,
+  "expiresAt": null,
+  "task": null,
+  "previousOwner": "rd-claude-20261212T050006Z-c2687fe5b97c"
 }
