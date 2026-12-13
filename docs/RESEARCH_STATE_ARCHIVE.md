@@ -2,6 +2,20 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — batch workflow smoke dispatch succeeded (2026-12-12, morning, interactive)
+
+**Trigger:** the owner accepted the Claude GitHub App's new permission request (Actions and workflows: read/write). The 403 on `workflow_dispatch` is resolved.
+
+**Executed:** dispatched `batch-run.yml` with `configs/batch/smoke.json` (once: false) from main e45948a → run [48948922102](https://github.com/shaden7/emergence-lab/actions/runs/48948922102), completed-success. Jobs: plan (guards, spec validation) → tests (full pytest on the exact commit, ≈ 2.7 min) → marker (once: false path) → chunks 0–2 (≈ 22 s each, parallel) → collect. The collect step "Fail unless COMPLETE" passed, so the manifest status is COMPLETE.
+
+**Not inspected here:** the `batch-result` artifact contents. The sandbox's network settings block the artifact storage host (`*.blob.core.windows.net`); the download was refused and not worked around. Runner `nproc`/RAM therefore not read back by this session.
+
+**Not yet exercised:** once-only release marker and archival (first real frozen spec).
+
+**Compute:** GitHub-hosted runners only (free, public repo), ≈ 4 job-minutes. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261212T074845Z-763654e6b2f5: start 2026-12-12T07:48:44Z, end 2026-12-12T07:53:33Z, duration 5 min
+
 ## Research Director handoff — PR #132 integrated (ESV literature record; later-pass review PASS, scoped, with arXiv access) (2026-12-12, morning, interactive)
 
 **Trigger:** the owner granted arXiv access after the night run's review was BLOCKED.

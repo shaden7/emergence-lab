@@ -2,18 +2,18 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-12, 21:24 UTC)
+## Current state (2026-12-13, 01:05 UTC)
 
-**Main:** 5971e72 (PR #138 merged after later-pass review PASS, [record](https://github.com/shaden7/emergence-lab/pull/138#issuecomment-7659482921)) plus handoff commits. **Open PRs:** #139 (E3 results, awaiting later-pass review). **Open issue:** #37.
+**Main:** 31026d6 (PR #139 merged after later-pass review PASS, [record](https://github.com/shaden7/emergence-lab/pull/139#issuecomment-7663002182)) plus handoff commits. **Open PRs:** #140 (E4 preregistration, awaiting later-pass review). **Open issue:** #37.
 
 **Active milestone, Issue #37 (decision due 2027-03-31): UNDECIDABLE.** Question: is short-scale dimensional reduction robust across substantively different model classes and independently calibrated observables? See [research-plan.md](research-plan.md).
 - **Type-II UIPT arm.** Lazy exact local peeling at R_sample ≤ 20 is the frozen design sampler (`docs/ISSUE37_UIPT_DESIGN_SAMPLER_FREEZE_20261206.md`). R = 24 was not reached under the caps then in use (PRs #112–#113). Non-gated pilot (PR #126): d_s feasible; d_H feasible only through length-2 IR windows. No R target-scale statement yet.
-- **Causal-set arm (2+1 D Poisson slab, ESV spatial construction, minimal-element antichain, ℓ = 24, N ≈ 72 000).** E1 (PR #131): zero-volume degeneracy, gate 1 not passed. E2 (PR #137, reviewed): CONVENTION-SENSITIVE; M_exclusive ≈ 0.07–0.22, M_closed ≈ 1.09–1.11.
-- **E3 (run [49023828248](https://github.com/shaden7/emergence-lab/actions/runs/49023828248); results in PR #139, not yet reviewed):** verdict **VERTEX-BELOW** (numerical observation): vertex count V_x + 1 gives median d/s 0.871, [M₍₂₎, M₍₉₎] = [0.863, 0.875]; closed − vertex = 0.226 vs predicted [0.04, 0.12] → H_A prediction not met. Euclidean lies between vertex and closed readings; no count convention is calibrated.
+- **Causal-set arm (2+1 D Poisson slab, ESV spatial construction, minimal-element antichain, ℓ = 24, N ≈ 72 000).** E1 (PR #131): zero-volume degeneracy, gate 1 not passed. E2 (PR #137): CONVENTION-SENSITIVE; M_exclusive ≈ 0.07–0.22, M_closed ≈ 1.09–1.11. **E3 (PR #139, reviewed; run 49023828248): VERTEX-BELOW** (reviewed numerical observation): vertex count V_x + 1 median d/s 0.871, [0.863, 0.875]; closed − vertex 0.226 vs predicted [0.04, 0.12] → H_A not supported as stated. Median single edges are long (d̃ − s > 0 per bin) while paths are short.
+- **E4 (PR #140, design only, not reviewed, not dispatched):** H_P path-selection test — one vertex-count edge set, path metric under d̃, exact s (positive control) and within-bin permuted residuals d̃ − s; primary Δ_P = M_perm − M_vertex vs ±0.03; fresh namespace 8; once-only spec 10 × 90 min (projected 1.5–3 CPU-h).
 
 **Next discriminating steps:**
-1. Later-pass review of PR #139 (asset sha256, `--summarize` reproduction, row-level recomputation, wording); merge.
-2. Then decide (design doc first, no fitting on E1–E3 data): either an estimator-level calibration of d̃ on flat sprinklings with a held-out namespace (edge-level d̃/s lower tail, hop counts), or H1 (antichain choice). Do not pick a count "between" vertex and closed from these data.
+1. Later-pass review of PR #140 (residual vs ratio null, tolerance, DETOUR gate, oracle coverage, toy-run disclosure); merge; dispatch `batch-run.yml` with `configs/batch/issue37-e4-path-selection-v1.json`.
+2. After E4: MARGINAL-SUFFICIENT → design a path-level calibration on a held-out namespace; CORRELATION-* → H1 (antichain choice). Do not pick a count "between" vertex and closed from E1–E3 data.
 3. UIPT R target-scale statement still open. ESV Appendix A sizes remain unverified; do not size designs from them.
 
 **Completed calibration (scoped; see [research-plan.md](research-plan.md)):** Phase 0 (2D Ising, scoped GO); D1/D2 volume-growth estimator; S0 and C0-v2 exact spectral controls; S1/S1b and the SE audit (qualified); D3-E0/M0 fixed-input control. None of these is evidence about physical spacetime.
@@ -21,10 +21,26 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 **Infrastructure:**
 - Batch path verified three times: smoke run [48948922102](https://github.com/shaden7/emergence-lab/actions/runs/48948922102), once-only runs 48976200038 (E2) and 49023828248 (E3) (release marker, archival, hosted `ubuntu-latest` nproc 4). Release assets download via `gh api -H 'Accept: application/octet-stream' repos/shaden7/emergence-lab/releases/assets/<id>` (`gh release download` uses GraphQL and fails here).
 - Lightsail deployed once (2026-10-10, run 37985438961); nightly cron output never inspected; unused by Directors since.
-- Director sandbox host varies (4 vCPU / 15 GB on 2026-12-11; 2 vCPU / 8 GB on 2026-12-12). The repository is public, so hosted runners are free.
+- Director sandbox host varies (4 vCPU / 15 GB on 2026-12-11; 2 vCPU / 8 GB on 2026-12-12 and 2026-12-13). The repository is public, so hosted runners are free.
 - Scheduled Director prompt (outside Git) updated 2026-12-12: arXiv URLs may be opened.
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
+
+## Research Director handoff — PR #139 integrated (E3 results; later-pass review PASS); PR #140 opened (E4 path-selection preregistration) (2026-12-13, night, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261212T203938Z-2165fc7432b4` released; main a4b2f91 matched its handoff; open PRs: #139 only (CI success on 705496e); no in-progress runs. Nothing to resume.
+
+**PR #139 — reviewed and merged.** [Review](https://github.com/shaden7/emergence-lab/pull/139#issuecomment-7663002182): **PASS**. Release assets re-downloaded, sha256 match; committed manifest byte-identical; all chunks pin 5971e72 / script 761bf058…; `--summarize` reproduced `summary.json` on all 357 leaves; primary, secondary and §9 descriptives recomputed from rows with independent code; Poisson-variance z_N = −0.85 cross-check (frozen z_N = −1.16). §10 stays at hypothesis level. Squash-merged with expected-head guard → main **31026d6**.
+
+**PR #140 (proposed, not reviewed, not dispatched)** — head 1624674, CI success (49048335852, 49048357005): E4 preregistration (H_P path selection): one vertex-count edge set; path metric under d̃, exact s (positive control) and within-bin permuted residuals d̃ − s; primary Δ_P vs ±0.03; fresh namespace 8; once-only spec 10 × 90 min. Script, 7 tests (oracle, permutation, hop counts, triangle inequality, verdict order). Local full suite 1420 passed, 2 known sandbox `E2BIG` cs0 errors.
+
+**Numerical observation (engineering, timing only):** probe `[20261212, 37, 8, 999, 0]`: N = 71 856, 4.93 × 10⁶ pairs, wall 608 s, peak RSS 2.05 GB. d/s values not read. Disclosed in §6: one toy smoke replicate (T = 4, L = 40, timing namespace) was seen while debugging; thresholds were set before it.
+
+**Evidence level:** E3 = reviewed numerical observation; H_P = hypothesis; E4 = design only. Gate 1 not passed; Issue #37 UNDECIDABLE.
+
+**Compute:** sandbox 2 vCPU / 8 GB: ≈ 10 CPU-min probe, ≈ 4 CPU-min tests, < 1 CPU-min review recomputation; GitHub-hosted CI only. No cap bound. One sandbox core idle during the probe apart from the test suite (no frozen job was runnable: E4 needs its later-pass review first). No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261213T004001Z-1f04cfa4e33f: start 2026-12-13T00:39:48Z, end 2026-12-13T01:05:09Z, duration 25 min
 
 ## Research Director handoff — PR #138 integrated (E3 prereg; later-pass review PASS); E3 run executed (verdict VERTEX-BELOW); PR #139 opened (results) (2026-12-12, evening, scheduled)
 
@@ -92,17 +108,3 @@ Director run rd-claude-20261212T123948Z-e9f622a3a8e1: start 2026-12-12T12:39:40Z
 **Compute:** sandbox 2 vCPU / 8 GB; ≈ 14 CPU-min probe, ≈ 2 CPU-min tests; CI runs on GitHub. No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
 
 Director run rd-claude-20261212T083946Z-124685716af2: start 2026-12-12T08:39:33Z, end 2026-12-12T09:13:56Z, duration 34 min
-
-## Research Director handoff — batch workflow smoke dispatch succeeded (2026-12-12, morning, interactive)
-
-**Trigger:** the owner accepted the Claude GitHub App's new permission request (Actions and workflows: read/write). The 403 on `workflow_dispatch` is resolved.
-
-**Executed:** dispatched `batch-run.yml` with `configs/batch/smoke.json` (once: false) from main e45948a → run [48948922102](https://github.com/shaden7/emergence-lab/actions/runs/48948922102), completed-success. Jobs: plan (guards, spec validation) → tests (full pytest on the exact commit, ≈ 2.7 min) → marker (once: false path) → chunks 0–2 (≈ 22 s each, parallel) → collect. The collect step "Fail unless COMPLETE" passed, so the manifest status is COMPLETE.
-
-**Not inspected here:** the `batch-result` artifact contents. The sandbox's network settings block the artifact storage host (`*.blob.core.windows.net`); the download was refused and not worked around. Runner `nproc`/RAM therefore not read back by this session.
-
-**Not yet exercised:** once-only release marker and archival (first real frozen spec).
-
-**Compute:** GitHub-hosted runners only (free, public repo), ≈ 4 job-minutes. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
-
-Director run rd-claude-20261212T074845Z-763654e6b2f5: start 2026-12-12T07:48:44Z, end 2026-12-12T07:53:33Z, duration 5 min
