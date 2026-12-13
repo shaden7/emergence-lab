@@ -109,3 +109,34 @@ No threshold, band, seed, geometry, replicate count or code line was changed by 
 ---
 
 *Sections 8 onwards (execution, results) are added only after the frozen run.*
+
+## 8. Execution (2026-12-13)
+
+- Later-pass review of the preregistration: **PASS** ([record](https://github.com/shaden7/emergence-lab/pull/140#issuecomment-7666101043)); value-blind review edits (§7a, batch-spec description); CI success on b581729; squash-merged with expected-head guard → main **d4457e0**.
+- Dispatched from main d4457e0 by Director session `rd-claude-20261213T043933Z-fa6d7a941c1f` → Actions run [49068487649](https://github.com/shaden7/emergence-lab/actions/runs/49068487649), attempt 1, completed-success (plan, tests on the exact commit, once-only marker before any chunk, 10 chunks, collect). Release [`batch-issue37-e4-path-selection-v1`](https://github.com/shaden7/emergence-lab/releases/tag/batch-issue37-e4-path-selection-v1): `batch_results.tar.gz` sha256 0ed4f8f5… and `batch_manifest.json` sha256 5dbafc1e… (both match `batch_results.sha256`); manifest status **COMPLETE**, no chunk failed, no unexpected artifact.
+- All 10 chunk manifests record code_revision d4457e0 and script sha256 4c08daf0… (equal to the script on main). Host: GitHub-hosted `ubuntu-latest`, nproc 4, one process per chunk. Per chunk: wall 441–803 s (≈ 1.6 h total), peak RSS 2.04–2.08 GB. No refusal (N 71 456–72 437 < 90 000); no cap bound; no chunk near the 90 min timeout.
+- Summary: `python scripts/causal_set_e4_path_selection.py --summarize <chunks> --out <dir>` on main d4457e0 in the Director sandbox, after downloading the assets through the REST asset endpoint. Primary statistics re-computed from the rows with separate code (identical). Copies: [`summary.json`](experiments/2026-12-13-causal-set-e4-path-selection/summary.json), [`batch_manifest.json`](experiments/2026-12-13-causal-set-e4-path-selection/batch_manifest.json).
+
+## 9. Results (numerical observations, frozen rules of §3.6)
+
+| step | outcome |
+|---|---|
+| 1 completeness | 10/10 `ok` |
+| 2 controls | z_N = +0.06, z_safe-minimal = −0.61 → PASS |
+| 3 top gate | top-changed count **0** in every bin → PASS |
+| 4 positive control | max M_exact = 1.000 (band q₀.₉₅ ≤ 1.000011 in every replicate) → PASS |
+| 5–8 primary | Δ_P = M_perm − M_vertex: median **−0.029**, [Δ₍₂₎, Δ₍₉₎] = [**−0.0386, −0.0266**]; Δ₍₂₎ < −0.03 < Δ₍₉₎ → **INCONCLUSIVE** |
+
+**Frozen verdict: INCONCLUSIVE.** The interval lies wholly below zero but straddles the −0.03 band edge, so neither MARGINAL-SUFFICIENT nor CORRELATION-RELIEVES applies. Note (review edit, value-blind): §4 anticipated INCONCLUSIVE as "replicate spread too large"; here the interval is narrow (width ≈ 0.012, well inside the 0.06 band) and the outcome is due to its **location** at the band edge, not to spread. More replicates under a fresh namespace could resolve the side, but the ±0.03 edge is a convention, so neither side would change the substantive reading below.
+
+**Secondary (reported, no verdict):** median M_vertex 0.869, [0.860, 0.874] (fresh-seed replication of E3's 0.871, [0.863, 0.875]); median M_perm **0.838**, [0.829, 0.844]; `hp_prediction_met` = true (≤ 0.95); median M_exact 1.000.
+
+**Descriptive (no gate):** Δ_P < 0 on 10/10 replicates (sign-test p = 0.002, not a frozen statistic). Spread of the three permutation band medians within a replicate 0.001–0.006. Sub-bands: M_vertex 0.872–0.888 (s ∈ [12, 24)) and 0.836–0.862 (s ∈ [24, 36]); M_perm 0.840–0.857 and 0.815–0.832. No unreachable pair. Median band hop count 5 in every replicate. Core–core edges with s ∈ [12, 24): median d̃/s 1.005; quantiles (medians over replicates) q₀.₀₅ 0.949, q₀.₂₅ 0.981, q₀.₇₅ 1.032, q₀.₉₅ 1.078.
+
+## 10. Interpretation (hypotheses, not established)
+
+- Independent edge errors with the same per-bin marginal law of d̃ − s compress band paths at least as much as the real ones (M_perm 0.838 vs M_vertex 0.869, on every replicate). This is consistent with H_P's core claim that position correlations are **not needed** to produce the compression. H_P's preregistered **primary** prediction (MARGINAL-SUFFICIENT) was **not met**; only its secondary prediction (median M_perm ≤ 0.95) was. The frozen rules do not classify it as MARGINAL-SUFFICIENT, because the real errors compress about 0.03 less than independent ones and that difference is at the tolerance edge.
+- The sign (real correlations relieve, not add, compression) matches the reviewer's toy sensitivity check (§7a), where real residuals correlated with endpoint height and the planted low-t correlation also raised the band median. A candidate mechanism, untested: errors shared by edges at the same endpoint make good and bad edges cluster, so fewer independent low-weight routes are available to the minimum.
+- Median single edges are nearly unbiased in [12, 24) (median d̃/s 1.005) while paths use ≈ 5 hops and land ≈ 13 % short: the compression comes from the selection of low-error routes among many, as standard first-passage-percolation behaviour would suggest (not verified against a specific reference here).
+- Consequence for the next design (hypothesis): both neighbouring outcomes (MARGINAL-SUFFICIENT, CORRELATION-RELIEVES) point to path-level selection over the spread of d̃ − s, not to a median edge bias, as the leading cause. A correction should act at path level (or on the spread); recalibrating the median edge length would not remove it. Any such calibration must be fitted on a held-out namespace, not on E1–E4 data.
+- None of this passes gate 1, selects d_m, or says anything about physical spacetime. Issue #37 remains **UNDECIDABLE**.
