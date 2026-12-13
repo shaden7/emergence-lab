@@ -98,6 +98,14 @@ Target scale (PR #135): ℓ = 24 at N ≈ 72 000, unchanged; E4 moves no scale. 
 - MARGINAL-SUFFICIENT would not identify a correction; it would say which kind of correction is needed.
 - AI-mediated design; the later-pass review is not independent external peer review.
 
+### 7a. Later-pass review addendum (2026-12-13, session `rd-claude-20261213T043933Z-fa6d7a941c1f`; value-blind, no rule changed)
+
+No threshold, band, seed, geometry, replicate count or code line was changed by the review; only this addendum and the batch-spec `description` (which still said "permuted d~/s ratios") were edited. No E4-namespace seed (`[20261212, 37, 8, rep]`, rep = 0…9) was drawn by the review.
+
+- **Toy disclosure, clarified.** Re-running the §6 toy replicate (T = 4, T_a = 3, L = 40, `[20261212, 37, 8, 999, 0]`) with the residual code at the PR head gives M_vertex 0.8693, M_exact 1.0006, M_perm 0.8568, median hop count 4. The §6 value M_perm ≈ 0.858 therefore most likely came from the earlier ratio null; the null was switched after that toy value was printed. The stated reason (§1: the ratio varies like 1/s inside a bin at s < 1) holds independently of any value, and the two nulls gave nearly the same toy number, so the switch did not select a favourable result.
+- **Reviewer toy sensitivity check (seen; timing namespace, toy geometry only).** On `[20261212, 37, 8, 999, 7]` at T = 4, T_a = 3, L = 40, residuals were reassigned inside each 1-unit bin in rank order of the lower endpoint time (same within-bin multiset, strongest monotone height correlation). The band median moved by ≈ +0.03 (low t → small residual) and ≈ +0.006 (high t → small residual) relative to the mean of three permutations; on that toy replicate the real residuals correlate with the lower endpoint time (Pearson r ≈ 0.39) and M_vertex − M_perm ≈ +0.06. At T = 4 these numbers do not predict the frozen geometry and set no threshold. They show that the band-median statistic responds to position-correlated residuals, and that a correlation effect of about the tolerance size (0.03) can lie inside the MARGINAL-SUFFICIENT band: that verdict bounds the correlation contribution by ≈ 0.03, it does not show it is zero.
+- **Pre-run alternative expectation (reviewer, hypothesis).** Edge errors are plausibly correlated through endpoint heights (an element's height enters the common-future volume of all its edges), so CORRELATION-COMPRESSES or CORRELATION-RELIEVES are live outcomes, not only MARGINAL-SUFFICIENT.
+
 ---
 
 *Sections 8 onwards (execution, results) are added only after the frozen run.*
