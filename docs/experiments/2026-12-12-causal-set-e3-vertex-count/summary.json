@@ -1,0 +1,509 @@
+{
+ "M": {
+  "closed": [
+   1.092886755639928,
+   1.0980338097787228,
+   1.0974151569079538,
+   1.0871282058217069,
+   1.0935132744887415,
+   1.0912365704503029,
+   1.1035785762301986,
+   1.0915750104826127,
+   1.0972943245283204,
+   1.0976851131967031
+  ],
+  "exclusive": [
+   0.08528368853881173,
+   0.14077878234836058,
+   0.15460183949894038,
+   0.1642196728498485,
+   0.11821063012621918,
+   0.24146962690965504,
+   0.12436754116926052,
+   0.17728220043500964,
+   0.17379610299566256,
+   0.2606156940319774
+  ],
+  "vertex": [
+   0.8665921369431214,
+   0.8720386797293531,
+   0.8726166770163866,
+   0.8577467457209278,
+   0.8705367138748947,
+   0.8647875550049615,
+   0.8726236343057145,
+   0.8628533556267661,
+   0.875209634375057,
+   0.8787760651104743
+  ]
+ },
+ "controls": {
+  "N": -1.158784377541549,
+  "n_safe_minimal": 0.10687692216650616,
+  "pass": true
+ },
+ "descriptive_D1b": {
+  "closed": false,
+  "exclusive": false,
+  "vertex": false
+ },
+ "n_ok": 10,
+ "n_refused": 0,
+ "n_rows": 10,
+ "primary": {
+  "ci_x2_x9": [
+   0.8628533556267661,
+   0.875209634375057
+  ],
+  "median_M_vertex": 0.8712876968021239
+ },
+ "reps": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "secondary_area": {
+  "delta_closed_minus_vertex": [
+   0.22629461869680656,
+   0.22599513004936966,
+   0.2247984798915672,
+   0.2293814601007791,
+   0.22297656061384674,
+   0.22644901544534135,
+   0.23095494192448407,
+   0.2287216548558466,
+   0.22208469015326338,
+   0.2189090480862288
+  ],
+  "median": 0.2261448743730881,
+  "n_nonzero": 10,
+  "n_positive": 10,
+  "prediction_met": false,
+  "sign_test_p": 0.001953125
+ },
+ "timing_only": false,
+ "top_gate": {
+  "closed": {
+   "bins": [
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 58391,
+     "core_n": 58391,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 172055,
+     "core_n": 172055,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 266275,
+     "core_n": 266275,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 342019,
+     "core_n": 342019,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 403980,
+     "core_n": 403980,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 451455,
+     "core_n": 451455,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 482542,
+     "core_n": 482542,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 504386,
+     "core_n": 504389,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 510448,
+     "core_n": 510500,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 506753,
+     "core_n": 507150,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 436825,
+     "core_n": 493342,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 67805,
+     "core_n": 467343,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 1,
+     "core_n": 432422,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": null,
+     "core_edges": 0,
+     "core_n": 389556,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": null,
+     "core_edges": 0,
+     "core_n": 337405,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": null,
+     "core_edges": 0,
+     "core_n": 279897,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": null,
+     "core_edges": 0,
+     "core_n": 213072,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": null,
+     "core_edges": 0,
+     "core_n": 141742,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": null,
+     "core_edges": 0,
+     "core_n": 169729,
+     "frac": 0.0
+    }
+   ],
+   "pass": true
+  },
+  "exclusive": {
+   "bins": [
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 58391,
+     "core_n": 58391,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 172055,
+     "core_n": 172055,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 266275,
+     "core_n": 266275,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 342019,
+     "core_n": 342019,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 403980,
+     "core_n": 403980,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 451455,
+     "core_n": 451455,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 482542,
+     "core_n": 482542,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 504385,
+     "core_n": 504389,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 510444,
+     "core_n": 510500,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 506857,
+     "core_n": 507150,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 491918,
+     "core_n": 493342,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 390458,
+     "core_n": 467343,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 42899,
+     "core_n": 432422,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": null,
+     "core_edges": 0,
+     "core_n": 389556,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": null,
+     "core_edges": 0,
+     "core_n": 337405,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": null,
+     "core_edges": 0,
+     "core_n": 279897,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": null,
+     "core_edges": 0,
+     "core_n": 213072,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": null,
+     "core_edges": 0,
+     "core_n": 141742,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": null,
+     "core_edges": 0,
+     "core_n": 169729,
+     "frac": 0.0
+    }
+   ],
+   "pass": true
+  },
+  "vertex": {
+   "bins": [
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 58391,
+     "core_n": 58391,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 172055,
+     "core_n": 172055,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 266275,
+     "core_n": 266275,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 342019,
+     "core_n": 342019,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 403980,
+     "core_n": 403980,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 451455,
+     "core_n": 451455,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 482542,
+     "core_n": 482542,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 504385,
+     "core_n": 504389,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 510444,
+     "core_n": 510500,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 506857,
+     "core_n": 507150,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 491916,
+     "core_n": 493342,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 390111,
+     "core_n": 467343,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": 0.0,
+     "core_edges": 42774,
+     "core_n": 432422,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": null,
+     "core_edges": 0,
+     "core_n": 389556,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": null,
+     "core_edges": 0,
+     "core_n": 337405,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": null,
+     "core_edges": 0,
+     "core_n": 279897,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": null,
+     "core_edges": 0,
+     "core_n": 213072,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": null,
+     "core_edges": 0,
+     "core_n": 141742,
+     "frac": 0.0
+    },
+    {
+     "changed": 0,
+     "changed_per_edge": null,
+     "core_edges": 0,
+     "core_n": 169729,
+     "frac": 0.0
+    }
+   ],
+   "pass": true
+  }
+ },
+ "verdict": "VERTEX-BELOW"
+}
