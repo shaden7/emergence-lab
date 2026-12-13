@@ -61,3 +61,31 @@ No arm, ℓ, T, T_a, L, band, sub-band, core, tolerance, interval rule, verdict 
 ## 8. Evidence level
 
 Design/preregistration only. E1–E4 are reviewed numerical observations; the FPP reading is a hypothesis. Gate 1 not passed; Issue #37 UNDECIDABLE.
+
+## 9. Results (frozen run; added after the draw, sections 1–7 unchanged)
+
+**Run:** once-only `issue37-e5-transport-v1`, dispatched from main **e09af81** (PR #143 merged after [later-pass review PASS](https://github.com/shaden7/emergence-lab/pull/143#issuecomment-7680140755)) → Actions run [49162314862](https://github.com/shaden7/emergence-lab/actions/runs/49162314862), success. The marker release `batch-issue37-e5-transport-v1` was published before the chunks ran. 30/30 chunks succeeded, 0 refused draws. Every chunk pins e09af81 / script sha256 975e518c…. The release assets were downloaded with sha256 matching `batch_results.sha256`. Manifest COMPLETE, no unexpected artifacts. `--summarize` on main produced [`summary.json`](experiments/2026-12-13-causal-set-e5-transport/summary.json). Host: hosted `ubuntu-latest`. Wall per item: fit 7–16 min, transport 45–86 min, hops 46–95 min. Total ≈ 23 job-hours. Peak RSS ≤ 5.66 GB. No cap bound.
+
+**Gates (numerical observation).** Controls pass in all arms: z_N = −0.63 / −1.55 / −0.11 and z_safe = +0.30 / −1.00 / −2.22 for fit / transport / hops. The top gate records 0 changed core pairs in every arm. Positive control: max M_exact = 1.000 in every arm.
+
+**Primary verdicts (frozen rules):** **transport = INCONCLUSIVE; hops = INCONCLUSIVE**, so `kappa_admissible_for_gate1` is **false**.
+
+| primary | point R | 95.7 % order-statistic interval | verdict | FPP-reading prediction |
+|---|---|---|---|---|
+| R_T = M_transport[16,48] / M_fit[12,36] | 0.997 | [0.961, 1.017] | INCONCLUSIVE (straddles 0.97) | DRIFTS-UP: **not met** (interval lies entirely below 1.03) |
+| R_H = M_hops[36,60] / M_fit[12,36] | 0.972 | [0.948, 0.986] | INCONCLUSIVE (straddles 0.97) | DRIFTS-DOWN: not established (interval excludes 1 but not 0.97) |
+
+Replicate medians: M_fit 0.837–0.876 (median 0.857, κ₂₄ = 1.166); M_transport 0.839–0.865 (median 0.855); M_hops[36,60] 0.827–0.840 (median 0.834). The fit-arm spread is wider than in E4 (x(2)…x(9) 0.848…0.874) and sets most of the interval width. The power note in the review anticipated INCONCLUSIVE for |R − 1| between about 0.014 and 0.045.
+
+**Descriptive (no verdict depends on these):**
+- Path ratio by hop count (median of per-replicate medians) falls monotonically and is nearly the same in all three arms: for 1–8 hops, fit 0.967, 0.920, 0.888, 0.870, 0.857, 0.847, 0.839, 0.834; transport 0.964, 0.922, 0.895, 0.880, 0.868, 0.858, 0.850, 0.844; hops 0.966, 0.922, 0.897, 0.880, 0.867, 0.856, 0.848, 0.842. It flattens near 0.82–0.83 at 10–17 hops (hops arm).
+- Edge-level d̃/s for core edges with s ∈ [ℓ/2, ℓ): median 1.008 / 1.005 / 1.009; IQR/median 0.050 (fit), 0.037 (transport), 0.049 (hops). The relative edge spread shrinks by about a quarter at ℓ′ = 32, while the per-hop path ratio changes by ≤ 0.011.
+- Median band hop count: fit 5, transport 6, hops (full band [12, 60]) 7.
+- Hops-arm sub-bands vs M_fit: [12,24) 1.029, [24,36) 0.994, [36,48) 0.976, [48,60] 0.965. Hops [12,36] vs fit: 1.007 [0.983, 1.022], so the boundary-margin consistency check is fine.
+
+## 10. Interpretation (hypothesis level; not reviewed)
+
+- The frozen test does not establish κ₂₄ as a transportable calibration, so gate 1 stays not passed. Neither axis gives TRANSPORTS. The hop-axis interval excludes R = 1, but under the frozen rule this is INCONCLUSIVE and not DRIFTS-DOWN.
+- Against the FPP reading's cutoff prediction: shrinking the relative edge spread (IQR/median 0.050 → 0.037) left the path ratio at a given hop count almost unchanged, and R_T sits near 1 rather than above 1.03. A minimum-selection effect whose size scales with the relative edge spread would predict less compression at ℓ′ = 32. This weighs against that reading on the cutoff axis but does not refute it, because the frozen verdict is INCONCLUSIVE.
+- The common, monotone ratio-versus-hops curve suggests that the compression depends mainly on hop number (path combinatorics) and only weakly on ℓ at these scales. This hypothesis would favour a hop-dependent or asymptotic correction (design note §4) over a constant κ. Testing it needs a new preregistration whose functional form is fixed before any fit, and fresh namespaces.
+- Issue #37 stays UNDECIDABLE.
