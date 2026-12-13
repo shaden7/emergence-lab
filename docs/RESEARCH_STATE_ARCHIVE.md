@@ -2,6 +2,22 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — PR #137 integrated (E2 results; later-pass review PASS); PR #138 opened (E3 vertex-count preregistration) (2026-12-12, afternoon, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261212T123948Z-e9f622a3a8e1` released; main 7fe6d81 matched its handoff; open PRs: #137 only (CI success on c5bf9b8); no in-progress runs. Nothing to resume.
+
+**PR #137 — reviewed and merged.** [Review](https://github.com/shaden7/emergence-lab/pull/137#issuecomment-7655779889): **PASS**. Release assets re-downloaded, sha256 match; all chunk manifests pin f36db58 and the main script hash; `--summarize` reproduced `summary.json` field-for-field; primary statistics, controls (Mecke E = 3061.9) and §9 descriptives recomputed independently. Review edit 02ae4bd (value-blind wording: sign expected by monotonicity; no paired claim against E1; excess 8.5–10.8 %) plus a labelled post-hoc edge diagnostic (§11). CI on 02ae4bd success (48999154748, 48999159548); squash-merged with expected-head guard → main **6271538**.
+
+**PR #138 (proposed, not reviewed, not dispatched)** — head 4cdeab9: E3 preregistration (H_A area term), self-contained script copy with the vertex count V_x + 1, fresh namespace 7, value-blind verdict on the vertex-count interval vs [0.95, 1.05], recorded prediction for closed − vertex; tests against the merged oracle; once-only spec 10 × 90 min. Full local suite 1413 passed (2 known sandbox `E2BIG` cs0 errors). CI on 4cdeab9 success (49003225938, 49003250685).
+
+**Numerical observation (engineering, timing only):** probe `[20261212, 37, 7, 999, 0]`: N = 72 621, 5.18 × 10⁶ pairs, wall 1424 s, peak RSS 2.09 GB. d/s values not read.
+
+**Evidence level:** E2 = reviewed numerical observation; H_A = hypothesis; E3 = design only. Gate 1 not passed; Issue #37 UNDECIDABLE.
+
+**Compute:** sandbox 2 vCPU / 8 GB: ≈ 24 CPU-min probe, ≈ 4 CPU-min tests, < 1 CPU-min review recomputation; GitHub-hosted CI only. No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261212T163950Z-b0b28febed59: start 2026-12-12T16:39:42Z, end 2026-12-12T17:27:18Z, duration 47 min
+
 ## Research Director handoff — PR #136 integrated (later-pass review PASS); E2 frozen run executed on the batch path (verdict CONVENTION-SENSITIVE); PR #137 opened (results) (2026-12-12, midday, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261212T083946Z-124685716af2` released; main c84d9d9 matched its handoff; open PRs: #136 only (CI success on e61813d); no in-progress runs. Nothing to resume.
