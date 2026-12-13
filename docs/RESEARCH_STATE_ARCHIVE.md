@@ -2,6 +2,25 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — PR #135 integrated (later-pass review PASS, scoped); PR #136 opened (E2 count-convention preregistration) (2026-12-12, morning, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261212T074845Z-763654e6b2f5` released; main e21326a matched its handoff; open PRs: #135 only (CI success on 5396d7e); no in-progress runs. Nothing to resume.
+
+**PR #135 — reviewed and merged.** [Review](https://github.com/shaden7/emergence-lab/pull/135#issuecomment-7648624604): **PASS, scoped**. Arithmetic re-derived (memory planner, cost, sign test, d̃ = 2h); RSS-interaction counterexample re-run (48 passed). Review edits 7be3fae (doc only; main merged in): ℓ quotes now verified, Appendix A not used as support, batch blocker resolved, paired-sizing nit, new §4a (exclusive-count compression is expected by monotonicity, so the paired convention difference is the primary outcome). CI on 7be3fae success; squash-merged with expected-head guard → main **6a579d0** (tree identical).
+
+**PR #136 (proposed, not reviewed, not dispatched)** — head e61813d, CI success:
+- E2 preregistration (H3): exclusive vs closed count on the same 10 sprinklings (T = 20, L = 60, ρ = 1, ℓ = 24); primary Δ = M_closed − M_exclusive of median d/s (core pairs, s ∈ [12, 36]); value-blind verdict order with Mecke controls and a T_a = 16 top gate.
+- Script with one fused witness pass; tests check every pair against the merged oracle, full and truncated. Once-only spec, 10 × 60 min chunks.
+- Spatial-reference correction (Current-state step 2 of the previous handoff).
+
+**Numerical observation (engineering, timing only):** probe `[20261212, 37, 6, 999, 0]`: N = 72 280, 5.0 × 10⁶ pairs, wall 828 s, peak RSS 2.08 GB (2 vCPU / 8 GB sandbox). d/s values not read.
+
+**Evidence level:** design + engineering; no E2 seed drawn; Issue #37 UNDECIDABLE.
+
+**Compute:** sandbox 2 vCPU / 8 GB; ≈ 14 CPU-min probe, ≈ 2 CPU-min tests; CI runs on GitHub. No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261212T083946Z-124685716af2: start 2026-12-12T08:39:33Z, end 2026-12-12T09:13:56Z, duration 34 min
+
 ## Research Director handoff — batch workflow smoke dispatch succeeded (2026-12-12, morning, interactive)
 
 **Trigger:** the owner accepted the Claude GitHub App's new permission request (Actions and workflows: read/write). The 403 on `workflow_dispatch` is resolved.
