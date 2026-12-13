@@ -78,7 +78,8 @@ ARMS = {
     "transport": {"ns": 10, "ell": 32.0, "T": 24.0, "T_a": 20.0, "L": 80.0,
                   "band": (16.0, 48.0), "subs": ((16.0, 32.0), (32.0, 48.0))},
     "hops": {"ns": 11, "ell": 24.0, "T": 20.0, "T_a": 16.0, "L": 84.0,
-             "band": (12.0, 60.0), "subs": ((12.0, 24.0), (24.0, 36.0), (36.0, 48.0), (48.0, 60.0))},
+             "band": (12.0, 60.0),
+             "subs": ((12.0, 24.0), (24.0, 36.0), (36.0, 48.0), (48.0, 60.0), (12.0, 36.0), (36.0, 60.0))},
     "toy": {"ns": 0, "ell": 24.0, "T": 4.0, "T_a": 3.0, "L": 40.0,
             "band": (12.0, 36.0), "subs": ((12.0, 24.0), (24.0, 36.0))},
 }
@@ -128,8 +129,10 @@ def path_stats(g, core_ids: np.ndarray, xy: np.ndarray, geo: dict, hops: bool = 
         raise AssertionError("path metric not symmetric")
     blo, bhi = geo["band"]
     stats = {}
+    # sub-bands are half-open [lo, hi) except closed at the band top and at 36 (= the fit band
+    # [12, 36], so the hops arm's "12-36" is directly comparable with the fit arm's band)
     labels = [("band", (blo, bhi), True)] + [
-        (f"{lo:g}-{hi:g}", (lo, hi), hi == bhi) for lo, hi in geo["subs"]]
+        (f"{lo:g}-{hi:g}", (lo, hi), hi == bhi or (lo, hi) == (12.0, 36.0)) for lo, hi in geo["subs"]]
     for lab, (lo, hi), closed in labels:
         r = dv[_sel(sv, lo, hi, closed)] / sv[_sel(sv, lo, hi, closed)]
         stats[lab] = {"n": int(r.size), "unreachable": int(np.sum(~np.isfinite(r))),
@@ -271,6 +274,118 @@ def run_items(items: list[tuple[str, int]], timing: bool, out: Path) -> list[dic
     return rows
 
 
+# ------------------------------------------------------------------ frozen analysis (proposal until review)
+REPS_FROZEN = 10
+FROZEN_ARMS = ("fit", "transport", "hops")
+TOL_T = 0.03                 # TRANSPORTS band for a ratio of medians: [1 - TOL_T, 1 + TOL_T]
+EXACT_MAX = e4.EXACT_MAX     # positive control: every M_exact <= 1.02
+HOP_FAR = "36-60"            # hops-arm sub-band beyond the fit band
+
+
+def _ci(x: list[float]):
+    v = sorted(x)
+    return (v[1], v[-2]) if len(v) == 10 else None     # order statistics x(2), x(9) for n = 10
+
+
+def ratio_interval(num: list[float], den: list[float]) -> dict:
+    """Ratio of replicate medians with the conservative order-statistic interval.
+
+    [x(2)_num / x(9)_den, x(9)_num / x(2)_den]; each order-statistic interval covers its
+    population median with probability 1 - 2 * 11/1024 = 0.9785, so the ratio interval covers
+    the ratio of population medians with probability >= 0.9785**2 = 0.957 (independent arms).
+    """
+    cn, cd = _ci(num), _ci(den)
+    out = {"point": float(np.median(num) / np.median(den))}
+    out["ci"] = (cn[0] / cd[1], cn[1] / cd[0]) if cn and cd else None
+    return out
+
+
+def ratio_verdict(ci) -> str:
+    if ci is None:
+        return "INCONCLUSIVE"
+    lo, hi = ci
+    if 1 - TOL_T - TOL <= lo and hi <= 1 + TOL_T + TOL:     # TOL: float rounding only
+        return "TRANSPORTS"
+    if lo > 1 + TOL_T + TOL:
+        return "DRIFTS-UP"
+    if hi < 1 - TOL_T - TOL:
+        return "DRIFTS-DOWN"
+    return "INCONCLUSIVE"
+
+
+def arm_checks(ok: list[dict], geo: dict) -> dict:
+    zN = e4._z([r["N"] for r in ok], RHO * geo["T"] * geo["L"] ** 2)
+    zS = e4._z([r["n_safe_minimal"] for r in ok], e4.expected_safe_minimal(geo["T"], geo["L"]))
+    bins = []
+    for k in range(geo["n_sbins"]):
+        ce = sum(r["per_bin"][k]["core_edges"] for r in ok)
+        ch = sum(r["per_bin"][k]["core_edge_changed_trunc"] for r in ok)
+        cn = sum(r["per_bin"][k]["core_n"] for r in ok)
+        bins.append({"core_n": cn, "core_edges": ce, "changed": ch, "frac": ch / cn if cn else 0.0})
+    mex = max(r["w"]["exact"]["band"]["median"] for r in ok)
+    return {"controls": {"N": zN, "n_safe_minimal": zS,
+                         "pass": zN is not None and zS is not None and abs(zN) < 3 and abs(zS) < 3},
+            "top_gate": {"bins": bins,
+                         "pass": all(bb["frac"] <= TOP_GATE_MAX for bb in bins if bb["core_edges"] > 0)},
+            "positive_control": {"max_M_exact": mex, "pass": mex <= EXACT_MAX}}
+
+
+def gated(checks: list[dict], ci) -> str:
+    if not all(c["controls"]["pass"] for c in checks):
+        return "CONTROL-FAIL"
+    if not all(c["top_gate"]["pass"] for c in checks):
+        return "TOP-LIMITED"
+    if not all(c["positive_control"]["pass"] for c in checks):
+        return "DETOUR-LIMITED"
+    return ratio_verdict(ci)
+
+
+def summarize(rows: list[dict], n_expected: int = REPS_FROZEN) -> dict:
+    out = {"n_rows": len(rows), "n_refused": sum(r.get("status") == "refused" for r in rows)}
+    ok = {arm: sorted((r for r in rows if r.get("arm") == arm and r.get("status") == "ok"),
+                      key=lambda r: r["rep"]) for arm in FROZEN_ARMS}
+    out["n_ok"] = {arm: len(v) for arm, v in ok.items()}
+    for arm in FROZEN_ARMS:
+        got = sorted(r["rep"] for r in rows if r.get("arm") == arm)
+        if len(ok[arm]) != n_expected or got != list(range(n_expected)):
+            out["verdict"] = "INCOMPLETE"
+            return out
+    geo = {arm: arm_geometry(arm) for arm in FROZEN_ARMS}
+    chk = {arm: arm_checks(ok[arm], geo[arm]) for arm in FROZEN_ARMS}
+    out["checks"] = chk
+    med = lambda arm, lab, w="vertex": [r["w"][w][lab]["median"] for r in ok[arm]]
+    M_fit = med("fit", "band")
+    kappa = 1.0 / float(np.median(M_fit))
+    tr = ratio_interval(med("transport", "band"), M_fit)
+    hp = ratio_interval(med("hops", HOP_FAR), M_fit)
+    out["kappa_24"] = kappa
+    out["M"] = {"fit": M_fit, "transport": med("transport", "band"), "hops_far": med("hops", HOP_FAR)}
+    out["transport"] = dict(tr, verdict=gated([chk["fit"], chk["transport"]], tr["ci"]),
+                            fpp_prediction="DRIFTS-UP")
+    out["hops"] = dict(hp, verdict=gated([chk["fit"], chk["hops"]], hp["ci"]), fpp_prediction="DRIFTS-DOWN")
+    both = (out["transport"]["verdict"], out["hops"]["verdict"])
+    out["kappa_admissible_for_gate1"] = both == ("TRANSPORTS", "TRANSPORTS")
+    out["verdict"] = f"transport={both[0]}; hops={both[1]}"
+    # descriptive only (no verdict depends on these)
+    desc = {}
+    for arm in FROZEN_ARMS:
+        g = geo[arm]
+        subs = {f"{lo:g}-{hi:g}": ratio_interval(med(arm, f"{lo:g}-{hi:g}"), M_fit) for lo, hi in g["subs"]}
+        byh = {}
+        for r in ok[arm]:
+            for h, v in r["w"]["vertex"]["ratio_by_hops"].items():
+                byh.setdefault(int(h), []).append(v["median"])
+        desc[arm] = {"subband_ratio_to_fit": subs,
+                     "median_M_exact": float(np.median(med(arm, "band", "exact"))),
+                     "median_hops_band": e4._med([r["w"]["vertex"]["hops_band"]["median"] for r in ok[arm]]),
+                     "ratio_by_hops_median_of_medians": {h: float(np.median(v)) for h, v in sorted(byh.items())},
+                     "edge_level_median": e4._med([r["edge_level"]["median"] for r in ok[arm]]),
+                     "edge_level_iqr_over_median": e4._med([r["edge_level"]["iqr_over_median"] for r in ok[arm]])}
+    desc["hops_12_36_vs_fit"] = ratio_interval(med("hops", "12-36"), M_fit)
+    out["descriptive"] = desc
+    return out
+
+
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -288,15 +403,31 @@ def _mem_total_mb() -> float | None:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--chunk-index", type=int, required=True)
-    ap.add_argument("--chunk-count", type=int, required=True)
+    ap.add_argument("--chunk-index", type=int)
+    ap.add_argument("--chunk-count", type=int)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--timing", action="store_true", help="timing namespace [.., ns, 999, rep], redacted rows")
-    ap.add_argument("--arms", nargs="+", choices=sorted(ARMS), required=True)
+    ap.add_argument("--arms", nargs="+", choices=sorted(ARMS))
     ap.add_argument("--reps", type=int, default=1)
+    ap.add_argument("--summarize", nargs="+", type=Path, default=None)
     a = ap.parse_args(argv)
+    if a.summarize:
+        a.out.mkdir(parents=True, exist_ok=True)
+        rows = [json.loads(p.read_text()) for d in a.summarize for p in sorted(d.rglob("row_*.json"))]
+        if any(r.get("seed", [None] * 4)[3] == TIMING_TAG for r in rows):
+            print("refusing: timing rows are redacted and carry no values", file=sys.stderr)
+            return 2
+        summ = summarize(rows)
+        (a.out / "summary.json").write_text(json.dumps(summ, indent=1, sort_keys=True, default=list) + "\n")
+        print(json.dumps({k: summ.get(k) for k in ("verdict", "kappa_admissible_for_gate1")}))
+        return 0
+    if a.chunk_index is None or a.chunk_count is None or not a.arms:
+        ap.error("--chunk-index, --chunk-count and --arms are required unless --summarize is given")
     if not a.timing and not PREREGISTERED:
         print("refusing: E5 is not preregistered; only --timing (namespace tag 999) may run", file=sys.stderr)
+        return 2
+    if not a.timing and (set(a.arms) != set(FROZEN_ARMS) or a.reps != REPS_FROZEN):
+        print("refusing: frozen runs use exactly the arms fit transport hops and 10 replicates", file=sys.stderr)
         return 2
     if not a.timing and "toy" in a.arms:
         print("refusing: the toy arm is timing-only", file=sys.stderr)

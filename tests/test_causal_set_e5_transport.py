@@ -90,3 +90,53 @@ def test_work_items_chunking_covers_all():
 @pytest.mark.parametrize("arms", [["transport"], ["toy"]])
 def test_non_timing_runs_refused(tmp_path, arms):
     assert e5.main(["--arms", *arms, "--chunk-index", "0", "--chunk-count", "1", "--out", str(tmp_path)]) == 2
+
+
+def _fake_rows(m_fit=0.87, m_tr=0.87, m_far=0.87, exact=1.0, changed=0):
+    rng = np.random.default_rng(5)
+    rows = []
+    for arm, m in (("fit", m_fit), ("transport", m_tr), ("hops", None)):
+        g = e5.arm_geometry(arm)
+        nexp = g["T"] * g["L"] ** 2
+        sexp = e4.expected_safe_minimal(g["T"], g["L"])
+        for rep in range(10):
+            jit = 0.002 * (rep - 4.5)
+            labs = ["band"] + [f"{lo:g}-{hi:g}" for lo, hi in g["subs"]]
+            base = m if m is not None else m_fit
+            v = {lab: {"median": base + jit} for lab in labs}
+            if arm == "hops":
+                v["36-60"] = {"median": m_far + jit}
+            v["hops_band"] = {"median": 5.0}
+            v["ratio_by_hops"] = {"3": {"n": 10, "median": 0.9}, "5": {"n": 10, "median": 0.85}}
+            rows.append({
+                "arm": arm, "rep": rep, "status": "ok", "seed": [20261212, 37, g["ns"], rep],
+                "N": int(nexp + rng.normal(0, nexp ** 0.5)),
+                "n_safe_minimal": int(sexp + rng.normal(0, sexp ** 0.5)),
+                "per_bin": [{"core_edges": 5, "core_n": 100, "core_edge_changed_trunc": changed}] * g["n_sbins"],
+                "w": {"vertex": v, "exact": {lab: {"median": exact} for lab in labs}},
+                "edge_level": {"median": 1.0, "iqr_over_median": 0.2},
+            })
+    return rows
+
+
+def test_summary_verdict_rules():
+    s = e5.summarize(_fake_rows())
+    assert s["transport"]["verdict"] == "TRANSPORTS" and s["hops"]["verdict"] == "TRANSPORTS"
+    assert s["kappa_admissible_for_gate1"] and s["kappa_24"] == pytest.approx(1 / 0.87)
+    lo, hi = s["transport"]["ci"]
+    assert lo == pytest.approx((0.87 - 0.007) / (0.87 + 0.007)) and hi == pytest.approx((0.87 + 0.007) / (0.87 - 0.007))
+    s = e5.summarize(_fake_rows(m_tr=0.92, m_far=0.80))
+    assert (s["transport"]["verdict"], s["hops"]["verdict"]) == ("DRIFTS-UP", "DRIFTS-DOWN")
+    assert not s["kappa_admissible_for_gate1"]
+    s = e5.summarize(_fake_rows(m_tr=0.895))
+    assert s["transport"]["verdict"] == "INCONCLUSIVE"          # point 1.029, interval straddles 1.03
+    assert e5.summarize(_fake_rows(exact=1.03))["transport"]["verdict"] == "DETOUR-LIMITED"
+    assert e5.summarize(_fake_rows(changed=2))["hops"]["verdict"] == "TOP-LIMITED"
+    assert e5.summarize(_fake_rows()[:-1])["verdict"] == "INCOMPLETE"
+    assert e5.ratio_verdict((0.97, 1.03)) == "TRANSPORTS"
+
+
+def test_summarize_refuses_timing_rows(tmp_path):
+    args = ["--timing", "--arms", "toy", "--reps", "1", "--chunk-index", "0", "--chunk-count", "1"]
+    assert e5.main(args + ["--out", str(tmp_path / "c")]) == 0
+    assert e5.main(["--summarize", str(tmp_path / "c"), "--out", str(tmp_path / "s")]) == 2
