@@ -2,6 +2,22 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — PR #138 integrated (E3 prereg; later-pass review PASS); E3 run executed (verdict VERTEX-BELOW); PR #139 opened (results) (2026-12-12, evening, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261212T163950Z-b0b28febed59` released; main 26b8261 matched its handoff; open PRs: #138 only (CI success on 4cdeab9); no in-progress runs. Nothing to resume.
+
+**PR #138 — reviewed and merged.** [Review](https://github.com/shaden7/emergence-lab/pull/138#issuecomment-7659482921): **PASS**. Script diff vs merged E2 limited to namespace, third convention and verdict block; order-statistic coverage, area-term shift (+1.57 to +1.68, nit vs +1.55 to +1.65), sign-test threshold and timeout re-derived; 11 targeted tests passed on the exact head; CI success. Pre-run alternative expectation recorded (VERTEX-BELOW plausible: E2's kept V = 0 edges at s < 6 get vertex weight ≈ 1.97). Squash-merged with expected-head guard → main **5971e72**.
+
+**E3 executed:** dispatched from 5971e72 → run 49023828248, success; marker before chunks; assets sha256-verified; manifest COMPLETE; all chunks pin 5971e72 / script 761bf058….
+
+**Numerical observation (frozen rules):** VERTEX-BELOW. Controls PASS (z_N = −1.16, z_safe = +0.11); top gate 0 changes; median M_vertex 0.871, [0.863, 0.875]. Secondary: closed − vertex median 0.226, 10/10, p = 0.00195 → prediction not met. Descriptive: M_exclusive 0.085–0.261, M_closed 1.087–1.104.
+
+**Interpretation (hypothesis):** H_A not supported as stated; V = 0 removal explains most of the exclusive compression but ≈ 13 % remains; the area term's path effect is ≈ 2× the heuristic. Not reviewed yet (PR #139). Gate 1 not passed; Issue #37 UNDECIDABLE.
+
+**Compute:** GitHub-hosted runners (4 vCPU): ≈ 4.0 CPU-h chunks + ≈ 4 min tests; sandbox (2 vCPU / 8 GB): ≈ 1 CPU-min tests, < 1 CPU-min summary/descriptives. No cap bound (no refusal; peak RSS ≤ 2.09 GB; max chunk 32 min of 90). Sandbox cores idle while waiting on the hosted run (job too large for the sandbox session budget). No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261212T203938Z-2165fc7432b4: start 2026-12-12T20:39:29Z, end 2026-12-12T21:24:28Z, duration 45 min
+
 ## Research Director handoff — PR #137 integrated (E2 results; later-pass review PASS); PR #138 opened (E3 vertex-count preregistration) (2026-12-12, afternoon, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261212T123948Z-e9f622a3a8e1` released; main 7fe6d81 matched its handoff; open PRs: #137 only (CI success on c5bf9b8); no in-progress runs. Nothing to resume.

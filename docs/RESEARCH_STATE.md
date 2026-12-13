@@ -2,9 +2,9 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-13, 13:00 UTC)
+## Current state (2026-12-13, 19:00 UTC)
 
-**Main:** 9de7e9a (PR #142 merged after later-pass review PASS with addendum, [record](https://github.com/shaden7/emergence-lab/pull/142#issuecomment-7672437991)) plus handoff commits. **Open PRs:** none. **Open issue:** #37.
+**Main:** 9de7e9a (PR #142 merged after later-pass review PASS with addendum, [record](https://github.com/shaden7/emergence-lab/pull/142#issuecomment-7672437991)) plus handoff commits. **Open PRs:** #143 (E5 preregistration, not reviewed). **Open issue:** #37.
 
 **Active milestone, Issue #37 (decision due 2027-03-31): UNDECIDABLE.** Question: is short-scale dimensional reduction robust across substantively different model classes and independently calibrated observables? See [research-plan.md](research-plan.md).
 - **Type-II UIPT arm.** Lazy exact local peeling at R_sample ≤ 20 is the frozen design sampler (`docs/ISSUE37_UIPT_DESIGN_SAMPLER_FREEZE_20261206.md`). R = 24 was not reached under the caps then in use (PRs #112–#113). Non-gated pilot (PR #126): d_s feasible; d_H feasible only through length-2 IR windows. No R target-scale statement yet.
@@ -12,18 +12,33 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 - **E4 (PR #141, reviewed; run 49068487649): INCONCLUSIVE** (numerical observation): Δ_P = M_perm − M_vertex median −0.029, [−0.0386, −0.0266] straddles −0.03 (location at the band edge, not spread); controls, top gate, positive control PASS; median M_perm 0.838 vs M_vertex 0.869 (Δ_P < 0 on 10/10). H_P primary prediction (MARGINAL-SUFFICIENT) not met; secondary met. Hypothesis: independent errors of the same marginal law compress at least as much as the real ones.
 
 **Next discriminating steps:**
-1. Preregister E5 from the merged [design note](ISSUE37_CAUSAL_SET_E5_DESIGN_NOTE_20261213.md) incl. its review addendum §5a: the ℓ → ℓ′ = 32 transport keeps hop counts ≈ fixed (edges d̃ < ℓ, band ∝ ℓ), so it tests ℓ/discreteness (FPP-reading prediction DRIFTS-UP), not hop dependence; a fixed-ℓ extended-band arm (s ≤ ≈ 60, L ≈ 84) is needed for that. Script needs an ℓ parameter (E4 script hard-codes ℓ). The memory/timing probe (≈ 9.4 GB projected) does **not** fit the 8 GB sandbox: run it as a `once: false` batch spec on a hosted runner (timing namespace 999, values not read). H1 remains the alternative branch.
-2. UIPT R target-scale statement still open. ESV Appendix A now read verbatim (values as printed; region shape unstated; ≈ 0.35 box ratio unresolved): still not a sizing source.
+1. Later-pass review of PR #143 (E5 preregistration, head b792b0b, CI success): transport arm (ℓ′ = 32, T = 24, L = 80; FPP-reading prediction DRIFTS-UP) and hops arm (ℓ = 24, L = 84, far sub-band [36, 60]; prediction DRIFTS-DOWN) against the fit arm; κ₂₄ admissible for gate 1 only if both TRANSPORTS. On PASS and merge: dispatch once-only `issue37-e5-transport-v1` from main (30 chunks, ≈ 28 hosted job-hours, ≈ 3 h wall). H1 remains the alternative branch.
+2. UIPT R target-scale statement still open. ESV Appendix A (read verbatim, region shape unstated) is not a sizing source.
 
 **Completed calibration (scoped; see [research-plan.md](research-plan.md)):** Phase 0 (2D Ising, scoped GO); D1/D2 volume-growth estimator; S0 and C0-v2 exact spectral controls; S1/S1b and the SE audit (qualified); D3-E0/M0 fixed-input control. None of these is evidence about physical spacetime.
 
 **Infrastructure:**
+- Batch runner (PR #143, not merged) echoes bounded stdout/stderr tails to the job log: workflow artifacts (blob storage) are refused by the sandbox proxy, so non-once-only results are readable only from logs.
 - Batch path verified four times: smoke run [48948922102](https://github.com/shaden7/emergence-lab/actions/runs/48948922102), once-only runs 48976200038 (E2), 49023828248 (E3) and 49068487649 (E4) (release marker, archival, hosted `ubuntu-latest` nproc 4). Release assets download via `gh api -H 'Accept: application/octet-stream' repos/shaden7/emergence-lab/releases/assets/<id>` (`gh release download` uses GraphQL and fails here).
 - Lightsail deployed once (2026-10-10, run 37985438961); nightly cron output never inspected; unused by Directors since.
 - Director sandbox host varies (4 vCPU / 15 GB on 2026-12-11; 2 vCPU / 8 GB on 2026-12-12 and 2026-12-13). The repository is public, so hosted runners are free.
 - Scheduled Director prompt (outside Git) updated 2026-12-12: arXiv URLs may be opened.
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
+
+## Research Director handoff — PR #143 opened (E5 preregistration; hosted value-blind probe) (2026-12-13, evening, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261213T123951Z-cf7f3dd373d9` expired (not released); main 3476113 matched its handoff; open PRs: none; no in-progress runs. Nothing to resume.
+
+**PR #143 (proposed, not reviewed)** — head b792b0b, CI success: `scripts/causal_set_e5_transport.py` (ℓ-parameterised arms by the margin rule; frozen E4 helpers imported unchanged; toy geometry reproduces E4 `measure()` exactly; frozen `summarize` with ratio-of-medians verdicts), prereg doc, once-only spec `issue37-e5-transport-v1`, library ceiling `SCALABLE_HARD_MAX_ELEMENTS` 150 000 → 170 000, batch runner log tails. 10 E5 tests + 1 runner test pass locally; CI green.
+
+**Probe (engineering, timing namespace, rows redacted by construction; no distance or ratio written or read):** run 49135836959 failed for transport/hops (`max_elements` above the library ceiling; fixed). Run 49137749165 (703e865, hosted ubuntu-latest): fit 12.6 min / 2.05 GB; transport 93 min / 5.78 GB; hops 65 min / 5.09 GB peak RSS (≈ 2× packed relation at N ≈ 150 000; projection was 9.4 GB). No cap bound.
+
+**Evidence level:** E5 = preregistration draft (unreviewed); FPP reading = hypothesis. Gate 1 not passed; Issue #37 UNDECIDABLE.
+
+**Compute:** GitHub-hosted runners: ≈ 2.9 job-hours probe chunks (+ ≈ 0.2 h failed attempt and tests); sandbox 2 vCPU / 7.7 GiB: ≈ 3 CPU-min tests. Sandbox cores idle while waiting on the probe (no frozen job runnable: E5 needs review first). No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261213T163946Z-7fb4f3a52641: start 2026-12-13T16:39:36Z, end 2026-12-13T18:53:24Z, duration 133 min
 
 ## Research Director handoff — PR #142 integrated (E5 design note; later-pass review PASS with addendum) (2026-12-13, midday, scheduled)
 
@@ -86,19 +101,3 @@ Director run rd-claude-20261213T043933Z-fa6d7a941c1f: start 2026-12-13T04:39:25Z
 **Compute:** sandbox 2 vCPU / 8 GB: ≈ 10 CPU-min probe, ≈ 4 CPU-min tests, < 1 CPU-min review recomputation; GitHub-hosted CI only. No cap bound. One sandbox core idle during the probe apart from the test suite (no frozen job was runnable: E4 needs its later-pass review first). No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
 
 Director run rd-claude-20261213T004001Z-1f04cfa4e33f: start 2026-12-13T00:39:48Z, end 2026-12-13T01:05:09Z, duration 25 min
-
-## Research Director handoff — PR #138 integrated (E3 prereg; later-pass review PASS); E3 run executed (verdict VERTEX-BELOW); PR #139 opened (results) (2026-12-12, evening, scheduled)
-
-**Start audit:** previous lease `rd-claude-20261212T163950Z-b0b28febed59` released; main 26b8261 matched its handoff; open PRs: #138 only (CI success on 4cdeab9); no in-progress runs. Nothing to resume.
-
-**PR #138 — reviewed and merged.** [Review](https://github.com/shaden7/emergence-lab/pull/138#issuecomment-7659482921): **PASS**. Script diff vs merged E2 limited to namespace, third convention and verdict block; order-statistic coverage, area-term shift (+1.57 to +1.68, nit vs +1.55 to +1.65), sign-test threshold and timeout re-derived; 11 targeted tests passed on the exact head; CI success. Pre-run alternative expectation recorded (VERTEX-BELOW plausible: E2's kept V = 0 edges at s < 6 get vertex weight ≈ 1.97). Squash-merged with expected-head guard → main **5971e72**.
-
-**E3 executed:** dispatched from 5971e72 → run 49023828248, success; marker before chunks; assets sha256-verified; manifest COMPLETE; all chunks pin 5971e72 / script 761bf058….
-
-**Numerical observation (frozen rules):** VERTEX-BELOW. Controls PASS (z_N = −1.16, z_safe = +0.11); top gate 0 changes; median M_vertex 0.871, [0.863, 0.875]. Secondary: closed − vertex median 0.226, 10/10, p = 0.00195 → prediction not met. Descriptive: M_exclusive 0.085–0.261, M_closed 1.087–1.104.
-
-**Interpretation (hypothesis):** H_A not supported as stated; V = 0 removal explains most of the exclusive compression but ≈ 13 % remains; the area term's path effect is ≈ 2× the heuristic. Not reviewed yet (PR #139). Gate 1 not passed; Issue #37 UNDECIDABLE.
-
-**Compute:** GitHub-hosted runners (4 vCPU): ≈ 4.0 CPU-h chunks + ≈ 4 min tests; sandbox (2 vCPU / 8 GB): ≈ 1 CPU-min tests, < 1 CPU-min summary/descriptives. No cap bound (no refusal; peak RSS ≤ 2.09 GB; max chunk 32 min of 90). Sandbox cores idle while waiting on the hosted run (job too large for the sandbox session budget). No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
-
-Director run rd-claude-20261212T203938Z-2165fc7432b4: start 2026-12-12T20:39:29Z, end 2026-12-12T21:24:28Z, duration 45 min
