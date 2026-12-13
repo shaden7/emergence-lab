@@ -1,0 +1,11 @@
+{
+  "name": "issue37-e4-path-selection-v1",
+  "description": "Issue #37 causal-set E4: path-selection test of the vertex-count compression at ell = 24 on 10 sprinklings (T = 20, L = 60, rho = 1): one vertex-count edge set, path metric under d~ weights, exact Euclidean weights and within-bin permuted residuals d~ - s. Frozen in docs/ISSUE37_CAUSAL_SET_E4_PATH_SELECTION_PREREG_20261213.md. One replicate per chunk. Non-gated for Issue #37.",
+  "script": "scripts/causal_set_e4_path_selection.py",
+  "args": [],
+  "chunks": 10,
+  "max_parallel": 10,
+  "timeout_minutes": 90,
+  "once": true,
+  "seed_namespace": "[20261212, 37, 8, rep], rep = 0..9; permutations [20261212, 37, 8, rep, 1, p], p = 0..2"
+}
