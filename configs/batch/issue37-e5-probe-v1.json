@@ -1,0 +1,11 @@
+{
+  "name": "issue37-e5-probe-v1",
+  "description": "Issue #37 causal-set E5 engineering probe (not an experiment, not preregistered): timing/memory of one sprinkling per proposed arm (fit ell = 24 L = 60; transport ell = 32 T = 24 L = 80; hops ell = 24 L = 84) on a hosted runner. Timing namespace [20261212, 37, ns, 999, 0], ns = 9, 10, 11. Rows are redacted by the script (sizes, wall times, peak RSS only; no distance or ratio is written). Repeatable (once: false).",
+  "script": "scripts/causal_set_e5_transport.py",
+  "args": ["--timing", "--arms", "fit", "transport", "hops", "--reps", "1"],
+  "chunks": 3,
+  "max_parallel": 3,
+  "timeout_minutes": 300,
+  "once": false,
+  "seed_namespace": "[20261212, 37, ns, 999, 0], ns = 9, 10, 11 (timing tag; never a frozen namespace)"
+}
