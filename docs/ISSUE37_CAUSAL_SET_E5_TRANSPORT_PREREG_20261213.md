@@ -1,6 +1,6 @@
 # Issue #37 — causal-set arm: E5 preregistration (calibration transport across cutoff and hop number)
 
-**Status:** preregistration draft (2026-12-13), PR #143. Sections 1–7 are frozen when a later-pass review records PASS and the PR merges; until then `PREREGISTERED = False` in the script and only the redacted timing namespace (tag 999) can run. **No seed of namespaces 9, 10 or 11 has been drawn.** Builds on the reviewed [E5 design note](ISSUE37_CAUSAL_SET_E5_DESIGN_NOTE_20261213.md) incl. addendum §5a, and on E4 ([prereg](ISSUE37_CAUSAL_SET_E4_PATH_SELECTION_PREREG_20261213.md), PR #141).
+**Status:** preregistration draft (2026-12-13), PR #143. Sections 1–7 are frozen when a later-pass review records PASS and the PR merges. The script sets `PREREGISTERED = True` in this PR so the frozen spec can run after merge; the once-only spec can be dispatched only from `main`, so the review/merge gate is what keeps namespaces 9–11 unused until then. The hosted probe ran with `PREREGISTERED = False` (commits 84ae91a, 703e865). **No seed of namespaces 9, 10 or 11 has been drawn.** Builds on the reviewed [E5 design note](ISSUE37_CAUSAL_SET_E5_DESIGN_NOTE_20261213.md) incl. addendum §5a, and on E4 ([prereg](ISSUE37_CAUSAL_SET_E4_PATH_SELECTION_PREREG_20261213.md), PR #141).
 
 ## 1. Question
 
@@ -38,11 +38,21 @@ Per arm and sub-band: ratio to M_fit with interval; path ratio by hop count (med
 
 ## 5. Execution
 
-One once-only batch spec over the 30 work items (arm × replicate), one item per chunk, timeout set from the hosted probe (§6). Script refuses non-timing runs unless exactly the three arms and 10 replicates are requested. Frozen dispatch only after review and merge, from `main`.
+`configs/batch/issue37-e5-transport-v1.json`: once-only, 30 chunks (one work item = arm × replicate each, order fit 0–9, transport 0–9, hops 0–9), `max_parallel` 20, `timeout_minutes` 210 (≈ 2.3 × the slowest probe item, §6a). Script refuses non-timing runs unless exactly the three arms and 10 replicates are requested. Frozen dispatch only after review and merge, from `main`.
 
 ## 6. Engineering probe (timing namespace, redacted)
 
 Probe spec `configs/batch/issue37-e5-probe-v1.json` (`once: false`): one sprinkling per arm, `[20261212, 37, ns, 999, 0]`. Rows hold only sizes, wall times and peak RSS (redaction tested); no distance or ratio was written or read. First attempt, run 49135836959 (commit 84ae91a): fit chunk succeeded (562 s wall, values redacted); transport and hops chunks failed in < 1 s because `max_elements` (1.25 × expected N) exceeded the library ceiling `SCALABLE_HARD_MAX_ELEMENTS` = 150 000. Fixes in this PR: `max_elements` = expected N + 10σ; ceiling raised to 170 000 (largest round value ≤ `max_elements_for_memory(16 GiB)`); the batch runner now echoes bounded stdout/stderr tails into the job log, because workflow artifacts are not downloadable from the Director sandbox (blob-storage host refused by the proxy). Second attempt: §6a.
+
+### 6a. Probe results (run 49137749165, commit 703e865, hosted `ubuntu-latest`, values from the job logs)
+
+| arm | N | n_A | antichain pairs | relation s | witness s | graph s | wall min | peak RSS GB |
+|---|---|---|---|---|---|---|---|---|
+| fit | 71 564 | 3 110 | 4.83 × 10⁶ | 118 | 621 | 13 | 12.6 | 2.05 |
+| transport | 153 685 | 5 664 | 1.60 × 10⁷ | 606 | 4 858 | 92 | 93.0 | 5.78 |
+| hops | 140 899 | 6 164 | 1.90 × 10⁷ | 241 | 3 538 | 104 | 65.0 | 5.09 |
+
+Peak RSS is reached at the relation stage in all arms: ≈ 1.96 × the packed relation at N ≈ 154 000 (3.2 × at N ≈ 72 000, where fixed overheads dominate), below the 9.4 GB projection and inside 75 % of the 16 GB runner; no cap bound. The transport witness stage is ≈ 1.6 × slower per pair·N than the hops arm on its runner (runner variance or cache effects; not investigated). Projected frozen cost: 10 × (12.6 + 93 + 65) min ≈ 28 job-hours on free hosted runners, ≈ 3 h wall with 20 concurrent jobs. The 210 min timeout leaves 2.3 × margin on the slowest item; a timeout is archived as INCOMPLETE, not rerun.
 
 ## 7. Unchanged after any frozen draw
 

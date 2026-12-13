@@ -1,0 +1,11 @@
+{
+  "name": "issue37-e5-transport-v1",
+  "description": "Issue #37 causal-set E5: transport test of a constant path-metric calibration kappa_24 along the cutoff axis (ell' = 32, T = 24, L = 80) and the hop axis (ell = 24, L = 84, band to 60), with the fit arm (ell = 24, L = 60). 10 sprinklings per arm, rho = 1. Frozen in docs/ISSUE37_CAUSAL_SET_E5_TRANSPORT_PREREG_20261213.md. One (arm, replicate) per chunk. Non-gated for Issue #37.",
+  "script": "scripts/causal_set_e5_transport.py",
+  "args": ["--arms", "fit", "transport", "hops", "--reps", "10"],
+  "chunks": 30,
+  "max_parallel": 20,
+  "timeout_minutes": 210,
+  "once": true,
+  "seed_namespace": "[20261212, 37, ns, rep], ns = 9 (fit), 10 (transport), 11 (hops), rep = 0..9"
+}

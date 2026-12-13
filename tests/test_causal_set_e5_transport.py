@@ -71,7 +71,7 @@ def test_timing_rows_are_redacted_and_deterministic(tmp_path):
         assert r["seed"] == e5.BASE + [0, e5.TIMING_TAG, r["rep"]]
         assert r["status"] == "ok" and r["peak_rss_mb"] >= r["rss_after_witness_mb"] > 0
     man = json.loads((tmp_path / "c0" / "manifest_chunk_000.json").read_text())
-    assert man["redacted"] and not man["preregistered"] and man["items"] == [["toy", 0]]
+    assert man["redacted"] and man["preregistered"] == e5.PREREGISTERED and man["items"] == [["toy", 0]]
     assert e5.main(args + ["--chunk-index", "0", "--chunk-count", "2", "--out", str(tmp_path / "again")]) == 0
     a = json.loads((tmp_path / "c0" / "row_toy_000.json").read_text())
     b = json.loads((tmp_path / "again" / "row_toy_000.json").read_text())
@@ -88,9 +88,18 @@ def test_work_items_chunking_covers_all():
     assert got == items
 
 
-@pytest.mark.parametrize("arms", [["transport"], ["toy"]])
-def test_non_timing_runs_refused(tmp_path, arms):
-    assert e5.main(["--arms", *arms, "--chunk-index", "0", "--chunk-count", "1", "--out", str(tmp_path)]) == 2
+@pytest.mark.parametrize("args", [["--arms", "transport", "--reps", "10"], ["--arms", "toy", "--reps", "10"],
+                                  ["--arms", "fit", "transport", "hops", "--reps", "2"]])
+def test_non_frozen_non_timing_runs_refused(tmp_path, args):
+    assert e5.main([*args, "--chunk-index", "0", "--chunk-count", "1", "--out", str(tmp_path)]) == 2
+
+
+def test_frozen_spec_matches_script():
+    spec = json.loads((ROOT / "configs/batch/issue37-e5-transport-v1.json").read_text())
+    assert spec["once"] and spec["script"] == "scripts/causal_set_e5_transport.py"
+    assert spec["args"] == ["--arms", *e5.FROZEN_ARMS, "--reps", str(e5.REPS_FROZEN)]
+    assert spec["chunks"] == len(e5.work_items(list(e5.FROZEN_ARMS), e5.REPS_FROZEN)) == 30
+    assert e5.PREREGISTERED and e5.TOL_T == 0.03 and e5.HOP_FAR == "36-60"
 
 
 def _fake_rows(m_fit=0.87, m_tr=0.87, m_far=0.87, exact=1.0, changed=0):

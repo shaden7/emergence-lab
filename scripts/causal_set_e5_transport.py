@@ -1,9 +1,8 @@
 """Issue #37 causal-set arm: E5 engineering script (calibration fit, cutoff transport, hop arm).
 
 Design: docs/ISSUE37_CAUSAL_SET_E5_DESIGN_NOTE_20261213.md (reviewed, incl. addendum 5a).
-NOT YET PREREGISTERED. Until a reviewed preregistration freezes the arms, thresholds and seed
-namespaces, this script runs only in the timing namespace (--timing, tag 999), and timing
-rows are REDACTED: they hold engineering fields only (sizes, wall times, peak RSS), never a
+Preregistration: docs/ISSUE37_CAUSAL_SET_E5_TRANSPORT_PREREG_20261213.md (PR #143). Timing
+rows (--timing, tag 999) are REDACTED: they hold engineering fields only (sizes, wall times, peak RSS), never a
 distance, ratio or edge statistic. A probe on a hosted runner is therefore value-blind by
 construction.
 
@@ -70,7 +69,7 @@ SBIN_W = 2.0
 TOP_GATE_MAX = e4.TOP_GATE_MAX
 TOL = 1e-9
 BIG = e4.BIG
-PREREGISTERED = False          # set True only by the reviewed preregistration PR
+PREREGISTERED = True           # PR #143; frozen at merge after later-pass review (docs/ISSUE37_CAUSAL_SET_E5_TRANSPORT_PREREG_20261213.md)
 
 ARMS = {
     # namespaces are proposals: fit 9, transport 10 (design note s3), hops 11 (addendum 5a)
