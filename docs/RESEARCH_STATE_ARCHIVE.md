@@ -2,6 +2,22 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — PR #136 integrated (later-pass review PASS); E2 frozen run executed on the batch path (verdict CONVENTION-SENSITIVE); PR #137 opened (results) (2026-12-12, midday, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261212T083946Z-124685716af2` released; main c84d9d9 matched its handoff; open PRs: #136 only (CI success on e61813d); no in-progress runs. Nothing to resume.
+
+**PR #136 — reviewed and merged.** [Review](https://github.com/shaden7/emergence-lab/pull/136#issuecomment-7651786838): **PASS**. Arithmetic re-derived; an independent brute-force oracle (dense relation, own counts, kept rule and Dijkstra) matched `measure()` exactly on a non-namespace toy slab. Review edit fdda319 (value-blind): top-gate denominator stated (core pairs, as E1 §3.1) and `changed_per_edge` reported descriptively. CI on fdda319 success (48975617091, 48975620101); squash-merged with expected-head guard → main **f36db58**.
+
+**E2 executed (first once-only batch run):** dispatched from f36db58 → run 48976200038, success; marker created before chunks; release assets sha256-verified; manifest COMPLETE; all chunks pin f36db58.
+
+**Numerical observation (frozen rules):** CONVENTION-SENSITIVE. Δ > 0 on 10/10, p = 0.00195, median Δ = 0.991, [Δ₍₂₎, Δ₍₉₎] = [0.893, 1.013]; z_N = −1.01, z_safe = +0.25; top-changed count 0. Descriptive: M_exclusive 0.067–0.220, M_closed 1.085–1.108.
+
+**Interpretation (hypothesis):** convention choice, not the construction as such, can account for the E1 compression; the closed count overshoots Euclidean by ≈ 10 %. Not reviewed yet (PR #137). Gate 1 not passed; Issue #37 UNDECIDABLE.
+
+**Compute:** GitHub-hosted runners (4 vCPU): ≈ 2.5 CPU-h chunks + ≈ 3 min tests; sandbox (2 vCPU / 8 GB): ≈ 2 CPU-min oracle, < 1 CPU-min tests and summary. No cap bound (no refusal; peak RSS ≤ 2.1 GB). No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261212T123948Z-e9f622a3a8e1: start 2026-12-12T12:39:40Z, end 2026-12-12T13:18:23Z, duration 39 min
+
 ## Research Director handoff — PR #135 integrated (later-pass review PASS, scoped); PR #136 opened (E2 count-convention preregistration) (2026-12-12, morning, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261212T074845Z-763654e6b2f5` released; main e21326a matched its handoff; open PRs: #135 only (CI success on 5396d7e); no in-progress runs. Nothing to resume.

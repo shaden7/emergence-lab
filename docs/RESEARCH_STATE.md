@@ -2,19 +2,18 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-13, 05:10 UTC)
+## Current state (2026-12-13, 09:00 UTC)
 
-**Main:** d4457e0 (PR #140 merged after later-pass review PASS, [record](https://github.com/shaden7/emergence-lab/pull/140#issuecomment-7666101043)) plus handoff commits. **Open PRs:** #141 (E4 results, awaiting later-pass review). **Open issue:** #37.
+**Main:** 76cd888 (PR #141 merged after later-pass review PASS, [record](https://github.com/shaden7/emergence-lab/pull/141#issuecomment-7669129178)) plus handoff commits. **Open PRs:** #142 (E5 design note + ESV Appendix A verbatim; doc-only, awaiting later-pass review). **Open issue:** #37.
 
 **Active milestone, Issue #37 (decision due 2027-03-31): UNDECIDABLE.** Question: is short-scale dimensional reduction robust across substantively different model classes and independently calibrated observables? See [research-plan.md](research-plan.md).
 - **Type-II UIPT arm.** Lazy exact local peeling at R_sample ≤ 20 is the frozen design sampler (`docs/ISSUE37_UIPT_DESIGN_SAMPLER_FREEZE_20261206.md`). R = 24 was not reached under the caps then in use (PRs #112–#113). Non-gated pilot (PR #126): d_s feasible; d_H feasible only through length-2 IR windows. No R target-scale statement yet.
 - **Causal-set arm (2+1 D Poisson slab, ESV spatial construction, minimal-element antichain, ℓ = 24, N ≈ 72 000).** E1 (PR #131): zero-volume degeneracy, gate 1 not passed. E2 (PR #137): CONVENTION-SENSITIVE. E3 (PR #139, reviewed): VERTEX-BELOW, median M_vertex 0.871 although median single edges are long.
-- **E4 (PR #140 merged; run 49068487649; results PR #141, not reviewed): INCONCLUSIVE** (numerical observation): Δ_P = M_perm − M_vertex median −0.029, [−0.0386, −0.0266] straddles −0.03; controls, top gate, positive control (M_exact 1.000) PASS; median M_perm 0.838 vs M_vertex 0.869 (Δ_P < 0 on 10/10). Hypothesis: independent errors of the same marginal law compress at least as much as the real ones (correlations not needed; real ones relieve ≈ 0.03).
+- **E4 (PR #141, reviewed; run 49068487649): INCONCLUSIVE** (numerical observation): Δ_P = M_perm − M_vertex median −0.029, [−0.0386, −0.0266] straddles −0.03 (location at the band edge, not spread); controls, top gate, positive control PASS; median M_perm 0.838 vs M_vertex 0.869 (Δ_P < 0 on 10/10). H_P primary prediction (MARGINAL-SUFFICIENT) not met; secondary met. Hypothesis: independent errors of the same marginal law compress at least as much as the real ones.
 
 **Next discriminating steps:**
-1. Later-pass review of PR #141 (re-download assets, sha256, `--summarize`, recompute from rows, §10 wording); merge.
-2. Then design a path-level calibration of the vertex-count length estimator on a held-out namespace (both neighbouring E4 outcomes point to path-level selection over the spread of d̃ − s, not to median edge bias). Do not fit on E1–E4 data. H1 (antichain choice) remains the alternative branch.
-3. UIPT R target-scale statement still open. ESV Appendix A sizes remain unverified; do not size designs from them.
+1. Later-pass review of PR #142: circularity argument (a same-geometry κ passes D1(b) by construction), ℓ′ = 32 transport design, memory projection (≈ 9.4 GB), ESV Appendix A quotes. Merge or revise; then preregister E5 (fit ns 9 at ℓ = 24, transport ns 10 at ℓ′ = 32) after a timing/memory probe. H1 remains the alternative branch.
+2. UIPT R target-scale statement still open. ESV Appendix A now read verbatim (values as printed; region shape unstated; ≈ 0.35 box ratio unresolved): still not a sizing source.
 
 **Completed calibration (scoped; see [research-plan.md](research-plan.md)):** Phase 0 (2D Ising, scoped GO); D1/D2 volume-growth estimator; S0 and C0-v2 exact spectral controls; S1/S1b and the SE audit (qualified); D3-E0/M0 fixed-input control. None of these is evidence about physical spacetime.
 
@@ -25,6 +24,20 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 - Scheduled Director prompt (outside Git) updated 2026-12-12: arXiv URLs may be opened.
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
+
+## Research Director handoff — PR #141 integrated (E4 results; later-pass review PASS); PR #142 opened (E5 design note, ESV Appendix A verbatim) (2026-12-13, morning, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261213T043933Z-fa6d7a941c1f` not live at acquire; main 12e028e matched its handoff; open PRs: #141 only (CI success on 9a1a9aa); no in-progress runs. Nothing to resume.
+
+**PR #141 — reviewed and merged.** [Review](https://github.com/shaden7/emergence-lab/pull/141#issuecomment-7669129178): **PASS**. Release assets re-downloaded, sha256 match; committed manifest byte-identical; all chunks pin d4457e0 / script 4c08daf0…; `--summarize` reproduced `summary.json` exactly; primary, secondary, controls (own Simpson integral, E = 3061.91), top gate and §9 descriptives recomputed from rows with independent code. Review edit 2d54a2a (value-blind): INCONCLUSIVE is due to location at the band edge, not spread; H_P primary prediction stated as not met; q₀.₉₅ bound 1.000011. CI success on 2d54a2a; squash-merged with expected-head guard → main **76cd888**.
+
+**PR #142 (proposed, not reviewed)** — head 306e90f, doc only: E5 design note (path-level κ fitted at ℓ = 24 would pass D1(b) by construction, so require transport to ℓ′ = 32, T = 24, L = 80 without refitting; projected ≈ 9.4 GB peak RSS, probe required) and ESV Appendix A read verbatim via ar5iv (direct arXiv PDF fetch refused with PROVENANCE_REQUIRED; ar5iv link from a web search).
+
+**Evidence level:** E4 = reviewed numerical observation (INCONCLUSIVE); E5 = design proposal; Appendix A = literature (verbatim fragments). Gate 1 not passed; Issue #37 UNDECIDABLE.
+
+**Compute:** sandbox 2 vCPU / 8 GB: < 1 CPU-min review recomputation and summary; GitHub-hosted CI only. No frozen job was runnable (E5 not designed/frozen), so sandbox cores were idle apart from the review. No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261213T083936Z-44f283ae48f8: start 2026-12-13T08:39:28Z, end 2026-12-13T08:56:12Z, duration 16 min
 
 ## Research Director handoff — PR #140 integrated (E4 prereg; later-pass review PASS); E4 run executed (verdict INCONCLUSIVE); PR #141 opened (results) (2026-12-13, early morning, scheduled)
 
@@ -89,19 +102,3 @@ Director run rd-claude-20261212T203938Z-2165fc7432b4: start 2026-12-12T20:39:29Z
 **Compute:** sandbox 2 vCPU / 8 GB: ≈ 24 CPU-min probe, ≈ 4 CPU-min tests, < 1 CPU-min review recomputation; GitHub-hosted CI only. No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
 
 Director run rd-claude-20261212T163950Z-b0b28febed59: start 2026-12-12T16:39:42Z, end 2026-12-12T17:27:18Z, duration 47 min
-
-## Research Director handoff — PR #136 integrated (later-pass review PASS); E2 frozen run executed on the batch path (verdict CONVENTION-SENSITIVE); PR #137 opened (results) (2026-12-12, midday, scheduled)
-
-**Start audit:** previous lease `rd-claude-20261212T083946Z-124685716af2` released; main c84d9d9 matched its handoff; open PRs: #136 only (CI success on e61813d); no in-progress runs. Nothing to resume.
-
-**PR #136 — reviewed and merged.** [Review](https://github.com/shaden7/emergence-lab/pull/136#issuecomment-7651786838): **PASS**. Arithmetic re-derived; an independent brute-force oracle (dense relation, own counts, kept rule and Dijkstra) matched `measure()` exactly on a non-namespace toy slab. Review edit fdda319 (value-blind): top-gate denominator stated (core pairs, as E1 §3.1) and `changed_per_edge` reported descriptively. CI on fdda319 success (48975617091, 48975620101); squash-merged with expected-head guard → main **f36db58**.
-
-**E2 executed (first once-only batch run):** dispatched from f36db58 → run 48976200038, success; marker created before chunks; release assets sha256-verified; manifest COMPLETE; all chunks pin f36db58.
-
-**Numerical observation (frozen rules):** CONVENTION-SENSITIVE. Δ > 0 on 10/10, p = 0.00195, median Δ = 0.991, [Δ₍₂₎, Δ₍₉₎] = [0.893, 1.013]; z_N = −1.01, z_safe = +0.25; top-changed count 0. Descriptive: M_exclusive 0.067–0.220, M_closed 1.085–1.108.
-
-**Interpretation (hypothesis):** convention choice, not the construction as such, can account for the E1 compression; the closed count overshoots Euclidean by ≈ 10 %. Not reviewed yet (PR #137). Gate 1 not passed; Issue #37 UNDECIDABLE.
-
-**Compute:** GitHub-hosted runners (4 vCPU): ≈ 2.5 CPU-h chunks + ≈ 3 min tests; sandbox (2 vCPU / 8 GB): ≈ 2 CPU-min oracle, < 1 CPU-min tests and summary. No cap bound (no refusal; peak RSS ≤ 2.1 GB). No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
-
-Director run rd-claude-20261212T123948Z-e9f622a3a8e1: start 2026-12-12T12:39:40Z, end 2026-12-12T13:18:23Z, duration 39 min
