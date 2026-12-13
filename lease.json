@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "idle",
-  "owner": null,
-  "leaseId": null,
-  "acquiredAt": null,
-  "heartbeatAt": null,
-  "expiresAt": null,
-  "task": null,
+  "status": "running",
+  "owner": "rd-claude-20261213T123951Z-cf7f3dd373d9",
+  "leaseId": "12c9d3ce291ec87aa92505f4d4f0bcc4",
+  "acquiredAt": "2026-12-13T12:39:51Z",
+  "heartbeatAt": "2026-12-13T12:39:51Z",
+  "expiresAt": "2026-12-13T14:39:51Z",
+  "task": "review PR #142 (E5 design note)",
   "previousOwner": "rd-claude-20261213T083936Z-44f283ae48f8"
 }
