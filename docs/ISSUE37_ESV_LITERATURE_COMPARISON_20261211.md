@@ -28,6 +28,7 @@ Quotes below are short excerpts; equation and section numbers are those of the P
 - Sec. 4.1.1 (2 D): "for ℓ ∼ ℓ_DAS, the deviation from the continuum becomes significant not only for small distances, but also for large distances."
 - 1905 Sec. II: v_m = ζ_n d_m^n. **No numerical d_m is given** in 1905. The graph cutoffs d_c used there are 3.5, 3.9, 4.3, 5.9, 7.9, 9.8 and 11.8 across Figs. 2, 5, 6, 8 and 9 (**[corrected 2026-12-12]**: Fig. 2 itself shows only 4.3, 7.9 and 11.8). The antichains have "an average of 1600 points". Fig. 3 uses r_0 = 2.166, "the critical distance above which an element has more than one nearest neighbour".
 - [summary only, unverified] Appendix A, n = 3, K = 0: L_t = L_x = L_y = 60, N = 75 510, |A| = 1571. These are the numbers already quoted in the merged [spatial reference](ISSUE37_CAUSAL_SET_SPATIAL_REFERENCE_20261127.md).
+  - **[added 2026-12-13] Appendix A read verbatim (ar5iv HTML, https://ar5iv.arxiv.org/html/1809.06192, stored copy; quotes capped at 125 characters by the fetch tool).** Verbatim: "Here L_t, L_x, L_y refer to the continuum dimension of the patch of spacetime used for the sprinkling." and "N is the size of the causal set and AC_size the size of the corresponding, inextendible and minimal antichain." Table A.1 (K = 0) values confirmed: n = 2: L_t = L_x = 400, N = 58 674, AC_size = 227; n = 3: L_t = L_x = L_y = 60, N = 75 510, AC_size = 1571. Appendix A gives **no density and no region shape**; Sec. 5.1 states "In our simulations we have assumed ρ=1 in Planckian units." and Sec. 4 speaks of "a Poisson sprinkling into a prescribed finite spacetime region in Minkowski spacetime". The ≈ 0.35 ratio below is therefore **unresolved, not explained**: the shape is unstated. The numbers are now verified as printed, but the rule below still holds: do not size designs from them. Sec. 5 was read only in short verbatim fragments (opening sentence: "In this work we have presented a key step in the derivation of spatial geometry from causal structure.").
   - **[added 2026-12-12] Consistency flag (arithmetic).** A 60 × 60 × 60 coordinate box at ρ = 1 has Poisson mean 216 000, not 75 510 (ratio ≈ 0.35). The 2 D row of the same summary (400 × 400, N = 58 674) shows the same mismatch (mean 160 000). Either the region is not a coordinate box or the L's mean something else; the verbatim text read does not say. **These sizes must not be used to size any design** until Appendix A is read verbatim.
 
 ### 2.2 Volume definition: the discrete inclusion convention is not stated
@@ -61,7 +62,7 @@ Quotes below are short excerpts; equation and section numbers are those of the P
 ## 5. Evidence classification
 
 - **Literature (quoted):** §2.1, and the verbatim parts of §2.2.
-- **Literature [summary only, unverified]:** Appendix A sizes (and they are arithmetically inconsistent with a 60³ box at ρ = 1); Sec. 5 of 1809.
+- **Literature (verbatim, 2026-12-13, ar5iv):** Appendix A sizes and the definition of L_t, L_x, L_y (region shape and density not stated there; still ≈ 0.35 of a ρ = 1 coordinate box, unresolved). Sec. 5 of 1809 only in fragments.
 - **Literature (verified verbatim by a later pass, 2026-12-12):** all other quotes in §2, including the antichain sentence.
 - **Arithmetic:** the V thresholds in §3.
 - **Inference (well supported):** Mismatches 1 and 2.
