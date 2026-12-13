@@ -49,12 +49,15 @@ from .causal_set_slab import (
 # written before 2026-12-12 relies on it and its behaviour is unchanged.
 SCALABLE_MAX_ELEMENTS = 20000
 # Hard ceiling for an *explicit* max_elements (WORKFLOW_POLICY.md section 3a:
-# caps follow the executing host). The packed relation is 2.8 GB at 150000; the
+# caps follow the executing host). The packed relation is 2.8 GB at 150000 (3.6 GB at 170000); the
 # observed peak RSS of the full pipeline was about 3.2x the relation at N = 72191
 # (non-gated probe, 2026-12-12). Callers above the default must size their own
 # max_elements from the host's RAM with >= 25 % headroom (see
-# docs/ISSUE37_CAUSAL_SET_TARGET_SCALE_20261212.md).
-SCALABLE_HARD_MAX_ELEMENTS = 150000
+# docs/ISSUE37_CAUSAL_SET_TARGET_SCALE_20261212.md). Raised from 150000 to 170000 on
+# 2026-12-13 (PR #143, E5 transport arm: expected N = 153600): 170000 is the largest round
+# value not above max_elements_for_memory(16 GiB) = 171.6k, i.e. a hosted runner keeps >= 25 %
+# headroom at the projected PEAK_RSS_FACTOR. Explicit callers <= 150000 are unaffected.
+SCALABLE_HARD_MAX_ELEMENTS = 170000
 _FILTER_REL = 2.0 ** -49
 _FILTER_ABS = 2.0 ** -900
 _COORD_LIMIT = 2.0 ** 500

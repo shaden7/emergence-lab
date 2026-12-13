@@ -164,3 +164,16 @@ def test_cli_collect_writes_status_output(repo, tmp_path):
     assert r.returncode == 0, r.stderr
     assert gh.read_text() == "status=COMPLETE\n"
     assert json.loads((tmp_path / "batch" / "manifest.json").read_text())["run"]["run_url"] == "u"
+
+
+def test_runner_echoes_bounded_output_tails_to_the_log(repo, tmp_path, capsys):
+    root, spec = repo
+    rel = spec("fail")
+    assert br.run_chunk(rel, 1, tmp_path / "c1", root=root) == 1
+    log = capsys.readouterr().out
+    assert "--- stdout.txt" in log and "--- stderr.txt" in log
+    big = tmp_path / "big.txt"
+    big.write_text("".join(f"line {i}\n" for i in range(5000)))
+    t = br._tail(big)
+    assert t.splitlines()[-1] == "line 4999" and len(t.splitlines()) == br.TAIL_LINES
+    assert len(t.encode()) <= br.TAIL_BYTES
