@@ -124,10 +124,10 @@ No threshold, band, seed, geometry, replicate count or code line was changed by 
 | 1 completeness | 10/10 `ok` |
 | 2 controls | z_N = +0.06, z_safe-minimal = −0.61 → PASS |
 | 3 top gate | top-changed count **0** in every bin → PASS |
-| 4 positive control | max M_exact = 1.000 (band q₀.₉₅ ≤ 1.00001 in every replicate) → PASS |
+| 4 positive control | max M_exact = 1.000 (band q₀.₉₅ ≤ 1.000011 in every replicate) → PASS |
 | 5–8 primary | Δ_P = M_perm − M_vertex: median **−0.029**, [Δ₍₂₎, Δ₍₉₎] = [**−0.0386, −0.0266**]; Δ₍₂₎ < −0.03 < Δ₍₉₎ → **INCONCLUSIVE** |
 
-**Frozen verdict: INCONCLUSIVE.** The interval lies wholly below zero but straddles the −0.03 band edge, so neither MARGINAL-SUFFICIENT nor CORRELATION-RELIEVES applies.
+**Frozen verdict: INCONCLUSIVE.** The interval lies wholly below zero but straddles the −0.03 band edge, so neither MARGINAL-SUFFICIENT nor CORRELATION-RELIEVES applies. Note (review edit, value-blind): §4 anticipated INCONCLUSIVE as "replicate spread too large"; here the interval is narrow (width ≈ 0.012, well inside the 0.06 band) and the outcome is due to its **location** at the band edge, not to spread. More replicates under a fresh namespace could resolve the side, but the ±0.03 edge is a convention, so neither side would change the substantive reading below.
 
 **Secondary (reported, no verdict):** median M_vertex 0.869, [0.860, 0.874] (fresh-seed replication of E3's 0.871, [0.863, 0.875]); median M_perm **0.838**, [0.829, 0.844]; `hp_prediction_met` = true (≤ 0.95); median M_exact 1.000.
 
@@ -135,7 +135,7 @@ No threshold, band, seed, geometry, replicate count or code line was changed by 
 
 ## 10. Interpretation (hypotheses, not established)
 
-- Independent edge errors with the same per-bin marginal law of d̃ − s compress band paths at least as much as the real ones (M_perm 0.838 vs M_vertex 0.869, on every replicate). This is consistent with H_P's core claim that position correlations are **not needed** to produce the compression. The frozen rules do not classify it as MARGINAL-SUFFICIENT, because the real errors compress about 0.03 less than independent ones and that difference is at the tolerance edge.
+- Independent edge errors with the same per-bin marginal law of d̃ − s compress band paths at least as much as the real ones (M_perm 0.838 vs M_vertex 0.869, on every replicate). This is consistent with H_P's core claim that position correlations are **not needed** to produce the compression. H_P's preregistered **primary** prediction (MARGINAL-SUFFICIENT) was **not met**; only its secondary prediction (median M_perm ≤ 0.95) was. The frozen rules do not classify it as MARGINAL-SUFFICIENT, because the real errors compress about 0.03 less than independent ones and that difference is at the tolerance edge.
 - The sign (real correlations relieve, not add, compression) matches the reviewer's toy sensitivity check (§7a), where real residuals correlated with endpoint height and the planted low-t correlation also raised the band median. A candidate mechanism, untested: errors shared by edges at the same endpoint make good and bad edges cluster, so fewer independent low-weight routes are available to the minimum.
 - Median single edges are nearly unbiased in [12, 24) (median d̃/s 1.005) while paths use ≈ 5 hops and land ≈ 13 % short: the compression comes from the selection of low-error routes among many, as standard first-passage-percolation behaviour would suggest (not verified against a specific reference here).
 - Consequence for the next design (hypothesis): both neighbouring outcomes (MARGINAL-SUFFICIENT, CORRELATION-RELIEVES) point to path-level selection over the spread of d̃ − s, not to a median edge bias, as the leading cause. A correction should act at path level (or on the spread); recalibrating the median edge length would not remove it. Any such calibration must be fitted on a held-out namespace, not on E1–E4 data.
