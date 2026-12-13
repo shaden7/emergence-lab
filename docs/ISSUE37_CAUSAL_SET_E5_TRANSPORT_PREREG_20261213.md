@@ -19,7 +19,7 @@ E3/E4 found that the vertex-count path metric d on the ESV spatial graph compres
 | transport | 10 | 32 | 24 | 20 | 80 | [16, 48] | [16, 32), [32, 48] | 153 600 |
 | hops | 11 | 24 | 20 | 16 | 84 | [12, 60] | [12, 24), [24, 36), [36, 48), [48, 60], [12, 36], **[36, 60]** | 141 120 |
 
-Margin rule ([target-scale note](ISSUE37_CAUSAL_SET_TARGET_SCALE_20261212.md)): h = ℓ/2, T = h + 8, T_a = h + 4, L = 2h + band top, core |x|, |y| ≤ L/2 − h. Edges: kept and d̃ < ℓ, d̃ = 2 (V/ζ₃)^{1/3}, V = vertex count. Weightings on the one edge set: vertex (d̃) and exact (s, positive control). 10 replicates per arm, seeds `[20261212, 37, ns, rep]`, rep = 0..9. Draws above `max_elements` = 1.25 · expected N + 1000 are refused and recorded (probability negligible).
+Margin rule ([target-scale note](ISSUE37_CAUSAL_SET_TARGET_SCALE_20261212.md)): h = ℓ/2, T = h + 8, T_a = h + 4, L = 2h + band top, core |x|, |y| ≤ L/2 − h. Edges: kept and d̃ < ℓ, d̃ = 2 (V/ζ₃)^{1/3}, V = vertex count. Weightings on the one edge set: vertex (d̃) and exact (s, positive control). 10 replicates per arm, seeds `[20261212, 37, ns, rep]`, rep = 0..9. Draws above `max_elements` = expected N + 10√(expected N) are refused and recorded (probability negligible).
 
 ## 3. Statistics and frozen rules
 
@@ -42,7 +42,7 @@ One once-only batch spec over the 30 work items (arm × replicate), one item per
 
 ## 6. Engineering probe (timing namespace, redacted)
 
-Run 49135836959 (`configs/batch/issue37-e5-probe-v1.json`, `once: false`, commit 84ae91a): one sprinkling per arm, `[20261212, 37, ns, 999, 0]`. Rows hold only sizes, wall times and peak RSS (redaction tested); no distance or ratio was written or read. Results: see §6a (filled from the run).
+Probe spec `configs/batch/issue37-e5-probe-v1.json` (`once: false`): one sprinkling per arm, `[20261212, 37, ns, 999, 0]`. Rows hold only sizes, wall times and peak RSS (redaction tested); no distance or ratio was written or read. First attempt, run 49135836959 (commit 84ae91a): fit chunk succeeded (562 s wall, values redacted); transport and hops chunks failed in < 1 s because `max_elements` (1.25 × expected N) exceeded the library ceiling `SCALABLE_HARD_MAX_ELEMENTS` = 150 000. Fixes in this PR: `max_elements` = expected N + 10σ; ceiling raised to 170 000 (largest round value ≤ `max_elements_for_memory(16 GiB)`); the batch runner now echoes bounded stdout/stderr tails into the job log, because workflow artifacts are not downloadable from the Director sandbox (blob-storage host refused by the proxy). Second attempt: §6a.
 
 ## 7. Unchanged after any frozen draw
 

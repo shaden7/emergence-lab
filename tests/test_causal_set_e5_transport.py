@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from emergence_lab.causal_set_scalable import poisson_sprinkle_minkowski_slab_scalable
+from emergence_lab.causal_set_scalable import poisson_sprinkle_minkowski_slab_scalable  # noqa: F401
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("e5", ROOT / "scripts/causal_set_e5_transport.py")
@@ -35,7 +35,8 @@ def test_arm_geometries_margin_rule():
     # the core must host the whole band (diagonal of the core square >= band_hi)
     for g in (fit, tr, hp):
         assert 2 * g["core_half"] * np.sqrt(2) >= g["band"][1]
-        assert g["max_elements"] > 1.2 * g["T"] * g["L"] ** 2
+        mean = g["T"] * g["L"] ** 2
+        assert mean + 8 * mean ** 0.5 < g["max_elements"] <= e5.SCALABLE_HARD_MAX_ELEMENTS
     assert len({e5.ARMS[k]["ns"] for k in ("fit", "transport", "hops")}) == 3
     assert not {e5.ARMS[k]["ns"] for k in ("fit", "transport", "hops")} & {6, 7, 8}   # E2-E4 namespaces
 

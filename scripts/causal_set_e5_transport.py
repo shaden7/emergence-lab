@@ -47,6 +47,7 @@ from scipy.sparse.csgraph import dijkstra
 
 from emergence_lab.batch_spec import chunk_slice
 from emergence_lab.causal_set_scalable import (
+    SCALABLE_HARD_MAX_ELEMENTS,
     PoissonDrawExceedsLimit,
     minimal_antichain_packed,
     minkowski_slab_relation_packed,
@@ -98,7 +99,9 @@ def arm_geometry(arm: str) -> dict:
         assert g["L"] == 2.0 * h + g["band"][1], "L = 2 h + band_hi (margin rule)"
     g["core_half"] = g["L"] / 2.0 - h
     g["n_sbins"] = int(g["band"][1] / SBIN_W) + 1          # width-2 bins on [0, band_hi) + overflow
-    g["max_elements"] = int(1.25 * RHO * g["T"] * g["L"] ** 2) + 1000
+    mean = RHO * g["T"] * g["L"] ** 2
+    g["max_elements"] = int(mean + 10.0 * mean ** 0.5) + 1      # 10 sigma: a refusal is not expected
+    assert g["max_elements"] <= SCALABLE_HARD_MAX_ELEMENTS
     return g
 
 
@@ -268,8 +271,11 @@ def run_items(items: list[tuple[str, int]], timing: bool, out: Path) -> list[dic
         if timing:
             row = redact(row)
         (out / f"row_{arm}_{rep:03d}.json").write_text(json.dumps(row, indent=1, sort_keys=True) + "\n")
-        print("arm", arm, "rep", rep, row["status"], "N", row.get("N"), "wall", round(row.get("wall_s", 0.0), 1),
-              "rss_mb", round(row.get("peak_rss_mb", 0.0)), flush=True)
+        if timing:      # redacted row: engineering fields only
+            print(json.dumps(row, sort_keys=True), flush=True)
+        else:
+            print("arm", arm, "rep", rep, row["status"], "N", row.get("N"), "wall", round(row.get("wall_s", 0.0), 1),
+                  "rss_mb", round(row.get("peak_rss_mb", 0.0)), flush=True)
         rows.append(row)
     return rows
 

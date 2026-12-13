@@ -130,7 +130,26 @@ def run_chunk(spec_path: str, chunk_index: int, dest: Path, *, root: Path = Path
                   wall_seconds=round(time.monotonic() - t0, 3))
     _write_json(status_path, status)
     print(f"chunk {chunk_index}/{n}: {state} (exit {code}, {status['wall_seconds']} s)")
+    # Echo bounded tails into the job log: workflow artifacts are not always downloadable by the
+    # reviewing session, and a failure must be diagnosable from the log alone.
+    for name in ("stdout.txt", "stderr.txt"):
+        print(f"--- {name} (last {TAIL_LINES} lines, at most {TAIL_BYTES} bytes) ---")
+        print(_tail(dest / name))
     return 0 if state == "succeeded" else 1
+
+
+TAIL_LINES = 20
+TAIL_BYTES = 4000
+
+
+def _tail(path: Path) -> str:
+    """Last TAIL_LINES lines of a file, at most TAIL_BYTES bytes, decoded leniently."""
+    with path.open("rb") as fh:
+        fh.seek(0, os.SEEK_END)
+        size = fh.tell()
+        fh.seek(max(0, size - TAIL_BYTES))
+        data = fh.read()
+    return "\n".join(data.decode("utf-8", errors="replace").splitlines()[-TAIL_LINES:])
 
 
 def collect(spec_path: str, chunks_dir: Path, out_dir: Path, *, root: Path = Path("."),
