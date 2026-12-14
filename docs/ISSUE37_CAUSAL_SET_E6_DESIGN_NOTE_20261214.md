@@ -52,3 +52,19 @@ Per review §10a, E6 tests the joint form in x. It does not separate "hop number
 ## 6. Evidence level
 
 §1 lists numerical observations (descriptive, reviewed run) plus one exploratory fit on the same data. §2–§4 are design proposals and projections. Gate 1 is not passed; Issue #37 is UNDECIDABLE.
+
+## 7. Review addendum (later-pass review, 2026-12-14; no number in §1–§6 changed)
+
+**Checked and reproduced** from the committed E5 [`summary.json`](experiments/2026-12-13-causal-set-e5-transport/summary.json):
+- §1 table: every entry equals `subband_ratio_to_fit.point` × median(M_fit) = 0.8574 (fit 0.871 / 0.842; transport 0.866 / 0.842; hops 0.882 / 0.852 / 0.837 / 0.828).
+- Exploratory fit on bin midpoints x = 0.75, 1.25, 1.75, 2.25: μ = 0.8019, c = 0.0606, max residual 0.0014. Over-prediction of the fit arm is 0.012 / 0.009 and of the transport arm 0.016 / 0.008.
+- c/x at 2.25 and 4 is 0.0269 and 0.0152, a difference of 0.0118. The x(2)…x(9) widths are 0.026 (M_fit), 0.022 (M_transport) and 0.008 (M_hops[36,60]).
+- Sizing: margin rule ℓ = 24, x ≤ 4 → T = 20, L = 120, N = 288 000; N²/8 = 10.4 GB; × 1.96 ≈ 20 GB. ℓ = 16 → T = 16, L = 80, N = 102 400, 1.31 GB. Option A: n_A ≈ 3 110 · 4 = 12 440, N·n_A/8 ≈ 0.45 GB (projection only).
+
+**Findings that the preregistration must address (value-blind):**
+1. **The geometry offset is consistent with a dependence on L/ℓ, and that confounds the held-out-x arm as sketched.** Fit and transport share L/ℓ = 2.5 and agree at matched x; the hops arm has L/ℓ = 3.5 and lies ≈ 0.01 higher. A pure core-size term in absolute units would place transport (L = 80) close to hops (L = 84), which is not seen. The data are equally compatible with between-sprinkling noise (the M_fit width is 0.026). Test arm (ii) in §4 (ℓ = 24, x ∈ [2.5, 4]) needs L = 120, L/ℓ = 5, whereas the fit arm has L/ℓ = 3.5. Comparing them would mix the x extrapolation with any L/ℓ term. **Requirement:** fit and held-out-x arms use the same geometry (L/ℓ fixed). The natural design is one geometry (L = 120 at ℓ = 24), with the fit on x ≤ 2.5 in fit namespaces and the test on x ∈ [2.5, 4] in fresh namespaces of the same geometry, plus within-replicate x-bin contrasts. Arm (i) (ℓ = 32) should match L/ℓ to the fit arm.
+2. **Define x per pair, not per bin.** The core-core pair density within a bin is not uniform in s: it grows ∝ s at small s and falls off as s approaches the core side length (in the hops arm the core side is 60 = s_max). Bin midpoints are therefore not the effective x. The frozen form should be fitted per pair, or on bin means of 1/x, and the core side should exceed s_max by a stated margin so that the largest bin is not dominated by near-diagonal pairs.
+3. **Do not fit on hop-conditioned curves.** The ratio-by-hops curve conditions on an outcome of path selection. Its upturn at 18–19 hops (0.831, 0.845) is consistent with this selection and is not a geometric effect. E6 should bin only on s (an input), as §4 already does.
+4. **Option choice.** Option A is the only option that reaches the §3 target, so it is the recommended next stage, provided the engineering PR shows byte-identity at E5 sizes and one target-geometry timing probe within 12 GB peak (75 % of a 16 GB runner). If A turns out not to fit within that limit, B can run as a **feasibility-only** stage; it gives no verdict at ℓ ≥ 24.
+
+**Decision:** PASS. The note is a design proposal with correctly bounded claims, and its numbers reproduce. Findings 1–3 are binding inputs to the E6 preregistration.
