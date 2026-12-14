@@ -1,6 +1,6 @@
 # Issue #37 — causal-set arm: E6 preregistration (scale-free path calibration at the target scale)
 
-**Status:** PREREGISTRATION DRAFT (2026-12-14), not frozen. Later-pass review 2026-12-14 (afternoon): **REVISE**; the reviewer added the boundary-proximity bound (§3 boundary class, §5a). That change alters the frozen analysis and the measured arrays, so it needs its own later-pass review before merge. `PREREGISTERED = False` in `scripts/causal_set_e6_scalefree.py`, so the script refuses the science namespaces 12–14. Sections 1–8 freeze when a later-pass review merges this PR. No seed of namespaces [20261212, 37, 12 | 13 | 14, rep] has been drawn. Builds on the [E6 design note](ISSUE37_CAUSAL_SET_E6_DESIGN_NOTE_20261214.md) (review PASS, incl. §7) and the memory-lean exact witness path (PR #146, review PASS).
+**Status:** PREREGISTRATION, frozen at the merge of PR #147. First later-pass review 2026-12-14 (afternoon): REVISE; that reviewer added the boundary-proximity bound (§3 boundary class, §5a, commit e64a090) and the §9a transport row and once-only spec (cce0cf6). Second later-pass review 2026-12-14 (evening) of e64a090 and cce0cf6: **PASS** with a clarifying note in §5a that changes no rule, number or threshold. `PREREGISTERED = True` in `scripts/causal_set_e6_scalefree.py`; the once-only spec can be dispatched only from `main`, so the review/merge gate is what keeps namespaces 12–14 unused until then. Sections 1–8 are frozen. No seed of namespaces [20261212, 37, 12 | 13 | 14, rep] had been drawn at freeze. Builds on the [E6 design note](ISSUE37_CAUSAL_SET_E6_DESIGN_NOTE_20261214.md) (review PASS, incl. §7) and the memory-lean exact witness path (PR #146, review PASS).
 
 ## 1. Question and hypothesis
 
@@ -64,6 +64,11 @@ Within-replicate contrast **Δ = m(3, 4) − m(1, 2)**. It cancels the between-s
 - For the planning composition (tv ≈ 0.35 with these classes), the cap binds when B ≳ 0.007.
 - The fit arm's β, B and tv are reported descriptively. P3 compares arms with the same L/ℓ and class composition and is not capped.
 
+**Review note (second later-pass review; clarification only, no rule changed).**
+- Geometry re-derived independently (value-free Monte Carlo, 4 × 10⁶ uniform core pairs, L = 5.5ℓ): median b 1.003ℓ (x ∈ [1, 2)) and 0.752ℓ (x ∈ [3, 4)); class fractions NEAR 0.269 / 0.228 / 0.331 / 0.172, FAR 0.496 / 0.339 / 0.164 / 0.001; tv = 0.338. The concavity claim was checked on 2 × 10⁴ segments (segment minimum = endpoint minimum).
+- B · tv is exact for a shift of means. For medians it is a first-order bound: when the classes have different d/s spreads, the narrower classes weigh more in the mixture median. In a synthetic check with class spreads differing by up to 5× and monotone shifts, the boundary part of the contrast reached at most 1.18 × B · tv. Comparing the bound with TOL_D/2 rather than TOL_D absorbs this: when the cap does not bind, the boundary part stays below ≈ 0.6 TOL_D in those cases.
+- B uses the interval endpoints of β, so sampling noise alone can trigger the cap when the per-replicate spread of β is ≳ 0.005. A noise-driven cap gives INCONCLUSIVE (conservative), not a false PASS or FAIL.
+
 **Limitation.** The bound does not see a boundary effect that varies inside class [0.5, 0.75)ℓ, and β is a median difference, not a per-pair shift. A capped result says the design cannot separate x from boundary proximity at this L/ℓ. It is not evidence for or against H_SF. Removing the confound needs a larger L/ℓ, which costs about (L/ℓ)² in N.
 
 **Descriptive only:** observed versus predicted M_B in the six held-out bins of width 0.25 on [2.5, 4) for the heldout and transport arms.
@@ -123,4 +128,4 @@ Transport job 151523358527 (read 2026-12-14 by the reviewing session from the re
 
 ## 10. Evidence level
 
-Design and preregistration draft. Gate 1 is not passed; Issue #37 is UNDECIDABLE. Nothing in this document is a numerical observation about E6.
+Preregistration (frozen at merge). Gate 1 is not passed; Issue #37 is UNDECIDABLE. Nothing in this document is a numerical observation about E6.

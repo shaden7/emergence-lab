@@ -87,7 +87,7 @@ BCLASS_EDGES = (0.75, 1.0, 1.5)
 NBC = len(BCLASS_EDGES) + 1
 TOL = 1e-9
 BIG = e4.BIG
-PREREGISTERED = False
+PREREGISTERED = True            # PR #147; frozen at merge after later-pass review PASS of e64a090/cce0cf6 (docs/ISSUE37_CAUSAL_SET_E6_SCALEFREE_PREREG_20261214.md)
 
 ARMS = {
     "fit": {"ns": 12, "ell": 24.0},

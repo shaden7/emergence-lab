@@ -142,9 +142,10 @@ def test_timing_rows_are_redacted(tmp_path, capsys):
     assert rows[0]["seed"][-2:] == [e6.TIMING_TAG, 0]
 
 
-def test_science_namespaces_locked(tmp_path):
-    assert e6.PREREGISTERED is False
-    with pytest.raises(SystemExit):
+def test_science_namespaces_locked(tmp_path, monkeypatch):
+    assert e6.PREREGISTERED is True          # frozen by the PR #147 later-pass review (PASS)
+    monkeypatch.setattr(e6, "PREREGISTERED", False)
+    with pytest.raises(SystemExit):           # the guard itself still refuses science arms when unfrozen
         e6.run_items([("fit", 0)], timing=False, out=tmp_path)
 
 
