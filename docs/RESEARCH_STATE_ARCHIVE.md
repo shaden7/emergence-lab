@@ -2,6 +2,20 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — PR #143 opened (E5 preregistration; hosted value-blind probe) (2026-12-13, evening, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261213T123951Z-cf7f3dd373d9` expired (not released); main 3476113 matched its handoff; open PRs: none; no in-progress runs. Nothing to resume.
+
+**PR #143 (proposed, not reviewed)** — head b792b0b, CI success: `scripts/causal_set_e5_transport.py` (ℓ-parameterised arms by the margin rule; frozen E4 helpers imported unchanged; toy geometry reproduces E4 `measure()` exactly; frozen `summarize` with ratio-of-medians verdicts), prereg doc, once-only spec `issue37-e5-transport-v1`, library ceiling `SCALABLE_HARD_MAX_ELEMENTS` 150 000 → 170 000, batch runner log tails. 10 E5 tests + 1 runner test pass locally; CI green.
+
+**Probe (engineering, timing namespace, rows redacted by construction; no distance or ratio written or read):** run 49135836959 failed for transport/hops (`max_elements` above the library ceiling; fixed). Run 49137749165 (703e865, hosted ubuntu-latest): fit 12.6 min / 2.05 GB; transport 93 min / 5.78 GB; hops 65 min / 5.09 GB peak RSS (≈ 2× packed relation at N ≈ 150 000; projection was 9.4 GB). No cap bound.
+
+**Evidence level:** E5 = preregistration draft (unreviewed); FPP reading = hypothesis. Gate 1 not passed; Issue #37 UNDECIDABLE.
+
+**Compute:** GitHub-hosted runners: ≈ 2.9 job-hours probe chunks (+ ≈ 0.2 h failed attempt and tests); sandbox 2 vCPU / 7.7 GiB: ≈ 3 CPU-min tests. Sandbox cores idle while waiting on the probe (no frozen job runnable: E5 needs review first). No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261213T163946Z-7fb4f3a52641: start 2026-12-13T16:39:36Z, end 2026-12-13T18:53:24Z, duration 133 min
+
 ## Research Director handoff — PR #142 integrated (E5 design note; later-pass review PASS with addendum) (2026-12-13, midday, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261213T083936Z-44f283ae48f8` not live at acquire; main d437192 matched its handoff; open PRs: #142 only (CI success on 306e90f); no in-progress runs. Nothing to resume.
