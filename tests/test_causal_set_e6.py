@@ -1,0 +1,143 @@
+"""Tests for the E6 measurement script (engineering; Issue #37 causal-set arm)."""
+from __future__ import annotations
+
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+from scipy.sparse.csgraph import dijkstra
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _load():
+    spec = importlib.util.spec_from_file_location("e6_scalefree", ROOT / "scripts/causal_set_e6_scalefree.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules.setdefault("e6_scalefree", mod)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+e6 = _load()
+e4 = e6.e4
+
+
+def _toy_points(rep: int = 0):
+    geo = e6.arm_geometry("toy")
+    rng = np.random.default_rng(np.random.SeedSequence(e6.BASE + [0, 555, rep]))
+    pts = e6.poisson_sprinkle_lean(rng, density=1.0, time_extent=geo["T"], x_extent=geo["L"],
+                                   y_extent=geo["L"], max_elements=geo["max_elements"])
+    return geo, pts
+
+
+def _dense_edges(pts, geo):
+    from emergence_lab.causal_set_scalable import (
+        minimal_antichain_packed,
+        minkowski_slab_relation_packed,
+        side_safe_elements,
+        suspended_volumes_packed,
+    )
+    T, T_a, L, ell = geo["T"], geo["T_a"], geo["L"], geo["ell"]
+    safe = side_safe_elements(pts, time_extent=T, x_extent=L, y_extent=L, max_elements=geo["max_elements"])
+    perm, bounds = e4.group_order(pts, safe, T_a)
+    p = pts[perm]
+    rel = minkowski_slab_relation_packed(p, max_elements=geo["max_elements"])
+    a = minimal_antichain_packed(rel)
+    vol = suspended_volumes_packed(rel, a)
+    ii, jj, mins = e4.fused_pair_minima(rel, a, [vol], bounds)
+    Vx, kept = e4.edges_from_minima(mins[:, 0, :], truncated=False)
+    dt = np.where(Vx < e4.BIG, e4.dtilde(Vx.astype(np.int64) + 1), np.inf)
+    edge = kept & (dt < ell)
+    return a.size, ii[edge].astype(np.int64), jj[edge].astype(np.int64), dt[edge]
+
+
+def test_geometry_rule():
+    for arm in ("fit", "heldout", "transport"):
+        g = e6.arm_geometry(arm)
+        h = g["ell"] / 2
+        assert (g["T"], g["T_a"], g["L"]) == (h + 8, h + 4, 5.5 * g["ell"])
+        assert 2 * g["core_half"] == 4.5 * g["ell"]
+        assert g["max_elements"] <= e6.LEAN_HARD_MAX_ELEMENTS
+    assert e6.arm_geometry("fit")["L"] / 24 == e6.arm_geometry("transport")["L"] / 32
+    assert len({e6.ARMS[a]["ns"] for a in e6.ARMS}) == len(e6.ARMS)
+    assert min(e6.ARMS[a]["ns"] for a in ("fit", "heldout", "transport")) >= 12
+
+
+def test_lean_edge_set_equals_dense():
+    geo, pts = _toy_points()
+    row = {}
+    es = e6.edge_set(pts.copy(), geo, row)
+    na, ie, je, de = _dense_edges(pts, geo)
+    assert es["na"] == na
+    assert np.array_equal(es["ie"], ie) and np.array_equal(es["je"], je)
+    assert np.array_equal(es["de"], de)
+    assert row["pairs_computed"] + row["pairs_skipped"] == row["pairs_total"]
+    assert sum(b["edges"] for b in row["per_bin"]) == ie.size
+
+
+def _brute(g, core_ids, xy, ell):
+    D = dijkstra(g, indices=core_ids)[:, core_ids]
+    cx = xy[core_ids]
+    iu = np.triu_indices(core_ids.size, k=1)
+    s = np.hypot(cx[:, None, 0] - cx[None, :, 0], cx[:, None, 1] - cx[None, :, 1])[iu]
+    d = D[iu]
+    return s, d
+
+
+def test_path_hists_chunking_and_bruteforce():
+    geo, pts = _toy_points(1)
+    es = e6.edge_set(pts, geo, {})
+    assert es["core_ids"].size > 20
+    g = e6.graph_from_edges(es["na"], es["ie"], es["je"], es["de"])
+    full = e6.path_hists(g, es["core_ids"], es["xy"], geo["ell"], hops=True, chunk=10 ** 6)
+    small = e6.path_hists(g, es["core_ids"], es["xy"], geo["ell"], hops=True, chunk=7)
+    for k in ("n", "unreachable", "hist", "hop_hist"):
+        assert np.array_equal(full[k], small[k]), k
+    assert np.allclose(full["sum_inv_x"], small["sum_inv_x"], rtol=1e-12, atol=0)
+    s, d = _brute(g, es["core_ids"], es["xy"], geo["ell"])
+    x = s / geo["ell"]
+    xb = e6.x_bin(x)
+    assert np.array_equal(full["n"], np.bincount(xb, minlength=e6.NX))
+    fin = np.isfinite(d)
+    assert full["unreachable"].sum() == np.sum(~fin)
+    r = d[fin] / s[fin]
+    ref = np.zeros((e6.NX, e6.NR), dtype=np.int64)
+    np.add.at(ref, (xb[fin], e6.r_bin(r)), 1)
+    assert np.array_equal(full["hist"], ref)
+    assert full["hop_hist"].sum() == fin.sum()
+
+
+def test_r_bin_edges():
+    r = np.array([0.0, e6.R_LO - 1e-12, e6.R_LO, e6.R_LO + 1.5 * e6.R_W, 1.0, e6.R_HI - 1e-9, e6.R_HI, 7.0])
+    k = e6.r_bin(r)
+    assert k[0] == 0 and k[1] == 0 and k[2] == 1 and k[3] == 2
+    assert k[5] == e6.NR - 2 and k[6] == e6.NR - 1 and k[7] == e6.NR - 1
+
+
+def test_timing_rows_are_redacted(tmp_path, capsys):
+    rows = e6.run_items([("toy", 0)], timing=True, out=tmp_path)
+    assert rows[0]["status"] == "ok"
+    assert set(rows[0]) <= set(e6.REDACTED_KEYS)
+    for banned in ("per_bin", "edge_level", "edges", "max_edge_s", "vertex_below_one"):
+        assert banned not in rows[0]
+    assert not list(tmp_path.glob("*.npz"))
+    written = json.loads((tmp_path / "row_toy_000.json").read_text())
+    assert set(written) <= set(e6.REDACTED_KEYS)
+    assert rows[0]["seed"][-2:] == [e6.TIMING_TAG, 0]
+
+
+def test_science_namespaces_locked(tmp_path):
+    assert e6.PREREGISTERED is False
+    with pytest.raises(SystemExit):
+        e6.run_items([("fit", 0)], timing=False, out=tmp_path)
+
+
+def test_toy_science_row_and_arrays(tmp_path):
+    rows = e6.run_items([("toy", 0)], timing=False, out=tmp_path)
+    assert rows[0]["status"] == "ok" and rows[0]["exact_below_one"] == 0
+    z = np.load(tmp_path / "hist_toy_000.npz")
+    assert z["vertex_hist"].shape == (e6.NX, e6.NR)
+    assert int(z["vertex_n"].sum()) == rows[0]["vertex_core_pairs"]

@@ -49,7 +49,7 @@ from .causal_set_scalable import (
 )
 
 BIG = np.iinfo(np.int32).max
-LEAN_HARD_MAX_ELEMENTS = 400000
+LEAN_HARD_MAX_ELEMENTS = 800000
 _ROW_BLOCK = 64
 _PAIR_BLOCK = 256
 _SEP_MARGIN = 1e-9
