@@ -2,6 +2,30 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — PR #144 integrated (E5 results; later-pass review PASS with §10a); PR #145 opened (E6 design note) (2026-12-14, early morning, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261213T203942Z-7830396dd3dd` expired (not released). Main 061febd matched its handoff. Open PRs: #144 only (CI success on 9ebefa2). No in-progress runs. Nothing to resume.
+
+**PR #144 — reviewed and merged.** [Review](https://github.com/shaden7/emergence-lab/pull/144#issuecomment-7683816766): **PASS**.
+- Release assets re-downloaded; sha256 matches. The manifest is byte-identical to the committed copy. 30/30 chunks pin e09af81 / script 975e518c….
+- `--summarize` reproduced `summary.json` byte for byte.
+- Primaries, controls (own trapezoid E[safe minimal]), top gate and positive control were recomputed from the rows with independent code, and all match.
+- Leave-one-out sensitivity on the fit replicates: R_T 0.995–1.000, R_H 0.969–0.974.
+- 10 E5 tests pass on the head.
+- Review edit 29e0d99 adds §10a. Hop number and s/ℓ are confounded, and the cutoff axis does not isolate the edge spread. No number or verdict was changed.
+- CI success on 29e0d99; squash-merged with the expected-head guard → main **9f7061e**.
+
+**PR #145 (proposed, not reviewed)**, head 71d1f48, doc only: E6 design note.
+- E5 descriptives indexed by x = s/ℓ.
+- An exploratory form fit d/s ≈ 0.80 + 0.06/x on the same data, labelled as form selection only.
+- Target-scale statement: x ≤ 4 at ℓ ≥ 24 needs N ≈ 288 000, ≈ 20 GB peak. That is infeasible with the dense relation on free 16 GB runners. Options: A, memory-lean relation; B, ℓ = 16, feasibility-only; C, not recommended.
+
+**Evidence level:** E5 = reviewed numerical observation (both primaries INCONCLUSIVE). E6 = design proposal. Gate 1 not passed; Issue #37 UNDECIDABLE.
+
+**Compute:** sandbox 2 vCPU / 7.7 GiB: < 1 CPU-min summary reproduction and independent recomputation, ≈ 0.5 CPU-min E5 tests. GitHub-hosted CI only. No frozen job was runnable (E6 not designed/frozen), so sandbox cores were idle apart from the review. No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261214T003936Z-f81ebd6db2fa: start 2026-12-14T00:39:27Z, end 2026-12-14T00:53:34Z, duration 14 min
+
 ## Research Director handoff — PR #143 integrated (E5 prereg; later-pass review PASS); E5 run executed (both verdicts INCONCLUSIVE); PR #144 opened (results) (2026-12-13, night, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261213T163946Z-7fb4f3a52641` expired (not released). Main 525e140 matched its handoff. Open PRs: #143 only (CI success on b792b0b). No in-progress runs. Nothing to resume.
