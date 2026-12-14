@@ -115,6 +115,12 @@ def _rss_mb() -> float:
     return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0
 
 
+def _progress(stage: str, **fields) -> None:
+    """Engineering progress line on stderr (stage, sizes, wall, peak RSS only; never a value)."""
+    print(json.dumps({"stage": stage, "peak_rss_mb": round(_rss_mb()), **fields}, sort_keys=True),
+          file=sys.stderr, flush=True)
+
+
 def host() -> dict:
     mem = None
     try:
@@ -158,7 +164,11 @@ def path_hists(g, core_ids: np.ndarray, xy: np.ndarray, ell: float, hops: bool,
     hop_hist = np.zeros(NX * hh, dtype=np.int64)
     below_one = 0
     pos = np.arange(nc)
-    for c0 in range(0, nc, chunk):
+    t_start = time.time()
+    n_chunks = -(-nc // chunk)
+    for ci, c0 in enumerate(range(0, nc, chunk)):
+        if ci and ci % max(1, n_chunks // 10) == 0:
+            _progress("graph", chunk=ci, chunks=n_chunks, wall_s=round(time.time() - t_start, 1))
         src = core_ids[c0:c0 + chunk]
         m = src.size
         out = dijkstra(g, indices=src, return_predecessors=hops)
@@ -207,6 +217,7 @@ def edge_set(points: np.ndarray, geo: dict, row: dict) -> dict:
     li = lean_relation_inputs(pts, max_elements=geo["max_elements"])
     row["wall_inputs_s"] = time.time() - t0
     row["rss_after_inputs_mb"] = _rss_mb()
+    _progress("inputs", N=int(pts.shape[0]), n_A=int(li.a.size), wall_s=round(row["wall_inputs_s"], 1))
     a = li.a
     if np.any(pts[a, 0] >= T_a):
         raise AssertionError("a minimal element lies at t >= T_a; truncation identity fails")
@@ -221,6 +232,7 @@ def edge_set(points: np.ndarray, geo: dict, row: dict) -> dict:
     row["rss_after_witness_mb"] = _rss_mb()
     row["pairs_computed"] = int(ii.size)
     row["pairs_skipped"] = int(skipped)
+    _progress("witness", pairs_computed=int(ii.size), wall_s=round(row["wall_witness_s"], 1))
     del li
     Vx, kept = e4.edges_from_minima(mins[:, 0, :], truncated=False)
     Vxt, kept_t = e4.edges_from_minima(mins[:, 0, :], truncated=True)
