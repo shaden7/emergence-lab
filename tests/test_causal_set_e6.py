@@ -143,20 +143,29 @@ def test_toy_science_row_and_arrays(tmp_path):
     assert int(z["vertex_n"].sum()) == rows[0]["vertex_core_pairs"]
 
 
+_EXACT_CACHE: dict = {}
+
+
 def _fake(arm, rep, mu=0.80, c=0.06, flat_after=None, seed=0):
+    """Synthetic replicate. Histograms are int16 and the exact-weight arrays are shared, so the
+    whole synthetic data set stays well below 100 MB (the pytest process RSS is inherited by the
+    subprocess budget checks of later test modules)."""
     geo = e6.arm_geometry(arm)
     rng = np.random.default_rng([seed, rep, len(arm)])
     x = rng.uniform(0.3, 4.6, 120000)
     xe = x if flat_after is None else np.minimum(x, flat_after)
     r = mu + c / xe + rng.normal(0.0, 0.0015) + rng.normal(0.0, 0.01, x.size)
     xb = e6.x_bin(x)
-    z = {}
-    for w, rr in (("vertex", r), ("exact", np.full(x.size, 1.01))):
-        z[f"{w}_n"] = np.bincount(xb, minlength=e6.NX)
-        z[f"{w}_sum_inv_x"] = np.bincount(xb, weights=1.0 / x, minlength=e6.NX)
-        h = np.zeros((e6.NX, e6.NR), dtype=np.int64)
-        np.add.at(h, (xb, e6.r_bin(rr)), 1)
-        z[f"{w}_hist"] = h
+    z = {"vertex_n": np.bincount(xb, minlength=e6.NX),
+         "vertex_sum_inv_x": np.bincount(xb, weights=1.0 / x, minlength=e6.NX),
+         "vertex_hist": np.bincount(xb * e6.NR + e6.r_bin(r), minlength=e6.NX * e6.NR)
+         .astype(np.int16).reshape(e6.NX, e6.NR)}
+    if "ex" not in _EXACT_CACHE:
+        n = np.full(e6.NX, 1000, dtype=np.int64)
+        h = np.zeros((e6.NX, e6.NR), dtype=np.int16)
+        h[:, e6.r_bin(np.array([1.01]))[0]] = 1000
+        _EXACT_CACHE["ex"] = (n, np.ones(e6.NX), h)
+    z["exact_n"], z["exact_sum_inv_x"], z["exact_hist"] = _EXACT_CACHE["ex"]
     row = {"status": "ok", "arm": arm, "rep": rep, "N": int(geo["T"] * geo["L"] ** 2) + rep - 5,
            "per_bin": [{"core_n": 100, "core_edge_changed_trunc": 0}] * geo["n_sbins"]}
     return row, z
