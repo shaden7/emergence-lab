@@ -1,0 +1,11 @@
+{
+  "name": "issue37-e6-scalefree-v1",
+  "description": "Issue #37 causal-set E6: scale-free path calibration d/s = mu + c/x at L = 5.5 ell (fit ell = 24, heldout ell = 24, transport ell = 32), lean exact witness path. 10 sprinklings per arm, rho = 1. Frozen in docs/ISSUE37_CAUSAL_SET_E6_SCALEFREE_PREREG_20261214.md once its PR merges after later-pass review; the script refuses the science namespaces while PREREGISTERED is False. One (arm, replicate) per chunk. Non-gated for Issue #37.",
+  "script": "scripts/causal_set_e6_scalefree.py",
+  "args": ["--arms", "fit", "heldout", "transport", "--reps", "10"],
+  "chunks": 30,
+  "max_parallel": 20,
+  "timeout_minutes": 350,
+  "once": true,
+  "seed_namespace": "[20261212, 37, ns, rep], ns = 12 (fit), 13 (heldout), 14 (transport), rep = 0..9"
+}

@@ -141,3 +141,27 @@ def test_lean_sampler_same_draws_and_ceilings():
     assert np.array_equal(a, c)
     with pytest.raises(ValueError):
         poisson_sprinkle_lean(np.random.default_rng(9), max_elements=LEAN_HARD_MAX_ELEMENTS + 1, **kw)
+
+
+@pytest.mark.parametrize("T,L,seed", [(4.0, 40.0, 1), (2.0, 30.0, 2), (6.0, 10.0, 3), (1.0, 60.0, 4)])
+def test_culled_indegree_equals_unculled(T, L, seed):
+    from emergence_lab.causal_set_lean import relation_indegree_unculled
+    rng = np.random.default_rng([4242, seed])
+    n = rng.poisson(T * L * L)
+    pts = np.ascontiguousarray(rng.random((n, 3)) * [T, L, L] - [0.0, L / 2, L / 2])
+    a, fa = relation_indegree(pts)
+    b, fb = relation_indegree_unculled(pts)
+    assert np.array_equal(a, b) and fa == fb
+
+
+def test_culled_indegree_on_lattice_and_degenerate_times():
+    from emergence_lab.causal_set_lean import relation_indegree_unculled
+    g = np.stack(np.meshgrid(np.arange(5), np.arange(-6, 7), np.arange(-6, 7), indexing="ij"),
+                 -1).reshape(-1, 3).astype(float)
+    a, fa = relation_indegree(g)
+    b, fb = relation_indegree_unculled(g)
+    assert np.array_equal(a, b) and fa == fb and fa > 0
+    flat = np.zeros((50, 3))
+    flat[:, 1:] = np.random.default_rng(1).random((50, 2)) * 100
+    a, _ = relation_indegree(flat)
+    assert not a.any()

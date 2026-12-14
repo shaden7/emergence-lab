@@ -1,0 +1,11 @@
+{
+  "name": "issue37-e6-probe-v1",
+  "description": "Issue #37 causal-set E6 engineering probe (not an experiment, not preregistered): wall time and peak RSS of the full E6 measurement pipeline (lean witness path, edge set, chunked core-source Dijkstra for the vertex and exact weightings, hop counts) at the proposed E6 geometries fit (ell = 24, L = 132, N ~ 348 000) and transport (ell = 32, L = 176, N ~ 743 000) on hosted runners. Timing namespace [20261212, 37, ns, 999, 0]; rows are redacted (sizes, wall times, peak RSS, host only); no distance, ratio, edge or bin statistic is written. Repeatable (once: false).",
+  "script": "scripts/causal_set_e6_scalefree.py",
+  "args": ["--timing", "--arms", "fit", "transport", "--reps", "1"],
+  "chunks": 2,
+  "max_parallel": 2,
+  "timeout_minutes": 350,
+  "once": false,
+  "seed_namespace": "[20261212, 37, ns, 999, 0] for ns = 12 (fit geometry), 14 (transport geometry): timing tag 999, never a science draw"
+}

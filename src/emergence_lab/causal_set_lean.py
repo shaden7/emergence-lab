@@ -49,10 +49,12 @@ from .causal_set_scalable import (
 )
 
 BIG = np.iinfo(np.int32).max
-LEAN_HARD_MAX_ELEMENTS = 400000
+LEAN_HARD_MAX_ELEMENTS = 800000
 _ROW_BLOCK = 64
 _PAIR_BLOCK = 256
 _SEP_MARGIN = 1e-9
+CELL_SLACK = 1.01
+_MAX_CELLS_PER_AXIS = 64
 
 
 def poisson_sprinkle_lean(rng: np.random.Generator, *, density: float, time_extent: float,
@@ -102,8 +104,8 @@ class LeanInputs:
     exact_fallback_pairs: int
 
 
-def relation_indegree(coords: np.ndarray, *, row_block: int = _ROW_BLOCK) -> tuple[np.ndarray, int]:
-    """Number of strict predecessors of every element, streamed in time order."""
+def relation_indegree_unculled(coords: np.ndarray, *, row_block: int = _ROW_BLOCK) -> tuple[np.ndarray, int]:
+    """Reference implementation: number of strict predecessors, streamed in time order, all columns."""
     n = coords.shape[0]
     order = np.argsort(coords[:, 0], kind="stable")
     ts = coords[order, 0]
@@ -118,6 +120,59 @@ def relation_indegree(coords: np.ndarray, *, row_block: int = _ROW_BLOCK) -> tup
         blk, fb = _forward_block(coords, rows, cols)
         fallback += fb
         indeg[cols] += blk.sum(axis=0, dtype=np.int64)
+    return indeg, fallback
+
+
+def relation_indegree(coords: np.ndarray, *, row_block: int = _ROW_BLOCK) -> tuple[np.ndarray, int]:
+    """Number of strict predecessors of every element, with exact spatial culling.
+
+    Same result and fallback count as ``relation_indegree_unculled`` (tested). Elements are
+    binned into square cells of side w >= CELL_SLACK * (t_max - t_min) + 1e-9 (at most
+    64 cells per axis). A related pair
+    has |dx|, |dy| <= r < dt <= t_max - t_min < w, so in exact arithmetic its cell indices
+    differ by at most one per axis; the slack (1 %) absorbs the rounding of the cell index,
+    whose relative error is about 1e-15. Each row is processed in its own cell against the
+    3 x 3 neighbourhood, time-sorted, so every candidate pair is evaluated exactly once. A
+    culled pair has |dx| or |dy| > w - (rounding) > dt, so q = dt^2 - r^2 < -0.02 dt^2 and it
+    is never in the uncertain (fallback) set either.
+    """
+    n = coords.shape[0]
+    t = coords[:, 0]
+    span = float(t.max() - t.min()) if n else 0.0
+    x, y = coords[:, 1], coords[:, 2]
+    extent = float(max(x.max() - x.min(), y.max() - y.min())) if n else 0.0
+    w = max(CELL_SLACK * span + 1e-9, extent / _MAX_CELLS_PER_AXIS)   # larger w is always exact
+    cx = np.floor((x - x.min()) / w).astype(np.int64)
+    cy = np.floor((y - y.min()) / w).astype(np.int64)
+    ny = int(cy.max()) + 1 if n else 1
+    cell = cx * ny + cy
+    order = np.lexsort((t, cell))          # by cell, then by time (stable)
+    cell_sorted = cell[order]
+    nx = int(cx.max()) + 1 if n else 1
+    starts = np.searchsorted(cell_sorted, np.arange(nx * ny + 1))
+    indeg = np.zeros(n, dtype=np.int64)
+    fallback = 0
+    for a in range(nx):
+        for b in range(ny):
+            c = a * ny + b
+            rows_all = order[starts[c]:starts[c + 1]]
+            if rows_all.size == 0:
+                continue
+            nb = [order[starts[(a + da) * ny + (b + db)]:starts[(a + da) * ny + (b + db) + 1]]
+                  for da in (-1, 0, 1) for db in (-1, 0, 1)
+                  if 0 <= a + da < nx and 0 <= b + db < ny]
+            cols_all = np.concatenate(nb)
+            cols_all = cols_all[np.argsort(t[cols_all], kind="stable")]
+            tc = t[cols_all]
+            for k0 in range(0, rows_all.size, row_block):
+                rows = rows_all[k0:k0 + row_block]
+                c0 = int(np.searchsorted(tc, t[rows].min(), side="right"))
+                if c0 >= cols_all.size:
+                    continue
+                cols = cols_all[c0:]
+                blk, fb = _forward_block(coords, rows, cols)
+                fallback += fb
+                indeg[cols] += blk.sum(axis=0, dtype=np.int64)
     return indeg, fallback
 
 
