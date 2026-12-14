@@ -1,0 +1,11 @@
+{
+  "name": "issue37-lean-probe-v1",
+  "description": "Issue #37 causal-set E6 option A engineering probe (not an experiment, not preregistered): wall time and peak RSS of the memory-lean witness path (src/emergence_lab/causal_set_lean.py) at the E6 target geometry ell = 24, x <= 4 (T = 20, L = 120, N ~ 288 000) on a hosted runner. Engineering namespace [77001, seed], seeds 1, 2. Rows contain sizes, wall times and peak RSS only; no volume, distance or ratio is written. Repeatable (once: false).",
+  "script": "scripts/causal_set_lean_probe.py",
+  "args": ["--T", "20", "--L", "120", "--seeds", "1,2"],
+  "chunks": 2,
+  "max_parallel": 2,
+  "timeout_minutes": 300,
+  "once": false,
+  "seed_namespace": "[77001, seed], seed = 1, 2 (engineering probe; never a science namespace)"
+}
