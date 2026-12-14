@@ -125,3 +125,19 @@ def test_probe_script_is_value_blind_and_dense_identical(tmp_path):
                "pairs_total", "pairs_computed", "pairs_skipped", "wall_dense_s", "rss_after_dense_mb",
                "dense_byte_identical"}
     assert set(row) <= allowed
+
+
+def test_lean_sampler_same_draws_and_ceilings():
+    from emergence_lab.causal_set_lean import LEAN_HARD_MAX_ELEMENTS, poisson_sprinkle_lean
+    from emergence_lab.causal_set_scalable import SCALABLE_HARD_MAX_ELEMENTS
+    kw = dict(density=1.0, time_extent=5.0, x_extent=12.0, y_extent=12.0)
+    a = poisson_sprinkle_minkowski_slab_scalable(np.random.default_rng(9), max_elements=2000, **kw)
+    b = poisson_sprinkle_lean(np.random.default_rng(9), max_elements=2000, **kw)
+    assert np.array_equal(a, b)
+    # the dense sampler keeps its ceiling; the lean sampler accepts up to its own
+    with pytest.raises(ValueError):
+        poisson_sprinkle_minkowski_slab_scalable(np.random.default_rng(9), max_elements=SCALABLE_HARD_MAX_ELEMENTS + 1, **kw)
+    c = poisson_sprinkle_lean(np.random.default_rng(9), max_elements=SCALABLE_HARD_MAX_ELEMENTS + 1, **kw)
+    assert np.array_equal(a, c)
+    with pytest.raises(ValueError):
+        poisson_sprinkle_lean(np.random.default_rng(9), max_elements=LEAN_HARD_MAX_ELEMENTS + 1, **kw)

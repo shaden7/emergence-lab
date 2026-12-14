@@ -27,10 +27,9 @@ from pathlib import Path
 import numpy as np
 
 from emergence_lab.batch_spec import chunk_items
-from emergence_lab.causal_set_lean import BIG, fused_pair_minima_lean, lean_relation_inputs
+from emergence_lab.causal_set_lean import BIG, fused_pair_minima_lean, lean_relation_inputs, poisson_sprinkle_lean
 from emergence_lab.causal_set_scalable import (
     SCALABLE_HARD_MAX_ELEMENTS,
-    poisson_sprinkle_minkowski_slab_scalable,
     side_safe_elements,
 )
 
@@ -70,8 +69,7 @@ def probe_one(T: float, L: float, seed: int, compare_dense: bool) -> dict:
     row = {"probe": "causal_set_lean", "namespace": [PROBE_NAMESPACE, seed], "T": T, "L": L,
            "max_elements": max_el, "host": host()}
     rng = np.random.default_rng([PROBE_NAMESPACE, seed])
-    pts = poisson_sprinkle_minkowski_slab_scalable(rng, density=1.0, time_extent=T, x_extent=L, y_extent=L,
-                                                   max_elements=max_el)
+    pts = poisson_sprinkle_lean(rng, density=1.0, time_extent=T, x_extent=L, y_extent=L, max_elements=max_el)
     safe = side_safe_elements(pts, time_extent=T, x_extent=L, y_extent=L, max_elements=max_el)
     perm, bounds = e4.group_order(pts, safe, T_a)
     pts = pts[perm]

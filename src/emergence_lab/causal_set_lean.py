@@ -40,13 +40,27 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from .causal_set_scalable import _FILTER_ABS, _FILTER_REL, _exact_timelike_future, _validated_points
+from .causal_set_scalable import (
+    _FILTER_ABS,
+    _FILTER_REL,
+    _exact_timelike_future,
+    _validated_points,
+    poisson_sprinkle_minkowski_slab_scalable,
+)
 
 BIG = np.iinfo(np.int32).max
 LEAN_HARD_MAX_ELEMENTS = 400000
 _ROW_BLOCK = 64
 _PAIR_BLOCK = 256
 _SEP_MARGIN = 1e-9
+
+
+def poisson_sprinkle_lean(rng: np.random.Generator, *, density: float, time_extent: float,
+                          x_extent: float, y_extent: float, max_elements: int) -> np.ndarray:
+    """The scalable slab sampler (same random-number sequence) with the lean ceiling."""
+    return poisson_sprinkle_minkowski_slab_scalable(
+        rng, density=density, time_extent=time_extent, x_extent=x_extent, y_extent=y_extent,
+        max_elements=max_elements, hard_max=LEAN_HARD_MAX_ELEMENTS)
 
 
 def _forward_block(coords: np.ndarray, rows: np.ndarray, cols: np.ndarray) -> tuple[np.ndarray, int]:

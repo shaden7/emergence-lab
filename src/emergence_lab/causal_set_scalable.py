@@ -110,8 +110,13 @@ def poisson_sprinkle_minkowski_slab_scalable(
     x_extent: float,
     y_extent: float,
     max_elements: int = SCALABLE_MAX_ELEMENTS,
+    hard_max: int = SCALABLE_HARD_MAX_ELEMENTS,
 ) -> np.ndarray:
     """Unconditioned Poisson sprinkling into the half-open slab.
+
+    ``hard_max`` is the allocation ceiling for ``max_elements``. Callers of the dense
+    relation keep the default SCALABLE_HARD_MAX_ELEMENTS; only the memory-lean path
+    (``causal_set_lean``, which never builds the N x N relation) passes a higher one.
 
     Identical random-number call sequence and coordinate post-processing as
     ``causal_set_slab.poisson_sprinkle_minkowski_slab`` (one Poisson count
@@ -125,11 +130,11 @@ def poisson_sprinkle_minkowski_slab_scalable(
         not isinstance(max_elements, (int, np.integer))
         or isinstance(max_elements, (bool, np.bool_))
         or max_elements < 0
-        or max_elements > SCALABLE_HARD_MAX_ELEMENTS
+        or max_elements > hard_max
     ):
         raise ValueError(
             "max_elements must be a nonnegative integer no greater than "
-            f"{SCALABLE_HARD_MAX_ELEMENTS}"
+            f"{hard_max}"
         )
     t = _positive_finite("time_extent", time_extent)
     lx = _positive_finite("x_extent", x_extent)
