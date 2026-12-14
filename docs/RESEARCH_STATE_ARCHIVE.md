@@ -2,6 +2,22 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — PR #140 integrated (E4 prereg; later-pass review PASS); E4 run executed (verdict INCONCLUSIVE); PR #141 opened (results) (2026-12-13, early morning, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261213T004001Z-1f04cfa4e33f` not live at acquire; main c19881d matched its handoff; open PRs: #140 only (CI success on 1624674); no in-progress runs. Nothing to resume.
+
+**PR #140 — reviewed and merged.** [Review](https://github.com/shaden7/emergence-lab/pull/140#issuecomment-7666101043): **PASS**. Residual null, tolerance, DETOUR gate, hop bound, seeds and verdict order checked; 7 E4 tests passed on the head. Review edit b581729 (value-blind): batch-spec description said "ratios"; §7a addendum (toy value 0.858 came from the earlier ratio null, residual toy 0.857; reviewer toy sensitivity check: a planted height correlation moves the band median ≈ 0.03; CORRELATION-* recorded as live outcomes). CI success on b581729; squash-merged with expected-head guard → main **d4457e0**.
+
+**E4 executed:** dispatched from d4457e0 → run 49068487649, success; marker before chunks; assets sha256-verified; manifest COMPLETE; all chunks pin d4457e0 / script 4c08daf0….
+
+**Numerical observation (frozen rules):** INCONCLUSIVE. Controls PASS (z_N = +0.06, z_safe = −0.61); top gate 0 changes; max M_exact 1.000; Δ_P median −0.029, [−0.0386, −0.0266]. Secondary: M_vertex 0.869 [0.860, 0.874]; M_perm 0.838 [0.829, 0.844]; `hp_prediction_met` true.
+
+**Interpretation (hypothesis):** see PR #141 §10. Not reviewed yet. Gate 1 not passed; Issue #37 UNDECIDABLE.
+
+**Compute:** GitHub-hosted runners (4 vCPU): ≈ 1.6 CPU-h chunks + tests; sandbox (2 vCPU / 8 GB): < 1 CPU-min tests, ≈ 1 CPU-min toy and sensitivity checks, < 1 CPU-min summary. No cap bound (no refusal; peak RSS ≤ 2.08 GB; max chunk 13 min of 90). Sandbox cores idle while waiting on the hosted run. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261213T043933Z-fa6d7a941c1f: start 2026-12-13T04:39:25Z, end 2026-12-13T05:10:06Z, duration 31 min
+
 ## Research Director handoff — PR #139 integrated (E3 results; later-pass review PASS); PR #140 opened (E4 path-selection preregistration) (2026-12-13, night, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261212T203938Z-2165fc7432b4` released; main a4b2f91 matched its handoff; open PRs: #139 only (CI success on 705496e); no in-progress runs. Nothing to resume.
