@@ -83,9 +83,15 @@ Replicate medians: M_fit 0.837–0.876 (median 0.857, κ₂₄ = 1.166); M_trans
 - Median band hop count: fit 5, transport 6, hops (full band [12, 60]) 7.
 - Hops-arm sub-bands vs M_fit: [12,24) 1.029, [24,36) 0.994, [36,48) 0.976, [48,60] 0.965. Hops [12,36] vs fit: 1.007 [0.983, 1.022], so the boundary-margin consistency check is fine.
 
-## 10. Interpretation (hypothesis level; not reviewed)
+## 10. Interpretation (hypothesis level; later-pass review 2026-12-14, see §10a)
 
 - The frozen test does not establish κ₂₄ as a transportable calibration, so gate 1 stays not passed. Neither axis gives TRANSPORTS. The hop-axis interval excludes R = 1, but under the frozen rule this is INCONCLUSIVE and not DRIFTS-DOWN.
 - Against the FPP reading's cutoff prediction: shrinking the relative edge spread (IQR/median 0.050 → 0.037) left the path ratio at a given hop count almost unchanged, and R_T sits near 1 rather than above 1.03. A minimum-selection effect whose size scales with the relative edge spread would predict less compression at ℓ′ = 32. This weighs against that reading on the cutoff axis but does not refute it, because the frozen verdict is INCONCLUSIVE.
 - The common, monotone ratio-versus-hops curve suggests that the compression depends mainly on hop number (path combinatorics) and only weakly on ℓ at these scales. This hypothesis would favour a hop-dependent or asymptotic correction (design note §4) over a constant κ. Testing it needs a new preregistration whose functional form is fixed before any fit, and fresh namespaces.
 - Issue #37 stays UNDECIDABLE.
+
+### 10a. Review addendum (later-pass review, 2026-12-14; no number or verdict changed)
+
+- **Hop number vs s/ℓ.** The hop count is an outcome of path selection, not a set input. At fixed ℓ it scales roughly with s/ℓ. So the shared ratio-versus-hops curve fits equally well with a compression that depends only on s/ℓ, which approximate scale invariance of the cutoff construction at ρℓ³ ≫ 1 would give. That reading also predicts what E5 shows: R_T ≈ 1, because the fit and transport bands both cover s/ℓ ∈ [0.5, 1.5], and a drift down on the hop axis, where s/ℓ reaches 2.5. E5 cannot tell "hop combinatorics" apart from "a function of s/ℓ". An E6 design should name both candidate variables and include a contrast that separates them, or should explicitly state that it tests only their joint form.
+- **The cutoff axis does not isolate the edge spread.** At fixed density, raising ℓ also raises the number of candidate intermediate vertices per hop (≈ ∝ ℓ²). A minimum-selection effect grows with the number of candidates and shrinks with the spread. The smaller IQR/median at ℓ′ = 32 is therefore not a clean test of the FPP reading. The second bullet of §10 stands only as "weighs against", not as evidence against that reading.
+- **Controls.** All |z| < 3. The hops-arm z_safe = −2.22 is the largest; it is recorded here, and no action follows from it under the frozen rule.
