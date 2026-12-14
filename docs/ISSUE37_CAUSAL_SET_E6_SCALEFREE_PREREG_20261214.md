@@ -1,6 +1,6 @@
 # Issue #37 — causal-set arm: E6 preregistration (scale-free path calibration at the target scale)
 
-**Status:** PREREGISTRATION DRAFT (2026-12-14), not reviewed and not frozen. `PREREGISTERED = False` in `scripts/causal_set_e6_scalefree.py`, so the script refuses the science namespaces 12–14. Sections 1–8 freeze when a later-pass review merges this PR. No seed of namespaces [20261212, 37, 12 | 13 | 14, rep] has been drawn. Builds on the [E6 design note](ISSUE37_CAUSAL_SET_E6_DESIGN_NOTE_20261214.md) (review PASS, incl. §7) and the memory-lean exact witness path (PR #146, review PASS).
+**Status:** PREREGISTRATION DRAFT (2026-12-14), not frozen. Later-pass review 2026-12-14 (afternoon): **REVISE**; the reviewer added the boundary-proximity bound (§3 boundary class, §5a). That change alters the frozen analysis and the measured arrays, so it needs its own later-pass review before merge. `PREREGISTERED = False` in `scripts/causal_set_e6_scalefree.py`, so the script refuses the science namespaces 12–14. Sections 1–8 freeze when a later-pass review merges this PR. No seed of namespaces [20261212, 37, 12 | 13 | 14, rep] has been drawn. Builds on the [E6 design note](ISSUE37_CAUSAL_SET_E6_DESIGN_NOTE_20261214.md) (review PASS, incl. §7) and the memory-lean exact witness path (PR #146, review PASS).
 
 ## 1. Question and hypothesis
 
@@ -31,6 +31,7 @@ Everything else is as in E4/E5: the frozen E4 helpers are imported unchanged. Th
 - **Per pair (review §7 item 2).** Every unordered core–core pair is assigned to a fine bin of width 0.05 in x. Each fine bin carries its count, the sum of 1/x, and a histogram of d/s on [0.5, 1.5) with resolution 10⁻⁴, plus underflow and overflow bins. Unreachable pairs are counted separately and enter medians as +∞.
 - **Band median** m(lo, hi): the lower median (order statistic ⌈n/2⌉) of d/s over the pairs with x ∈ [lo, hi). Its value is the centre of the histogram bin that holds that order statistic, so it is quantised at 10⁻⁴. **Effective x:** u(lo, hi) = mean of 1/x over the same pairs.
 - **Weightings** on the same edge set: *vertex* (weight d̃, the observable) and *exact* (weight s, positive control).
+- **Boundary class** (vertex weighting; added by the later-pass review, §5a). Each pair also carries b = the smaller of its two endpoints' distances to the nearest slab side, L/2 − max(|x|, |y|). The distance to the boundary of a square is concave, so b is also the closest approach of the straight segment between the pair. Classes in units of ℓ: [0.5, 0.75), [0.75, 1), [1, 1.5), ≥ 1.5 (core pairs have b ≥ h = ℓ/2). Per fine x bin and class: pair count and d/s histogram.
 - **Hop counts** (vertex weighting) are recorded per fine x bin. They are descriptive only. Nothing is fitted or tested on hop-conditioned quantities (review §7 item 3).
 
 ## 4. Fit (fit arm only)
@@ -50,6 +51,20 @@ Within-replicate contrast **Δ = m(3, 4) − m(1, 2)**. It cancels the between-s
   - **TRANSPORTS** if the interval lies in [0.98, 1.02].
   - **DRIFTS-UP** or **DRIFTS-DOWN** if it lies entirely outside on that side.
   - **INCONCLUSIVE** otherwise.
+
+### 5a. Boundary-proximity bound on P1 and P2 (added by the later-pass review, 2026-12-14)
+
+**Why.** Fixing L/ℓ (review §7 item 1) removes the geometry difference *between* arms, but not the one *within* an arm. In a core of side 4.5ℓ, far pairs must reach towards opposite sides. Value-free pair geometry (uniform points in the core): the median b is 1.00ℓ for x ∈ [1, 2) and 0.75ℓ for x ∈ [3, 4); the share of pairs with b < 1.5ℓ is 0.83 and 0.999. So Δ = m(3, 4) − m(1, 2) mixes the x dependence with any dependence on distance to the slab side (the side-safety rule removes witnesses near the sides; geodesics near a side cannot wander outwards). E5 showed a ≈ 0.01 level difference between L/ℓ = 2.5 and 3.5 at matched x (design note §1, review §7 item 1) whose origin is unknown. An effect of that size is twice TOL_D.
+
+**Rule (per tested arm, heldout for P1 and transport for P2):**
+- β_r = m_r(1, 2 | class [0.5, 0.75)ℓ) − m_r(1, 2 | class ≥ 1.5ℓ), vertex weighting, per replicate; B = max(|β₍₂₎|, |β₍₉₎|).
+- tv = total-variation distance between the boundary-class compositions of the FAR and NEAR pair sets (pair counts pooled over the arm's replicates; value-free).
+- Bias bound = B · tv. **Assumption:** a pair's boundary shift in d/s is monotone in its class, so no class shifts by more than the extreme class does.
+- If the bias bound exceeds TOL_D/2 = 0.0025, a PASS or FAIL of that arm's contrast is reported as **INCONCLUSIVE (boundary-limited)**. The uncapped verdict and the bound are reported. An INCONCLUSIVE stays INCONCLUSIVE.
+- For the planning composition (tv ≈ 0.35 with these classes), the cap binds when B ≳ 0.007.
+- The fit arm's β, B and tv are reported descriptively. P3 compares arms with the same L/ℓ and class composition and is not capped.
+
+**Limitation.** The bound does not see a boundary effect that varies inside class [0.5, 0.75)ℓ, and β is a median difference, not a per-pair shift. A capped result says the design cannot separate x from boundary proximity at this L/ℓ. It is not evidence for or against H_SF. Removing the confound needs a larger L/ℓ, which costs about (L/ℓ)² in N.
 
 **Descriptive only:** observed versus predicted M_B in the six held-out bins of width 0.25 on [2.5, 4) for the heldout and transport arms.
 
@@ -72,12 +87,12 @@ Within-replicate contrast **Δ = m(3, 4) − m(1, 2)**. It cancels the between-s
 
 ## 8. Overall verdict (frozen order)
 
-1. If any control fails → **INVALID**.
+1. If any control fails → **INVALID**. (P1 and P2 verdicts are taken after the §5a boundary cap.)
 2. If P1 = PASS, P2 = PASS and P3 = TRANSPORTS → **SCALE-FREE-SUPPORTED**. The form becomes a candidate for a D1(b) proposal in a separate PR.
 3. If P1 or P2 = FAIL → **FORM-REFUTED**. The two-parameter form does not extrapolate or transport. Design note §5 alternatives follow.
 4. Otherwise → **INCONCLUSIVE**.
 
-No arm, ℓ, geometry, bin, tolerance, interval rule, verdict order or replicate count changes after any replicate of namespaces 12–14 is drawn. The analysis is `summarize_arms` in the script. Synthetic tests check that it recovers a planted form, returns FAIL for a curve that flattens beyond the fit range, and detects a level drift.
+No arm, ℓ, geometry, bin, tolerance, interval rule, verdict order or replicate count changes after any replicate of namespaces 12–14 is drawn. The analysis is `summarize_arms` in the script. Synthetic tests check that it recovers a planted form, returns FAIL for a curve that flattens beyond the fit range, detects a level drift, and caps an uncapped FAIL to INCONCLUSIVE when a planted boundary shift (+0.03 on class-0 pairs) drives it.
 
 ## 9. Compute and execution plan
 

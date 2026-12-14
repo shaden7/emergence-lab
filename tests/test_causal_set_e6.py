@@ -92,9 +92,10 @@ def test_path_hists_chunking_and_bruteforce():
     es = e6.edge_set(pts, geo, {})
     assert es["core_ids"].size > 20
     g = e6.graph_from_edges(es["na"], es["ie"], es["je"], es["de"])
-    full = e6.path_hists(g, es["core_ids"], es["xy"], geo["ell"], hops=True, chunk=10 ** 6)
-    small = e6.path_hists(g, es["core_ids"], es["xy"], geo["ell"], hops=True, chunk=7)
-    for k in ("n", "unreachable", "hist", "hop_hist"):
+    bdist = geo["L"] / 2 - np.max(np.abs(es["xy"]), axis=1)
+    full = e6.path_hists(g, es["core_ids"], es["xy"], geo["ell"], hops=True, chunk=10 ** 6, bdist=bdist)
+    small = e6.path_hists(g, es["core_ids"], es["xy"], geo["ell"], hops=True, chunk=7, bdist=bdist)
+    for k in ("n", "unreachable", "hist", "hop_hist", "bclass_n", "bclass_hist"):
         assert np.array_equal(full[k], small[k]), k
     assert np.allclose(full["sum_inv_x"], small["sum_inv_x"], rtol=1e-12, atol=0)
     s, d = _brute(g, es["core_ids"], es["xy"], geo["ell"])
@@ -108,6 +109,18 @@ def test_path_hists_chunking_and_bruteforce():
     np.add.at(ref, (xb[fin], e6.r_bin(r)), 1)
     assert np.array_equal(full["hist"], ref)
     assert full["hop_hist"].sum() == fin.sum()
+    # boundary classes against a direct computation (min endpoint distance to the slab side)
+    cb = bdist[es["core_ids"]]
+    iu = np.triu_indices(es["core_ids"].size, k=1)
+    bmin = np.minimum(cb[iu[0]], cb[iu[1]])
+    assert np.all(bmin >= geo["ell"] / 2 - 1e-9)                  # core pairs: b >= h
+    kref = np.zeros(bmin.size, dtype=np.int64)
+    for edge in e6.BCLASS_EDGES:
+        kref += bmin >= edge * geo["ell"]
+    assert np.array_equal(full["bclass_n"], np.bincount(xb * e6.NBC + kref, minlength=e6.NX * e6.NBC)
+                          .reshape(e6.NX, e6.NBC))
+    assert np.array_equal(full["bclass_n"].sum(axis=1), full["n"])
+    assert np.array_equal(full["bclass_hist"].sum(axis=1), full["hist"])
 
 
 def test_r_bin_edges():
@@ -140,13 +153,36 @@ def test_toy_science_row_and_arrays(tmp_path):
     assert rows[0]["status"] == "ok" and rows[0]["exact_below_one"] == 0
     z = np.load(tmp_path / "hist_toy_000.npz")
     assert z["vertex_hist"].shape == (e6.NX, e6.NR)
+    assert z["vertex_bclass_hist"].shape == (e6.NX, e6.NBC, e6.NR)
+    assert np.array_equal(z["vertex_bclass_n"].sum(axis=1), z["vertex_n"])
+    assert "exact_bclass_n" not in z
     assert int(z["vertex_n"].sum()) == rows[0]["vertex_core_pairs"]
 
 
 _EXACT_CACHE: dict = {}
 
 
-def _fake(arm, rep, mu=0.80, c=0.06, flat_after=None, seed=0):
+class _LazyClassHist:
+    """Test-only stand-in for vertex_bclass_hist (NX, NBC, NR): built on demand from per-pair codes,
+    so 30 synthetic replicates do not hold 30 dense class histograms in the pytest process."""
+
+    def __init__(self, xb, k, rb):
+        self.code = ((xb * e6.NBC + k) * e6.NR + rb).astype(np.int64)
+
+    def __getitem__(self, key):
+        sl, k = key
+        lo, hi = sl.start, sl.stop
+        xs = self.code // (e6.NBC * e6.NR)
+        sel = (xs >= lo) & (xs < hi) & ((self.code // e6.NR) % e6.NBC == k)
+        rows = xs[sel] - lo
+        return np.bincount(rows * e6.NR + self.code[sel] % e6.NR, minlength=(hi - lo) * e6.NR).reshape(hi - lo, e6.NR)
+
+
+_NEAR_MIX = np.array([0.25, 0.25, 0.3, 0.2])     # boundary-class composition for x < 2.5 (synthetic)
+_FAR_MIX = np.array([0.55, 0.3, 0.15, 0.0])      # and for x >= 2.5: far pairs hug the slab sides
+
+
+def _fake(arm, rep, mu=0.80, c=0.06, flat_after=None, seed=0, edge_shift=0.0):
     """Synthetic replicate. Histograms are int16 and the exact-weight arrays are shared, so the
     whole synthetic data set stays well below 100 MB (the pytest process RSS is inherited by the
     subprocess budget checks of later test modules)."""
@@ -155,8 +191,14 @@ def _fake(arm, rep, mu=0.80, c=0.06, flat_after=None, seed=0):
     x = rng.uniform(0.3, 4.6, 120000)
     xe = x if flat_after is None else np.minimum(x, flat_after)
     r = mu + c / xe + rng.normal(0.0, 0.0015) + rng.normal(0.0, 0.01, x.size)
+    u = rng.random(x.size)
+    k = np.where(x < 2.5, np.searchsorted(np.cumsum(_NEAR_MIX), u, side="right"),
+                 np.searchsorted(np.cumsum(_FAR_MIX), u, side="right")).clip(0, e6.NBC - 1)
+    r = r + edge_shift * (k == 0)          # planted boundary effect on class-0 pairs
     xb = e6.x_bin(x)
-    z = {"vertex_n": np.bincount(xb, minlength=e6.NX),
+    z = {"vertex_bclass_n": np.bincount(xb * e6.NBC + k, minlength=e6.NX * e6.NBC).reshape(e6.NX, e6.NBC),
+         "vertex_bclass_hist": _LazyClassHist(xb, k, e6.r_bin(r)),
+         "vertex_n": np.bincount(xb, minlength=e6.NX),
          "vertex_sum_inv_x": np.bincount(xb, weights=1.0 / x, minlength=e6.NX),
          "vertex_hist": np.bincount(xb * e6.NR + e6.r_bin(r), minlength=e6.NX * e6.NR)
          .astype(np.int16).reshape(e6.NX, e6.NR)}
@@ -189,6 +231,29 @@ def test_summarize_recovers_form_and_supports():
     assert s["P2_transport_contrast"]["verdict"] == "PASS"
     assert s["P3_transport_level"]["verdict"] == "TRANSPORTS"
     assert s["verdict"] == "SCALE-FREE-SUPPORTED"
+    for p in ("P1_heldout_contrast", "P2_transport_contrast"):
+        b = s[p]["boundary"]
+        assert b["ok"] and not s[p]["boundary_limited"] and abs(b["tv"] - 0.35) < 0.02
+
+
+def test_boundary_effect_caps_contrast_verdict():
+    """A planted class-0 shift of +0.03 in the held-out arm moves the contrast by about
+    0.03 x (0.55 - 0.25) = 0.009: an uncapped FAIL, capped to INCONCLUSIVE by the boundary bound."""
+    data = {a: [_fake(a, k, edge_shift=(0.03 if a == "heldout" else 0.0)) for k in range(10)]
+            for a in e6.SCIENCE_ARMS}
+    s = e6.summarize_arms(data)
+    p1 = s["P1_heldout_contrast"]
+    assert p1["verdict_before_boundary_cap"] == "FAIL"
+    assert p1["boundary_limited"] and p1["verdict"] == "INCONCLUSIVE"
+    assert abs(p1["boundary"]["B"] - 0.03) < 0.003 and p1["boundary"]["bias_bound"] > e6.BOUNDARY_BIAS_MAX
+    assert s["P2_transport_contrast"]["verdict"] == "PASS"
+    assert s["verdict"] == "INCONCLUSIVE"
+
+
+def test_boundary_class_edges():
+    ell = 24.0
+    b = np.array([12.0, 17.999, 18.0, 23.999, 24.0, 35.999, 36.0, 66.0])
+    assert e6.boundary_class(b, ell).tolist() == [0, 0, 1, 1, 2, 2, 3, 3]
 
 
 def test_summarize_flat_beyond_fit_range_fails():

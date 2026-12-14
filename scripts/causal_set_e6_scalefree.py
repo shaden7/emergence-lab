@@ -79,6 +79,12 @@ NX = int(round(X_HI / XW)) + 1
 R_LO, R_HI, R_W = 0.5, 1.5, 1e-4   # d/s histogram on [R_LO, R_HI) plus underflow and overflow
 NR = int(round((R_HI - R_LO) / R_W)) + 2
 SRC_CHUNK = 256
+# Boundary classes of a pair (review of PR #147, 2026-12-14): b = min over the two endpoints of the
+# distance to the nearest side of the slab, L/2 - max(|x|, |y|). The distance to the boundary of a
+# square is concave, so b is also the closest approach of the straight segment between the pair.
+# Class edges in units of ell; core pairs have b >= h = ell/2, so class 0 is [0.5, 0.75) ell.
+BCLASS_EDGES = (0.75, 1.0, 1.5)
+NBC = len(BCLASS_EDGES) + 1
 TOL = 1e-9
 BIG = e4.BIG
 PREREGISTERED = False
@@ -147,15 +153,26 @@ def r_bin(r: np.ndarray) -> np.ndarray:
     return np.clip(k, 0, NR - 1)
 
 
+def boundary_class(b: np.ndarray, ell: float) -> np.ndarray:
+    """Boundary class 0..NBC-1 of pair boundary distances b (class k: b/ell in [edge_{k-1}, edge_k))."""
+    return np.searchsorted(np.asarray(BCLASS_EDGES) * ell, np.asarray(b), side="right").astype(np.int64)
+
+
 def path_hists(g, core_ids: np.ndarray, xy: np.ndarray, ell: float, hops: bool,
-               chunk: int = SRC_CHUNK) -> dict:
+               chunk: int = SRC_CHUNK, bdist: np.ndarray | None = None) -> dict:
     """Per-pair d/s statistics for all core-core pairs (each unordered pair once), fine x bins.
 
     Returns arrays: n, unreachable, sum_inv_x, hist (NX, NR) of finite d/s, below_one (count of
-    d/s < 1 - 1e-12), and (if hops) hop_hist (NX, MAX_HOPS + 1) of finite pairs.
+    d/s < 1 - 1e-12), and (if hops) hop_hist (NX, MAX_HOPS + 1) of finite pairs. If ``bdist``
+    (distance of every antichain element to the nearest slab side) is given, also
+    bclass_n (NX, NBC) of all pairs and bclass_hist (NX, NBC, NR) of finite d/s, by the boundary
+    class of the pair (``boundary_class`` of the smaller endpoint distance).
     """
     nc = core_ids.size
     cx = xy[core_ids]
+    cb = None if bdist is None else bdist[core_ids]
+    bc_n = np.zeros(NX * NBC, dtype=np.int64)
+    bc_hist = np.zeros(NX * NBC * NR, dtype=np.int64) if bdist is not None else None
     n = np.zeros(NX, dtype=np.int64)
     unreach = np.zeros(NX, dtype=np.int64)
     inv_x = np.zeros(NX, dtype=np.float64)
@@ -193,6 +210,11 @@ def path_hists(g, core_ids: np.ndarray, xy: np.ndarray, ell: float, hops: bool,
         r = d[fin] / s[fin]
         below_one += int(np.sum(r < 1.0 - 1e-12))
         hist += np.bincount(xb[fin] * NR + r_bin(r), minlength=NX * NR)
+        if cb is not None:
+            bk = boundary_class(np.minimum(cb[c0:c0 + m][:, None], cb[None, :])[mask], ell)
+            xk = xb * NBC + bk
+            bc_n += np.bincount(xk, minlength=NX * NBC)
+            bc_hist += np.bincount(xk[fin] * NR + r_bin(r), minlength=NX * NBC * NR)
         if hops:
             H = e4.hop_counts(pred, src)[:, core_ids][mask]
             hop_hist += np.bincount(xb[fin] * hh + H[fin], minlength=NX * hh)
@@ -201,6 +223,9 @@ def path_hists(g, core_ids: np.ndarray, xy: np.ndarray, ell: float, hops: bool,
            "below_one": below_one}
     if hops:
         res["hop_hist"] = hop_hist.reshape(NX, hh)
+    if bc_hist is not None:
+        res["bclass_n"] = bc_n.reshape(NX, NBC)
+        res["bclass_hist"] = bc_hist.reshape(NX, NBC, NR)
     return res
 
 
@@ -290,9 +315,10 @@ def measure(points: np.ndarray, geo: dict) -> tuple[dict, dict]:
     es = edge_set(points, geo, row)
     t0 = time.time()
     arrays = {}
+    bdist = geo["L"] / 2.0 - np.max(np.abs(es["xy"]), axis=1)
     for name, w, hops in (("vertex", es["de"], True), ("exact", es["se"], False)):
         res = path_hists(graph_from_edges(es["na"], es["ie"], es["je"], w), es["core_ids"], es["xy"],
-                         geo["ell"], hops)
+                         geo["ell"], hops, bdist=(bdist if name == "vertex" else None))
         for k, v in res.items():
             if isinstance(v, np.ndarray):
                 arrays[f"{name}_{k}"] = v
@@ -358,6 +384,7 @@ TOL_D = 0.005                   # PASS band for the contrast: |Delta - Delta_pre
 TOL_L = 0.02                    # TRANSPORTS band for the level ratio at NEAR: [1 - TOL_L, 1 + TOL_L]
 EXACT_MAX = e4.EXACT_MAX        # positive control: exact-weight median d/s <= 1.02 in [0.5, 4)
 TOP_GATE_MAX = e4.TOP_GATE_MAX  # truncation control per s-bin up to s = 4 ell
+BOUNDARY_BIAS_MAX = TOL_D / 2   # boundary-proximity bound on the contrast (review of PR #147, §5a)
 
 
 def _fine(lo: float, hi: float) -> slice:
@@ -390,6 +417,36 @@ def band(z: dict, w: str, lo: float, hi: float) -> tuple[float, float]:
     n = int(z[f"{w}_n"][sl].sum())
     hist = z[f"{w}_hist"][sl].sum(axis=0)
     return hist_median(hist, n), (float(z[f"{w}_sum_inv_x"][sl].sum() / n) if n else float("nan"))
+
+
+def band_class(z: dict, lo: float, hi: float, k: int) -> float:
+    """Median vertex d/s of the core-core pairs with x in [lo, hi) and boundary class k."""
+    sl = _fine(lo, hi)
+    return hist_median(z["vertex_bclass_hist"][sl, k].sum(axis=0), int(z["vertex_bclass_n"][sl, k].sum()))
+
+
+def boundary_check(rs: list) -> dict:
+    """Boundary-proximity bound on the contrast m(FAR) - m(NEAR) of one arm (prereg §5a).
+
+    beta_r = m_r(NEAR, class 0) - m_r(NEAR, interior class), per replicate; B = max |endpoint| of
+    [beta(2), beta(9)]. tv = total-variation distance between the boundary-class compositions of
+    the FAR and NEAR pair sets (pair counts pooled over replicates; value-free). Under the stated
+    assumption that the boundary shift of a pair's d/s is monotone in its class, the boundary part
+    of the contrast is at most B * tv. ok iff B * tv <= BOUNDARY_BIAS_MAX.
+    """
+    beta = [band_class(z, *NEAR, 0) - band_class(z, *NEAR, NBC - 1) for _, z in rs]
+    ci = _ci(beta) if beta and all(np.isfinite(beta)) else None
+    big = float(max(abs(ci[0]), abs(ci[1]))) if ci else float("inf")
+    near = sum(z["vertex_bclass_n"][_fine(*NEAR)].sum(axis=0) for _, z in rs) if rs else np.zeros(NBC)
+    far = sum(z["vertex_bclass_n"][_fine(*FAR)].sum(axis=0) for _, z in rs) if rs else np.zeros(NBC)
+    fn = near / max(1, int(near.sum()))
+    ff = far / max(1, int(far.sum()))
+    tv = float(0.5 * np.abs(fn - ff).sum())
+    bound = big * tv if np.isfinite(big) else float("inf")
+    return {"beta_median": float(np.median(beta)) if beta and all(np.isfinite(beta)) else None,
+            "beta_ci": ci, "B": big, "near_class_fractions": fn.tolist(),
+            "far_class_fractions": ff.tolist(), "tv": tv, "bias_bound": bound,
+            "ok": bool(bound <= BOUNDARY_BIAS_MAX + TOL)}
 
 
 def abins(lo: float, hi: float) -> list[tuple[float, float]]:
@@ -470,6 +527,7 @@ def summarize_arms(data: dict) -> dict:
     loo = [fit_form(np.median(np.delete(per_rep[:, :, 0], i, axis=0), axis=0),
                     np.median(np.delete(per_rep[:, :, 1], i, axis=0), axis=0))["c"] for i in range(len(fit))]
     out["fit"]["c_leave_one_out"] = [min(loo), max(loo)]
+    out["fit"]["boundary_descriptive"] = boundary_check(fit)
 
     def contrast(arm: str) -> dict:
         rs = data.get(arm, [])
@@ -482,10 +540,14 @@ def summarize_arms(data: dict) -> dict:
         held = [{"bin": [lo, hi], "observed": float(np.median([band(z, "vertex", lo, hi)[0] for _, z in rs])),
                  "predicted": form["mu"] + form["c"] * float(np.median([band(z, "vertex", lo, hi)[1] for _, z in rs]))}
                 for lo, hi in abins(*HELD_RANGE)]
+        raw = contrast_verdict(ci, pred)
+        bnd = boundary_check(rs)
+        verdict = raw if bnd["ok"] or raw == "INCONCLUSIVE" else "INCONCLUSIVE"
         return {"delta_median": float(np.median(d)) if d else None, "ci": ci, "pred": pred,
                 "pred_leave_one_out": [v * (u_f - u_n) for v in out["fit"]["c_leave_one_out"]],
-                "verdict": contrast_verdict(ci, pred), "held_bins_descriptive": held,
-                "near_medians": [n[0] for n in near]}
+                "verdict_before_boundary_cap": raw, "boundary": bnd,
+                "boundary_limited": verdict != raw, "verdict": verdict,
+                "held_bins_descriptive": held, "near_medians": [n[0] for n in near]}
 
     p1, p2 = contrast("heldout"), contrast("transport")
     fit_near = [band(z, "vertex", *NEAR)[0] for _, z in fit]
