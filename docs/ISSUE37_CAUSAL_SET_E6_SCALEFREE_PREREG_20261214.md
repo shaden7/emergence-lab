@@ -108,15 +108,17 @@ No arm, ℓ, geometry, bin, tolerance, interval rule, verdict order or replicate
 | geometry | N | n_A | core | pairs computed / total | inputs s | witness s | graph s (both weightings) | wall min | peak RSS GB |
 |---|---|---|---|---|---|---|---|---|---|
 | fit (ℓ 24, L 132), ns 12 timing | 348 393 | 15 324 | 10 221 | 25.5 M / 117.4 M | 1 222 | 580 | 978 | 46.4 | 2.39 |
-| transport (ℓ 32, L 176), ns 14 timing | pending | | | | | | | | |
+| transport (ℓ 32, L 176), ns 14 timing | 742 430 | 27 210 | 18 247 | 67.5 M / 370.2 M | 5 522 | 3 029 | 5 753 | 238.7 | 6.03 |
 
-Peak RSS is reached at the inputs stage. The graph stage (40 source chunks, vertex weighting with hop counts, then exact) did not raise it. No cap bound.
+Transport job 151523358527 (read 2026-12-14 by the reviewing session from the redacted job log; N ≤ max_elements 752 047, status ok). Both items ran the pre-culling code. Peak RSS is reached at the inputs stage. The graph stage (40 source chunks, vertex weighting with hop counts, then exact) did not raise it. No cap bound.
 
 **Cost-only change after the probe (byte-identical):** `relation_indegree` now culls column cells spatially. A related pair has |dx|, |dy| < dt ≤ t_max − t_min, so only the 3 × 3 neighbourhood of cells of side ≥ 1.01 (t_max − t_min) can hold one; the module docstring has the argument.
 - Equality with the unculled reference (kept as `relation_indegree_unculled`) is tested on random slabs, a lattice with ties and null pairs, and degenerate equal-time sets.
 - The fallback count is equal too.
 - Sandbox check (T = 20, L = 100, N = 199 872, engineering namespace [77003, 1]): identical in-degree arrays; 101 s culled vs 549 s unculled.
 - Projected inputs stage: fit ≈ 4–5 min, transport ≈ 15 min (was ≈ 93 min).
+- **Projected per-item wall with culling:** fit/heldout ≈ 30 min; transport ≈ 239 − 92 + ≈ 17 ≈ 165 min (projection; the culled inputs stage has not been timed at transport size). The boundary-class bincount (§5a) adds one bincount per source chunk, small against ≈ 48 s of Dijkstra per transport chunk.
+- **Once-only spec** `configs/batch/issue37-e6-scalefree-v1.json`: 30 items, `timeout_minutes` 350 (the hosted cap). That is ≥ 2.1× the projected culled transport item and 1.47× the measured unculled one. 7.5 GB headroom: measured 6.03 GB peak on 15.3 GiB.
 
 
 ## 10. Evidence level

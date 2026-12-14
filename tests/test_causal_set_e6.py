@@ -270,3 +270,12 @@ def test_summarize_level_drift_and_controls():
     assert s["P3_transport_level"]["verdict"] == "DRIFTS-UP"
     data["fit"] = data["fit"][:9]
     assert e6.summarize_arms(data)["verdict"] == "INVALID"
+
+
+def test_once_only_spec_matches_script():
+    from emergence_lab.batch_spec import load_spec
+    spec, _ = load_spec("configs/batch/issue37-e6-scalefree-v1.json", root=ROOT)
+    assert spec["once"] and spec["script"] == "scripts/causal_set_e6_scalefree.py"
+    assert spec["args"] == ["--arms", *e6.SCIENCE_ARMS, "--reps", str(e6.REPS_FROZEN)]
+    assert spec["chunks"] == len(e6.work_items(list(e6.SCIENCE_ARMS), e6.REPS_FROZEN)) == 30
+    assert spec["timeout_minutes"] <= 350
