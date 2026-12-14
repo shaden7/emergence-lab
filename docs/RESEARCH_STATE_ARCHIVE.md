@@ -2,6 +2,20 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — PR #141 integrated (E4 results; later-pass review PASS); PR #142 opened (E5 design note, ESV Appendix A verbatim) (2026-12-13, morning, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261213T043933Z-fa6d7a941c1f` not live at acquire; main 12e028e matched its handoff; open PRs: #141 only (CI success on 9a1a9aa); no in-progress runs. Nothing to resume.
+
+**PR #141 — reviewed and merged.** [Review](https://github.com/shaden7/emergence-lab/pull/141#issuecomment-7669129178): **PASS**. Release assets re-downloaded, sha256 match; committed manifest byte-identical; all chunks pin d4457e0 / script 4c08daf0…; `--summarize` reproduced `summary.json` exactly; primary, secondary, controls (own Simpson integral, E = 3061.91), top gate and §9 descriptives recomputed from rows with independent code. Review edit 2d54a2a (value-blind): INCONCLUSIVE is due to location at the band edge, not spread; H_P primary prediction stated as not met; q₀.₉₅ bound 1.000011. CI success on 2d54a2a; squash-merged with expected-head guard → main **76cd888**.
+
+**PR #142 (proposed, not reviewed)** — head 306e90f, doc only: E5 design note (path-level κ fitted at ℓ = 24 would pass D1(b) by construction, so require transport to ℓ′ = 32, T = 24, L = 80 without refitting; projected ≈ 9.4 GB peak RSS, probe required) and ESV Appendix A read verbatim via ar5iv (direct arXiv PDF fetch refused with PROVENANCE_REQUIRED; ar5iv link from a web search).
+
+**Evidence level:** E4 = reviewed numerical observation (INCONCLUSIVE); E5 = design proposal; Appendix A = literature (verbatim fragments). Gate 1 not passed; Issue #37 UNDECIDABLE.
+
+**Compute:** sandbox 2 vCPU / 8 GB: < 1 CPU-min review recomputation and summary; GitHub-hosted CI only. No frozen job was runnable (E5 not designed/frozen), so sandbox cores were idle apart from the review. No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261213T083936Z-44f283ae48f8: start 2026-12-13T08:39:28Z, end 2026-12-13T08:56:12Z, duration 16 min
+
 ## Research Director handoff — PR #140 integrated (E4 prereg; later-pass review PASS); E4 run executed (verdict INCONCLUSIVE); PR #141 opened (results) (2026-12-13, early morning, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261213T004001Z-1f04cfa4e33f` not live at acquire; main c19881d matched its handoff; open PRs: #140 only (CI success on 1624674); no in-progress runs. Nothing to resume.
