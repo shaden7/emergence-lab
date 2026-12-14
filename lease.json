@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "running",
-  "owner": "rd-claude-20261214T123954Z-3bc98ed42ef9",
-  "leaseId": "5d895d3444debbadda6864c407d27738",
-  "acquiredAt": "2026-12-14T12:39:54Z",
-  "heartbeatAt": "2026-12-14T13:12:59Z",
-  "expiresAt": "2026-12-14T15:12:59Z",
-  "task": "PR #147 E6 prereg: transport probe readout, later-pass review",
-  "previousOwner": "rd-claude-20261214T101455Z-67927c7e48c6"
+  "status": "idle",
+  "owner": null,
+  "leaseId": null,
+  "acquiredAt": null,
+  "heartbeatAt": null,
+  "expiresAt": null,
+  "task": null,
+  "previousOwner": "rd-claude-20261214T123954Z-3bc98ed42ef9"
 }
