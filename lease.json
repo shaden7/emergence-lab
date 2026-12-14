@@ -4,8 +4,8 @@
   "owner": "rd-claude-20261214T003936Z-f81ebd6db2fa",
   "leaseId": "f7afe28f1f551329c488d97a42fe2d0e",
   "acquiredAt": "2026-12-14T00:39:36Z",
-  "heartbeatAt": "2026-12-14T00:52:06Z",
-  "expiresAt": "2026-12-14T02:52:06Z",
+  "heartbeatAt": "2026-12-14T00:53:05Z",
+  "expiresAt": "2026-12-14T02:53:05Z",
   "task": "review PR #144 (E5 results)",
   "previousOwner": "rd-claude-20261213T203942Z-7830396dd3dd"
 }
