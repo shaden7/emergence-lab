@@ -86,11 +86,23 @@ No arm, ℓ, geometry, bin, tolerance, interval rule, verdict order or replicate
 - **Probe (value-blind).** Spec `configs/batch/issue37-e6-probe-v1.json` (`once: false`). It runs one item per geometry (fit and transport) in the timing namespace [20261212, 37, ns, 999, 0]. Rows and stderr progress lines contain sizes, wall times, peak RSS and host only.
   - Run [49250994496](https://github.com/shaden7/emergence-lab/actions/runs/49250994496), commit 0562188 (measurement code identical to this PR's head; the analysis code was added afterwards).
   - Results: §9a, filled in when the run completes.
-- **Projection before the probe (sandbox 2 vCPU).** The graph stage cost about 23 ms per core source for both weightings at n_A ≈ 3 100. Scaled by edge count, fit/heldout ≈ 20–40 min per item and transport ≈ 3–4 h per item. Peak memory is dominated by the pair arrays and rows_a: ≈ 3 GB (fit) and ≈ 7–9 GB (transport), within the 12 GB limit (75 % of 16 GB).
+- **Projection (after the fit probe and the culling change).** Fit/heldout ≈ 30 min per item. Transport ≈ 2.5–3 h per item: witness ≈ 6× fit (3.4× pairs × 1.7× |Fut(p)|), graph ≈ 5.7× fit (1.8× sources × 3.2× edges per node). This is a projection until the transport probe reports. The once-only spec's chunk timeout follows from the measured transport item, with ≥ 1.5× margin under the 350 min cap.
 
-### 9a. Probe results
+### 9a. Probe results (run 49250994496, commit 0562188, hosted `ubuntu-latest` 4 vCPU / 15.3 GiB; values from the job log)
 
-Pending (run 49250994496).
+| geometry | N | n_A | core | pairs computed / total | inputs s | witness s | graph s (both weightings) | wall min | peak RSS GB |
+|---|---|---|---|---|---|---|---|---|---|
+| fit (ℓ 24, L 132), ns 12 timing | 348 393 | 15 324 | 10 221 | 25.5 M / 117.4 M | 1 222 | 580 | 978 | 46.4 | 2.39 |
+| transport (ℓ 32, L 176), ns 14 timing | pending | | | | | | | | |
+
+Peak RSS is reached at the inputs stage. The graph stage (40 source chunks, vertex weighting with hop counts, then exact) did not raise it. No cap bound.
+
+**Cost-only change after the probe (byte-identical):** `relation_indegree` now culls column cells spatially. A related pair has |dx|, |dy| < dt ≤ t_max − t_min, so only the 3 × 3 neighbourhood of cells of side ≥ 1.01 (t_max − t_min) can hold one; the module docstring has the argument.
+- Equality with the unculled reference (kept as `relation_indegree_unculled`) is tested on random slabs, a lattice with ties and null pairs, and degenerate equal-time sets.
+- The fallback count is equal too.
+- Sandbox check (T = 20, L = 100, N = 199 872, engineering namespace [77003, 1]): identical in-degree arrays; 101 s culled vs 549 s unculled.
+- Projected inputs stage: fit ≈ 4–5 min, transport ≈ 15 min (was ≈ 93 min).
+
 
 ## 10. Evidence level
 
