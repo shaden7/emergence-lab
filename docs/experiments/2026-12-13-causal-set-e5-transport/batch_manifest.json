@@ -1,0 +1,1953 @@
+{
+  "chunk_count": 30,
+  "chunks": [
+    {
+      "exit_code": 0,
+      "files": [
+        {
+          "bytes": 1339,
+          "path": "chunks/batch-chunk-0/chunk_status.json",
+          "sha256": "2d5b4f0acb26b6f63ebb22f16f1b26684d292a10a8c00748439f64b2e4575909"
+        },
+        {
+          "bytes": 1874,
+          "path": "chunks/batch-chunk-0/out/manifest_chunk_000.json",
+          "sha256": "2d98b11a2aa0fbc62eb8cd677e285174ef19c1fd8bfcd4fa522355ba1add1378"
+        },
+        {
+          "bytes": 6765,
+          "path": "chunks/batch-chunk-0/out/row_fit_000.json",
+          "sha256": "729e5c322ffd79041be69e883d3eb1da2ea079a5fb1492974a91806da35de104"
+        },
+        {
+          "bytes": 442,
+          "path": "chunks/batch-chunk-0/pip_freeze.txt",
+          "sha256": "b48b61f82e21b66d766dd5dc7656a79f08f276aaea6951f30d2e5cbd39f1b760"
+        },
+        {
+          "bytes": 0,
+          "path": "chunks/batch-chunk-0/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 48,
+          "path": "chunks/batch-chunk-0/stdout.txt",
+          "sha256": "4a09a30237578231aacf9766782ce0b5b73cf1b5dd3b0e15bc4dc15ec04c3fa3"
+        }
+      ],
+      "finished_at": "2026-12-13T21:07:43Z",
+      "index": 0,
+      "pip_freeze_sha256": "1b0c53f1673b3c90d9592699580ea723b8d6635fcdced4e84c9d3785a302f04f",
+      "runner": {
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "env": {
+          "GITHUB_JOB": "chunk",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49162314862",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261129.15.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_NAME": "GitHub Actions 1000001676",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "mem_total_kib": 16366632,
+        "nproc": 4,
+        "nproc_affinity": 4,
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "started_at": "2026-12-13T20:59:30Z",
+      "status": "succeeded",
+      "timeout_s": 12600.0,
+      "wall_seconds": 492.733
+    },
+    {
+      "exit_code": 0,
+      "files": [
+        {
+          "bytes": 1330,
+          "path": "chunks/batch-chunk-1/chunk_status.json",
+          "sha256": "aa93fd95a2a04dac2fcdce6af0cbd8e46de129f824dc4023b18b07e7c6ede6a3"
+        },
+        {
+          "bytes": 1861,
+          "path": "chunks/batch-chunk-1/out/manifest_chunk_001.json",
+          "sha256": "fbe48ed715cb4322de05ebce989b871e3968bed9460544bc296f2f67779f04ce"
+        },
+        {
+          "bytes": 6768,
+          "path": "chunks/batch-chunk-1/out/row_fit_001.json",
+          "sha256": "19e56ba0340db3f2d7c9f7a02f3aa0ad5f550ca1d7311e7e474a7b41394712f7"
+        },
+        {
+          "bytes": 442,
+          "path": "chunks/batch-chunk-1/pip_freeze.txt",
+          "sha256": "b48b61f82e21b66d766dd5dc7656a79f08f276aaea6951f30d2e5cbd39f1b760"
+        },
+        {
+          "bytes": 0,
+          "path": "chunks/batch-chunk-1/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 48,
+          "path": "chunks/batch-chunk-1/stdout.txt",
+          "sha256": "2d5e40214664d6c1f2dad94e6d5c591fab6fe7d7b1b0421f1356b6f5dc9ddfd9"
+        }
+      ],
+      "finished_at": "2026-12-13T21:10:11Z",
+      "index": 1,
+      "pip_freeze_sha256": "1b0c53f1673b3c90d9592699580ea723b8d6635fcdced4e84c9d3785a302f04f",
+      "runner": {
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "env": {
+          "GITHUB_JOB": "chunk",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49162314862",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261129.15.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_NAME": "GitHub Actions 1000001689",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "mem_total_kib": 16077528,
+        "nproc": 4,
+        "nproc_affinity": 4,
+        "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "started_at": "2026-12-13T20:59:38Z",
+      "status": "succeeded",
+      "timeout_s": 12600.0,
+      "wall_seconds": 632.377
+    },
+    {
+      "exit_code": 0,
+      "files": [
+        {
+          "bytes": 1339,
+          "path": "chunks/batch-chunk-2/chunk_status.json",
+          "sha256": "3146dd08882d959aa92249106cb1f61e949f0cd361cd1961c21aaede51c41952"
+        },
+        {
+          "bytes": 1867,
+          "path": "chunks/batch-chunk-2/out/manifest_chunk_002.json",
+          "sha256": "cbcabf8325b013cc9d5d2a1623a2ac544f6ef59fe0069594f28866fd68be5d31"
+        },
+        {
+          "bytes": 6699,
+          "path": "chunks/batch-chunk-2/out/row_fit_002.json",
+          "sha256": "51593fc35ed91a181d4e6e433fcc0dd2c0dbb607191176b6bb3bced519bad6b1"
+        },
+        {
+          "bytes": 442,
+          "path": "chunks/batch-chunk-2/pip_freeze.txt",
+          "sha256": "b48b61f82e21b66d766dd5dc7656a79f08f276aaea6951f30d2e5cbd39f1b760"
+        },
+        {
+          "bytes": 0,
+          "path": "chunks/batch-chunk-2/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 48,
+          "path": "chunks/batch-chunk-2/stdout.txt",
+          "sha256": "e93202985e1d5aefa486b42d525bacaa63e0d3c71454f26c13fe7eb42cbe6354"
+        }
+      ],
+      "finished_at": "2026-12-13T21:06:31Z",
+      "index": 2,
+      "pip_freeze_sha256": "1b0c53f1673b3c90d9592699580ea723b8d6635fcdced4e84c9d3785a302f04f",
+      "runner": {
+        "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+        "env": {
+          "GITHUB_JOB": "chunk",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49162314862",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261129.15.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_NAME": "GitHub Actions 1000001680",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "mem_total_kib": 16366628,
+        "nproc": 4,
+        "nproc_affinity": 4,
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "started_at": "2026-12-13T20:59:24Z",
+      "status": "succeeded",
+      "timeout_s": 12600.0,
+      "wall_seconds": 426.933
+    },
+    {
+      "exit_code": 0,
+      "files": [
+        {
+          "bytes": 1332,
+          "path": "chunks/batch-chunk-3/chunk_status.json",
+          "sha256": "faeb3297e710c74a26869bf86a059a406c7199559b825288c7942c8221ab17ae"
+        },
+        {
+          "bytes": 1866,
+          "path": "chunks/batch-chunk-3/out/manifest_chunk_003.json",
+          "sha256": "bef6ea56cbea5af65c83a20b4025088f66790ef760ffef64c4ff3eb1453cd134"
+        },
+        {
+          "bytes": 6764,
+          "path": "chunks/batch-chunk-3/out/row_fit_003.json",
+          "sha256": "bb0ad2b8dc3060f047a2b0e50c1b92b540583d9ffb0bb877a0cbe928aa8cf679"
+        },
+        {
+          "bytes": 442,
+          "path": "chunks/batch-chunk-3/pip_freeze.txt",
+          "sha256": "b48b61f82e21b66d766dd5dc7656a79f08f276aaea6951f30d2e5cbd39f1b760"
+        },
+        {
+          "bytes": 0,
+          "path": "chunks/batch-chunk-3/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 48,
+          "path": "chunks/batch-chunk-3/stdout.txt",
+          "sha256": "4fd746074078b1a99934ed7e87d35e29d918a1cfd031d560cb9d1a3ee46e21d5"
+        }
+      ],
+      "finished_at": "2026-12-13T21:10:30Z",
+      "index": 3,
+      "pip_freeze_sha256": "1b0c53f1673b3c90d9592699580ea723b8d6635fcdced4e84c9d3785a302f04f",
+      "runner": {
+        "cpu_model": "Intel(R) Xeon(R) 6973P-C",
+        "env": {
+          "GITHUB_JOB": "chunk",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49162314862",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261129.15.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_NAME": "GitHub Actions 1000001677",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "mem_total_kib": 16365620,
+        "nproc": 4,
+        "nproc_affinity": 4,
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "started_at": "2026-12-13T20:59:25Z",
+      "status": "succeeded",
+      "timeout_s": 12600.0,
+      "wall_seconds": 664.699
+    },
+    {
+      "exit_code": 0,
+      "files": [
+        {
+          "bytes": 1339,
+          "path": "chunks/batch-chunk-4/chunk_status.json",
+          "sha256": "7650ae2bb63206bef12af9d8306949448846ef14260b7420a755e303ddef17e7"
+        },
+        {
+          "bytes": 1867,
+          "path": "chunks/batch-chunk-4/out/manifest_chunk_004.json",
+          "sha256": "a5a7749356ac0e2153de679954aab9a930e52498b497784828bd7dc410374fce"
+        },
+        {
+          "bytes": 6697,
+          "path": "chunks/batch-chunk-4/out/row_fit_004.json",
+          "sha256": "cc0402a24b2b2d28c16d254016004dd17d20241926473336d563c5d7831c7bbe"
+        },
+        {
+          "bytes": 442,
+          "path": "chunks/batch-chunk-4/pip_freeze.txt",
+          "sha256": "b48b61f82e21b66d766dd5dc7656a79f08f276aaea6951f30d2e5cbd39f1b760"
+        },
+        {
+          "bytes": 0,
+          "path": "chunks/batch-chunk-4/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 48,
+          "path": "chunks/batch-chunk-4/stdout.txt",
+          "sha256": "4ac9a8d267b7bde616aed69708a742eeb642fce5dda9f01e3c1ecb47d61be09f"
+        }
+      ],
+      "finished_at": "2026-12-13T21:06:31Z",
+      "index": 4,
+      "pip_freeze_sha256": "1b0c53f1673b3c90d9592699580ea723b8d6635fcdced4e84c9d3785a302f04f",
+      "runner": {
+        "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+        "env": {
+          "GITHUB_JOB": "chunk",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49162314862",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261129.15.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_NAME": "GitHub Actions 1000001692",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "mem_total_kib": 16366632,
+        "nproc": 4,
+        "nproc_affinity": 4,
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "started_at": "2026-12-13T20:59:24Z",
+      "status": "succeeded",
+      "timeout_s": 12600.0,
+      "wall_seconds": 426.618
+    },
+    {
+      "exit_code": 0,
+      "files": [
+        {
+          "bytes": 1339,
+          "path": "chunks/batch-chunk-5/chunk_status.json",
+          "sha256": "40585b00c06721b242d1929757eafef03267646cda0f38b6b676926465d50b9e"
+        },
+        {
+          "bytes": 1864,
+          "path": "chunks/batch-chunk-5/out/manifest_chunk_005.json",
+          "sha256": "0fb7ced3859a508a7c1830459cfc2a58fbe7ebda3164ea2790c9105ab3655748"
+        },
+        {
+          "bytes": 6691,
+          "path": "chunks/batch-chunk-5/out/row_fit_005.json",
+          "sha256": "d4048af3f119f615a1ac77da5cef006d9176d954e6540595c516da3e7933bbb5"
+        },
+        {
+          "bytes": 442,
+          "path": "chunks/batch-chunk-5/pip_freeze.txt",
+          "sha256": "b48b61f82e21b66d766dd5dc7656a79f08f276aaea6951f30d2e5cbd39f1b760"
+        },
+        {
+          "bytes": 0,
+          "path": "chunks/batch-chunk-5/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 48,
+          "path": "chunks/batch-chunk-5/stdout.txt",
+          "sha256": "071e9ccb82bc628730496fc6e039201f4f042f98afc4431fdf090c28c452836d"
+        }
+      ],
+      "finished_at": "2026-12-13T21:06:25Z",
+      "index": 5,
+      "pip_freeze_sha256": "1b0c53f1673b3c90d9592699580ea723b8d6635fcdced4e84c9d3785a302f04f",
+      "runner": {
+        "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+        "env": {
+          "GITHUB_JOB": "chunk",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49162314862",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261129.15.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_NAME": "GitHub Actions 1000001682",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "mem_total_kib": 16366632,
+        "nproc": 4,
+        "nproc_affinity": 4,
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "started_at": "2026-12-13T20:59:24Z",
+      "status": "succeeded",
+      "timeout_s": 12600.0,
+      "wall_seconds": 421.254
+    },
+    {
+      "exit_code": 0,
+      "files": [
+        {
+          "bytes": 1339,
+          "path": "chunks/batch-chunk-6/chunk_status.json",
+          "sha256": "b33b26f059b8b0aa6f460d7714219b3ba3521edb7ddcf0f62a7c2a7d74b73289"
+        },
+        {
+          "bytes": 1874,
+          "path": "chunks/batch-chunk-6/out/manifest_chunk_006.json",
+          "sha256": "fc52099d9fb5c0ac75fef7507dbde088f52296e461524d9bee6eda469b0041e5"
+        },
+        {
+          "bytes": 6693,
+          "path": "chunks/batch-chunk-6/out/row_fit_006.json",
+          "sha256": "ea254bd33141d69d8474aa6c063680783752dee9ee55ee8a7cad1fb3a911287f"
+        },
+        {
+          "bytes": 442,
+          "path": "chunks/batch-chunk-6/pip_freeze.txt",
+          "sha256": "b48b61f82e21b66d766dd5dc7656a79f08f276aaea6951f30d2e5cbd39f1b760"
+        },
+        {
+          "bytes": 0,
+          "path": "chunks/batch-chunk-6/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 48,
+          "path": "chunks/batch-chunk-6/stdout.txt",
+          "sha256": "4c4984aa01dbcfe7fa117789faaa1f92c12e6f816a059d3ce62951049bb7c780"
+        }
+      ],
+      "finished_at": "2026-12-13T21:07:19Z",
+      "index": 6,
+      "pip_freeze_sha256": "1b0c53f1673b3c90d9592699580ea723b8d6635fcdced4e84c9d3785a302f04f",
+      "runner": {
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "env": {
+          "GITHUB_JOB": "chunk",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49162314862",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261129.15.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_NAME": "GitHub Actions 1000001683",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "mem_total_kib": 16366632,
+        "nproc": 4,
+        "nproc_affinity": 4,
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "started_at": "2026-12-13T20:59:27Z",
+      "status": "succeeded",
+      "timeout_s": 12600.0,
+      "wall_seconds": 471.871
+    },
+    {
+      "exit_code": 0,
+      "files": [
+        {
+          "bytes": 1339,
+          "path": "chunks/batch-chunk-7/chunk_status.json",
+          "sha256": "73882f99a8142a167c19bd6953b24d3cbee35640e3d0a6bed1cb7ab529fbb5e1"
+        },
+        {
+          "bytes": 1868,
+          "path": "chunks/batch-chunk-7/out/manifest_chunk_007.json",
+          "sha256": "8904d986d4e602128310f5944603835f2fa2d3d5554577bfe9b47dd142b87b57"
+        },
+        {
+          "bytes": 6774,
+          "path": "chunks/batch-chunk-7/out/row_fit_007.json",
+          "sha256": "3139823f157946c8b5dcf857986032f545240bc66857c6e0ae4d838f4bf3c677"
+        },
+        {
+          "bytes": 442,
+          "path": "chunks/batch-chunk-7/pip_freeze.txt",
+          "sha256": "b48b61f82e21b66d766dd5dc7656a79f08f276aaea6951f30d2e5cbd39f1b760"
+        },
+        {
+          "bytes": 0,
+          "path": "chunks/batch-chunk-7/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 48,
+          "path": "chunks/batch-chunk-7/stdout.txt",
+          "sha256": "ed86b9066a43e2c2ec67977429b276df8308f594c8b6817521246bbb0ae84ae9"
+        }
+      ],
+      "finished_at": "2026-12-13T21:07:32Z",
+      "index": 7,
+      "pip_freeze_sha256": "1b0c53f1673b3c90d9592699580ea723b8d6635fcdced4e84c9d3785a302f04f",
+      "runner": {
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "env": {
+          "GITHUB_JOB": "chunk",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49162314862",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261129.15.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_NAME": "GitHub Actions 1000001687",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "mem_total_kib": 16366632,
+        "nproc": 4,
+        "nproc_affinity": 4,
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "started_at": "2026-12-13T20:59:27Z",
+      "status": "succeeded",
+      "timeout_s": 12600.0,
+      "wall_seconds": 484.681
+    },
+    {
+      "exit_code": 0,
+      "files": [
+        {
+          "bytes": 1339,
+          "path": "chunks/batch-chunk-8/chunk_status.json",
+          "sha256": "bab9a1bcba2b2d3b4298a6b35c1fd54542b03e5f28b20ca5b93479b363d32b89"
+        },
+        {
+          "bytes": 1867,
+          "path": "chunks/batch-chunk-8/out/manifest_chunk_008.json",
+          "sha256": "313654e1669f5c4cac5250c8b4165ba2d794ee223a962f6857847fd95390512b"
+        },
+        {
+          "bytes": 6694,
+          "path": "chunks/batch-chunk-8/out/row_fit_008.json",
+          "sha256": "b546fffe9cdc1e219eb2a4a5f5f93390c88321c544429b36f2c9f71c5a544e88"
+        },
+        {
+          "bytes": 442,
+          "path": "chunks/batch-chunk-8/pip_freeze.txt",
+          "sha256": "b48b61f82e21b66d766dd5dc7656a79f08f276aaea6951f30d2e5cbd39f1b760"
+        },
+        {
+          "bytes": 0,
+          "path": "chunks/batch-chunk-8/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 48,
+          "path": "chunks/batch-chunk-8/stdout.txt",
+          "sha256": "ff683c9196749173d9fad33afdee19e3a0448d440adaa3e1e9f89701742a9a17"
+        }
+      ],
+      "finished_at": "2026-12-13T21:08:00Z",
+      "index": 8,
+      "pip_freeze_sha256": "1b0c53f1673b3c90d9592699580ea723b8d6635fcdced4e84c9d3785a302f04f",
+      "runner": {
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "env": {
+          "GITHUB_JOB": "chunk",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49162314862",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261129.15.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_NAME": "GitHub Actions 1000001685",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "mem_total_kib": 16366632,
+        "nproc": 4,
+        "nproc_affinity": 4,
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "started_at": "2026-12-13T20:59:31Z",
+      "status": "succeeded",
+      "timeout_s": 12600.0,
+      "wall_seconds": 509.907
+    },
+    {
+      "exit_code": 0,
+      "files": [
+        {
+          "bytes": 1353,
+          "path": "chunks/batch-chunk-9/chunk_status.json",
+          "sha256": "cdaf9ca56f31cf355f0a8c671adf2520930cec4e9796150f539d6f2bf81e460d"
+        },
+        {
+          "bytes": 1875,
+          "path": "chunks/batch-chunk-9/out/manifest_chunk_009.json",
+          "sha256": "15eea141c0c507f4dc48ad1b1bb0145f7f6cb58bc9e0b930bc5452f54236b1a5"
+        },
+        {
+          "bytes": 6774,
+          "path": "chunks/batch-chunk-9/out/row_fit_009.json",
+          "sha256": "1ddadf3dcc756cae8bfb390fde1af9995eb14f6e5fbfbd9b17fd37050d8a72a3"
+        },
+        {
+          "bytes": 442,
+          "path": "chunks/batch-chunk-9/pip_freeze.txt",
+          "sha256": "b48b61f82e21b66d766dd5dc7656a79f08f276aaea6951f30d2e5cbd39f1b760"
+        },
+        {
+          "bytes": 0,
+          "path": "chunks/batch-chunk-9/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 48,
+          "path": "chunks/batch-chunk-9/stdout.txt",
+          "sha256": "82ebaf4e510c4dbb5e215db805c723cd87312427d822da27d76eba32ab97fb91"
+        }
+      ],
+      "finished_at": "2026-12-13T21:15:27Z",
+      "index": 9,
+      "pip_freeze_sha256": "1b0c53f1673b3c90d9592699580ea723b8d6635fcdced4e84c9d3785a302f04f",
+      "runner": {
+        "cpu_model": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+        "env": {
+          "GITHUB_JOB": "chunk",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49162314862",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261129.15.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_NAME": "GitHub Actions 1000001679",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "mem_total_kib": 16365620,
+        "nproc": 4,
+        "nproc_affinity": 4,
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "started_at": "2026-12-13T20:59:32Z",
+      "status": "succeeded",
+      "timeout_s": 12600.0,
+      "wall_seconds": 955.339
+    },
+    {
+      "exit_code": 0,
+      "files": [
+        {
+          "bytes": 1335,
+          "path": "chunks/batch-chunk-10/chunk_status.json",
+          "sha256": "6e201f6e6447eac61fcd631b4ce84820de1ee2c67fd5c6512ff245e01afcf30c"
+        },
+        {
+          "bytes": 1882,
+          "path": "chunks/batch-chunk-10/out/manifest_chunk_010.json",
+          "sha256": "8ab414cf72361d193facf1578e72a58b9639392d341620545133dabd4f51d7d1"
+        },
+        {
+          "bytes": 8089,
+          "path": "chunks/batch-chunk-10/out/row_transport_000.json",
+          "sha256": "a22321ab6345c60e26ebd18d6c78a69b59ae06d0cda3cb1c557b95b45ba75814"
+        },
+        {
+          "bytes": 442,
+          "path": "chunks/batch-chunk-10/pip_freeze.txt",
+          "sha256": "b48b61f82e21b66d766dd5dc7656a79f08f276aaea6951f30d2e5cbd39f1b760"
+        },
+        {
+          "bytes": 0,
+          "path": "chunks/batch-chunk-10/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 56,
+          "path": "chunks/batch-chunk-10/stdout.txt",
+          "sha256": "89a461290febb6dc1cae44daab651b71d4dba85b92530b289c62d38c4609d384"
+        }
+      ],
+      "finished_at": "2026-12-13T22:23:16Z",
+      "index": 10,
+      "pip_freeze_sha256": "1b0c53f1673b3c90d9592699580ea723b8d6635fcdced4e84c9d3785a302f04f",
+      "runner": {
+        "cpu_model": "Intel(R) Xeon(R) 6973P-C",
+        "env": {
+          "GITHUB_JOB": "chunk",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49162314862",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261129.15.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_NAME": "GitHub Actions 1000001673",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "mem_total_kib": 16365620,
+        "nproc": 4,
+        "nproc_affinity": 4,
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "started_at": "2026-12-13T20:59:29Z",
+      "status": "succeeded",
+      "timeout_s": 12600.0,
+      "wall_seconds": 5027.718
+    },
+    {
+      "exit_code": 0,
+      "files": [
+        {
+          "bytes": 1342,
+          "path": "chunks/batch-chunk-11/chunk_status.json",
+          "sha256": "577d6f2c42a68742d8bbf02aca7fe1433f6db4f568fc53fda5ac0d5c0d704761"
+        },
+        {
+          "bytes": 1881,
+          "path": "chunks/batch-chunk-11/out/manifest_chunk_011.json",
+          "sha256": "7ebc48f6598b6db7c071864d473a0410df3b97f72e1dc887d002efe3abc7853b"
+        },
+        {
+          "bytes": 8002,
+          "path": "chunks/batch-chunk-11/out/row_transport_001.json",
+          "sha256": "f3d40fe9faa754033a5d8bdc1f38f14d435a34f994f7eb1e533e2b22dd6ca408"
+        },
+        {
+          "bytes": 442,
+          "path": "chunks/batch-chunk-11/pip_freeze.txt",
+          "sha256": "b48b61f82e21b66d766dd5dc7656a79f08f276aaea6951f30d2e5cbd39f1b760"
+        },
+        {
+          "bytes": 0,
+          "path": "chunks/batch-chunk-11/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 56,
+          "path": "chunks/batch-chunk-11/stdout.txt",
+          "sha256": "0cb1ace2f07a70cca3d32166384fd030127bbbe2eabd3a68cc03ed6a4823fc39"
+        }
+      ],
+      "finished_at": "2026-12-13T21:50:12Z",
+      "index": 11,
+      "pip_freeze_sha256": "1b0c53f1673b3c90d9592699580ea723b8d6635fcdced4e84c9d3785a302f04f",
+      "runner": {
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "env": {
+          "GITHUB_JOB": "chunk",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49162314862",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261129.15.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_NAME": "GitHub Actions 1000001678",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "mem_total_kib": 16366636,
+        "nproc": 4,
+        "nproc_affinity": 4,
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "started_at": "2026-12-13T20:59:28Z",
+      "status": "succeeded",
+      "timeout_s": 12600.0,
+      "wall_seconds": 3043.938
+    },
+    {
+      "exit_code": 0,
+      "files": [
+        {
+          "bytes": 1333,
+          "path": "chunks/batch-chunk-12/chunk_status.json",
+          "sha256": "a231fbe704266d5c4f828761f0d87b0200a7ae9a30b889fc1f5ea593fafaa3f7"
+        },
+        {
+          "bytes": 1873,
+          "path": "chunks/batch-chunk-12/out/manifest_chunk_012.json",
+          "sha256": "6baa466d99d5ff1766b2dc46a1cb719bffa1b9250b9844a5e4fd2b8fa614b9d4"
+        },
+        {
+          "bytes": 8004,
+          "path": "chunks/batch-chunk-12/out/row_transport_002.json",
+          "sha256": "3f2e6063d451b142428ff1868755205477d0ed18ee9fcfacc7cd9ab04a7552d4"
+        },
+        {
+          "bytes": 442,
+          "path": "chunks/batch-chunk-12/pip_freeze.txt",
+          "sha256": "b48b61f82e21b66d766dd5dc7656a79f08f276aaea6951f30d2e5cbd39f1b760"
+        },
+        {
+          "bytes": 0,
+          "path": "chunks/batch-chunk-12/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 56,
+          "path": "chunks/batch-chunk-12/stdout.txt",
+          "sha256": "4ab922560aee0be88bfd1a6baacacd40e1a5e90c7bbadc6066e30cd47a11d983"
+        }
+      ],
+      "finished_at": "2026-12-13T22:11:32Z",
+      "index": 12,
+      "pip_freeze_sha256": "1b0c53f1673b3c90d9592699580ea723b8d6635fcdced4e84c9d3785a302f04f",
+      "runner": {
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "env": {
+          "GITHUB_JOB": "chunk",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49162314862",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261129.15.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_NAME": "GitHub Actions 1000001684",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "mem_total_kib": 16077520,
+        "nproc": 4,
+        "nproc_affinity": 4,
+        "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "started_at": "2026-12-13T20:59:34Z",
+      "status": "succeeded",
+      "timeout_s": 12600.0,
+      "wall_seconds": 4318.158
+    },
+    {
+      "exit_code": 0,
+      "files": [
+        {
+          "bytes": 1341,
+          "path": "chunks/batch-chunk-13/chunk_status.json",
+          "sha256": "b529228246259e466bb74282e060ba5ebc397efd3454fe01c693f20b6b82fa3e"
+        },
+        {
+          "bytes": 1880,
+          "path": "chunks/batch-chunk-13/out/manifest_chunk_013.json",
+          "sha256": "31c649c2317aeb393053437f3f370c05b92b4fe99284faa72366f36589799369"
+        },
+        {
+          "bytes": 8161,
+          "path": "chunks/batch-chunk-13/out/row_transport_003.json",
+          "sha256": "d144243c33f78c88488d9e10645e537bd82d0dd7b11a9d3df54157137704eecd"
+        },
+        {
+          "bytes": 442,
+          "path": "chunks/batch-chunk-13/pip_freeze.txt",
+          "sha256": "b48b61f82e21b66d766dd5dc7656a79f08f276aaea6951f30d2e5cbd39f1b760"
+        },
+        {
+          "bytes": 0,
+          "path": "chunks/batch-chunk-13/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 56,
+          "path": "chunks/batch-chunk-13/stdout.txt",
+          "sha256": "a0bbd26f8aa2bbb9df6a4af3e4897ff14ea750f34771c83ade8b322fc11b3e7f"
+        }
+      ],
+      "finished_at": "2026-12-13T21:47:46Z",
+      "index": 13,
+      "pip_freeze_sha256": "1b0c53f1673b3c90d9592699580ea723b8d6635fcdced4e84c9d3785a302f04f",
+      "runner": {
+        "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+        "env": {
+          "GITHUB_JOB": "chunk",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49162314862",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261129.15.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_NAME": "GitHub Actions 1000001675",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "mem_total_kib": 16366624,
+        "nproc": 4,
+        "nproc_affinity": 4,
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "started_at": "2026-12-13T20:59:25Z",
+      "status": "succeeded",
+      "timeout_s": 12600.0,
+      "wall_seconds": 2901.01
+    },
+    {
+      "exit_code": 0,
+      "files": [
+        {
+          "bytes": 1342,
+          "path": "chunks/batch-chunk-14/chunk_status.json",
+          "sha256": "07ec00965182801fe8c34b221b73f79fa714ab32d7f60cd939878df1cd7527ba"
+        },
+        {
+          "bytes": 1882,
+          "path": "chunks/batch-chunk-14/out/manifest_chunk_014.json",
+          "sha256": "868392caead7fb42667aa76efe23196b179538e5d1ca0abd42d4c2b28c3e7934"
+        },
+        {
+          "bytes": 8158,
+          "path": "chunks/batch-chunk-14/out/row_transport_004.json",
+          "sha256": "8d919f895c5d31ae16617c80dba4d580f58f32555715f71604fde0cb9dcdafd8"
+        },
+        {
+          "bytes": 442,
+          "path": "chunks/batch-chunk-14/pip_freeze.txt",
+          "sha256": "b48b61f82e21b66d766dd5dc7656a79f08f276aaea6951f30d2e5cbd39f1b760"
+        },
+        {
+          "bytes": 0,
+          "path": "chunks/batch-chunk-14/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 56,
+          "path": "chunks/batch-chunk-14/stdout.txt",
+          "sha256": "29727d8fcbe6e0a3ca8835b7336ab4a73c2928d0131587353657aa907d489d9b"
+        }
+      ],
+      "finished_at": "2026-12-13T21:44:09Z",
+      "index": 14,
+      "pip_freeze_sha256": "1b0c53f1673b3c90d9592699580ea723b8d6635fcdced4e84c9d3785a302f04f",
+      "runner": {
+        "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+        "env": {
+          "GITHUB_JOB": "chunk",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49162314862",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261129.15.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_NAME": "GitHub Actions 1000001690",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "mem_total_kib": 16366632,
+        "nproc": 4,
+        "nproc_affinity": 4,
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "started_at": "2026-12-13T20:59:25Z",
+      "status": "succeeded",
+      "timeout_s": 12600.0,
+      "wall_seconds": 2684.111
+    },
+    {
+      "exit_code": 0,
+      "files": [
+        {
+          "bytes": 1333,
+          "path": "chunks/batch-chunk-15/chunk_status.json",
+          "sha256": "3f9af41803f65d54b085cc7698f0872fc21d4ae137dce74c71ceb8d84f026ab5"
+        },
+        {
+          "bytes": 1886,
+          "path": "chunks/batch-chunk-15/out/manifest_chunk_015.json",
+          "sha256": "f1412f65f0b713314804077f516cd38265898de438dfa7229be2c1916f22401f"
+        },
+        {
+          "bytes": 8077,
+          "path": "chunks/batch-chunk-15/out/row_transport_005.json",
+          "sha256": "1b80251e68c6db166c111039810cf98818c2db95d1cfde85f45176797359cde5"
+        },
+        {
+          "bytes": 442,
+          "path": "chunks/batch-chunk-15/pip_freeze.txt",
+          "sha256": "b48b61f82e21b66d766dd5dc7656a79f08f276aaea6951f30d2e5cbd39f1b760"
+        },
+        {
+          "bytes": 0,
+          "path": "chunks/batch-chunk-15/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 56,
+          "path": "chunks/batch-chunk-15/stdout.txt",
+          "sha256": "95d04dd5ff67045070ec023f47bfcc3671205585fcfe5610c16f15aeb8b24abc"
+        }
+      ],
+      "finished_at": "2026-12-13T22:09:56Z",
+      "index": 15,
+      "pip_freeze_sha256": "1b0c53f1673b3c90d9592699580ea723b8d6635fcdced4e84c9d3785a302f04f",
+      "runner": {
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "env": {
+          "GITHUB_JOB": "chunk",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49162314862",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261129.15.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_NAME": "GitHub Actions 1000001688",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "mem_total_kib": 16077524,
+        "nproc": 4,
+        "nproc_affinity": 4,
+        "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "started_at": "2026-12-13T20:59:35Z",
+      "status": "succeeded",
+      "timeout_s": 12600.0,
+      "wall_seconds": 4220.897
+    },
+    {
+      "exit_code": 0,
+      "files": [
+        {
+          "bytes": 1342,
+          "path": "chunks/batch-chunk-16/chunk_status.json",
+          "sha256": "1eff39f58f7f9de11bc9be0029bb796e04aee0a7480546be3f536aee6d8860e5"
+        },
+        {
+          "bytes": 1882,
+          "path": "chunks/batch-chunk-16/out/manifest_chunk_016.json",
+          "sha256": "0ef99bf47b63552c8bfe1c27aacbb230ec107e3df5e2208a884cb24189453c25"
+        },
+        {
+          "bytes": 8080,
+          "path": "chunks/batch-chunk-16/out/row_transport_006.json",
+          "sha256": "55cd82918c4d83324d876e50f308d7311bceda5a6f6ebab9659a6db4f27bf6be"
+        },
+        {
+          "bytes": 442,
+          "path": "chunks/batch-chunk-16/pip_freeze.txt",
+          "sha256": "b48b61f82e21b66d766dd5dc7656a79f08f276aaea6951f30d2e5cbd39f1b760"
+        },
+        {
+          "bytes": 0,
+          "path": "chunks/batch-chunk-16/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 56,
+          "path": "chunks/batch-chunk-16/stdout.txt",
+          "sha256": "720b8628cf2cd5666be4cd68f80bfdff2b5bda15700c45d7af9b3f16192e9625"
+        }
+      ],
+      "finished_at": "2026-12-13T22:00:54Z",
+      "index": 16,
+      "pip_freeze_sha256": "1b0c53f1673b3c90d9592699580ea723b8d6635fcdced4e84c9d3785a302f04f",
+      "runner": {
+        "cpu_model": "AMD EPYC 7763 64-Core Processor",
+        "env": {
+          "GITHUB_JOB": "chunk",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49162314862",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261129.15.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_NAME": "GitHub Actions 1000001686",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "mem_total_kib": 16366632,
+        "nproc": 4,
+        "nproc_affinity": 4,
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "started_at": "2026-12-13T20:59:30Z",
+      "status": "succeeded",
+      "timeout_s": 12600.0,
+      "wall_seconds": 3684.696
+    },
+    {
+      "exit_code": 0,
+      "files": [
+        {
+          "bytes": 1342,
+          "path": "chunks/batch-chunk-17/chunk_status.json",
+          "sha256": "7bea5cc24fa42ebae0c867eb556887d5cc2319bad0752a952cbb1c2454eaab91"
+        },
+        {
+          "bytes": 1888,
+          "path": "chunks/batch-chunk-17/out/manifest_chunk_017.json",
+          "sha256": "613bbbc21714947ba654eee1a8749c270ea43ae0142ee8b609b08539f65eb71a"
+        },
+        {
+          "bytes": 8161,
+          "path": "chunks/batch-chunk-17/out/row_transport_007.json",
+          "sha256": "ced078794c5fb83e7f2e2d3554acb3c865b5de43d6b37c20834d112773e8d977"
+        },
+        {
+          "bytes": 442,
+          "path": "chunks/batch-chunk-17/pip_freeze.txt",
+          "sha256": "b48b61f82e21b66d766dd5dc7656a79f08f276aaea6951f30d2e5cbd39f1b760"
+        },
+        {
+          "bytes": 0,
+          "path": "chunks/batch-chunk-17/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 56,
+          "path": "chunks/batch-chunk-17/stdout.txt",
+          "sha256": "390cd2aeb78adf4a2565f4d3443028fb935599f8fed5752a7b6e470ba5d37b31"
+        }
+      ],
+      "finished_at": "2026-12-13T22:25:17Z",
+      "index": 17,
+      "pip_freeze_sha256": "1b0c53f1673b3c90d9592699580ea723b8d6635fcdced4e84c9d3785a302f04f",
+      "runner": {
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "env": {
+          "GITHUB_JOB": "chunk",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49162314862",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261129.15.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_NAME": "GitHub Actions 1000001691",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "mem_total_kib": 16365620,
+        "nproc": 4,
+        "nproc_affinity": 4,
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "started_at": "2026-12-13T20:59:28Z",
+      "status": "succeeded",
+      "timeout_s": 12600.0,
+      "wall_seconds": 5148.751
+    },
+    {
+      "exit_code": 0,
+      "files": [
+        {
+          "bytes": 1342,
+          "path": "chunks/batch-chunk-18/chunk_status.json",
+          "sha256": "2d8ff26dc7f359fe75e19adaee2f4a1e8b97a0b07daee21cac1b56d1167dbeb9"
+        },
+        {
+          "bytes": 1881,
+          "path": "chunks/batch-chunk-18/out/manifest_chunk_018.json",
+          "sha256": "832f60f26f9e8a9a9d1be76537c36028ec5a4c8aeb41c1e161f44e0e7a541dbe"
+        },
+        {
+          "bytes": 8173,
+          "path": "chunks/batch-chunk-18/out/row_transport_008.json",
+          "sha256": "911b0b79b5531a8663339ce6dcf897e4279284d3ed4c37e458691c5fad4b63f7"
+        },
+        {
+          "bytes": 442,
+          "path": "chunks/batch-chunk-18/pip_freeze.txt",
+          "sha256": "b48b61f82e21b66d766dd5dc7656a79f08f276aaea6951f30d2e5cbd39f1b760"
+        },
+        {
+          "bytes": 0,
+          "path": "chunks/batch-chunk-18/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 56,
+          "path": "chunks/batch-chunk-18/stdout.txt",
+          "sha256": "1bbe17d055fd10a9d1fdbb8581bef866d738afd041d7d9c9ba3fd2ddfb158fca"
+        }
+      ],
+      "finished_at": "2026-12-13T21:58:44Z",
+      "index": 18,
+      "pip_freeze_sha256": "1b0c53f1673b3c90d9592699580ea723b8d6635fcdced4e84c9d3785a302f04f",
+      "runner": {
+        "cpu_model": "AMD EPYC 7763 64-Core Processor",
+        "env": {
+          "GITHUB_JOB": "chunk",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49162314862",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261129.15.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_NAME": "GitHub Actions 1000001681",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "mem_total_kib": 16366632,
+        "nproc": 4,
+        "nproc_affinity": 4,
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "started_at": "2026-12-13T20:59:31Z",
+      "status": "succeeded",
+      "timeout_s": 12600.0,
+      "wall_seconds": 3553.157
+    },
+    {
+      "exit_code": 0,
+      "files": [
+        {
+          "bytes": 1342,
+          "path": "chunks/batch-chunk-19/chunk_status.json",
+          "sha256": "a18d4d5c6ccc7de8a3ffc072c851221338872ec6004a9a548875bbcbf7312679"
+        },
+        {
+          "bytes": 1881,
+          "path": "chunks/batch-chunk-19/out/manifest_chunk_019.json",
+          "sha256": "26f79eff3a70186774277857f4fb26506c4f75a5b5d728d4ed920d57f1b05c10"
+        },
+        {
+          "bytes": 8087,
+          "path": "chunks/batch-chunk-19/out/row_transport_009.json",
+          "sha256": "46b3beba6449df955c95eec92054ac642c53b333f43be20cbd41c5851d8c444d"
+        },
+        {
+          "bytes": 442,
+          "path": "chunks/batch-chunk-19/pip_freeze.txt",
+          "sha256": "b48b61f82e21b66d766dd5dc7656a79f08f276aaea6951f30d2e5cbd39f1b760"
+        },
+        {
+          "bytes": 0,
+          "path": "chunks/batch-chunk-19/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 56,
+          "path": "chunks/batch-chunk-19/stdout.txt",
+          "sha256": "389da392fcc1a8037efbb0de5a82fe7ed143dad286c8549592c52453ba0cf551"
+        }
+      ],
+      "finished_at": "2026-12-13T21:50:22Z",
+      "index": 19,
+      "pip_freeze_sha256": "1b0c53f1673b3c90d9592699580ea723b8d6635fcdced4e84c9d3785a302f04f",
+      "runner": {
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "env": {
+          "GITHUB_JOB": "chunk",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49162314862",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261129.15.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_NAME": "GitHub Actions 1000001674",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "mem_total_kib": 16366636,
+        "nproc": 4,
+        "nproc_affinity": 4,
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "started_at": "2026-12-13T20:59:31Z",
+      "status": "succeeded",
+      "timeout_s": 12600.0,
+      "wall_seconds": 3050.682
+    },
+    {
+      "exit_code": 0,
+      "files": [
+        {
+          "bytes": 1342,
+          "path": "chunks/batch-chunk-20/chunk_status.json",
+          "sha256": "cef5da142279a38c14bae12232e0a6b0a85b17ef96665b20a275286aaac2f403"
+        },
+        {
+          "bytes": 1870,
+          "path": "chunks/batch-chunk-20/out/manifest_chunk_020.json",
+          "sha256": "78e4ed48f907a2ccef41b1f4ec090a248527d77b4f8dacf6dbf6645e564bd0e2"
+        },
+        {
+          "bytes": 11482,
+          "path": "chunks/batch-chunk-20/out/row_hops_000.json",
+          "sha256": "4f1cffb4b67a1be072ab087f0e84764d560c168cf8678352905f03d5bc2d19c7"
+        },
+        {
+          "bytes": 442,
+          "path": "chunks/batch-chunk-20/pip_freeze.txt",
+          "sha256": "b48b61f82e21b66d766dd5dc7656a79f08f276aaea6951f30d2e5cbd39f1b760"
+        },
+        {
+          "bytes": 0,
+          "path": "chunks/batch-chunk-20/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 51,
+          "path": "chunks/batch-chunk-20/stdout.txt",
+          "sha256": "06ba2c2c753523e8a4b2e0dd0fb56536d87ed16c048a774b3a9eaf0ccd0a20fb"
+        }
+      ],
+      "finished_at": "2026-12-13T22:30:23Z",
+      "index": 20,
+      "pip_freeze_sha256": "1b0c53f1673b3c90d9592699580ea723b8d6635fcdced4e84c9d3785a302f04f",
+      "runner": {
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "env": {
+          "GITHUB_JOB": "chunk",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49162314862",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261129.15.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_NAME": "GitHub Actions 1000001693",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "mem_total_kib": 16365616,
+        "nproc": 4,
+        "nproc_affinity": 4,
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "started_at": "2026-12-13T21:06:51Z",
+      "status": "succeeded",
+      "timeout_s": 12600.0,
+      "wall_seconds": 5011.988
+    },
+    {
+      "exit_code": 0,
+      "files": [
+        {
+          "bytes": 1342,
+          "path": "chunks/batch-chunk-21/chunk_status.json",
+          "sha256": "f17439c7ef6f63c6599454b7d43c2711772810d12458ea175b81d1afa3ed4a0f"
+        },
+        {
+          "bytes": 1872,
+          "path": "chunks/batch-chunk-21/out/manifest_chunk_021.json",
+          "sha256": "fe8fa49d26efdbb9509af0f8ac315a37a0f5c1354e82227a9f0fa350f6ff3683"
+        },
+        {
+          "bytes": 11489,
+          "path": "chunks/batch-chunk-21/out/row_hops_001.json",
+          "sha256": "8c9a8b3fded8dc610c0b8baedda5f02c05cbed4d5da6b4cdd420b4dcec2762eb"
+        },
+        {
+          "bytes": 442,
+          "path": "chunks/batch-chunk-21/pip_freeze.txt",
+          "sha256": "b48b61f82e21b66d766dd5dc7656a79f08f276aaea6951f30d2e5cbd39f1b760"
+        },
+        {
+          "bytes": 0,
+          "path": "chunks/batch-chunk-21/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 51,
+          "path": "chunks/batch-chunk-21/stdout.txt",
+          "sha256": "cac485bcc9c0e4c5d4c41c6efd85b0dfe7e2353e5619616044659d3e8aed986d"
+        }
+      ],
+      "finished_at": "2026-12-13T21:54:59Z",
+      "index": 21,
+      "pip_freeze_sha256": "1b0c53f1673b3c90d9592699580ea723b8d6635fcdced4e84c9d3785a302f04f",
+      "runner": {
+        "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+        "env": {
+          "GITHUB_JOB": "chunk",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49162314862",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261129.15.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_NAME": "GitHub Actions 1000001694",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "mem_total_kib": 16366632,
+        "nproc": 4,
+        "nproc_affinity": 4,
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "started_at": "2026-12-13T21:06:47Z",
+      "status": "succeeded",
+      "timeout_s": 12600.0,
+      "wall_seconds": 2892.661
+    },
+    {
+      "exit_code": 0,
+      "files": [
+        {
+          "bytes": 1341,
+          "path": "chunks/batch-chunk-22/chunk_status.json",
+          "sha256": "c7b5dae35e1860ea6fdcf8827b339dd469f19059eaa8f9a3b31014a9d47ab9b6"
+        },
+        {
+          "bytes": 1871,
+          "path": "chunks/batch-chunk-22/out/manifest_chunk_022.json",
+          "sha256": "800c30ff2472061f371a44c2fa74750362e715956e4b72aeb5c238bc02e97ece"
+        },
+        {
+          "bytes": 11478,
+          "path": "chunks/batch-chunk-22/out/row_hops_002.json",
+          "sha256": "907517b65c4ea5d8d693dd92c733aa236f7885e091979d33f595587052cb4ffe"
+        },
+        {
+          "bytes": 442,
+          "path": "chunks/batch-chunk-22/pip_freeze.txt",
+          "sha256": "b48b61f82e21b66d766dd5dc7656a79f08f276aaea6951f30d2e5cbd39f1b760"
+        },
+        {
+          "bytes": 0,
+          "path": "chunks/batch-chunk-22/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 51,
+          "path": "chunks/batch-chunk-22/stdout.txt",
+          "sha256": "3360d22ab8008e3a556af62bab640f7198a66534f548864a81c33e9e3720f0a4"
+        }
+      ],
+      "finished_at": "2026-12-13T21:55:56Z",
+      "index": 22,
+      "pip_freeze_sha256": "1b0c53f1673b3c90d9592699580ea723b8d6635fcdced4e84c9d3785a302f04f",
+      "runner": {
+        "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+        "env": {
+          "GITHUB_JOB": "chunk",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49162314862",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261129.15.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_NAME": "GitHub Actions 1000001695",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "mem_total_kib": 16366632,
+        "nproc": 4,
+        "nproc_affinity": 4,
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "started_at": "2026-12-13T21:06:48Z",
+      "status": "succeeded",
+      "timeout_s": 12600.0,
+      "wall_seconds": 2948.59
+    },
+    {
+      "exit_code": 0,
+      "files": [
+        {
+          "bytes": 1333,
+          "path": "chunks/batch-chunk-23/chunk_status.json",
+          "sha256": "f76fdd130a2eb6dc78ff5cb4de0ee8019b35133dbef450a2cc73bf8a11d0f111"
+        },
+        {
+          "bytes": 1869,
+          "path": "chunks/batch-chunk-23/out/manifest_chunk_023.json",
+          "sha256": "a11a6427b4fd990c5440847a84b46dd1929c08178ef3b9d0bce5eac7291492fe"
+        },
+        {
+          "bytes": 11566,
+          "path": "chunks/batch-chunk-23/out/row_hops_003.json",
+          "sha256": "49a2c458900d4db8593725ee1a93fa1636b5e31fe93ee4056f6ecbb6d8bab967"
+        },
+        {
+          "bytes": 442,
+          "path": "chunks/batch-chunk-23/pip_freeze.txt",
+          "sha256": "b48b61f82e21b66d766dd5dc7656a79f08f276aaea6951f30d2e5cbd39f1b760"
+        },
+        {
+          "bytes": 0,
+          "path": "chunks/batch-chunk-23/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 51,
+          "path": "chunks/batch-chunk-23/stdout.txt",
+          "sha256": "6e9237591a0ea41c8c74ab3192af23ab89adbd2fbf925db34d61faf2ffb11992"
+        }
+      ],
+      "finished_at": "2026-12-13T22:23:51Z",
+      "index": 23,
+      "pip_freeze_sha256": "1b0c53f1673b3c90d9592699580ea723b8d6635fcdced4e84c9d3785a302f04f",
+      "runner": {
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "env": {
+          "GITHUB_JOB": "chunk",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49162314862",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261129.15.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_NAME": "GitHub Actions 1000001696",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "mem_total_kib": 16077528,
+        "nproc": 4,
+        "nproc_affinity": 4,
+        "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "started_at": "2026-12-13T21:07:46Z",
+      "status": "succeeded",
+      "timeout_s": 12600.0,
+      "wall_seconds": 4564.439
+    },
+    {
+      "exit_code": 0,
+      "files": [
+        {
+          "bytes": 1342,
+          "path": "chunks/batch-chunk-24/chunk_status.json",
+          "sha256": "3bb6290d0b6936526c088c910b0b1c5d3e7034230ffbe700d7f9dcb3a4d08a5b"
+        },
+        {
+          "bytes": 1870,
+          "path": "chunks/batch-chunk-24/out/manifest_chunk_024.json",
+          "sha256": "d9a8184a6f3afc7e867b25576fbeb618f70bae6fc816fe5aa05d19fa77e3dd89"
+        },
+        {
+          "bytes": 11483,
+          "path": "chunks/batch-chunk-24/out/row_hops_004.json",
+          "sha256": "caed24c43d33340bda0832824fcaa8eabee906a605ba6510fb1011282aec2e37"
+        },
+        {
+          "bytes": 442,
+          "path": "chunks/batch-chunk-24/pip_freeze.txt",
+          "sha256": "b48b61f82e21b66d766dd5dc7656a79f08f276aaea6951f30d2e5cbd39f1b760"
+        },
+        {
+          "bytes": 0,
+          "path": "chunks/batch-chunk-24/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 51,
+          "path": "chunks/batch-chunk-24/stdout.txt",
+          "sha256": "abf84bb4f02bde69b2c52de00f2fb26159d587a6dddf02b548f1fca2615f64fb"
+        }
+      ],
+      "finished_at": "2026-12-13T21:53:41Z",
+      "index": 24,
+      "pip_freeze_sha256": "1b0c53f1673b3c90d9592699580ea723b8d6635fcdced4e84c9d3785a302f04f",
+      "runner": {
+        "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+        "env": {
+          "GITHUB_JOB": "chunk",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49162314862",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261129.15.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_NAME": "GitHub Actions 1000001697",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "mem_total_kib": 16366624,
+        "nproc": 4,
+        "nproc_affinity": 4,
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "started_at": "2026-12-13T21:07:49Z",
+      "status": "succeeded",
+      "timeout_s": 12600.0,
+      "wall_seconds": 2751.436
+    },
+    {
+      "exit_code": 0,
+      "files": [
+        {
+          "bytes": 1342,
+          "path": "chunks/batch-chunk-25/chunk_status.json",
+          "sha256": "dfbc9f8c486b1e55d0139905e38a42901572e19053e5166423404050acb3d7de"
+        },
+        {
+          "bytes": 1873,
+          "path": "chunks/batch-chunk-25/out/manifest_chunk_025.json",
+          "sha256": "2b95349d68c497818a9a32bfe0cc332d4cafc01daf1e22e27c81d36a5e485fcc"
+        },
+        {
+          "bytes": 11475,
+          "path": "chunks/batch-chunk-25/out/row_hops_005.json",
+          "sha256": "5ffff90e761c4fe39cc6f80752d703e6b3d536266dbe64fa1b42f3d4363ee2c1"
+        },
+        {
+          "bytes": 442,
+          "path": "chunks/batch-chunk-25/pip_freeze.txt",
+          "sha256": "b48b61f82e21b66d766dd5dc7656a79f08f276aaea6951f30d2e5cbd39f1b760"
+        },
+        {
+          "bytes": 0,
+          "path": "chunks/batch-chunk-25/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 51,
+          "path": "chunks/batch-chunk-25/stdout.txt",
+          "sha256": "51f8cb5763458020ab287478cfe87dd32ed1aba7f927ef9197c493c9b7795ad8"
+        }
+      ],
+      "finished_at": "2026-12-13T22:02:14Z",
+      "index": 25,
+      "pip_freeze_sha256": "1b0c53f1673b3c90d9592699580ea723b8d6635fcdced4e84c9d3785a302f04f",
+      "runner": {
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "env": {
+          "GITHUB_JOB": "chunk",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49162314862",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261129.15.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_NAME": "GitHub Actions 1000001698",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "mem_total_kib": 16366628,
+        "nproc": 4,
+        "nproc_affinity": 4,
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "started_at": "2026-12-13T21:08:04Z",
+      "status": "succeeded",
+      "timeout_s": 12600.0,
+      "wall_seconds": 3249.425
+    },
+    {
+      "exit_code": 0,
+      "files": [
+        {
+          "bytes": 1342,
+          "path": "chunks/batch-chunk-26/chunk_status.json",
+          "sha256": "d96110ce01655355e8c93b45007eb35786cc10e08bd7b316050d7878d6fb744c"
+        },
+        {
+          "bytes": 1879,
+          "path": "chunks/batch-chunk-26/out/manifest_chunk_026.json",
+          "sha256": "0b45c4644de059b7385bb7a9add777f7f8efef5e9d264696a6044f4358def8c4"
+        },
+        {
+          "bytes": 11468,
+          "path": "chunks/batch-chunk-26/out/row_hops_006.json",
+          "sha256": "51d53342f85f33de4108eea3580f31eb472ce7f84fbc911bb97ab6f12531fec3"
+        },
+        {
+          "bytes": 442,
+          "path": "chunks/batch-chunk-26/pip_freeze.txt",
+          "sha256": "b48b61f82e21b66d766dd5dc7656a79f08f276aaea6951f30d2e5cbd39f1b760"
+        },
+        {
+          "bytes": 0,
+          "path": "chunks/batch-chunk-26/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 51,
+          "path": "chunks/batch-chunk-26/stdout.txt",
+          "sha256": "ede775b18e3778e2e8be62f4ccca81fa8219f23be24a486dba22df1a78fa1aae"
+        }
+      ],
+      "finished_at": "2026-12-13T22:28:34Z",
+      "index": 26,
+      "pip_freeze_sha256": "1b0c53f1673b3c90d9592699580ea723b8d6635fcdced4e84c9d3785a302f04f",
+      "runner": {
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "env": {
+          "GITHUB_JOB": "chunk",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49162314862",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261129.15.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_NAME": "GitHub Actions 1000001699",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "mem_total_kib": 16365620,
+        "nproc": 4,
+        "nproc_affinity": 4,
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "started_at": "2026-12-13T21:08:21Z",
+      "status": "succeeded",
+      "timeout_s": 12600.0,
+      "wall_seconds": 4813.144
+    },
+    {
+      "exit_code": 0,
+      "files": [
+        {
+          "bytes": 1356,
+          "path": "chunks/batch-chunk-27/chunk_status.json",
+          "sha256": "50ff39970ab9aa46110cf4354cb9cfa82f789d4dba19f73cdc41d7b4ffba6eb8"
+        },
+        {
+          "bytes": 1870,
+          "path": "chunks/batch-chunk-27/out/manifest_chunk_027.json",
+          "sha256": "571414c0101d67f4065a85cfabf9d09c75b4d1aebc1ecb89beacb0685b36ee7f"
+        },
+        {
+          "bytes": 11477,
+          "path": "chunks/batch-chunk-27/out/row_hops_007.json",
+          "sha256": "c236e853fa0ab8db0422de4d575d446810efe295abffe0d3b6b38d9ea70047cc"
+        },
+        {
+          "bytes": 442,
+          "path": "chunks/batch-chunk-27/pip_freeze.txt",
+          "sha256": "b48b61f82e21b66d766dd5dc7656a79f08f276aaea6951f30d2e5cbd39f1b760"
+        },
+        {
+          "bytes": 0,
+          "path": "chunks/batch-chunk-27/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 51,
+          "path": "chunks/batch-chunk-27/stdout.txt",
+          "sha256": "b52c654bb07eaec210bb0e60c2b2796290f4879ac1f66efe753ac4142807c447"
+        }
+      ],
+      "finished_at": "2026-12-13T22:45:28Z",
+      "index": 27,
+      "pip_freeze_sha256": "1b0c53f1673b3c90d9592699580ea723b8d6635fcdced4e84c9d3785a302f04f",
+      "runner": {
+        "cpu_model": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+        "env": {
+          "GITHUB_JOB": "chunk",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49162314862",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261129.15.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_NAME": "GitHub Actions 1000001700",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "mem_total_kib": 16365616,
+        "nproc": 4,
+        "nproc_affinity": 4,
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "started_at": "2026-12-13T21:10:33Z",
+      "status": "succeeded",
+      "timeout_s": 12600.0,
+      "wall_seconds": 5694.313
+    },
+    {
+      "exit_code": 0,
+      "files": [
+        {
+          "bytes": 1333,
+          "path": "chunks/batch-chunk-28/chunk_status.json",
+          "sha256": "5e716f53a962e08a8147fbfa94cda017d9f310a6fcbeadf39b52bd55af3144a4"
+        },
+        {
+          "bytes": 1869,
+          "path": "chunks/batch-chunk-28/out/manifest_chunk_028.json",
+          "sha256": "794faf53baf68491d8ad8dc29315bb6251c4257a866394d3ba3a542dda0f9949"
+        },
+        {
+          "bytes": 11565,
+          "path": "chunks/batch-chunk-28/out/row_hops_008.json",
+          "sha256": "232c4af94f75df247bc27bb47e6764c9b1cbe129cd5cf1a99aa8769e258b26b6"
+        },
+        {
+          "bytes": 442,
+          "path": "chunks/batch-chunk-28/pip_freeze.txt",
+          "sha256": "b48b61f82e21b66d766dd5dc7656a79f08f276aaea6951f30d2e5cbd39f1b760"
+        },
+        {
+          "bytes": 0,
+          "path": "chunks/batch-chunk-28/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 51,
+          "path": "chunks/batch-chunk-28/stdout.txt",
+          "sha256": "c373c43d7e963d0e434b8b70ff3d7bf0f0424fc84e21167450f5f1454f9e65cf"
+        }
+      ],
+      "finished_at": "2026-12-13T22:25:11Z",
+      "index": 28,
+      "pip_freeze_sha256": "1b0c53f1673b3c90d9592699580ea723b8d6635fcdced4e84c9d3785a302f04f",
+      "runner": {
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "env": {
+          "GITHUB_JOB": "chunk",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49162314862",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261129.15.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_NAME": "GitHub Actions 1000001701",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "mem_total_kib": 16077528,
+        "nproc": 4,
+        "nproc_affinity": 4,
+        "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "started_at": "2026-12-13T21:10:54Z",
+      "status": "succeeded",
+      "timeout_s": 12600.0,
+      "wall_seconds": 4457.023
+    },
+    {
+      "exit_code": 0,
+      "files": [
+        {
+          "bytes": 1342,
+          "path": "chunks/batch-chunk-29/chunk_status.json",
+          "sha256": "a4bf2dbbeedb0afa21282741d8855f3ba719e7f79e27cd2cf569c3bb7b4c7041"
+        },
+        {
+          "bytes": 1872,
+          "path": "chunks/batch-chunk-29/out/manifest_chunk_029.json",
+          "sha256": "eebd0ecd3c2d7be1406b4ac5acf97675c5e4f9bf5ebee27a936fdd42da03f4b5"
+        },
+        {
+          "bytes": 11560,
+          "path": "chunks/batch-chunk-29/out/row_hops_009.json",
+          "sha256": "ef48c96dc0a8251ab34fe6bf1a2ef476fe0f13b7cedb14e6c9220c95516e381f"
+        },
+        {
+          "bytes": 442,
+          "path": "chunks/batch-chunk-29/pip_freeze.txt",
+          "sha256": "b48b61f82e21b66d766dd5dc7656a79f08f276aaea6951f30d2e5cbd39f1b760"
+        },
+        {
+          "bytes": 0,
+          "path": "chunks/batch-chunk-29/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 51,
+          "path": "chunks/batch-chunk-29/stdout.txt",
+          "sha256": "4f77721e1f017f73f393839c37970657a750b847e4085ba1199f8594c7124828"
+        }
+      ],
+      "finished_at": "2026-12-13T22:19:10Z",
+      "index": 29,
+      "pip_freeze_sha256": "1b0c53f1673b3c90d9592699580ea723b8d6635fcdced4e84c9d3785a302f04f",
+      "runner": {
+        "cpu_model": "AMD EPYC 7763 64-Core Processor",
+        "env": {
+          "GITHUB_JOB": "chunk",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49162314862",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261129.15.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_NAME": "GitHub Actions 1000001702",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "mem_total_kib": 16366632,
+        "nproc": 4,
+        "nproc_affinity": 4,
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "started_at": "2026-12-13T21:15:52Z",
+      "status": "succeeded",
+      "timeout_s": 12600.0,
+      "wall_seconds": 3798.323
+    }
+  ],
+  "chunks_not_succeeded": [],
+  "collected_at": "2026-12-13T22:45:51Z",
+  "collector": {
+    "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+    "env": {
+      "GITHUB_JOB": "collect",
+      "GITHUB_RUN_ATTEMPT": "1",
+      "GITHUB_RUN_ID": "49162314862",
+      "ImageOS": "ubuntu26",
+      "ImageVersion": "20261129.15.1",
+      "RUNNER_ARCH": "X64",
+      "RUNNER_ENVIRONMENT": "github-hosted",
+      "RUNNER_NAME": "GitHub Actions 1000001703",
+      "RUNNER_OS": "Linux"
+    },
+    "machine": "x86_64",
+    "mem_total_kib": 16366632,
+    "nproc": 4,
+    "nproc_affinity": 4,
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "python": "3.12.16"
+  },
+  "commit": "e09af810a7f33ee2ed8577cb86fea8b699730b59",
+  "once": true,
+  "release_tag": "batch-issue37-e5-transport-v1",
+  "run": {
+    "chunk_jobs_result": "success",
+    "marker_created_by_this_run": "true",
+    "marker_result": "success",
+    "ref": "refs/heads/main",
+    "repository": "shaden7/emergence-lab",
+    "run_attempt": "1",
+    "run_id": "49162314862",
+    "run_url": "https://github.com/shaden7/emergence-lab/actions/runs/49162314862",
+    "started_at": "2026-12-13T20:52:27Z",
+    "tests_result": "success"
+  },
+  "schema": 1,
+  "seed_namespace": "[20261212, 37, ns, rep], ns = 9 (fit), 10 (transport), 11 (hops), rep = 0..9",
+  "software": {
+    "implementation": "CPython",
+    "pip_freeze": [
+      "-e git+https://github.com/shaden7/emergence-lab@e09af810a7f33ee2ed8577cb86fea8b699730b59#egg=emergence_lab",
+      "Pygments==2.21.0",
+      "annotated-types==0.8.0",
+      "cytoolz==1.2.0",
+      "eth-hash==0.8.0",
+      "eth-typing==6.0.0",
+      "eth-utils==6.0.0",
+      "iniconfig==2.3.1",
+      "mpmath==1.3.0",
+      "numpy==2.5.5",
+      "packaging==26.4",
+      "pip==26.3",
+      "pluggy==1.7.0",
+      "py-ecc==8.0.0",
+      "pydantic==2.14.4",
+      "pydantic_core==2.50.5",
+      "pytest==9.2.0",
+      "scipy==1.18.1",
+      "toolz==1.2.0",
+      "typing-inspection==0.4.5",
+      "typing_extensions==4.16.0"
+    ],
+    "python": "3.12.16"
+  },
+  "spec": {
+    "args": [
+      "--arms",
+      "fit",
+      "transport",
+      "hops",
+      "--reps",
+      "10"
+    ],
+    "chunks": 30,
+    "description": "Issue #37 causal-set E5: transport test of a constant path-metric calibration kappa_24 along the cutoff axis (ell' = 32, T = 24, L = 80) and the hop axis (ell = 24, L = 84, band to 60), with the fit arm (ell = 24, L = 60). 10 sprinklings per arm, rho = 1. Frozen in docs/ISSUE37_CAUSAL_SET_E5_TRANSPORT_PREREG_20261213.md. One (arm, replicate) per chunk. Non-gated for Issue #37.",
+    "max_parallel": 20,
+    "name": "issue37-e5-transport-v1",
+    "once": true,
+    "script": "scripts/causal_set_e5_transport.py",
+    "seed_namespace": "[20261212, 37, ns, rep], ns = 9 (fit), 10 (transport), 11 (hops), rep = 0..9",
+    "timeout_minutes": 210
+  },
+  "spec_path": "configs/batch/issue37-e5-transport-v1.json",
+  "spec_sha256": "0890d1deab40e332c202d25c7de4485e086e510fa44130033e13400fdae2da5b",
+  "status": "COMPLETE",
+  "unexpected_artifacts": []
+}
