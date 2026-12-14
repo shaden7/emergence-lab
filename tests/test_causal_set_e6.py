@@ -141,3 +141,58 @@ def test_toy_science_row_and_arrays(tmp_path):
     z = np.load(tmp_path / "hist_toy_000.npz")
     assert z["vertex_hist"].shape == (e6.NX, e6.NR)
     assert int(z["vertex_n"].sum()) == rows[0]["vertex_core_pairs"]
+
+
+def _fake(arm, rep, mu=0.80, c=0.06, flat_after=None, seed=0):
+    geo = e6.arm_geometry(arm)
+    rng = np.random.default_rng([seed, rep, len(arm)])
+    x = rng.uniform(0.3, 4.6, 120000)
+    xe = x if flat_after is None else np.minimum(x, flat_after)
+    r = mu + c / xe + rng.normal(0.0, 0.0015) + rng.normal(0.0, 0.01, x.size)
+    xb = e6.x_bin(x)
+    z = {}
+    for w, rr in (("vertex", r), ("exact", np.full(x.size, 1.01))):
+        z[f"{w}_n"] = np.bincount(xb, minlength=e6.NX)
+        z[f"{w}_sum_inv_x"] = np.bincount(xb, weights=1.0 / x, minlength=e6.NX)
+        h = np.zeros((e6.NX, e6.NR), dtype=np.int64)
+        np.add.at(h, (xb, e6.r_bin(rr)), 1)
+        z[f"{w}_hist"] = h
+    row = {"status": "ok", "arm": arm, "rep": rep, "N": int(geo["T"] * geo["L"] ** 2) + rep - 5,
+           "per_bin": [{"core_n": 100, "core_edge_changed_trunc": 0}] * geo["n_sbins"]}
+    return row, z
+
+
+def test_hist_median():
+    h = np.zeros(e6.NR, dtype=np.int64)
+    h[e6.r_bin(np.array([0.85]))[0]] = 3
+    assert abs(e6.hist_median(h, 3) - 0.85) <= e6.R_W
+    assert e6.hist_median(h, 7) == float("inf")      # 4 unreachable pairs: median is unreachable
+    h2 = np.zeros(e6.NR, dtype=np.int64)
+    h2[0] = 5
+    assert e6.hist_median(h2, 5) == float("-inf")
+
+
+def test_summarize_recovers_form_and_supports():
+    data = {a: [_fake(a, k) for k in range(10)] for a in e6.SCIENCE_ARMS}
+    s = e6.summarize_arms(data)
+    assert abs(s["fit"]["mu"] - 0.80) < 0.003 and abs(s["fit"]["c"] - 0.06) < 0.004
+    assert s["P1_heldout_contrast"]["verdict"] == "PASS"
+    assert s["P2_transport_contrast"]["verdict"] == "PASS"
+    assert s["P3_transport_level"]["verdict"] == "TRANSPORTS"
+    assert s["verdict"] == "SCALE-FREE-SUPPORTED"
+
+
+def test_summarize_flat_beyond_fit_range_fails():
+    data = {a: [_fake(a, k, flat_after=(2.0 if a == "heldout" else None)) for k in range(10)]
+            for a in e6.SCIENCE_ARMS}
+    s = e6.summarize_arms(data)
+    assert s["P1_heldout_contrast"]["verdict"] == "FAIL"
+    assert s["verdict"] == "FORM-REFUTED"
+
+
+def test_summarize_level_drift_and_controls():
+    data = {a: [_fake(a, k, mu=(0.86 if a == "transport" else 0.80)) for k in range(10)] for a in e6.SCIENCE_ARMS}
+    s = e6.summarize_arms(data)
+    assert s["P3_transport_level"]["verdict"] == "DRIFTS-UP"
+    data["fit"] = data["fit"][:9]
+    assert e6.summarize_arms(data)["verdict"] == "INVALID"

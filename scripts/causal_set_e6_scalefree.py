@@ -346,6 +346,177 @@ def run_items(items: list[tuple[str, int]], timing: bool, out: Path) -> list[dic
         rows.append(row)
     return rows
 
+# ------------------------------------------------------------------ frozen analysis (PROPOSAL until review)
+REPS_FROZEN = 10
+SCIENCE_ARMS = ("fit", "heldout", "transport")
+FIT_RANGE = (0.5, 2.5)          # form fitted on x in [0.5, 2.5) (fit arm only)
+HELD_RANGE = (2.5, 4.0)         # held-out x (heldout and transport arms)
+ABIN_W = 0.25                   # analysis bins in x (each = 5 fine bins)
+NEAR = (1.0, 2.0)               # within-replicate contrast: m(FAR) - m(NEAR)
+FAR = (3.0, 4.0)
+TOL_D = 0.005                   # PASS band for the contrast: |Delta - Delta_pred| <= TOL_D (interval-wise)
+TOL_L = 0.02                    # TRANSPORTS band for the level ratio at NEAR: [1 - TOL_L, 1 + TOL_L]
+EXACT_MAX = e4.EXACT_MAX        # positive control: exact-weight median d/s <= 1.02 in [0.5, 4)
+TOP_GATE_MAX = e4.TOP_GATE_MAX  # truncation control per s-bin up to s = 4 ell
+
+
+def _fine(lo: float, hi: float) -> slice:
+    return slice(int(round(lo / XW)), int(round(hi / XW)))
+
+
+def hist_median(hist: np.ndarray, n_total: int) -> float:
+    """Lower median of a pair set from its d/s histogram; unreachable pairs count as +inf.
+
+    Value = centre of the R_W bin holding order statistic ceil(n/2); -inf / +inf when it falls in
+    the underflow / overflow bin or among the unreachable pairs.
+    """
+    if n_total <= 0:
+        return float("nan")
+    k = (n_total + 1) // 2
+    cum = np.cumsum(hist)
+    if cum[-1] < k:
+        return float("inf")
+    b = int(np.searchsorted(cum, k))
+    if b == 0:
+        return float("-inf")
+    if b == NR - 1:
+        return float("inf")
+    return R_LO + (b - 0.5) * R_W
+
+
+def band(z: dict, w: str, lo: float, hi: float) -> tuple[float, float]:
+    """(median d/s, mean 1/x) of the core-core pairs with x in [lo, hi) for weighting w."""
+    sl = _fine(lo, hi)
+    n = int(z[f"{w}_n"][sl].sum())
+    hist = z[f"{w}_hist"][sl].sum(axis=0)
+    return hist_median(hist, n), (float(z[f"{w}_sum_inv_x"][sl].sum() / n) if n else float("nan"))
+
+
+def abins(lo: float, hi: float) -> list[tuple[float, float]]:
+    k = int(round((hi - lo) / ABIN_W))
+    return [(lo + i * ABIN_W, lo + (i + 1) * ABIN_W) for i in range(k)]
+
+
+def _ci(x: list[float]):
+    v = sorted(x)
+    return (v[1], v[-2]) if len(v) == 10 else None     # order statistics x(2), x(9) for n = 10
+
+
+def fit_form(M: np.ndarray, U: np.ndarray) -> dict:
+    """OLS of medians M on mean 1/x U: d/s = mu + c/x; plus constant and quadratic comparators."""
+    A = np.stack([np.ones_like(U), U], axis=1)
+    (mu, c), *_ = np.linalg.lstsq(A, M, rcond=None)
+    A3 = np.stack([np.ones_like(U), U, U * U], axis=1)
+    p3, *_ = np.linalg.lstsq(A3, M, rcond=None)
+    return {"mu": float(mu), "c": float(c), "max_resid": float(np.max(np.abs(M - mu - c * U))),
+            "kappa_const": float(M.mean()), "quad": [float(v) for v in p3]}
+
+
+def contrast_verdict(ci, pred: float) -> str:
+    if ci is None:
+        return "INCONCLUSIVE"
+    lo, hi = ci
+    if pred - TOL_D - TOL <= lo and hi <= pred + TOL_D + TOL:
+        return "PASS"
+    if hi < pred - TOL_D - TOL or lo > pred + TOL_D + TOL:
+        return "FAIL"
+    return "INCONCLUSIVE"
+
+
+def level_verdict(ci) -> str:
+    if ci is None:
+        return "INCONCLUSIVE"
+    lo, hi = ci
+    if 1 - TOL_L - TOL <= lo and hi <= 1 + TOL_L + TOL:
+        return "TRANSPORTS"
+    if lo > 1 + TOL_L + TOL:
+        return "DRIFTS-UP"
+    if hi < 1 - TOL_L - TOL:
+        return "DRIFTS-DOWN"
+    return "INCONCLUSIVE"
+
+
+def summarize_arms(data: dict) -> dict:
+    """data[arm] = list of (row, npz-dict) for status-ok replicates. Frozen rules (proposal)."""
+    out = {"n_ok": {a: len(data.get(a, [])) for a in SCIENCE_ARMS}}
+    checks = {}
+    for arm in SCIENCE_ARMS:
+        geo = arm_geometry(arm)
+        rs = data.get(arm, [])
+        mex = [band(z, "exact", 0.5, 4.0)[0] for _, z in rs]
+        n_s4 = int(round(4.0 * geo["ell"] / SBIN_W))
+        frac = []
+        for k in range(min(n_s4, geo["n_sbins"])):
+            cn = sum(r["per_bin"][k]["core_n"] for r, _ in rs)
+            ch = sum(r["per_bin"][k]["core_edge_changed_trunc"] for r, _ in rs)
+            frac.append(ch / cn if cn else 0.0)
+        checks[arm] = {"z_N": e4._z([r["N"] for r, _ in rs], RHO * geo["T"] * geo["L"] ** 2),
+                       "max_exact_median": max(mex) if mex else None,
+                       "exact_ok": bool(mex) and max(mex) <= EXACT_MAX,
+                       "top_gate_max_frac": max(frac) if frac else None,
+                       "top_gate_ok": bool(frac) and max(frac) <= TOP_GATE_MAX,
+                       "reps_ok": len(rs) == REPS_FROZEN}
+    out["checks"] = checks
+    controls_ok = all(c["exact_ok"] and c["top_gate_ok"] and c["reps_ok"] for c in checks.values())
+    fit = data.get("fit", [])
+    fb = abins(*FIT_RANGE)
+    per_rep = np.array([[band(z, "vertex", lo, hi) for lo, hi in fb] for _, z in fit])  # (reps, bins, 2)
+    if per_rep.size == 0:
+        out["verdict"] = "INVALID"
+        return out
+    M, U = np.median(per_rep[:, :, 0], axis=0), np.median(per_rep[:, :, 1], axis=0)
+    form = fit_form(M, U)
+    out["fit"] = {"bins": fb, "M": M.tolist(), "U": U.tolist(), **form}
+    loo = [fit_form(np.median(np.delete(per_rep[:, :, 0], i, axis=0), axis=0),
+                    np.median(np.delete(per_rep[:, :, 1], i, axis=0), axis=0))["c"] for i in range(len(fit))]
+    out["fit"]["c_leave_one_out"] = [min(loo), max(loo)]
+
+    def contrast(arm: str) -> dict:
+        rs = data.get(arm, [])
+        near = [band(z, "vertex", *NEAR) for _, z in rs]
+        far = [band(z, "vertex", *FAR) for _, z in rs]
+        d = [f[0] - n[0] for f, n in zip(far, near)]
+        u_n, u_f = float(np.median([n[1] for n in near])), float(np.median([f[1] for f in far]))
+        pred = form["c"] * (u_f - u_n)
+        ci = _ci(d)
+        held = [{"bin": [lo, hi], "observed": float(np.median([band(z, "vertex", lo, hi)[0] for _, z in rs])),
+                 "predicted": form["mu"] + form["c"] * float(np.median([band(z, "vertex", lo, hi)[1] for _, z in rs]))}
+                for lo, hi in abins(*HELD_RANGE)]
+        return {"delta_median": float(np.median(d)) if d else None, "ci": ci, "pred": pred,
+                "pred_leave_one_out": [v * (u_f - u_n) for v in out["fit"]["c_leave_one_out"]],
+                "verdict": contrast_verdict(ci, pred), "held_bins_descriptive": held,
+                "near_medians": [n[0] for n in near]}
+
+    p1, p2 = contrast("heldout"), contrast("transport")
+    fit_near = [band(z, "vertex", *NEAR)[0] for _, z in fit]
+    num, den = p2["near_medians"], fit_near
+    cn, cd = _ci(num), _ci(den)
+    p3 = {"point": float(np.median(num) / np.median(den)) if num and den else None,
+          "ci": (cn[0] / cd[1], cn[1] / cd[0]) if cn and cd else None}
+    p3["verdict"] = level_verdict(p3["ci"])
+    out.update({"P1_heldout_contrast": p1, "P2_transport_contrast": p2, "P3_transport_level": p3})
+    if not controls_ok:
+        out["verdict"] = "INVALID"
+    elif p1["verdict"] == "PASS" and p2["verdict"] == "PASS" and p3["verdict"] == "TRANSPORTS":
+        out["verdict"] = "SCALE-FREE-SUPPORTED"
+    elif "FAIL" in (p1["verdict"], p2["verdict"]):
+        out["verdict"] = "FORM-REFUTED"
+    else:
+        out["verdict"] = "INCONCLUSIVE"
+    return out
+
+
+def load_dirs(dirs: list[Path]) -> dict:
+    data: dict = {}
+    for d in dirs:
+        for f in sorted(Path(d).rglob("row_*.json")):
+            row = json.loads(f.read_text())
+            if row.get("status") != "ok" or row.get("arm") not in SCIENCE_ARMS:
+                continue
+            z = dict(np.load(f.with_name(f"hist_{row['arm']}_{row['rep']:03d}.npz")))
+            data.setdefault(row["arm"], []).append((row, z))
+    return data
+
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -355,9 +526,15 @@ def main(argv=None) -> int:
     ap.add_argument("--chunk-index", type=int, default=0)
     ap.add_argument("--chunk-count", type=int, default=1)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--summarize", nargs="+", type=Path, help="result directories (frozen analysis)")
     args = ap.parse_args(argv)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    if args.summarize:
+        summ = summarize_arms(load_dirs(args.summarize))
+        (out / "summary.json").write_text(json.dumps(summ, indent=1, sort_keys=True, default=float) + "\n")
+        print(summ.get("verdict"))
+        return 0
     items = work_items(args.arms, args.reps)
     share = chunk_slice(len(items), args.chunk_index, args.chunk_count)
     rows = run_items([items[k] for k in share], args.timing, out)

@@ -1,0 +1,97 @@
+# Issue #37 — causal-set arm: E6 preregistration (scale-free path calibration at the target scale)
+
+**Status:** PREREGISTRATION DRAFT (2026-12-14), not reviewed and not frozen. `PREREGISTERED = False` in `scripts/causal_set_e6_scalefree.py`, so the script refuses the science namespaces 12–14. Sections 1–8 freeze when a later-pass review merges this PR. No seed of namespaces [20261212, 37, 12 | 13 | 14, rep] has been drawn. Builds on the [E6 design note](ISSUE37_CAUSAL_SET_E6_DESIGN_NOTE_20261214.md) (review PASS, incl. §7) and the memory-lean exact witness path (PR #146, review PASS).
+
+## 1. Question and hypothesis
+
+**Question.** On the ESV spatial graph of the 2+1 Minkowski slab (minimal-element antichain, vertex-count edge rule d̃ < ℓ), is the median path ratio d/s for core–core pairs described by a scale-free form d/s = μ + c/x, x = s/ℓ, whose parameters
+(i) predict the curve beyond the fit range (x ∈ [2.5, 4]) without refitting, and
+(ii) hold at another cutoff ℓ, at the same L/ℓ?
+
+**Hypothesis H_SF (from E5, exploratory, chosen after seeing E5 data).** d/s = μ + c/x with μ ≈ 0.80, c ≈ 0.06. The E5 numbers chose the form. They are not evidence for it (design note §1).
+
+**What a positive result would and would not mean.** A pass makes d_cal = (d − cℓ)/μ a *candidate* D1(b) estimator. Adopting it changes the gate-1 contract and needs its own reviewed PR (design note §4). A pass is a numerical observation about this construction. It is not evidence about physical spacetime.
+
+## 2. Geometry and arms (review §7 items 1–2)
+
+Margin rule as in E5: h = ℓ/2, T = h + 8, T_a = h + 4. New: **L = 5.5 ℓ in every arm**, so L/ℓ is fixed between the fit, held-out and transport arms. The core is |x|, |y| ≤ L/2 − h, with side 4.5 ℓ. This exceeds the largest analysed separation s = 4ℓ by the margin h.
+
+| arm | ns | ℓ | T | T_a | L | ⟨N⟩ | role |
+|---|---|---|---|---|---|---|---|
+| fit | 12 | 24 | 20 | 16 | 132 | 348 480 | fit μ, c on x ∈ [0.5, 2.5) |
+| heldout | 13 | 24 | 20 | 16 | 132 | 348 480 | P1: x ∈ [2.5, 4) in fresh draws of the same geometry |
+| transport | 14 | 32 | 24 | 20 | 176 | 743 424 | P2, P3: other cutoff, same L/ℓ |
+
+10 replicates per arm, seeds `SeedSequence([20261212, 37, ns, rep])`, rep = 0…9. max_elements = ⟨N⟩ + 10σ. A refusal is recorded and counts as a missing replicate.
+
+Everything else is as in E4/E5: the frozen E4 helpers are imported unchanged. That covers sprinkling, side-safety, group order, antichain A, minimum suspended volume over the common future, the side-safe witness rule, d̃ = 2((V+1)/ζ₃)^{1/3}, and edges kept & d̃ < ℓ. The witness inputs come from `causal_set_lean`, which is byte-identical to the dense path, with the exact s < 2T pair cut.
+
+## 3. Observables
+
+- **Per pair (review §7 item 2).** Every unordered core–core pair is assigned to a fine bin of width 0.05 in x. Each fine bin carries its count, the sum of 1/x, and a histogram of d/s on [0.5, 1.5) with resolution 10⁻⁴, plus underflow and overflow bins. Unreachable pairs are counted separately and enter medians as +∞.
+- **Band median** m(lo, hi): the lower median (order statistic ⌈n/2⌉) of d/s over the pairs with x ∈ [lo, hi). Its value is the centre of the histogram bin that holds that order statistic, so it is quantised at 10⁻⁴. **Effective x:** u(lo, hi) = mean of 1/x over the same pairs.
+- **Weightings** on the same edge set: *vertex* (weight d̃, the observable) and *exact* (weight s, positive control).
+- **Hop counts** (vertex weighting) are recorded per fine x bin. They are descriptive only. Nothing is fitted or tested on hop-conditioned quantities (review §7 item 3).
+
+## 4. Fit (fit arm only)
+
+Analysis bins of width 0.25 on [0.5, 2.5), eight bins. For each bin, M_B is the median over replicates of m_B, and U_B is the median over replicates of u_B. Ordinary least squares of M_B on U_B gives **μ̂, ĉ**. Comparators are reported but not tested: a constant κ (c = 0) and the quadratic μ + c u + e u². Sensitivity: the leave-one-replicate-out range of ĉ.
+
+## 5. Primary tests (no refit)
+
+Within-replicate contrast **Δ = m(3, 4) − m(1, 2)**. It cancels the between-sprinkling level offset. In E5 the analogous contrast had about 0.5× the level spread (§6). The prediction is Δ_pred = ĉ · (u_far − u_near), where u_far and u_near are the medians over the tested arm's replicates.
+
+- **P1 (extrapolation in x).** Heldout arm. Interval [Δ₍₂₎, Δ₍₉₎] (order statistics of 10; coverage of the population median 0.9785).
+  - **PASS** if the interval lies in [Δ_pred − 0.005, Δ_pred + 0.005].
+  - **FAIL** if the interval lies entirely outside that band.
+  - **INCONCLUSIVE** otherwise.
+- **P2 (shape transport in ℓ).** The same test on the transport arm, using its own u values.
+- **P3 (level transport in ℓ).** R = median m_T(1, 2) / median m_fit(1, 2), with the conservative E5 ratio interval [x₍₂₎/y₍₉₎, x₍₉₎/y₍₂₎] (coverage ≥ 0.957).
+  - **TRANSPORTS** if the interval lies in [0.98, 1.02].
+  - **DRIFTS-UP** or **DRIFTS-DOWN** if it lies entirely outside on that side.
+  - **INCONCLUSIVE** otherwise.
+
+**Descriptive only:** observed versus predicted M_B in the six held-out bins of width 0.25 on [2.5, 4) for the heldout and transport arms.
+
+## 6. Tolerances and power (planning values from already-seen E5 data; not E6 data)
+
+- **Tolerance.** TOL_D = 0.005 is a bit less than the difference the test must resolve. Under H_SF, d/s falls from x = 2.5 to x = 3.5 by ĉ(1/2.5 − 1/3.5) ≈ 0.007. The closest alternative, "no further compression beyond the fit range", therefore misses Δ_pred by ≈ 0.007–0.008 at FAR = [3, 4). That is outside the band.
+- **E5 spreads (hops arm, 10 replicates, core ≈ 3 160 antichain elements):**
+  - Per-replicate level SD of sub-band medians: 0.0037–0.0042; x₍₂₎…x₍₉₎ width 0.007–0.008.
+  - Within-replicate contrast m[48, 60] − m[24, 36]: SD 0.0014, width 0.0022.
+  - Contrast m[48, 60] − m[12, 24]: SD 0.0022, width 0.0036.
+- **E6 core sizes** are ≈ 10 300 (fit and heldout) and ≈ 18 300 (transport), that is 3.3× and 5.8× the E5 hops core. Assuming spreads scale no worse than at E5 size, the expected contrast interval width is ≤ 0.004. A PASS then needs |Δ_obs − Δ_pred| ≲ 0.003. A FAIL is reachable for deviations ≳ 0.007. This is a planning projection, not a guarantee. INCONCLUSIVE is a legitimate outcome.
+- **Level tolerance.** TOL_L = 0.02. E5's fit-band level width was 0.026 at core ≈ 1 140, so E5's ±3 % band was not resolvable (E5 R_T INCONCLUSIVE). At 9× and 16× the core, the projected widths are ≈ 0.009 and ≈ 0.007, which makes ±2 % resolvable.
+- **Fit uncertainty.** The leave-one-out range of ĉ is reported. If it moves Δ_pred by more than TOL_D/2, the P1 and P2 verdicts are reported with that caveat. The rule itself does not change.
+
+## 7. Controls (all must pass, otherwise the overall verdict is INVALID)
+
+- **Positive control.** Every replicate's exact-weight m(0.5, 4) ≤ 1.02, and no exact-weight d/s below 1 (asserted in-run).
+- **Truncation (top-gate) control.** In every s-bin of width 2 up to s = 4ℓ, the fraction of core pairs whose edge status or weight changes under truncation at T_a is ≤ 0.01. The fraction is pooled over the replicates of each arm.
+- **Completeness.** 10 status-ok replicates per arm. The Poisson-count z-score is reported.
+
+## 8. Overall verdict (frozen order)
+
+1. If any control fails → **INVALID**.
+2. If P1 = PASS, P2 = PASS and P3 = TRANSPORTS → **SCALE-FREE-SUPPORTED**. The form becomes a candidate for a D1(b) proposal in a separate PR.
+3. If P1 or P2 = FAIL → **FORM-REFUTED**. The two-parameter form does not extrapolate or transport. Design note §5 alternatives follow.
+4. Otherwise → **INCONCLUSIVE**.
+
+No arm, ℓ, geometry, bin, tolerance, interval rule, verdict order or replicate count changes after any replicate of namespaces 12–14 is drawn. The analysis is `summarize_arms` in the script. Synthetic tests check that it recovers a planted form, returns FAIL for a curve that flattens beyond the fit range, and detects a level drift.
+
+## 9. Compute and execution plan
+
+- **Host.** GitHub-hosted `ubuntu-latest` (4 vCPU / 16 GB). Free for this public repository.
+- **Batch.** One once-only spec with 30 work items (one per arm and replicate), written after the probe below. The chunk timeout is set from the probe with ≥ 1.5× margin.
+- **Probe (value-blind).** Spec `configs/batch/issue37-e6-probe-v1.json` (`once: false`). It runs one item per geometry (fit and transport) in the timing namespace [20261212, 37, ns, 999, 0]. Rows and stderr progress lines contain sizes, wall times, peak RSS and host only.
+  - Run [49250994496](https://github.com/shaden7/emergence-lab/actions/runs/49250994496), commit 0562188 (measurement code identical to this PR's head; the analysis code was added afterwards).
+  - Results: §9a, filled in when the run completes.
+- **Projection before the probe (sandbox 2 vCPU).** The graph stage cost about 23 ms per core source for both weightings at n_A ≈ 3 100. Scaled by edge count, fit/heldout ≈ 20–40 min per item and transport ≈ 3–4 h per item. Peak memory is dominated by the pair arrays and rows_a: ≈ 3 GB (fit) and ≈ 7–9 GB (transport), within the 12 GB limit (75 % of 16 GB).
+
+### 9a. Probe results
+
+Pending (run 49250994496).
+
+## 10. Evidence level
+
+Design and preregistration draft. Gate 1 is not passed; Issue #37 is UNDECIDABLE. Nothing in this document is a numerical observation about E6.
