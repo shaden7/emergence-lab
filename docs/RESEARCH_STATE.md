@@ -11,7 +11,7 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 - **Causal-set arm (2+1 D Poisson slab, ESV spatial construction, minimal-element antichain).** E1 (PR #131): zero-volume degeneracy, gate 1 not passed. E2 (PR #137): CONVENTION-SENSITIVE. E3 (PR #139, reviewed): VERTEX-BELOW. E4 (PR #141, reviewed): INCONCLUSIVE (Δ_P at the band edge).
 - **E5 (PR #144, reviewed PASS; run 49162314862): transport = INCONCLUSIVE, hops = INCONCLUSIVE** (reviewed numerical observation). R_T 0.997 [0.961, 1.017]; R_H 0.972 [0.948, 0.986]. κ₂₄ is not admissible for gate 1. Descriptive: at matched x = s/ℓ, ℓ = 24 and ℓ = 32 agree within 0.005, and d/s falls with x (0.88 → 0.83 over x 0.5–2.5). Review §10a: hop number and x are confounded, and the cutoff axis does not isolate the edge spread. E6 design note merged (PR #145, review PASS). Review §7 adds three binding prereg inputs: keep L/ℓ fixed between fit and held-out-x arms, define x per pair, and do not fit on hop-conditioned curves. Option A is recommended.
 - **E6 option A (PR #146, merged, review PASS).** The memory-lean exact witness path (`causal_set_lean`) is byte-identical to the dense path: in the tests, at E5 fit size, and in the reviewer's adversarial cases (thin slab, lattice with null pairs, pairs at s = 2T ± ε). Binding notes for E6: a pair skipped by the s < 2T cut means "no common future"; `max_separation` = 2 × the sampled T; the graph stage must be probed.
-- **E6 preregistration draft (PR #147, head ea1efeb, unreviewed, `PREREGISTERED = False`).**
+- **E6 preregistration draft (PR #147, head 5dc8e6f, CI success, unreviewed, `PREREGISTERED = False`).**
   - Arms: fit, heldout and transport (ℓ 24, 24, 32; namespaces 12, 13, 14), all at L = 5.5ℓ.
   - Analysis: per-pair fine x bins; fit d/s = μ + c/x on x ∈ [0.5, 2.5); P1/P2 within-replicate contrasts m(3,4) − m(1,2) (±0.005); P3 level ratio (±0.02).
   - Value-blind probe [49250994496](https://github.com/shaden7/emergence-lab/actions/runs/49250994496): fit geometry 46 min at 2.4 GB; the transport chunk was still running at handoff.
@@ -70,6 +70,8 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 - No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
 
 Director run rd-claude-20261214T083931Z-7ddbd2a02da0: start 2026-12-14T08:39:24Z, end 2026-12-14T10:13:39Z, duration 94 min
+
+**Addendum (same run, lease rd-claude-20261214T101455Z-67927c7e48c6):** PR #147 CI was red on 7f2587c and ea1efeb: 4 `test_d2_m0_runner` failures. The cause was in this PR: the synthetic summarize tests held about 440 MB in the pytest process, and the D2-M0 runner subprocess counts that inherited peak RSS against its 512 MiB budget. Fixed in 5dc8e6f (int16 fixtures); CI success. Fix window: start 2026-12-14T10:14:55Z, end 2026-12-14T10:28:20Z.
 
 ## Research Director handoff — PR #145 integrated (E6 design note; later-pass review PASS with §7); PR #146 opened (E6 option A lean witness path, hosted target probe) (2026-12-14, morning, scheduled)
 
