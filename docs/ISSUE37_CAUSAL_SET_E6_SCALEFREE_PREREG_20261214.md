@@ -129,3 +129,36 @@ Transport job 151523358527 (read 2026-12-14 by the reviewing session from the re
 ## 10. Evidence level
 
 Preregistration (frozen at merge). Gate 1 is not passed; Issue #37 is UNDECIDABLE. Nothing in this document is a numerical observation about E6.
+
+## 11. Results (frozen run; added after the draw, sections 1–10 unchanged)
+
+**Run:** once-only `issue37-e6-scalefree-v1` (spec sha256 e9ae8cec…), dispatched from main **2d510fd** → Actions run [49339920641](https://github.com/shaden7/emergence-lab/actions/runs/49339920641), attempt 1, success (plan, tests, marker, 30 chunks, collect). The marker release `batch-issue37-e6-scalefree-v1` was created before any chunk ran. 30/30 chunks succeeded; 0 refused draws; every row pins 2d510fd. The three release assets were downloaded; `batch_results.tar.gz` matches `batch_results.sha256`, and all 180 files in the tarball match the manifest sha256 entries. Manifest COMPLETE, no unexpected artifacts, copied to [`batch_manifest.json`](experiments/2026-12-14-causal-set-e6-scalefree/batch_manifest.json). `--summarize` on 2d510fd's script (sha256 edd1dcf2…) produced [`summary.json`](experiments/2026-12-14-causal-set-e6-scalefree/summary.json); a second invocation was byte-identical.
+
+**Host and compute:** hosted `ubuntu-latest`, 4 vCPU / 15.6 GiB, Python 3.12.16, numpy 2.5.5. Wall per item: fit 21–41 min, heldout 25–39 min, transport 106–188 min (timeout 350). Total ≈ 32.7 job-hours. Peak RSS 2.41 GB (fit/heldout), 6.08 GB (transport). N within max_elements in every replicate (fit/heldout 347 726–349 491 ≤ 354 384; transport 741 887–744 210 ≤ 752 047). No cap bound.
+
+**Controls (§7): all pass.** Positive control: max exact-weight median 1.00005 in every arm; no exact d/s < 1; no unreachable pairs. Top gate: 0 changed core pairs in every arm. Completeness: 10/10 ok per arm; z_N = +1.22 / −0.89 / −1.71 (fit / heldout / transport).
+
+**Fit (§4):** μ̂ = 0.7991, ĉ = 0.0616 (leave-one-out ĉ 0.0615–0.0618), max |residual| 0.0014 over 8 bins. Comparators (not tested): κ = 0.8485; quadratic 0.7931 + 0.0764 u − 0.0074 u². The leave-one-out range moves Δ_pred by ≤ 0.0001 < TOL_D/2, so no fit-uncertainty caveat applies.
+
+**Primary verdicts (frozen rules):**
+
+| test | observed | interval | prediction / band | uncapped | §5a bias bound B·tv | verdict |
+|---|---|---|---|---|---|---|
+| P1 heldout Δ | −0.0277 | [−0.0299, −0.0268] | −0.0240 ± 0.005 | INCONCLUSIVE (lower end outside) | 0.0147 × 0.340 = 0.0050 | **INCONCLUSIVE** |
+| P2 transport Δ | −0.0219 | [−0.0231, −0.0210] | −0.0240 ± 0.005 | PASS | 0.0078 × 0.340 = 0.0026 > 0.0025 | **INCONCLUSIVE (boundary-limited)** |
+| P3 level R | 0.987 | [0.984, 0.992] | [0.98, 1.02] | — | not capped | **TRANSPORTS** |
+
+**Overall (§8): INCONCLUSIVE.** Gate 1 not passed; Issue #37 stays UNDECIDABLE.
+
+**Descriptive (no verdict depends on these):**
+- β (near-side class minus interior class, m(1, 2)): median −0.0019 [−0.0052, +0.0147] heldout; −0.0034 [−0.0078, +0.0007] transport; +0.0005 [−0.0095, +0.0125] fit. tv = 0.340 / 0.340 / 0.338, matching the value-free planning geometry (0.338).
+- Held-out bins, observed minus predicted M_B on [2.5, 4): heldout −0.0008 … −0.0031, growing with x; transport −0.0084 … −0.0087, roughly constant.
+- Near-band replicate medians m(1, 2): heldout 0.8368–0.8518; transport 0.8275–0.8328.
+
+## 12. Interpretation (hypothesis level; for the later-pass review)
+
+- No frozen test refutes H_SF and none supports it. The design delivered the planned precision (contrast interval widths 0.0031 and 0.0021, both ≤ the 0.004 projection), so the INCONCLUSIVE outcomes are not a power failure of the contrasts themselves.
+- P1: the held-out contrast is *steeper* than predicted by ≈ 0.0037 (more compression beyond x = 2.5, not the "flattening" alternative of §6). Its interval only partly leaves the band. The §5a bound (0.0050) would have capped a PASS or FAIL too; it is driven by the wide β interval (upper end +0.0147, median ≈ 0), which fits the review note's noise-driven case.
+- P2: the transport contrast is within 0.0021 of Δ_pred and would PASS uncapped. The bound exceeds TOL_D/2 by 0.0001. The cap applies as frozen. Under the rule, L/ℓ = 5.5 cannot separate the x dependence from boundary proximity at this precision (Current state step 2).
+- P3 passes at ±2 %, but the transport arm sits ≈ 1.3 % below the fit arm, and its held-out levels lie ≈ 0.0085 below the fit-arm prediction at every x. A small ℓ dependence of μ at this TOL_D scale is therefore not excluded. Hypothesis only: the scale-free form may need a level term that drifts slowly with ℓ.
+- Not tested, and not a basis for any verdict: a class-matched contrast (e.g. both bands restricted to b ∈ [0.75, 1.5)ℓ) can be computed from the stored per-class histograms. It is post hoc on these data and may only inform an E7 design.
