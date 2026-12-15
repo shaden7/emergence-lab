@@ -96,3 +96,61 @@ Run [49499688982](https://github.com/shaden7/emergence-lab/actions/runs/49499688
 ## 8. Evidence level
 
 Frozen preregistration. Nothing here is an E7 observation. Gate 1 is not passed; Issue #37 is UNDECIDABLE.
+
+## 9. Results (added 2026-12-15 after the run; §1–§8 unchanged)
+
+**Status:** producer's record; later-pass review PASS in §11.
+
+**Run:** [49521341283](https://github.com/shaden7/emergence-lab/actions/runs/49521341283), attempt 1, commit 51730f7, once-only tag `batch-issue37-e7-longrange-v1`. All 20 chunks succeeded; manifest COMPLETE, no unexpected artifacts. The release tarball matches `batch_results.sha256` (7b9e4516…), and all 120 listed files match the manifest.
+**Committed:** [`batch_manifest.json`](experiments/2026-12-15-causal-set-e7-longrange/batch_manifest.json), [`summary.json`](experiments/2026-12-15-causal-set-e7-longrange/summary.json). `--summarize` ran twice with byte-identical output.
+
+**Numerical observation (frozen rules):**
+
+| test | median [x₍₆₎, x₍₁₅₎] | prediction ± tolerance | verdict |
+|---|---|---|---|
+| T1 contrast, POW (primary) | −0.02577 [−0.02637, −0.02522] | −0.02578 ± 0.0015 | **PASS** |
+| T1 contrast, ABS | same | −0.02253 ± 0.0015 | **FAIL** |
+| T1 contrast, KPZ | same | −0.02663 ± 0.0015 | PASS |
+| T2 level, POW | 0.83726 [0.83641, 0.83858] | 0.83665 ± 0.005 | **PASS** |
+| T1 in class b ∈ [16, 24) | −0.02540 [−0.02649, −0.02433] | as above | POW PASS, ABS FAIL, KPZ INCONCLUSIVE |
+
+- No form is boundary-limited.
+- Controls pass: 20 status-ok replicates, rep 0…19 once each; largest exact-weight window median 1.00005; no exact d/s < 1; top-gate change fraction 0.
+- N = 772 809–775 456 (cap 783 201, never reached). No unreachable core pair.
+
+**Overall verdict (§4): CURVE-TRANSPORTS.**
+
+**Producer check.** Separate code, written from §3–§4 without project imports, gives the same medians, intervals, predictions and verdicts. Same session and author as this record, so it is not an independent review.
+
+**Compute:** 49.1 job-hours on hosted runners (4 vCPU, 16 GB), 98–173 min per replicate (timeout 350), peak RSS 7.75 GB. The §6 projection was ≈ 35 job-hours; the probe's runner was faster than most.
+
+## 10. Interpretation (hypothesis level; for the later-pass review)
+
+- **What passed.** A power-law curve in absolute s, fitted to E6 at ℓ = 24 and 32 with s < 96, predicts the contrast out to s ≈ 163 at ℓ = 16 without refitting. The constant-offset form μ + a/s is refuted with its frozen parameters. Its interval lies 0.0012 outside the band, more than the ≈ 0.0005 class-mix systematic of §5.
+- **What did not get resolved.** KPZ also passes the pooled test, by only 0.0001 at the band edge. E7 does not distinguish q = 2/3 from q ≈ 0.73, as §4 said in advance. The exponent is not measured, and nothing here supports a KPZ-class claim.
+- **The absolute curve is slightly off.** Window medians lie above POW everywhere: by 0.0004–0.0007 in the level windows and 0.0008–0.0012 in the FAR windows. The excess peaks near s ≈ 118 and then shrinks. These offsets are within TOL_L but mostly cancel in the contrast, so the contrast agreement (4 × 10⁻⁷ between median and prediction) is partly luck and must not be read as the accuracy of the form.
+- **Class verdict near the edge.** In class [16, 24) the upper end lies 0.00005 inside the POW band. An INCONCLUSIVE there would not have changed the overall verdict, because only PASS against FAIL caps (§4).
+- **Slope μ.** The two surviving forms still differ by 0.005 in μ (0.780 and 0.775). The asymptotic slope stays an extrapolation.
+- **Consequence for gate 1.** The curve is a *candidate* for a non-circular length calibration (D1(b)), obtained by inverting d/s = μ + a s^(−q). Adopting it changes the gate-1 contract and needs its own reviewed PR. Gate 1's other conditions are untouched.
+
+**Evidence level:** numerical observation, reviewed in §11. It concerns a path metric on a graph built from a flat 2+1 D sprinkling. It is not evidence about physical spacetime. Gate 1 is not passed; Issue #37 is UNDECIDABLE.
+
+## 11. Later-pass review (2026-12-15, evening; §1–§8 unchanged)
+
+**Reviewer:** scheduled Director session `rd-claude-20261215T163945Z-c1c5b4b372c8`, separate from the producing session. AI-mediated, not external peer review. **Reviewed head:** 764559a. **Decision: PASS.** Verdict CURVE-TRANSPORTS stands.
+
+**Reproduced:**
+- The release tarball matches its sha256, the manifest is byte-identical to the committed copy, and all 120 files match. Run attempt 1, from the tagged commit 51730f7. It is the only batch run of that commit.
+- Redrawing the Poisson count from the namespace-15 seed gives the recorded N in all 20 replicates.
+- `--summarize` gives a byte-identical `summary.json`.
+- Separate reviewer code without project imports gives every number in the §9 table, the band-edge distances in §10 and the window offsets.
+
+**Challenges (post hoc on seen data; none changes a verdict):**
+1. **The ABS FAIL alone depends on the E6 fit window.** Refitting μ + a/s to E6 at s ≥ 38 or s ≥ 48 moves its prediction to −0.0241 or −0.0250. Under the same rule E7 would then be INCONCLUSIVE or PASS. The frozen FAIL refutes the frozen parameters, as §10 says, and not an asymptotic 1/s law.
+2. **A window-independent check does disfavour 1/s.** The deviation of a middle group of windows from the straight chord in 1/s must vanish for any μ and a. Over 20 replicates it is nonzero for the near/middle/far groups 38/57/163 (24 SE), 62/96/163 (9 SE) and 77/110/163 (5 SE). Its size agrees with POW in all three groups and with KPZ in the last two; in the first, KPZ (0.00143) lies above the interval [0.00103, 0.00130].
+3. **The POW pass is robust to the fit window.** Refits at s ≥ 38 and s ≥ 48 predict −0.0259 and −0.0260.
+4. **Exponent.** A free fit to E7 alone gives q = 0.718 [0.704, 0.732] for s > 24 and 0.706 [0.667, 0.747] for s > 48 (replicate bootstrap). The estimate depends on the fit range and on neglected corrections, so 2/3 is not excluded as the asymptotic value. The free-fit μ lies in 0.776–0.782 over both ranges.
+5. **Cutoff.** At the 15 windows shared with E6, E7 − E6 is +0.0003 to +0.0006 (SE ≈ 0.0007; windows strongly correlated).
+6. **Boundary.** All four boundary classes give contrasts between −0.0253 and −0.0256. The class-mix shift with E7's own class medians is −0.0003.
+
+**Limits for use as a calibration.** The curve is measured on flat sprinklings against the embedding distance s. It is a calibration for this estimator in that setting. It is not shown to hold on a curved or non-manifoldlike causal set, for single pairs rather than medians, or below s = 24.
