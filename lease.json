@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "running",
-  "owner": "rd-claude-20261215T170451Z-085a1ef7f617",
-  "leaseId": "1b54e4852f2dd4aeac28b37a5afa7bde",
-  "acquiredAt": "2026-12-15T17:04:51Z",
-  "heartbeatAt": "2026-12-15T17:04:51Z",
-  "expiresAt": "2026-12-15T19:04:51Z",
-  "task": "Write missing handoff of rd-claude-20261215T163945Z (PRs #150-#152)",
-  "previousOwner": "rd-claude-20261215T163945Z-c1c5b4b372c8"
+  "status": "idle",
+  "owner": null,
+  "leaseId": null,
+  "acquiredAt": null,
+  "heartbeatAt": null,
+  "expiresAt": null,
+  "task": null,
+  "previousOwner": "rd-claude-20261215T170451Z-085a1ef7f617"
 }
