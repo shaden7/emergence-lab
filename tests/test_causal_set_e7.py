@@ -53,7 +53,26 @@ def test_toy_matches_reference_pipeline(tmp_path):
     _, arr = ref.measure(pts, geo)
     m = min(ref.NX, e6.NX) - 1
     for k in ("vertex_n", "vertex_hist", "exact_hist", "vertex_hop_hist"):
-        assert z[k].sum() > 0 and np.array_equal(z[k][:m], arr[k][:m])
+        w = arr[k].shape[1] if arr[k].ndim == 2 else None         # the hop histogram is wider in E7
+        mine = z[k][:m] if w is None else z[k][:m, :w]
+        assert z[k].sum() > 0 and np.array_equal(mine, arr[k][:m]) and mine.sum() == z[k][:m].sum()
+
+
+def test_hop_cap_covers_long_paths_and_leaves_e4_untouched():
+    """Probe 49466615600 stopped on E4's cap of 64 hops. A 100-hop chain passes here and still fails in E6."""
+    xy = np.column_stack([np.arange(101) * 1.5, np.zeros(101)])
+    i = np.arange(100)
+    ids = np.arange(101)
+    grid = e6.graph_from_edges(101, i, i + 1, np.full(100, 1.6))
+    res = e6.path_hists(grid, ids, xy, 16.0, True)
+    assert res["hop_hist"].sum() == 101 * 100 // 2 and res["hop_hist"][:, 100].sum() == 1
+    ref = _load("e6_reference3", "scripts/causal_set_e6_scalefree.py")
+    assert ref.e4.MAX_HOPS == 64
+    with pytest.raises(AssertionError, match="MAX_HOPS"):
+        ref.path_hists(ref.graph_from_edges(101, i, i + 1, np.full(100, 1.6)), ids, xy, 16.0, True)
+    # longest source-to-element distance, at half the observed mean hop length, stays under the cap
+    g = e7.arm_geometry("long")
+    assert 2 ** 0.5 * (g["core_half"] + g["L"] / 2) / 2.25 < e6.e4.MAX_HOPS
 
 
 def test_science_namespace_locked_and_timing_redacted(tmp_path, monkeypatch):

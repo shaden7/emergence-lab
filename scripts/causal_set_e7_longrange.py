@@ -63,6 +63,10 @@ e6.arm_geometry = arm_geometry
 e6.X_HI = 11.0                                   # s < 176 resolved at ell = 16, plus one overflow bin
 e6.NX = int(round(e6.X_HI / e6.XW)) + 1
 e6.BCLASS_EDGES = (1.5, 2.0, 3.0)                # pair boundary distance: 24, 32, 48 (core pairs have b >= 16)
+# Hop counts are descriptive only. E4's cap of 64 is too small here: the longest source-to-element distance is
+# about 288 and the mean hop is about 4.5, so paths reach 65 hops and more. Probe run 49466615600 stopped on it.
+# e6.e4 belongs to this private E6 instance (it is executed anew on every load), so E4-E6 keep their cap.
+e6.e4.MAX_HOPS = 256
 BCLASS_LABELS = ("[16,24)", "[24,32)", "[32,48)", ">=48")
 
 # ------------------------------------------------------------------ analysis (PROPOSAL until freeze)
