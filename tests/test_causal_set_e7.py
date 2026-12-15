@@ -76,6 +76,7 @@ def test_hop_cap_covers_long_paths_and_leaves_e4_untouched():
 
 
 def test_science_namespace_locked_and_timing_redacted(tmp_path, monkeypatch):
+    assert e7.PREREGISTERED is True              # frozen by the PR #149 later-pass review (PASS)
     monkeypatch.setattr(e7, "PREREGISTERED", False)
     with pytest.raises(SystemExit):
         e7.main(["--reps", "1", "--out", str(tmp_path)])

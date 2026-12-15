@@ -1,6 +1,6 @@
-# Issue #37 — causal-set arm: E7 preregistration draft (does the E6 d/s curve transport to another cutoff and extrapolate in s?)
+# Issue #37 — causal-set arm: E7 preregistration (does the E6 d/s curve transport to another cutoff and extrapolate in s?)
 
-**Status:** DRAFT for later-pass review in a separate session (PR #149). `PREREGISTERED = False` in `scripts/causal_set_e7_longrange.py`; namespace 15 is locked and no science seed has been drawn. Sections 1–7 freeze only when that review sets the flag and merges. Motivation and the rejected ℓ-ladder design: [E7 design note](ISSUE37_CAUSAL_SET_E7_DESIGN_NOTE_20261215.md) §7.
+**Status:** FROZEN (2026-12-15) by the second later-pass review of PR #149 (PASS, separate session from the author of the draft). `PREREGISTERED = True` in `scripts/causal_set_e7_longrange.py`. No science seed of namespace 15 was drawn before the freeze. Sections 1–7 do not change after merge; results go into new sections. Motivation and the rejected ℓ-ladder design: [E7 design note](ISSUE37_CAUSAL_SET_E7_DESIGN_NOTE_20261215.md) §7.
 
 ## 1. Question and hypotheses
 
@@ -72,12 +72,20 @@ The ABS and KPZ verdicts are reported next to it and do not enter it.
 ## 6. Compute
 
 - **Target scale:** s up to 163 (1.7 times the E6 fit range) at contrast precision ≈ 0.001. N is at the lean ceiling.
-- **Batch path:** a once-only spec with 20 items, to be written after the value-blind probe `issue37-e7-probe-v1` (one item, timing namespace, redacted rows).
+- **Batch path:** once-only spec `issue37-e7-longrange-v1` (20 chunks of one replicate, timeout 350 min). Projection from §6a: ≈ 35 job-hours, ≈ 2–2.5 h wall at 20 parallel jobs.
 - **Probe result:** §6a.
 
-### 6a. Probe
+### 6a. Probe (value-blind, timing namespace, redacted)
 
-Run [49466615600](https://github.com/shaden7/emergence-lab/actions/runs/49466615600), commit 239ee63. (A first dispatch, 49465526280 from 2ae9bda, stopped in the test job because synthetic test fixtures used too much memory; no chunk started.) **Not finished when this draft was written; no timing is available yet.** The reviewing session fills in wall time and peak RSS from the redacted row, checks ≥ 25 % RAM headroom and ≥ 1.5 times timeout margin under the 350 min cap, and then writes the once-only spec. Expected peak RSS is above E6's 6.1 GB, because the packed antichain rows grow with n_A · N (projection: 9–10 GB of 15.3 GiB).
+Run [49499688982](https://github.com/shaden7/emergence-lab/actions/runs/49499688982), commit 5d42aac, hosted runner (4 vCPU, 16 366 632 KiB):
+
+| N | n_A | core | pairs computed / total | inputs s | witness s | graph s (both weightings) | wall min | peak RSS GB |
+|---|---|---|---|---|---|---|---|---|
+| 773 059 | 42 554 | 31 023 | 5.28 × 10⁷ / 9.05 × 10⁸ | 359 | 990 | 4879 | 104 | 7.7 |
+
+- Timeout margin 3.4 times (required ≥ 1.5). RAM headroom ≈ 52 % (required ≥ 25 %).
+- The element cap binds only beyond +10σ, so no cap hit is expected.
+- Earlier attempts, both without any scientific value drawn or seen: 49465526280 (2ae9bda) stopped in the test job on a test-fixture memory problem. 49466615600 (239ee63) stopped after 35 min because E4's cap of 64 on the descriptive hop count was exceeded. The cap is 256 in the private E7 instance (§2).
 
 ## 7. Limitations
 
@@ -87,4 +95,4 @@ Run [49466615600](https://github.com/shaden7/emergence-lab/actions/runs/49466615
 
 ## 8. Evidence level
 
-Preregistration draft. Nothing here is an E7 observation. Gate 1 is not passed; Issue #37 is UNDECIDABLE.
+Frozen preregistration. Nothing here is an E7 observation. Gate 1 is not passed; Issue #37 is UNDECIDABLE.

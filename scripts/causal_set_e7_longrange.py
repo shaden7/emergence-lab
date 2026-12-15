@@ -1,7 +1,7 @@
 """Issue #37 causal-set arm: E7 measurement script (does the E6 d/s curve extrapolate in s at another cutoff?).
 
-Prereg: docs/ISSUE37_CAUSAL_SET_E7_LONGRANGE_PREREG_20261215.md. DRAFT: PREREGISTERED is False and
-namespace 15 is locked until the later-pass review sets it at freeze.
+Prereg: docs/ISSUE37_CAUSAL_SET_E7_LONGRANGE_PREREG_20261215.md. Frozen with
+PR #149 after later-pass review; science namespace [20261212, 37, 15, rep] is for the once-only run.
 
 The measurement pipeline is E6's, unchanged: a private instance of scripts/causal_set_e6_scalefree.py is
 loaded and only its geometry table and bin range are replaced (longer x range, core margin, boundary
@@ -38,7 +38,7 @@ def _load_private(name: str, rel: str):
 
 e6 = _load_private("_e6_private_for_e7", "scripts/causal_set_e6_scalefree.py")
 
-PREREGISTERED = False
+PREREGISTERED = True            # PR #149; frozen at merge after later-pass review PASS
 REPS_FROZEN = 20
 ARM = "long"
 GEOS = {
@@ -69,7 +69,7 @@ e6.BCLASS_EDGES = (1.5, 2.0, 3.0)                # pair boundary distance: 24, 3
 e6.e4.MAX_HOPS = 256
 BCLASS_LABELS = ("[16,24)", "[24,32)", "[32,48)", ">=48")
 
-# ------------------------------------------------------------------ analysis (PROPOSAL until freeze)
+# ------------------------------------------------------------------ frozen analysis (prereg sections 3-4)
 SW = 4.8                                         # window width in s (6 fine bins at ell = 16)
 WBINS = 6
 K_LEVEL = range(5, 13)                           # s in [24, 62.4): overlap with E6
