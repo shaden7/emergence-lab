@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "idle",
-  "owner": null,
-  "leaseId": null,
-  "acquiredAt": null,
-  "heartbeatAt": null,
-  "expiresAt": null,
-  "task": null,
+  "status": "running",
+  "owner": "rd-claude-20261215T123951Z-51dca3229f3a",
+  "leaseId": "0bed6d6d46d3eb18727c2e7aed4fae84",
+  "acquiredAt": "2026-12-15T12:39:51Z",
+  "heartbeatAt": "2026-12-15T12:39:51Z",
+  "expiresAt": "2026-12-15T14:39:51Z",
+  "task": "Verify E7 run 49521341283, results PR; UIPT target-scale note",
   "previousOwner": "rd-claude-20261215T083942Z-c05a1565ad7b"
 }
