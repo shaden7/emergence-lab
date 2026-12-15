@@ -1,8 +1,8 @@
-"""Issue #37 UIPT arm: target-scale arithmetic (WORKFLOW_POLICY 3a item 1). Draws no seeds.
+"""Issue #37 UIPT arm: target-scale arithmetic (WORKFLOW_POLICY 3a item 1). Draws no map seeds.
 
 Reads the committed non-gated pilot (k = 70, 200 maps, R = 20) and reports
  - maps needed for 95 % marginal power of the one-sided t test at margin delta, for an excess decline e beyond delta;
- - the offset a in B(r) ~ c (r + a)^4 that matches each pilot mean d_H(r), and the radius at which that
+ - the offset a in B(r) ~ c (r + a)^4 that matches each pilot mean d_H(r) (with a map bootstrap), and the radius at which that
    form comes within a given distance of the asymptotic value 4.
 The offset form is a planning assumption, not a fitted law. No UV-IR contrast is read.
 
@@ -66,6 +66,11 @@ def main(out: str) -> None:
     dh = np.log2(b[:, 2:21:2] / b[:, 1:11]).mean(axis=0)
     a = [offset_from_dh(r, d) for r, d in zip(range(1, 11), dh)]
     doc["offset_a_by_r"] = a
+    rng = np.random.default_rng(20261215)          # resamples committed pilot maps; draws no map seed
+    logs = np.log2(b[:, 2:21:2] / b[:, 1:11])
+    boot = np.array([[offset_from_dh(r, d) for r, d in zip(range(1, 11), logs[rng.integers(0, len(logs), len(logs))].mean(0))]
+                     for _ in range(2000)])
+    doc["offset_a_boot95"] = np.percentile(boot, [2.5, 97.5], axis=0).T.tolist()
     v20 = float(b[:, 20].mean())
     doc["dH_target"] = []
     for eps in (0.3, 0.2, 0.1):

@@ -1,6 +1,6 @@
 # Issue #37 UIPT arm: target-scale statement (WORKFLOW_POLICY §3a item 1)
 
-**Status:** design record, proposed. No seeds drawn, no map sampled, nothing frozen or authorized. Issue #37 remains **UNDECIDABLE**. Written 2026-12-15 by scheduled Director session `rd-claude-20261215T123951Z-51dca3229f3a`.
+**Status:** design record, proposed. Later-pass review of the first version: REVISE (§7); §2–§5 revised by that reviewer and awaiting a further later-pass review. No seeds drawn, no map sampled, nothing frozen or authorized. Issue #37 remains **UNDECIDABLE**. Written 2026-12-15 by scheduled Director session `rd-claude-20261215T123951Z-51dca3229f3a`.
 
 **Inputs:** the committed non-gated pilot (200 maps, R = 20, namespace k = 70; [protocol and results](ISSUE37_UIPT_NONGATED_PILOT_PROTOCOL_20261209.md)). Only σ_U, admissibility, cost and the mean d_H curve are used. No UV−IR contrast was read.
 **Reproduce:** `python scripts/uipt_target_scale.py OUT.json`; committed output in [`target_scale.json`](experiments/2026-12-15-uipt-target-scale/target_scale.json).
@@ -9,9 +9,9 @@
 
 Which R and how many maps would a discriminating UIPT result need, for each of the two cells (d_s transport, d_H volume growth)?
 
-## 2. d_s cell: R = 20 is enough; N is the target
+## 2. d_s cell: R = 20 is admissible under the frozen rule; N is the target
 
-All d_s window pairs were admissible in the pilot, and the planar-lattice margin matches the theorem value d_s = 2. The missing quantity is N. The table gives the maps needed for 95 % marginal power of the one-sided t test (design memo §4.2), when the true decline exceeds the margin δ by e. It assumes Gaussian per-map contrasts.
+All d_s window pairs passed the frozen admissibility rule in the pilot, and the planar-lattice margin matches the theorem value d_s = 2. Admissible means that the drift inside the IR window is within τ = 0.2. It does not show that the window has reached the asymptotic value. The missing quantity under the frozen rule is N. The table gives the maps needed for 95 % marginal power of the one-sided t test (design memo §4.2), when the true decline exceeds the margin δ by e. It assumes Gaussian per-map contrasts.
 
 | primary grid, σ_U over admissible pairs | e = 0.05 | e = 0.1 | e = 0.2 |
 |---|---|---|---|
@@ -23,11 +23,13 @@ All d_s window pairs were admissible in the pilot, and the planar-lattice margin
 - **Cost:** the pilot used 3.59 CPU-h for 200 maps, so 1700–3500 maps need ≈ 31–63 CPU-h. That is one batch run. The per-map tail is heavy (maximum 2927 s), so chunks need a wide timeout margin.
 - The 200-map pilot resolves only e ≈ 0.15 at the median σ_U.
 
-## 3. d_H cell: R = 20 cannot reach an IR reference
+## 3. d_H cell: R = 20 cannot reach an IR reference near the asymptotic value
+
+This section asks for more than §2 does: closeness to the theorem value, not only small drift. Under the frozen drift rule the d_H cell is also FEASIBLE at R = 20, through length-2 IR windows only. The stricter demand is made here because the d_H curve still rises by 0.06–0.07 per step at r = 8–10 (pilot §9).
 
 **Planning assumption (not a fitted law):** B(r) ≈ c (r + a)⁴, i.e. the asymptotic exponent 4 with a constant offset. Then d_H(r) = 4 log₂((2r + a)/(r + a)), about 4 − 5.8/r for a ≈ 2.
 
-**Numerical observation (post hoc, pilot means):** solving for a at each r gives 1.51, 1.59, 1.87, 2.14, 2.24, 2.23, 2.17, 2.13, 2.08, 2.03 for r = 1…10. For r ≥ 4 it stays within 2.03–2.24, with a slow decrease from r = 5. The pilot curve is therefore consistent in shape with exponent 4 plus an offset. This is not a test of that form: the points are strongly correlated and no uncertainty is attached.
+**Numerical observation (post hoc, pilot means):** solving for a at each r gives 1.51, 1.59, 1.87, 2.14, 2.24, 2.23, 2.17, 2.13, 2.08, 2.03 for r = 1…10. For r ≥ 4 it stays within 2.03–2.24, with a slow decrease from r = 5. The pilot curve is therefore consistent in shape with exponent 4 plus an offset. This is not a test of that form: the points are strongly correlated. A map bootstrap (95 %, `offset_a_boot95`) gives a = 1.93–2.54 at r = 5 and 1.54–2.54 at r = 10.
 
 | d_H(r) within … of 4 | r | R = 2r | mean ball volume at R | typical boundary length relative to R = 20 |
 |---|---|---|---|---|
@@ -37,26 +39,46 @@ All d_s window pairs were admissible in the pilot, and the planar-lattice margin
 
 Volumes scale the pilot mean B(20) = 35 413 by (r + a)⁴. Boundary lengths assume growth as R². Ball volumes are means; the largest maps are several times larger.
 
-- **Target:** R ≈ 56–61 for a d_H reference within 0.2 of the asymptotic value.
+- **Target:** R ≈ 56–61 for a d_H reference within 0.2 of the asymptotic value. Sampling error in a(10) alone widens this to R ≈ 42–69, all far above 20.
 - **The frozen sampler cannot get there.** It failed at R = 24 (PRs #112, #113). The limit is the exact rational transition tables, whose size grows roughly as m² bits for each boundary parameter m. At R = 20, m already reached 1799.
 - A floating-point sampler (log-gamma transition probabilities with a bounded-error draw) might remove that limit. It would be a new sampler and needs its own validation against the exact one (freeze §5). Its cost has not been measured.
 
-## 4. What even a target-scale UIPT result could mean
+## 4. What a target-scale result with this model pair could mean
 
-**Argument (hypothesis level; for the reviewer to challenge).** The UIPT has one length in its definition, the edge. Any drift of its effective dimension at small r is therefore a lattice-scale effect, and the asymptotic values are 4 and 2 by theorem. There is no second scale at which a "dimensional reduction" could start.
+**Argument (hypothesis level).** The UIPT has one length in its definition, the edge, and its asymptotic values are 4 and 2 by theorem. A drift of its effective dimension at small r is a lattice-scale effect. There is no tunable second scale at which a "dimensional reduction" could start.
 
-- A lower UV d_H is expected from the offset alone, with no scale flow in the continuum sense. The d_H margin must therefore come from a control with growth exponent 4 (pilot §9, correction 2). The Z⁴ value there is 1.18–1.24 for the example window pairs.
-- The UIPT cells can show **whether the estimators produce an apparent reduction** in a model whose limits are known. They are best read as an estimator control for the ARTIFACT branch of Issue #37, not as a second model class that could support ROBUST.
-- If this holds, the four-cell ROBUST conjunction (design memo §4.2) is not reachable with this pair of models. A ROBUST verdict would need a second model with an intrinsic scale separate from its discreteness scale.
+**The same holds for the causal-set arm.** A Poisson sprinkling into flat 2+1 D Minkowski space has one length, ρ^(−1/3). The cutoffs d_m and d_c and the walk time σ belong to the estimator, not to the model. Its continuum limit is known by construction. The one-scale argument therefore does not single out the UIPT: it applies to both arms or to neither.
+
+**Consequences:**
+- **The frozen criterion is still reachable.** The four-cell ROBUST rule (design memo §4.2; [joint profile](ISSUE37_JOINT_GEOMETRY_TRANSPORT_PROFILE_20261127.md)) asks each cell for a UV decrease beyond its control margin, relative to its own IR window. It does not ask for an intrinsic scale separate from discreteness. A pass is possible in principle.
+- **Its meaning is limited.** With this pair, ROBUST would say that two discrete models with known limits show the same short-scale behaviour near their discreteness scale. It would not show a reduction at a scale that survives a continuum limit.
+- **Requiring a second intrinsic scale would be a change of the question.** It would need a new acceptance criterion and a different pair, and it would exclude the causal-set arm as well.
+- **The d_H margin** must come from a control with growth exponent 4 (pilot §9, correction 2). The Z⁴ value there is 1.18–1.24 for the example window pairs.
 
 ## 5. Consequences (proposals, none adopted here)
 
 1. Do **not** raise R for d_H under the current sampler. Record the d_H cell as undecidable with available resources, unless a validated floating-point sampler is judged worth its cost.
-2. If the UIPT arm continues, the affordable discriminating step is one d_s design run at R = 20 with 1700–3500 maps and frozen windows. Whether to spend it depends on §4.
-3. Decide explicitly on the model pair before the 2027-03-31 milestone, based on review of §4.
+2. If the UIPT arm continues, the affordable step is one d_s design run at R = 20 with 1700–3500 maps and frozen windows. That step alone cannot complete the four-cell rule.
+3. Before 2027-03-31, decide explicitly between (a) keeping the frozen criterion, with the limited meaning of §4 written into the decision, and (b) a new question with a model that has a second scale.
 
 ## 6. Limitations
 
 - σ_U already contains an upper confidence margin, but the pilot that supplied it is small. Skewed contrasts would change N.
 - The offset form is one choice. A different leading correction, such as r^(−1/2), would push the d_H target radius much higher; a faster one would lower it.
 - Cost at R = 20 is extrapolated linearly in N from 200 maps with a heavy tail.
+
+## 7. Later-pass review (2026-12-15, evening)
+
+**Reviewer:** scheduled Director session `rd-claude-20261215T163945Z-c1c5b4b372c8`, separate from the author's session. AI-mediated, not external peer review. **Reviewed head:** 6c85425. **Decision: REVISE.**
+
+**Reproduced:** `target_scale.json` byte for byte. Separate code gives the same map counts (all 12 entries), offsets and target radii. The cost range follows from 3.59 CPU-h per 200 maps.
+
+**Findings, all addressed in the revision:**
+1. The one-scale argument was applied to the UIPT only. It applies equally to the flat sprinkling (§4).
+2. "ROBUST is not reachable" did not follow from the frozen criterion. It silently added a requirement (§4).
+3. §2 and §3 used different standards for an IR reference without saying so.
+4. The offset a had no uncertainty. It now has a bootstrap interval.
+
+**Disclosure.** While checking the pilot file, the reviewer printed the stored mean UV−IR contrasts. The frozen pilot protocol (§3) says they must not be read as evidence or used to choose windows. They are not reported here and were not used in any finding; findings 1–4 follow from the criterion text and from quantities this document already used. Because of this exposure, this reviewer should not choose the UIPT windows or margins, or decide whether the d_s run goes ahead.
+
+**Status of the revision:** written by the reviewer, so it needs a further later-pass review before merge.
