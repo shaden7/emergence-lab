@@ -72,7 +72,7 @@ The ABS and KPZ verdicts are reported next to it and do not enter it.
 
 ### 6a. Probe
 
-Run [49465526280](https://github.com/shaden7/emergence-lab/actions/runs/49465526280), commit 2ae9bda. **Not finished when this draft was written; no timing is available yet.** The reviewing session fills in wall time and peak RSS from the redacted row, checks ≥ 25 % RAM headroom and ≥ 1.5 times timeout margin under the 350 min cap, and then writes the once-only spec. Expected peak RSS is above E6's 6.1 GB, because the packed antichain rows grow with n_A · N (projection: 9–10 GB of 15.3 GiB).
+Run [49466615600](https://github.com/shaden7/emergence-lab/actions/runs/49466615600), commit 239ee63. (A first dispatch, 49465526280 from 2ae9bda, stopped in the test job because synthetic test fixtures used too much memory; no chunk started.) **Not finished when this draft was written; no timing is available yet.** The reviewing session fills in wall time and peak RSS from the redacted row, checks ≥ 25 % RAM headroom and ≥ 1.5 times timeout margin under the 350 min cap, and then writes the once-only spec. Expected peak RSS is above E6's 6.1 GB, because the packed antichain rows grow with n_A · N (projection: 9–10 GB of 15.3 GiB).
 
 ## 7. Limitations
 
