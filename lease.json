@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "idle",
-  "owner": null,
-  "leaseId": null,
-  "acquiredAt": null,
-  "heartbeatAt": null,
-  "expiresAt": null,
-  "task": null,
+  "status": "running",
+  "owner": "rd-claude-20261215T043936Z-bffc2aa127ea",
+  "leaseId": "75bec4d704411761eb2351f41a975b44",
+  "acquiredAt": "2026-12-15T04:39:36Z",
+  "heartbeatAt": "2026-12-15T04:39:36Z",
+  "expiresAt": "2026-12-15T06:39:36Z",
+  "task": "Later-pass review PR #149 (E7 design), then E7 preregistration",
   "previousOwner": "rd-claude-20261215T003941Z-3a0587bc6dd8"
 }
