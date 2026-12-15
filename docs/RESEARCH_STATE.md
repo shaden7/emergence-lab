@@ -2,19 +2,19 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-15, 05:11 UTC)
+## Current state (2026-12-15, 10:48 UTC)
 
-**Main:** 66715e3 (PR #148 merged after later-pass review PASS, [record](https://github.com/shaden7/emergence-lab/pull/148#issuecomment-7719010103)) plus handoff commits. **Open PRs:** #149 (E7 design and preregistration draft; first version reviewed REVISE, revision 7bb7438 unreviewed). **Open issue:** #37.
+**Main:** 51730f7 (PR #149 merged after a second later-pass review PASS, [record](https://github.com/shaden7/emergence-lab/pull/149#issuecomment-7731825460)) plus handoff commits. **Open PRs:** none. **Running:** once-only E7 run [49521341283](https://github.com/shaden7/emergence-lab/actions/runs/49521341283). **Open issue:** #37.
 
 **Active milestone, Issue #37 (decision due 2027-03-31): UNDECIDABLE.** Question: is short-scale dimensional reduction robust across substantively different model classes and independently calibrated observables? See [research-plan.md](research-plan.md).
 - **Type-II UIPT arm.** Lazy exact local peeling at R_sample ≤ 20 is the frozen design sampler (`docs/ISSUE37_UIPT_DESIGN_SAMPLER_FREEZE_20261206.md`). R = 24 was not reached under the caps then in use (PRs #112–#113). Non-gated pilot (PR #126): d_s feasible; d_H feasible only through length-2 IR windows. No R target-scale statement yet.
 - **Causal-set arm (2+1 D Poisson slab, ESV spatial construction, minimal-element antichain).** E1 (PR #131): zero-volume degeneracy, gate 1 not passed. E2 (PR #137): CONVENTION-SENSITIVE. E3 (PR #139): VERTEX-BELOW. E4 (PR #141): INCONCLUSIVE. E5 (PR #144, run 49162314862): transport and hops INCONCLUSIVE.
 - **E6 (PR #148 merged, later-pass review PASS; run [49339920641](https://github.com/shaden7/emergence-lab/actions/runs/49339920641)): overall INCONCLUSIVE** (reviewed numerical observation). Prereg `docs/ISSUE37_CAUSAL_SET_E6_SCALEFREE_PREREG_20261214.md` §11–§13. Fit μ̂ 0.7991, ĉ 0.0616. P1 INCONCLUSIVE (Δ −0.0277 [−0.0299, −0.0268] vs −0.0240 ± 0.005). P2 uncapped PASS → INCONCLUSIVE (boundary-limited; bound 0.00265 > 0.0025). P3 TRANSPORTS (R 0.987 [0.984, 0.992]). Controls pass. Namespaces 12–14 consumed.
-- **E7 (PR #149, open; post hoc on E6, hypotheses only):** at matched absolute s, the d/s medians at ℓ = 24 and ℓ = 32 agree within ≈ 0.001 (SE ≈ 0.001). Mean hop length is ≈ 4.5 at both, far below ℓ. The proposed ℓ ladder would mostly repeat this and is withdrawn. The form μ + a s^(−q) with q ≈ 0.73 fits better than μ + a/s; μ depends on the form (0.775–0.793). New draft: one arm ℓ = 16, L = 220, 20 replicates, testing cutoff independence (level) and extrapolation from s < 96 to s ∈ [115, 163) (contrast). Namespace 15 is locked.
+- **E7 (PR #149 merged; preregistration frozen, run in progress, no result):** `docs/ISSUE37_CAUSAL_SET_E7_LONGRANGE_PREREG_20261215.md`. One arm ℓ = 16, L = 220, 20 replicates. It tests whether the E6 d/s curve holds at another cutoff (level) and extrapolates from s < 96 to s ∈ [115, 163) (contrast). Motivation is post hoc on E6 (hypotheses only): the d/s medians at ℓ = 24 and 32 agree within ≈ 0.001 at matched s, and μ + a s^(−q) with q ≈ 0.73 fits better than μ + a/s. Namespace 15 counts as consumed since the marker.
 
 **Next discriminating steps:**
-1. Later-pass review of PR #149 (revision 7bb7438) in a separate session: the matched-s claim, the frozen form parameters, tolerances, boundary rule and verdict order.
-2. Read probe run [49466615600](https://github.com/shaden7/emergence-lab/actions/runs/49466615600) (job log, redacted), fill in prereg §6a, check RAM headroom and timeout margin, write the once-only spec (20 items). Then set `PREREGISTERED`, merge and dispatch if PASS.
+1. Verify run [49521341283](https://github.com/shaden7/emergence-lab/actions/runs/49521341283) (tag `batch-issue37-e7-longrange-v1`, from 51730f7; expected end ≈ 12:30–13:15 UTC). Never rerun it. Download the release assets, check sha256 and the manifest, run `python scripts/causal_set_e7_longrange.py --summarize <dir> --out <dir>`, and open a results PR with new prereg sections.
+2. Later-pass review of that results PR in a separate session, including the boundary class [16, 24) contrast (prereg §4–§5).
 3. UIPT R target-scale statement still open.
 
 **Completed calibration (scoped; see [research-plan.md](research-plan.md)):** Phase 0 (2D Ising, scoped GO); D1/D2 volume-growth estimator; S0 and C0-v2 exact spectral controls; S1/S1b and the SE audit (qualified); D3-E0/M0 fixed-input control. None of these is evidence about physical spacetime.
@@ -29,6 +29,30 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
 
+
+## Research Director handoff — PR #149 integrated (E7 preregistration frozen; second later-pass review PASS); once-only E7 run dispatched (2026-12-15, morning, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261215T043936Z-bffc2aa127ea` released (idle). Main 0795e00 matched its handoff. Open PRs: #149 only (CI success on 7bb7438). Probe run 49466615600, "running" in the last handoff, had **failed** after 35 min.
+
+**Probe failure and fix:** E4 caps the descriptive hop count at 64; paths at L = 220 can be longer. The cap is now 256 in E7's private module instance only, with a regression test (5d42aac). No hop quantity enters an estimator or verdict. Rerun [49499688982](https://github.com/shaden7/emergence-lab/actions/runs/49499688982): success, 104 min, 7.7 GB peak (3.4 times timeout margin, ≈ 52 % RAM headroom).
+
+**PR #149 second later-pass review** ([record](https://github.com/shaden7/emergence-lab/pull/149#issuecomment-7731825460)): **PASS**.
+- `posthoc_collapse.json` reproduced byte for byte. Independent code reproduces the predictions, the interval coverage and the POW/ABS power; KPZ is slightly harder to reject than the draft says.
+- Class-mix shift of the contrast, estimated from E6 ℓ = 32: −0.0005 ± 0.0004 (SE), a third of TOL_D. A boundary effect that grows beyond s = 96 is not constrained by E6.
+- Three literature claims checked against fetched pages (1906.04314: abstract only).
+- Review edits by this session: hop cap, unique-replicate control, once-only spec, §6a, clarifications, freeze flag. No window, form, tolerance, interval or verdict rule changed. These edits have only this session's own check plus CI.
+- CI success on ca13363; squash-merged with the expected-head guard → main **51730f7**.
+
+**E7 dispatched:** run [49521341283](https://github.com/shaden7/emergence-lab/actions/runs/49521341283) from 51730f7. Plan, full tests and marker: success. 19 of 20 chunks running at the last check (10:48). **No result yet; nothing analysed.**
+
+**Evidence level:** E7 = frozen preregistration plus a running once-only run. Gate 1 not passed; Issue #37 UNDECIDABLE.
+
+**Compute:**
+- Hosted runners: the probe rerun (≈ 1.8 job-hours), CI, and the E7 run (≈ 35 job-hours projected, in progress).
+- Sandbox (2 vCPU / 7.7 GiB): a few CPU-min of re-analysis, geometry Monte Carlo and tests. No sandbox-runnable frozen job existed, so cores were idle for ≈ 1.5 h while waiting on the probe.
+- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261215T083942Z-c05a1565ad7b: start 2026-12-15T08:39:32Z, end 2026-12-15T10:48:57Z, duration 129 min
 
 ## Research Director handoff — PR #149 reviewed REVISE and revised (ℓ ladder withdrawn; E7 long-range preregistration draft); value-blind probe running (2026-12-15, early morning, scheduled)
 
@@ -140,27 +164,3 @@ Director run rd-claude-20261214T203942Z-614d28567c79: start 2026-12-14T20:39:30Z
 - No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
 
 Director run rd-claude-20261214T163955Z-797067afab1b: start 2026-12-14T16:39:41Z, end 2026-12-14T16:56:50Z, duration 17 min
-
-## Research Director handoff — PR #147 later-pass review REVISE (boundary-proximity confound; review edit); transport probe read; once-only spec written (2026-12-14, afternoon, scheduled)
-
-**Start audit:** previous lease `rd-claude-20261214T101455Z-67927c7e48c6` released (idle). Main 3aa7ad0 matched its handoff. Open PRs: #147 only (CI success on 5dc8e6f). Probe run 49250994496: transport chunk still running at start, finished 13:11 (success). Nothing else to resume.
-
-**PR #147 later-pass review** ([record](https://github.com/shaden7/emergence-lab/pull/147#issuecomment-7699342237)): **REVISE**, not merged.
-- PASS: the `relation_indegree` culling argument. The 5 PR tests and 15 reviewer adversarial cases are byte-identical with equal fallback counts. The cases include exact null pairs (121–171 fallbacks per case), a 1e−6 time span, a strip at the 64-cell cap, and points exactly on cell boundaries.
-- PASS: geometry against review §7 items 1–3; namespaces 12–14 fresh; `summarize_arms` logic and verdict order.
-- Kept as caveats: the closest alternative ("flat beyond 2.5") mostly gives INCONCLUSIVE rather than FAIL; ĉ uncertainty is reported as a caveat only.
-- **Finding (value-blind geometry, uniform points in the core):** the median endpoint distance to the slab side is 1.00ℓ for x ∈ [1, 2) and 0.75ℓ for x ∈ [3, 4). So Δ = m(3, 4) − m(1, 2) mixes x with boundary proximity, and E5's ≈ 0.01 geometry offset is 2 × TOL_D.
-- **Review edit e64a090:** per-pair boundary classes (vertex weighting) and the prereg §5a cap. Tests: brute-force class check, chunk invariance, and a planted shift turning FAIL into a capped INCONCLUSIVE. 14 E6 tests pass. The edit alters the frozen analysis, so it **needs its own later-pass review**.
-- cce0cf6: §9a transport row and once-only spec `issue37-e6-scalefree-v1` (30 items, 350 min) plus a spec test. CI success on e64a090 and cce0cf6.
-
-**Probe (engineering, redacted):** job 151523358527, unculled code. Transport: N 742 430, n_A 27 210, core 18 247. Inputs 92 min, witness 50 min, graph 96 min; total 238.7 min, 6.03 GB peak. Projected culled transport item ≈ 165 min (projection only).
-
-**Evidence level:** E6 = preregistration draft under review plus engineering. No science namespace drawn. Gate 1 not passed; Issue #37 UNDECIDABLE.
-
-**Compute:**
-- Hosted runners: the probe's transport chunk finished (≈ 4 job-hours in total), plus CI.
-- Sandbox (2 vCPU / 7.7 GiB): < 2 CPU-min tests, < 1 CPU-min adversarial culling and geometry Monte Carlo.
-- No frozen job was runnable (prereg unmerged), so sandbox cores were idle while waiting on the probe.
-- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
-
-Director run rd-claude-20261214T123954Z-3bc98ed42ef9: start 2026-12-14T12:39:42Z, end 2026-12-14T13:23:52Z, duration 44 min

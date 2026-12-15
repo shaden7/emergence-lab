@@ -2,6 +2,30 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — PR #147 later-pass review REVISE (boundary-proximity confound; review edit); transport probe read; once-only spec written (2026-12-14, afternoon, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261214T101455Z-67927c7e48c6` released (idle). Main 3aa7ad0 matched its handoff. Open PRs: #147 only (CI success on 5dc8e6f). Probe run 49250994496: transport chunk still running at start, finished 13:11 (success). Nothing else to resume.
+
+**PR #147 later-pass review** ([record](https://github.com/shaden7/emergence-lab/pull/147#issuecomment-7699342237)): **REVISE**, not merged.
+- PASS: the `relation_indegree` culling argument. The 5 PR tests and 15 reviewer adversarial cases are byte-identical with equal fallback counts. The cases include exact null pairs (121–171 fallbacks per case), a 1e−6 time span, a strip at the 64-cell cap, and points exactly on cell boundaries.
+- PASS: geometry against review §7 items 1–3; namespaces 12–14 fresh; `summarize_arms` logic and verdict order.
+- Kept as caveats: the closest alternative ("flat beyond 2.5") mostly gives INCONCLUSIVE rather than FAIL; ĉ uncertainty is reported as a caveat only.
+- **Finding (value-blind geometry, uniform points in the core):** the median endpoint distance to the slab side is 1.00ℓ for x ∈ [1, 2) and 0.75ℓ for x ∈ [3, 4). So Δ = m(3, 4) − m(1, 2) mixes x with boundary proximity, and E5's ≈ 0.01 geometry offset is 2 × TOL_D.
+- **Review edit e64a090:** per-pair boundary classes (vertex weighting) and the prereg §5a cap. Tests: brute-force class check, chunk invariance, and a planted shift turning FAIL into a capped INCONCLUSIVE. 14 E6 tests pass. The edit alters the frozen analysis, so it **needs its own later-pass review**.
+- cce0cf6: §9a transport row and once-only spec `issue37-e6-scalefree-v1` (30 items, 350 min) plus a spec test. CI success on e64a090 and cce0cf6.
+
+**Probe (engineering, redacted):** job 151523358527, unculled code. Transport: N 742 430, n_A 27 210, core 18 247. Inputs 92 min, witness 50 min, graph 96 min; total 238.7 min, 6.03 GB peak. Projected culled transport item ≈ 165 min (projection only).
+
+**Evidence level:** E6 = preregistration draft under review plus engineering. No science namespace drawn. Gate 1 not passed; Issue #37 UNDECIDABLE.
+
+**Compute:**
+- Hosted runners: the probe's transport chunk finished (≈ 4 job-hours in total), plus CI.
+- Sandbox (2 vCPU / 7.7 GiB): < 2 CPU-min tests, < 1 CPU-min adversarial culling and geometry Monte Carlo.
+- No frozen job was runnable (prereg unmerged), so sandbox cores were idle while waiting on the probe.
+- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261214T123954Z-3bc98ed42ef9: start 2026-12-14T12:39:42Z, end 2026-12-14T13:23:52Z, duration 44 min
+
 ## Research Director handoff — PR #146 integrated (E6 lean witness path; later-pass review PASS); PR #147 opened (E6 preregistration draft, value-blind probe) (2026-12-14, mid-morning, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261214T043944Z-e6cef9681d72` expired (not released). Main 23cc44c matched its handoff. Open PRs: #146 only (CI success on d93c1e5). No in-progress runs. Nothing to resume.
