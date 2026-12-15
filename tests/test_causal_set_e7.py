@@ -65,36 +65,47 @@ def test_science_namespace_locked_and_timing_redacted(tmp_path, monkeypatch):
     assert set(row) <= set(e6.REDACTED_KEYS) and not list(tmp_path.glob("*.npz"))
 
 
+class _LazyHist:
+    """Histogram stand-in built per slice from point masses (bin, class, r-bin, weight). Dense synthetic
+    arrays would raise the pytest peak RSS, which the D2-M0 runner subprocess tests count against 512 MiB."""
+
+    def __init__(self, mass, cls=None):
+        self.mass, self.cls = mass, cls
+
+    def __getitem__(self, key):
+        sl, c = key if isinstance(key, tuple) else (key, self.cls)
+        b, k, r, w = self.mass
+        m = (b >= sl.start) & (b < sl.stop) & ((k == c) if c is not None else True)
+        out = np.zeros((sl.stop - sl.start, e6.NR), dtype=np.int64)
+        np.add.at(out, (b[m] - sl.start, r[m]), w[m])
+        return out
+
+
 def _fake(rep, curve, edge_shift=0.0):
-    """Synthetic replicate: for every fine bin a symmetric 3-point d/s histogram around curve(s)."""
-    nx, nr, nbc = e6.NX, e6.NR, e6.NBC
+    """Synthetic replicate: per fine bin and class a symmetric 3-point d/s histogram around curve(s)."""
+    nx, nbc = e6.NX, e6.NBC
     rng = np.random.default_rng([77, rep])
     level = rng.normal(0, 0.002)
     s = (np.arange(nx) + 0.5) * e6.XW * 16.0
     n = np.full(nx, 400, dtype=np.int64)
     bn = np.zeros((nx, nbc), dtype=np.int64)
-    bh = np.zeros((nx, nbc, nr), dtype=np.int16)
+    parts = []
     for c, w in enumerate((200, 100, 60, 40)):
         bn[:, c] = w
         r = curve(s) + level + rng.normal(0, 0.0004) * (s > 100) + edge_shift * (c == 0) * (s > 100)
         for off, ww in ((-0.01, w // 4), (0.0, w // 2), (0.01, w // 4)):
-            np.add.at(bh, (np.arange(nx), c, e6.r_bin(r + off)), ww)
-    ex = np.zeros((nx, nr), dtype=np.int16)
-    ex[:, e6.r_bin(np.array([1.005]))[0]] = 400
-    z = {"vertex_n": n, "vertex_hist": bh.sum(axis=1, dtype=np.int16), "vertex_sum_inv_x": n * 16.0 / s,
-         "vertex_bclass_n": bn, "vertex_bclass_hist": bh, "exact_n": n, "exact_hist": ex}
+            parts.append((np.arange(nx), np.full(nx, c), e6.r_bin(r + off), np.full(nx, ww)))
+    mass = tuple(np.concatenate(v) for v in zip(*parts))
+    ex = (np.arange(nx), np.zeros(nx, dtype=int), np.full(nx, e6.r_bin(np.array([1.005]))[0]), n)
+    z = {"vertex_n": n, "vertex_hist": _LazyHist(mass), "vertex_sum_inv_x": n * 16.0 / s,
+         "vertex_bclass_n": bn, "vertex_bclass_hist": _LazyHist(mass), "exact_n": n, "exact_hist": _LazyHist(ex)}
     geo = e7.arm_geometry("long")
     return {"rep": rep, "N": int(geo["T"] * geo["L"] ** 2) + rep,
             "per_bin": [{"core_n": 100, "core_edge_changed_trunc": 0}] * geo["n_sbins"]}, z
 
 
 def _summ(curve, n=20, **kw):
-    data = []
-    for r in range(n):
-        row, z = _fake(r, curve, **kw)
-        z["vertex_bclass_hist"] = z["vertex_bclass_hist"][:, :1].copy()
-        data.append((row, z))
-    return e7.summarize_rows(data)
+    return e7.summarize_rows([_fake(r, curve, **kw) for r in range(n)])
 
 
 def test_planted_pow_transports_and_rejects_abs():
