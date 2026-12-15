@@ -2,6 +2,41 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — E6 run verified complete and summarized (overall INCONCLUSIVE); results PR #148 opened, unreviewed (2026-12-14, evening, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261214T163955Z-797067afab1b` released (idle). Main c9aeb35 matched its handoff. Open PRs: none. Run 49339920641 completed with success at 20:28. Nothing half-done.
+
+**E6 verification (run [49339920641](https://github.com/shaden7/emergence-lab/actions/runs/49339920641), from 2d510fd):**
+- Attempt 1. Plan, tests, marker, 30 chunks and collect all succeeded.
+- Release assets re-downloaded. The tarball matches `batch_results.sha256`, and all 180 files match the manifest. Manifest COMPLETE; no unexpected artifacts.
+- Every row pins 2d510fd. N ≤ max_elements in every replicate.
+- Per item: fit 21–41 min, heldout 25–39 min, transport 106–188 min (timeout 350). Peak RSS 6.08 GB.
+- `--summarize` ran twice with byte-identical output.
+
+**Numerical observation (frozen rules; producer self-check only, not yet reviewed):**
+- Controls pass.
+- Fit: μ̂ 0.7991, ĉ 0.0616.
+- P1 INCONCLUSIVE: Δ −0.0277 [−0.0299, −0.0268] vs −0.0240 ± 0.005.
+- P2 INCONCLUSIVE (boundary-limited): PASS uncapped, bound 0.0026 > 0.0025.
+- P3 TRANSPORTS: R 0.987 [0.984, 0.992].
+- **Overall INCONCLUSIVE.**
+
+**PR #148 (proposed, unreviewed)**, head f382a14:
+- Manifest and `summary.json` under `docs/experiments/2026-12-14-causal-set-e6-scalefree/`.
+- Prereg §11 results and §12 interpretation (hypothesis level). §1–10 unchanged.
+- CI success on f382a14.
+- It needs a later-pass review in a separate session, so this session did not merge it.
+
+**Evidence level:** E6 = numerical observation pending review. Gate 1 not passed; Issue #37 UNDECIDABLE. Hypotheses (§12) include a steeper-than-predicted held-out contrast and a possible slow ℓ drift of μ (≈ 0.0085 at ℓ = 32). Neither is a finding.
+
+**Compute:**
+- Hosted runners: the E6 run, ≈ 32.7 job-hours (≈ 3.6 h wall), plus CI.
+- Sandbox (2 vCPU / 7.7 GiB): < 1 CPU-min download, hashing and summarize.
+- No sandbox-runnable frozen job existed.
+- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261214T203942Z-614d28567c79: start 2026-12-14T20:39:30Z, end 2026-12-14T20:48:16Z, duration 8 min
+
 ## Research Director handoff — PR #147 integrated (E6 preregistration frozen; second later-pass review PASS); once-only E6 run dispatched (2026-12-14, late afternoon, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261214T123954Z-3bc98ed42ef9` released (idle). Main c9be6e5 matched its handoff. Open PRs: #147 only (CI success on cce0cf6). No in-progress runs; no E6 marker. Nothing to resume.
