@@ -147,9 +147,9 @@ Frozen preregistration. Nothing here is an E7 observation. Gate 1 is not passed;
 
 **Challenges (post hoc on seen data; none changes a verdict):**
 1. **The ABS FAIL alone depends on the E6 fit window.** Refitting μ + a/s to E6 at s ≥ 38 or s ≥ 48 moves its prediction to −0.0241 or −0.0250. Under the same rule E7 would then be INCONCLUSIVE or PASS. The frozen FAIL refutes the frozen parameters, as §10 says, and not an asymptotic 1/s law.
-2. **A window-independent check does disfavour 1/s.** The deviation of a middle group of windows from the straight chord in 1/s must vanish for any μ and a. Over 20 replicates it is nonzero for the near/middle/far groups 38/57/163 (24 SE), 62/96/163 (9 SE) and 77/110/163 (5 SE). Its size agrees with POW and KPZ.
+2. **A window-independent check does disfavour 1/s.** The deviation of a middle group of windows from the straight chord in 1/s must vanish for any μ and a. Over 20 replicates it is nonzero for the near/middle/far groups 38/57/163 (24 SE), 62/96/163 (9 SE) and 77/110/163 (5 SE). Its size agrees with POW in all three groups and with KPZ in the last two; in the first, KPZ (0.00143) lies above the interval [0.00103, 0.00130].
 3. **The POW pass is robust to the fit window.** Refits at s ≥ 38 and s ≥ 48 predict −0.0259 and −0.0260.
-4. **Exponent.** A free fit to E7 alone gives q = 0.718 [0.704, 0.732] for s > 24 and 0.706 [0.667, 0.747] for s > 48 (replicate bootstrap). The estimate depends on the fit range and on neglected corrections, so 2/3 is not excluded as the asymptotic value. The free-fit μ is 0.776–0.782.
+4. **Exponent.** A free fit to E7 alone gives q = 0.718 [0.704, 0.732] for s > 24 and 0.706 [0.667, 0.747] for s > 48 (replicate bootstrap). The estimate depends on the fit range and on neglected corrections, so 2/3 is not excluded as the asymptotic value. The free-fit μ lies in 0.776–0.782 over both ranges.
 5. **Cutoff.** At the 15 windows shared with E6, E7 − E6 is +0.0003 to +0.0006 (SE ≈ 0.0007; windows strongly correlated).
 6. **Boundary.** All four boundary classes give contrasts between −0.0253 and −0.0256. The class-mix shift with E7's own class medians is −0.0003.
 
