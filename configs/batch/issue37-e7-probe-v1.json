@@ -1,0 +1,11 @@
+{
+  "name": "issue37-e7-probe-v1",
+  "description": "Issue #37 causal-set E7 engineering probe (not an experiment, not preregistered): wall time and peak RSS of the E6 pipeline at the proposed E7 geometry (ell = 16, T = 16, L = 220, N ~ 774 000, core side 188) on a hosted runner. Timing namespace [20261212, 37, 15, 999, 0]; rows are redacted (sizes, wall times, peak RSS, host only). Repeatable (once: false).",
+  "script": "scripts/causal_set_e7_longrange.py",
+  "args": ["--timing", "--reps", "1"],
+  "chunks": 1,
+  "max_parallel": 1,
+  "timeout_minutes": 350,
+  "once": false,
+  "seed_namespace": "[20261212, 37, 15, 999, 0]: timing tag 999, never a science draw"
+}
