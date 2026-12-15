@@ -14,7 +14,7 @@ All three forms come from a post-hoc look at E6. E6 chose them and is not eviden
 | ABS: μ + a/s | 0.793164 | 1.738128 | 1 | rival (constant offset, design note §1) |
 | KPZ: μ + a s^{−2/3} | 0.775276 | 0.727293 | 2/3 | reported; motivated by planar first-passage percolation (FPP) with χ = 1/3 |
 
-In planar FPP the non-random fluctuation E T(0, x) − μ(x) is *believed* to be of order |x|^{1/3}, which gives q = 2/3. This is a conjecture; the proved lower bound is logarithmic ([arXiv:2511.06166](https://arxiv.org/html/2511.06166v1)). [arXiv:1408.4444](https://ar5iv.labs.arxiv.org/html/1408.4444) proves that the rate exponent is ≥ χ, if χ exists and χ ≠ 1/2. Simulations of Euclidean-length shortest paths on spatial networks report χ ≈ 0.20 and χ ≈ 0.40 for two classes of graph ([arXiv:1906.04314](https://arxiv.org/abs/1906.04314v2)), so 1/3 is not a safe default here. None of these results covers this graph, whose weights are noisy and correlated estimates of length.
+In planar FPP the non-random fluctuation E T(0, x) − μ(x) is *believed* to be of order |x|^{1/3}, which gives q = 2/3. This is a conjecture; the proved lower bound is only (log |x|)^{1/2−κ} for every κ > 0 ([arXiv:2511.06166](https://arxiv.org/html/2511.06166v1)). [arXiv:1408.4444](https://ar5iv.labs.arxiv.org/html/1408.4444) proves that the rate exponent is ≥ χ, if χ exists and χ ≠ 1/2 (under mixing or association and moment hypotheses). Simulations of Euclidean-length shortest paths on spatial networks report χ ≈ 0.20 and χ ≈ 0.40 for two classes of graph ([arXiv:1906.04314](https://arxiv.org/abs/1906.04314v2)), so 1/3 is not a safe default here. None of these results covers this graph, whose weights are noisy and correlated estimates of length.
 
 **What a pass would mean.** The curve is a property of the weighted graph at discreteness scale, not of ℓ, and a calibration fixed at s < 96 stays accurate to s ≈ 163. That is a *candidate* ingredient for D1(b). It does not pass gate 1 and says nothing about physical spacetime.
 
@@ -24,7 +24,7 @@ One arm `long`: ℓ = 16, T = 16, T_a = 12 (h = 8, E6 margin rule), L = 220, ⟨
 
 ℓ = 16 is below the ESV-safe cutoff ([target-scale note](ISSUE37_CAUSAL_SET_TARGET_SCALE_20261212.md) §2). E7 uses it to test cutoff independence and to reach large s at fixed N. It is not a gate-1 calibration point.
 
-The pipeline is E6's, unchanged: a private instance of the E6 module with a different geometry table, x range and class edges. A test checks that its pair statistics equal those of the reference module on the same points.
+The pipeline is E6's, unchanged: a private instance of the E6 module with a different geometry table, x range and class edges. A test checks that its pair statistics equal those of the reference module on the same points. One engineering constant also differs: the cap on the *descriptive* hop count is 256 instead of 64, because paths at L = 220 can exceed 64 hops (§6a). No hop quantity enters §3 or §4.
 
 ## 3. Observables
 
@@ -49,7 +49,7 @@ The pipeline is E6's, unchanged: a private instance of the E6 module with a diff
 
 The ABS and KPZ verdicts are reported next to it and do not enter it.
 
-**Controls:** 20 status-ok replicates; exact-weight window medians ≤ 1.02, and no exact d/s < 1 (asserted in-run); pooled top-gate change fraction ≤ 0.01 in every s-bin.
+**Controls:** 20 status-ok replicates, each rep 0…19 exactly once; exact-weight window medians ≤ 1.02, and no exact d/s < 1 (asserted in-run); pooled top-gate change fraction ≤ 0.01 in every s-bin.
 
 ## 5. Power (planning values from seen E6 data)
 
@@ -63,6 +63,11 @@ The ABS and KPZ verdicts are reported next to it and do not enter it.
 | 0.0016 | 0.77 | 0.23 | 0.96 |
 
 - Parameter uncertainty of the POW prediction (E6 replicate bootstrap, 95 %): [−0.0263, −0.0251], about ±0.4 TOL_D. Predictions are tested as fixed numbers, so a FAIL refutes these frozen parameters, not every power law.
+
+**Later-pass review checks (2026-12-15, separate session, independent code).**
+- The predictions and the interval coverage (0.9586) reproduce. The simulated table reproduces for POW and ABS. The KPZ column comes out slightly higher (0.76 / 0.43 / 0.26), so the separation from KPZ is even weaker than stated.
+- The E6 ℓ = 32 arm has the same absolute boundary classes as E7 (16, 24, 32, 48). Applying its class medians to the E7 class fractions of FAR and NEAR (tv 0.307) gives a composition shift of −0.0005 ± 0.0004 (SE) in C. That is a third of TOL_D and not distinguishable from 0. It covers the change of class mix only. A boundary effect that grows with s beyond 96 is not constrained by E6; the class [16, 24) repeat of T1 is the check for it.
+- A pass or fail within ≈ 0.0005 of a band edge should therefore be read with that systematic in mind. The verdict rule is unchanged.
 
 ## 6. Compute
 

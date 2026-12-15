@@ -141,6 +141,8 @@ def test_planted_abs_refutes_extrapolation():
 def test_level_shift_is_cutoff_dependent_and_missing_rep_invalid():
     assert _summ(lambda x: e7.g("POW", x) + 0.02)["verdict"] == "CUTOFF-DEPENDENT"
     assert _summ(lambda x: e7.g("POW", x), n=19)["verdict"] == "INVALID"
+    dup = [_fake(r, lambda x: e7.g("POW", x)) for r in [*range(19), 0]]       # 20 rows, one replicate twice
+    assert e7.summarize_rows(dup)["verdict"] == "INVALID"
 
 
 def test_boundary_disagreement_caps():
@@ -162,3 +164,11 @@ def test_probe_spec():
     from emergence_lab.batch_spec import load_spec
     spec, _ = load_spec("configs/batch/issue37-e7-probe-v1.json", root=ROOT)
     assert not spec["once"] and "--timing" in spec["args"] and spec["script"] == "scripts/causal_set_e7_longrange.py"
+
+
+def test_once_only_spec():
+    from emergence_lab.batch_spec import load_spec
+    spec, _ = load_spec("configs/batch/issue37-e7-longrange-v1.json", root=ROOT)
+    assert spec["once"] and spec["chunks"] == e7.REPS_FROZEN and spec["timeout_minutes"] == 350
+    assert spec["args"] == ["--arm", "long", "--reps", str(e7.REPS_FROZEN)]
+    assert spec["script"] == "scripts/causal_set_e7_longrange.py"

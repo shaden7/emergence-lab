@@ -135,7 +135,7 @@ def summarize_rows(data: list) -> dict:
     for b in range(geo["n_sbins"]):
         cn = sum(r["per_bin"][b]["core_n"] for r, _ in data)
         frac.append(sum(r["per_bin"][b]["core_edge_changed_trunc"] for r, _ in data) / cn if cn else 0.0)
-    out["checks"] = {"reps_ok": len(data) == REPS_FROZEN, "max_exact_median": max(mex),
+    out["checks"] = {"reps_ok": sorted(r["rep"] for r, _ in data) == list(range(REPS_FROZEN)), "max_exact_median": max(mex),
                      "exact_ok": max(mex) <= e6.EXACT_MAX, "top_gate_max_frac": max(frac),
                      "top_gate_ok": max(frac) <= e6.TOP_GATE_MAX,
                      "z_N": e6.e4._z([r["N"] for r, _ in data], e6.RHO * geo["T"] * geo["L"] ** 2)}

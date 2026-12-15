@@ -1,0 +1,11 @@
+{
+  "name": "issue37-e7-longrange-v1",
+  "description": "Issue #37 causal-set E7: does the E6 d/s curve hold at another cutoff (ell = 16) and extrapolate from s < 96 to s in [115, 163)? L = 220, lean exact witness path, 20 sprinklings, rho = 1. Frozen in docs/ISSUE37_CAUSAL_SET_E7_LONGRANGE_PREREG_20261215.md once PR #149 merges after later-pass review; the script refuses namespace 15 while PREREGISTERED is False. One replicate per chunk. Non-gated for Issue #37.",
+  "script": "scripts/causal_set_e7_longrange.py",
+  "args": ["--arm", "long", "--reps", "20"],
+  "chunks": 20,
+  "max_parallel": 20,
+  "timeout_minutes": 350,
+  "once": true,
+  "seed_namespace": "[20261212, 37, 15, rep], rep = 0..19"
+}
