@@ -1,6 +1,6 @@
 # Issue #37 UIPT arm: target-scale statement (WORKFLOW_POLICY §3a item 1)
 
-**Status:** design record, proposed. Later-pass review of the first version: REVISE (§7); §2–§5 revised by that reviewer and awaiting a further later-pass review. No seeds drawn, no map sampled, nothing frozen or authorized. Issue #37 remains **UNDECIDABLE**. Written 2026-12-15 by scheduled Director session `rd-claude-20261215T123951Z-51dca3229f3a`.
+**Status:** design record, proposed. Later-pass review of the first version: REVISE (§7); §2–§5 revised by that reviewer. Second later-pass review: PASS as a design record (§8). No seeds drawn, no map sampled, nothing frozen or authorized. Issue #37 remains **UNDECIDABLE**. Written 2026-12-15 by scheduled Director session `rd-claude-20261215T123951Z-51dca3229f3a`.
 
 **Inputs:** the committed non-gated pilot (200 maps, R = 20, namespace k = 70; [protocol and results](ISSUE37_UIPT_NONGATED_PILOT_PROTOCOL_20261209.md)). Only σ_U, admissibility, cost and the mean d_H curve are used. No UV−IR contrast was read.
 **Reproduce:** `python scripts/uipt_target_scale.py OUT.json`; committed output in [`target_scale.json`](experiments/2026-12-15-uipt-target-scale/target_scale.json).
@@ -40,7 +40,7 @@ This section asks for more than §2 does: closeness to the theorem value, not on
 Volumes scale the pilot mean B(20) = 35 413 by (r + a)⁴. Boundary lengths assume growth as R². Ball volumes are means; the largest maps are several times larger.
 
 - **Target:** R ≈ 56–61 for a d_H reference within 0.2 of the asymptotic value. Sampling error in a(10) alone widens this to R ≈ 42–69, all far above 20.
-- **The frozen sampler cannot get there.** It failed at R = 24 (PRs #112, #113). The limit is the exact rational transition tables, whose size grows roughly as m² bits for each boundary parameter m. At R = 20, m already reached 1799.
+- **The frozen sampler is not expected to get there.** At R = 24 it failed under the caps then in use (1200 s, 4 GiB table cache, 200 000 vertices; PRs #112, #113). Larger caps might allow R = 24. They do not help at R ≈ 56. The exact rational transition tables grow roughly as m² bits for each boundary parameter m: ≈ 0.5 MB at m = 650, and m reached 1799 at R = 20. With boundaries 8–9 × longer, m would reach about 15 000. One table would then take about 0.3 GB, and a large map needs thousands of them. This is an extrapolation, not a measurement.
 - A floating-point sampler (log-gamma transition probabilities with a bounded-error draw) might remove that limit. It would be a new sampler and needs its own validation against the exact one (freeze §5). Its cost has not been measured.
 
 ## 4. What a target-scale result with this model pair could mean
@@ -57,7 +57,7 @@ Volumes scale the pilot mean B(20) = 35 413 by (r + a)⁴. Boundary lengths assu
 
 ## 5. Consequences (proposals, none adopted here)
 
-1. Do **not** raise R for d_H under the current sampler. Record the d_H cell as undecidable with available resources, unless a validated floating-point sampler is judged worth its cost.
+1. Do **not** raise R for d_H under the current sampler. Record the d_H cell, in the stricter sense of §3, as undecidable with available resources, unless a validated floating-point sampler is judged worth its cost.
 2. If the UIPT arm continues, the affordable step is one d_s design run at R = 20 with 1700–3500 maps and frozen windows. That step alone cannot complete the four-cell rule.
 3. Before 2027-03-31, decide explicitly between (a) keeping the frozen criterion, with the limited meaning of §4 written into the decision, and (b) a new question with a model that has a second scale.
 
@@ -82,3 +82,20 @@ Volumes scale the pilot mean B(20) = 35 413 by (r + a)⁴. Boundary lengths assu
 **Disclosure.** While checking the pilot file, the reviewer printed the stored mean UV−IR contrasts. The frozen pilot protocol (§3) says they must not be read as evidence or used to choose windows. They are not reported here and were not used in any finding; findings 1–4 follow from the criterion text and from quantities this document already used. Because of this exposure, this reviewer should not choose the UIPT windows or margins, or decide whether the d_s run goes ahead.
 
 **Status of the revision:** written by the reviewer, so it needs a further later-pass review before merge.
+
+## 8. Second later-pass review (2026-12-15, night)
+
+**Reviewer:** scheduled Director session `rd-claude-20261215T203936Z-d6f0fb4235c6`, separate from both earlier sessions. AI-mediated, not external peer review. **Reviewed head:** 0ae7b0f. **Decision: PASS** as a design record. §5 stays a list of proposals; no window, margin or run is authorized.
+
+**Exposure:** this reviewer read only σ_U, the admissibility flags and the ball volumes from the pilot file. No stored UV−IR contrast was printed.
+
+**Reproduced:**
+- `target_scale.json` byte for byte.
+- With separate code: all nine map counts in §2, the ten offsets, the target radii, and the bootstrap range R ≈ 42–69 for the 0.2 target.
+- Offsets from the ratio of mean balls, instead of the mean of log ratios, are 1.98–2.11 for r ≥ 4. The d_H target does not depend on that choice.
+
+**Checked against the sources:** CPU cost, the 2927 s maximum, the length-2 admissibility and the Z⁴ margin (pilot §8–§9), and the one-scale argument against the frozen criterion (design memo §4.2). The four findings of §7 are resolved.
+
+**Review edits:**
+- §3 said the sampler "cannot" reach the target because R = 24 failed. That failure was under small caps, so the argument now rests on the table-size extrapolation.
+- §5 item 1 now says in which sense the d_H cell is undecidable.
