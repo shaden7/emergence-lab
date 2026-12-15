@@ -96,3 +96,41 @@ Run [49499688982](https://github.com/shaden7/emergence-lab/actions/runs/49499688
 ## 8. Evidence level
 
 Frozen preregistration. Nothing here is an E7 observation. Gate 1 is not passed; Issue #37 is UNDECIDABLE.
+
+## 9. Results (added 2026-12-15 after the run; §1–§8 unchanged)
+
+**Status:** producer's record, not yet reviewed in a separate session.
+
+**Run:** [49521341283](https://github.com/shaden7/emergence-lab/actions/runs/49521341283), attempt 1, commit 51730f7, once-only tag `batch-issue37-e7-longrange-v1`. All 20 chunks succeeded; manifest COMPLETE, no unexpected artifacts. The release tarball matches `batch_results.sha256` (7b9e4516…), and all 120 listed files match the manifest.
+**Committed:** [`batch_manifest.json`](experiments/2026-12-15-causal-set-e7-longrange/batch_manifest.json), [`summary.json`](experiments/2026-12-15-causal-set-e7-longrange/summary.json). `--summarize` ran twice with byte-identical output.
+
+**Numerical observation (frozen rules):**
+
+| test | median [x₍₆₎, x₍₁₅₎] | prediction ± tolerance | verdict |
+|---|---|---|---|
+| T1 contrast, POW (primary) | −0.02577 [−0.02637, −0.02522] | −0.02578 ± 0.0015 | **PASS** |
+| T1 contrast, ABS | same | −0.02253 ± 0.0015 | **FAIL** |
+| T1 contrast, KPZ | same | −0.02663 ± 0.0015 | PASS |
+| T2 level, POW | 0.83726 [0.83641, 0.83858] | 0.83665 ± 0.005 | **PASS** |
+| T1 in class b ∈ [16, 24) | −0.02540 [−0.02649, −0.02433] | as above | POW PASS, ABS FAIL, KPZ INCONCLUSIVE |
+
+- No form is boundary-limited.
+- Controls pass: 20 status-ok replicates, rep 0…19 once each; largest exact-weight window median 1.00005; no exact d/s < 1; top-gate change fraction 0.
+- N = 772 809–775 456 (cap 783 201, never reached). No unreachable core pair.
+
+**Overall verdict (§4): CURVE-TRANSPORTS.**
+
+**Producer check.** Separate code, written from §3–§4 without project imports, gives the same medians, intervals, predictions and verdicts. Same session and author as this record, so it is not an independent review.
+
+**Compute:** 49.1 job-hours on hosted runners (4 vCPU, 16 GB), 98–173 min per replicate (timeout 350), peak RSS 7.75 GB. The §6 projection was ≈ 35 job-hours; the probe's runner was faster than most.
+
+## 10. Interpretation (hypothesis level; for the later-pass review)
+
+- **What passed.** A power-law curve in absolute s, fitted to E6 at ℓ = 24 and 32 with s < 96, predicts the contrast out to s ≈ 163 at ℓ = 16 without refitting. The constant-offset form μ + a/s is refuted with its frozen parameters. Its interval lies 0.0012 outside the band, more than the ≈ 0.0005 class-mix systematic of §5.
+- **What did not get resolved.** KPZ also passes the pooled test, by only 0.0001 at the band edge. E7 does not distinguish q = 2/3 from q ≈ 0.73, as §4 said in advance. The exponent is not measured, and nothing here supports a KPZ-class claim.
+- **The absolute curve is slightly off.** Window medians lie above POW everywhere: by 0.0004–0.0007 in the level windows and 0.0008–0.0012 in the FAR windows. The excess peaks near s ≈ 118 and then shrinks. These offsets are within TOL_L but mostly cancel in the contrast, so the contrast agreement (5 × 10⁻⁷ between median and prediction) is partly luck and must not be read as the accuracy of the form.
+- **Class verdict near the edge.** In class [16, 24) the upper end lies 0.00005 inside the POW band. An INCONCLUSIVE there would not have changed the overall verdict, because only PASS against FAIL caps (§4).
+- **Slope μ.** The two surviving forms still differ by 0.005 in μ (0.780 and 0.775). The asymptotic slope stays an extrapolation.
+- **Consequence for gate 1.** The curve is a *candidate* for a non-circular length calibration (D1(b)), obtained by inverting d/s = μ + a s^(−q). Adopting it changes the gate-1 contract and needs its own reviewed PR. Gate 1's other conditions are untouched.
+
+**Evidence level:** numerical observation, pending a later-pass review in a separate session. It concerns a path metric on a graph built from a flat 2+1 D sprinkling. It is not evidence about physical spacetime. Gate 1 is not passed; Issue #37 is UNDECIDABLE.
