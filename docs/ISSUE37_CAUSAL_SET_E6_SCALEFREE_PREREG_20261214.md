@@ -157,8 +157,21 @@ Preregistration (frozen at merge). Gate 1 is not passed; Issue #37 is UNDECIDABL
 
 ## 12. Interpretation (hypothesis level; for the later-pass review)
 
-- No frozen test refutes H_SF and none supports it. The design delivered the planned precision (contrast interval widths 0.0031 and 0.0021, both ≤ the 0.004 projection), so the INCONCLUSIVE outcomes are not a power failure of the contrasts themselves.
-- P1: the held-out contrast is *steeper* than predicted by ≈ 0.0037 (more compression beyond x = 2.5, not the "flattening" alternative of §6). Its interval only partly leaves the band. The §5a bound (0.0050) would have capped a PASS or FAIL too; it is driven by the wide β interval (upper end +0.0147, median ≈ 0), which fits the review note's noise-driven case.
+- No frozen test refutes H_SF. P3 (level transport) passes, but the two contrast tests that carry the shape claim (P1, P2) give no PASS after the §5a cap, so H_SF as a whole is neither supported nor refuted (wording corrected by the later-pass review, §13). The design delivered the planned precision (contrast interval widths 0.0031 and 0.0021, both ≤ the 0.004 projection), so the INCONCLUSIVE outcomes are not a power failure of the contrasts themselves.
+- P1: the held-out contrast is *steeper* than predicted by ≈ 0.0037 (more compression beyond x = 2.5, not the "flattening" alternative of §6). Its interval only partly leaves the band. The §5a bound (0.0050) would have capped a PASS or FAIL too; it is driven by the wide β interval (upper end +0.0147, median ≈ 0), which is consistent with the review note's noise-driven case (per-replicate β from −0.0116 to +0.0161); a genuine replicate-to-replicate boundary effect is not excluded.
 - P2: the transport contrast is within 0.0021 of Δ_pred and would PASS uncapped. The bound exceeds TOL_D/2 by 0.0001. The cap applies as frozen. Under the rule, L/ℓ = 5.5 cannot separate the x dependence from boundary proximity at this precision (Current state step 2).
 - P3 passes at ±2 %, but the transport arm sits ≈ 1.3 % below the fit arm, and its held-out levels lie ≈ 0.0085 below the fit-arm prediction at every x. A small ℓ dependence of μ at this TOL_D scale is therefore not excluded. Hypothesis only: the scale-free form may need a level term that drifts slowly with ℓ.
 - Not tested, and not a basis for any verdict: a class-matched contrast (e.g. both bands restricted to b ∈ [0.75, 1.5)ℓ) can be computed from the stored per-class histograms. It is post hoc on these data and may only inform an E7 design.
+
+## 13. Later-pass review of the results (2026-12-15, separate scheduled session)
+
+**Decision: PASS** (results and §11 numbers reproduced; two §12 wording corrections above, no number, rule or verdict changed).
+- Release assets re-downloaded: `batch_results.tar.gz` matches `batch_results.sha256`; the release manifest is byte-identical to the committed copy and to the one inside the tarball; all 180 listed files match their sha256; all 30 chunks `succeeded`.
+- `--summarize` re-run on 2d510fd's script (sha256 edd1dcf2…, `PYTHONPATH=src`) gives a `summary.json` byte-identical to the committed one.
+- Independent reviewer code (no project imports; written from §3–§8): reproduces μ̂ 0.799128, ĉ 0.061634, max residual 0.0014, leave-one-out ĉ [0.06147, 0.06179] (moves Δ_pred by ≤ 6.3 × 10⁻⁵); P1 Δ −0.02765 [−0.02990, −0.02680] vs band [−0.02902, −0.01902] → INCONCLUSIVE; P2 Δ −0.02190 [−0.02310, −0.02100], uncapped PASS, B 0.00780 × tv 0.3396 = 0.002649 > 0.0025 → INCONCLUSIVE (boundary-limited); P3 R 0.98727 [0.98360, 0.99237] → TRANSPORTS; heldout bound 0.01470 × 0.3401 = 0.004999. Overall INCONCLUSIVE.
+- Consistency checks: per-class histograms sum to the vertex histogram in every replicate; no unreachable pairs; positive control max exact median 1.00005; top-gate fraction 0 in every arm.
+- Note: the exact-weight histogram bin [0.9999, 1.0) holds 53 / 66 / 297 pairs (fit / heldout / transport). These are floating-point ties at d = s within 10⁻¹² (the in-run counter `exact_below_one`, threshold 1 − 10⁻¹², is 0 in every row), so the §7 positive control holds. The top-gate census covers s < 2T, the range where edges can exist (exact pair cut); beyond it the control is vacuous by construction.
+- P2's cap binds by 1.5 × 10⁻⁴. The rule is applied as frozen; this margin is not a reason to reinterpret it.
+
+**Evidence level:** E6 = reviewed numerical observation (later-pass review, AI-mediated; not independent external review). Gate 1 not passed; Issue #37 UNDECIDABLE.
+
