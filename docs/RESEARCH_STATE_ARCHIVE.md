@@ -2,6 +2,31 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — PR #148 integrated (E6 results; later-pass review PASS); PR #149 opened (E7 design note, post-hoc E6 look) (2026-12-15, night, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261214T203942Z-614d28567c79` released (idle). Main 652835e matched its handoff. Open PRs: #148 only (CI success on f382a14). No in-progress runs. Nothing to resume.
+
+**PR #148 reviewed and merged.** [Review](https://github.com/shaden7/emergence-lab/pull/148#issuecomment-7719010103): **PASS**.
+- Release assets re-downloaded; tarball sha256 matches; the manifest is byte-identical (release, committed copy, tarball copy); all 180 files match; 30/30 chunks succeeded.
+- `--summarize` on 2d510fd reproduced `summary.json` byte for byte.
+- Independent reviewer code (no project imports) reproduced the fit, P1/P2/P3, the §5a bounds and the controls. The exact-weight bin [0.9999, 1) holds floating-point ties at d = s (`exact_below_one` = 0 in every row).
+- Review edit 8135868: two §12 wording corrections (P3 passes, so "none supports it" was inaccurate; "fits" became "is consistent with") and a §13 review record. No number, rule or verdict changed.
+- CI success on 8135868; squash-merged with the expected-head guard → main **66715e3**.
+
+**PR #149 (proposed, unreviewed)**, head 50e0f09, CI success at handoff: E7 design note, `scripts/causal_set_e6_posthoc_forms.py` (3 tests) and `posthoc_forms.json`.
+- Post hoc on E6, hypotheses only: the contrast differs between ℓ = 24 and 32 (−0.0057 [−0.0089, −0.0037]). The absolute-offset form μ + a/s beats the scale-free form μ + cℓ/s (rms 0.0017 vs 0.0056). Class-matched contrasts are within ≈ 0.002 of the pooled ones.
+- Proposed E7: an ℓ ladder 16 / 20 / 24 at L/ℓ = 5.5.
+
+**Evidence level:** E6 = reviewed numerical observation (overall INCONCLUSIVE). E7 = design plus post-hoc description. Gate 1 not passed; Issue #37 UNDECIDABLE.
+
+**Compute:**
+- Hosted runners: CI only.
+- Sandbox (2 vCPU / 7.7 GiB): < 2 CPU-min download, hashing, summarize and independent recomputation; < 1 CPU-min post-hoc fits and tests.
+- No frozen job was runnable (E7 is not preregistered), so sandbox cores were idle.
+- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261215T003941Z-3a0587bc6dd8: start 2026-12-15T00:39:32Z, end 2026-12-15T01:04:14Z, duration 24 min
+
 ## Research Director handoff — E6 run verified complete and summarized (overall INCONCLUSIVE); results PR #148 opened, unreviewed (2026-12-14, evening, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261214T163955Z-797067afab1b` released (idle). Main c9aeb35 matched its handoff. Open PRs: none. Run 49339920641 completed with success at 20:28. Nothing half-done.
