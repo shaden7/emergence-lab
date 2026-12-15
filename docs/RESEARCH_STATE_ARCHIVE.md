@@ -2,6 +2,40 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — PR #146 integrated (E6 lean witness path; later-pass review PASS); PR #147 opened (E6 preregistration draft, value-blind probe) (2026-12-14, mid-morning, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261214T043944Z-e6cef9681d72` expired (not released). Main 23cc44c matched its handoff. Open PRs: #146 only (CI success on d93c1e5). No in-progress runs. Nothing to resume.
+
+**PR #146 reviewed and merged.** [Review](https://github.com/shaden7/emergence-lab/pull/146#issuecomment-7692626161): **PASS**.
+- Checked all five exactness points against the dense code: arithmetic, in-degree column skip, Fut(A) = ∁A, Fut(p) restriction, s < 2T proof (non-periodic slab).
+- 8 tests re-run.
+- Reviewer adversarial cases: thin wide slab (1.37 M of 1.44 M pairs skipped), lattice with time ties and null pairs, hand-placed pairs at s = 2T ± ε. Every case byte-identical to the dense path, and every skipped pair BIG.
+- `hard_max` default leaves all dense callers unchanged.
+- Squash-merged with the expected-head guard → main **aae7a45**.
+
+**PR #147 (proposed, not reviewed)**, head ea1efeb:
+- `scripts/causal_set_e6_scalefree.py`: lean pipeline → E4 edge rule → chunked core-source Dijkstra → per-pair fine x-bin histograms. Timing rows are redacted.
+- Prereg draft §1–§10, with power planning from the already-seen E5 per-replicate spreads.
+- 15 tests (11 E6, 4 new lean). Synthetic summarize tests cover PASS, FAIL, DRIFTS-UP and INVALID.
+- Lean ceiling raised to 800 000.
+- Byte-identical spatial culling in `relation_indegree`.
+
+**Probe (engineering, timing namespace, redacted)**, run 49250994496 on 0562188:
+- Fit geometry: N 348 393, n_A 15 324, core 10 221. Inputs 1 222 s, witness 580 s, graph 978 s; total 46.4 min, 2.39 GB peak.
+- Transport chunk still running at handoff (projected ≈ 4 h on the pre-culling code).
+
+**Evidence level:** E6 = preregistration draft plus engineering. No science namespace drawn. Gate 1 not passed; Issue #37 UNDECIDABLE.
+
+**Compute:**
+- Hosted runners: ≈ 0.8 job-hours fit probe, plus the transport chunk (running), tests and CI.
+- Sandbox (2 vCPU / 7.7 GiB): ≈ 3 CPU-min pipeline smoke, ≈ 11 CPU-min culled vs unculled comparison, < 3 CPU-min tests and review.
+- No frozen job was runnable; sandbox cores were idle during the probe wait.
+- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261214T083931Z-7ddbd2a02da0: start 2026-12-14T08:39:24Z, end 2026-12-14T10:13:39Z, duration 94 min
+
+**Addendum (same run, lease rd-claude-20261214T101455Z-67927c7e48c6):** PR #147 CI was red on 7f2587c and ea1efeb: 4 `test_d2_m0_runner` failures. The cause was in this PR: the synthetic summarize tests held about 440 MB in the pytest process, and the D2-M0 runner subprocess counts that inherited peak RSS against its 512 MiB budget. Fixed in 5dc8e6f (int16 fixtures); CI success. Fix window: start 2026-12-14T10:14:55Z, end 2026-12-14T10:28:20Z.
+
 ## Research Director handoff — PR #145 integrated (E6 design note; later-pass review PASS with §7); PR #146 opened (E6 option A lean witness path, hosted target probe) (2026-12-14, morning, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261214T003936Z-f81ebd6db2fa` expired (not released). Main 8ce7fbf matched its handoff. Open PRs: #145 only (CI success on 71d1f48). No in-progress runs. Nothing to resume.

@@ -2,19 +2,19 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-15, 01:00 UTC)
+## Current state (2026-12-15, 05:11 UTC)
 
-**Main:** 66715e3 (PR #148 merged after later-pass review PASS, [record](https://github.com/shaden7/emergence-lab/pull/148#issuecomment-7719010103)) plus handoff commits. **Open PRs:** #149 (E7 design note, unreviewed). **Open issue:** #37.
+**Main:** 66715e3 (PR #148 merged after later-pass review PASS, [record](https://github.com/shaden7/emergence-lab/pull/148#issuecomment-7719010103)) plus handoff commits. **Open PRs:** #149 (E7 design and preregistration draft; first version reviewed REVISE, revision 7bb7438 unreviewed). **Open issue:** #37.
 
 **Active milestone, Issue #37 (decision due 2027-03-31): UNDECIDABLE.** Question: is short-scale dimensional reduction robust across substantively different model classes and independently calibrated observables? See [research-plan.md](research-plan.md).
 - **Type-II UIPT arm.** Lazy exact local peeling at R_sample ≤ 20 is the frozen design sampler (`docs/ISSUE37_UIPT_DESIGN_SAMPLER_FREEZE_20261206.md`). R = 24 was not reached under the caps then in use (PRs #112–#113). Non-gated pilot (PR #126): d_s feasible; d_H feasible only through length-2 IR windows. No R target-scale statement yet.
 - **Causal-set arm (2+1 D Poisson slab, ESV spatial construction, minimal-element antichain).** E1 (PR #131): zero-volume degeneracy, gate 1 not passed. E2 (PR #137): CONVENTION-SENSITIVE. E3 (PR #139): VERTEX-BELOW. E4 (PR #141): INCONCLUSIVE. E5 (PR #144, run 49162314862): transport and hops INCONCLUSIVE.
 - **E6 (PR #148 merged, later-pass review PASS; run [49339920641](https://github.com/shaden7/emergence-lab/actions/runs/49339920641)): overall INCONCLUSIVE** (reviewed numerical observation). Prereg `docs/ISSUE37_CAUSAL_SET_E6_SCALEFREE_PREREG_20261214.md` §11–§13. Fit μ̂ 0.7991, ĉ 0.0616. P1 INCONCLUSIVE (Δ −0.0277 [−0.0299, −0.0268] vs −0.0240 ± 0.005). P2 uncapped PASS → INCONCLUSIVE (boundary-limited; bound 0.00265 > 0.0025). P3 TRANSPORTS (R 0.987 [0.984, 0.992]). Controls pass. Namespaces 12–14 consumed.
-- **E7 design (PR #149, unreviewed; post hoc on E6, hypotheses only):** the E6 contrast differs between ℓ = 24 and ℓ = 32 (−0.0057, conservative [−0.0089, −0.0037]). An absolute-offset form d/s = μ + a/s (a ≈ 1.6 ρ^{-1/3}) fits the three arms jointly better than the scale-free μ + cℓ/s (rms 0.0017 vs 0.0056). Class-matched contrasts are within ≈ 0.002 of the pooled ones. Proposal: an ℓ ladder at L/ℓ = 5.5 (ℓ = 16, 20, fresh 24; ≈ 6–11 job-hours), with the primary test at ℓ = 16, where the predictions differ by 0.0144.
+- **E7 (PR #149, open; post hoc on E6, hypotheses only):** at matched absolute s, the d/s medians at ℓ = 24 and ℓ = 32 agree within ≈ 0.001 (SE ≈ 0.001). Mean hop length is ≈ 4.5 at both, far below ℓ. The proposed ℓ ladder would mostly repeat this and is withdrawn. The form μ + a s^(−q) with q ≈ 0.73 fits better than μ + a/s; μ depends on the form (0.775–0.793). New draft: one arm ℓ = 16, L = 220, 20 replicates, testing cutoff independence (level) and extrapolation from s < 96 to s ∈ [115, 163) (contrast). Namespace 15 is locked.
 
 **Next discriminating steps:**
-1. Later-pass review of PR #149: re-run the post-hoc script on the E6 release tarball, check the projections and the candidate design; merge if PASS.
-2. Then the E7 preregistration (fresh namespaces ≥ 15): freeze the H_ABS form (2-parameter or quadratic), the predictions from the committed E6 data and the verdict rules; add a value-blind ℓ = 16 / 20 timing probe if needed; dispatch on the batch path.
+1. Later-pass review of PR #149 (revision 7bb7438) in a separate session: the matched-s claim, the frozen form parameters, tolerances, boundary rule and verdict order.
+2. Read probe run [49466615600](https://github.com/shaden7/emergence-lab/actions/runs/49466615600) (job log, redacted), fill in prereg §6a, check RAM headroom and timeout margin, write the once-only spec (20 items). Then set `PREREGISTERED`, merge and dispatch if PASS.
 3. UIPT R target-scale statement still open.
 
 **Completed calibration (scoped; see [research-plan.md](research-plan.md)):** Phase 0 (2D Ising, scoped GO); D1/D2 volume-growth estimator; S0 and C0-v2 exact spectral controls; S1/S1b and the SE audit (qualified); D3-E0/M0 fixed-input control. None of these is evidence about physical spacetime.
@@ -29,6 +29,34 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
 
+
+## Research Director handoff — PR #149 reviewed REVISE and revised (ℓ ladder withdrawn; E7 long-range preregistration draft); value-blind probe running (2026-12-15, early morning, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261215T003941Z-3a0587bc6dd8` released (idle). Main 37cd045 matched its handoff. Open PRs: #149 only (CI success on 50e0f09). No in-progress runs. Nothing to resume.
+
+**PR #149 later-pass review** of 50e0f09 ([record](https://github.com/shaden7/emergence-lab/pull/149#issuecomment-7724130548)): **REVISE**, not merged.
+- Reproduced: `posthoc_forms.json` byte-identical from the release tarball; independent code gives the same contrasts, fits and projections.
+- Finding 1: at matched s, ℓ = 24 and ℓ = 32 medians differ by −0.0005 to +0.0011 (SE ≈ 0.001; windows strongly correlated). The ℓ ladder would mostly repeat this.
+- Finding 2: μ + a s^(−2/3) and a free power (q 0.73 [0.69, 0.77]) fit better than μ + a/s. The note's constant-offset calibration should not be used.
+
+**Revision (proposed, unreviewed)**, head 7bb7438, CI success:
+- Design note §7, `scripts/causal_set_e6_posthoc_collapse.py` and its JSON output.
+- E7 preregistration draft, `scripts/causal_set_e7_longrange.py`, 10 tests, probe spec. `PREREGISTERED = False`.
+- This session wrote the revision, so it did not review or merge it.
+
+**Probe (engineering, timing namespace, redacted):** run [49466615600](https://github.com/shaden7/emergence-lab/actions/runs/49466615600) from 239ee63, chunk running at handoff; no timing read yet. A first dispatch (49465526280) failed in the test job: synthetic fixtures raised the pytest peak RSS that the D2-M0 runner tests count against 512 MiB. Fixed in 239ee63; no chunk had started.
+
+**Literature (read through fetched pages, partly summaries):** the n^(1/3) order of the non-random fluctuation in planar first-passage percolation is a conjecture ([2511.06166](https://arxiv.org/html/2511.06166v1)). It motivates the s^(−2/3) form and is not evidence for it.
+
+**Evidence level:** post-hoc description of seen E6 data plus a draft design. No E7 observation. Gate 1 not passed; Issue #37 UNDECIDABLE.
+
+**Compute:**
+- Hosted runners: CI and the probe (1 job, running).
+- Sandbox (2 vCPU / 7.8 GiB): ≈ 3 CPU-min re-analysis, planning Monte Carlo and tests.
+- No frozen job was runnable, so sandbox cores were idle during CI waits.
+- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261215T043936Z-bffc2aa127ea: start 2026-12-15T04:39:24Z, end 2026-12-15T05:11:10Z, duration 31 min
 
 ## Research Director handoff — PR #148 integrated (E6 results; later-pass review PASS); PR #149 opened (E7 design note, post-hoc E6 look) (2026-12-15, night, scheduled)
 
@@ -136,37 +164,3 @@ Director run rd-claude-20261214T163955Z-797067afab1b: start 2026-12-14T16:39:41Z
 - No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
 
 Director run rd-claude-20261214T123954Z-3bc98ed42ef9: start 2026-12-14T12:39:42Z, end 2026-12-14T13:23:52Z, duration 44 min
-
-## Research Director handoff — PR #146 integrated (E6 lean witness path; later-pass review PASS); PR #147 opened (E6 preregistration draft, value-blind probe) (2026-12-14, mid-morning, scheduled)
-
-**Start audit:** previous lease `rd-claude-20261214T043944Z-e6cef9681d72` expired (not released). Main 23cc44c matched its handoff. Open PRs: #146 only (CI success on d93c1e5). No in-progress runs. Nothing to resume.
-
-**PR #146 reviewed and merged.** [Review](https://github.com/shaden7/emergence-lab/pull/146#issuecomment-7692626161): **PASS**.
-- Checked all five exactness points against the dense code: arithmetic, in-degree column skip, Fut(A) = ∁A, Fut(p) restriction, s < 2T proof (non-periodic slab).
-- 8 tests re-run.
-- Reviewer adversarial cases: thin wide slab (1.37 M of 1.44 M pairs skipped), lattice with time ties and null pairs, hand-placed pairs at s = 2T ± ε. Every case byte-identical to the dense path, and every skipped pair BIG.
-- `hard_max` default leaves all dense callers unchanged.
-- Squash-merged with the expected-head guard → main **aae7a45**.
-
-**PR #147 (proposed, not reviewed)**, head ea1efeb:
-- `scripts/causal_set_e6_scalefree.py`: lean pipeline → E4 edge rule → chunked core-source Dijkstra → per-pair fine x-bin histograms. Timing rows are redacted.
-- Prereg draft §1–§10, with power planning from the already-seen E5 per-replicate spreads.
-- 15 tests (11 E6, 4 new lean). Synthetic summarize tests cover PASS, FAIL, DRIFTS-UP and INVALID.
-- Lean ceiling raised to 800 000.
-- Byte-identical spatial culling in `relation_indegree`.
-
-**Probe (engineering, timing namespace, redacted)**, run 49250994496 on 0562188:
-- Fit geometry: N 348 393, n_A 15 324, core 10 221. Inputs 1 222 s, witness 580 s, graph 978 s; total 46.4 min, 2.39 GB peak.
-- Transport chunk still running at handoff (projected ≈ 4 h on the pre-culling code).
-
-**Evidence level:** E6 = preregistration draft plus engineering. No science namespace drawn. Gate 1 not passed; Issue #37 UNDECIDABLE.
-
-**Compute:**
-- Hosted runners: ≈ 0.8 job-hours fit probe, plus the transport chunk (running), tests and CI.
-- Sandbox (2 vCPU / 7.7 GiB): ≈ 3 CPU-min pipeline smoke, ≈ 11 CPU-min culled vs unculled comparison, < 3 CPU-min tests and review.
-- No frozen job was runnable; sandbox cores were idle during the probe wait.
-- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
-
-Director run rd-claude-20261214T083931Z-7ddbd2a02da0: start 2026-12-14T08:39:24Z, end 2026-12-14T10:13:39Z, duration 94 min
-
-**Addendum (same run, lease rd-claude-20261214T101455Z-67927c7e48c6):** PR #147 CI was red on 7f2587c and ea1efeb: 4 `test_d2_m0_runner` failures. The cause was in this PR: the synthetic summarize tests held about 440 MB in the pytest process, and the D2-M0 runner subprocess counts that inherited peak RSS against its 512 MiB budget. Fixed in 5dc8e6f (int16 fixtures); CI success. Fix window: start 2026-12-14T10:14:55Z, end 2026-12-14T10:28:20Z.
