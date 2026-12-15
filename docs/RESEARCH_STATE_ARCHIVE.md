@@ -2,6 +2,29 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — PR #147 integrated (E6 preregistration frozen; second later-pass review PASS); once-only E6 run dispatched (2026-12-14, late afternoon, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261214T123954Z-3bc98ed42ef9` released (idle). Main c9be6e5 matched its handoff. Open PRs: #147 only (CI success on cce0cf6). No in-progress runs; no E6 marker. Nothing to resume.
+
+**PR #147 second later-pass review** of e64a090 and cce0cf6 ([record](https://github.com/shaden7/emergence-lab/pull/147#issuecomment-7706528983)): **PASS**.
+- Value-free geometry re-derived with independent code (4 × 10⁶ core pairs): median b 1.003ℓ / 0.752ℓ, tv 0.338 (prereg ≈ 0.35); concavity claim checked.
+- Code: class arrays, `boundary_check` fail-safe (non-finite β → cap), symmetric cap, overall verdict uses capped P1/P2. Cost negligible (≈ 30 MB/replicate).
+- Finding (clarification only): B·tv is exact for means but first-order for medians; synthetic heterogeneous-spread cases reached 1.18 × B·tv, absorbed by the TOL_D/2 threshold. Noise alone can cap if the per-replicate β spread is ≳ 0.005 (conservative INCONCLUSIVE). Recorded as a §5a review note; no rule, number or threshold changed.
+- cce0cf6: §9a transport row matches the job 151523358527 log; spec within BATCH_RUNS limits.
+- Review commit dff65ba: `PREREGISTERED = True`, status frozen, lock test adapted. 27 E6/lean tests pass locally; CI success on dff65ba. Squash-merged with the expected-head guard → main **2d510fd**.
+
+**E6 dispatched:** run [49339920641](https://github.com/shaden7/emergence-lab/actions/runs/49339920641) from 2d510fd. Plan, full tests, once-only marker: success. 19–20 chunks running at handoff. **No result yet; nothing analysed.**
+
+**Evidence level:** E6 = frozen preregistration plus a running once-only run. Gate 1 not passed; Issue #37 UNDECIDABLE.
+
+**Compute:**
+- Hosted runners: CI on dff65ba plus the E6 run (≈ 30 job-hours projected, in progress).
+- Sandbox (2 vCPU / 7.7 GiB): < 1 CPU-min geometry and median-bound Monte Carlo, < 1 CPU-min tests.
+- No sandbox-runnable frozen job existed (E6 runs on hosted runners), so sandbox cores were otherwise idle.
+- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261214T163955Z-797067afab1b: start 2026-12-14T16:39:41Z, end 2026-12-14T16:56:50Z, duration 17 min
+
 ## Research Director handoff — PR #147 later-pass review REVISE (boundary-proximity confound; review edit); transport probe read; once-only spec written (2026-12-14, afternoon, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261214T101455Z-67927c7e48c6` released (idle). Main 3aa7ad0 matched its handoff. Open PRs: #147 only (CI success on 5dc8e6f). Probe run 49250994496: transport chunk still running at start, finished 13:11 (success). Nothing else to resume.
