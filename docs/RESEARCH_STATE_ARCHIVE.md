@@ -2,6 +2,35 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — PR #145 integrated (E6 design note; later-pass review PASS with §7); PR #146 opened (E6 option A lean witness path, hosted target probe) (2026-12-14, morning, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261214T003936Z-f81ebd6db2fa` expired (not released). Main 8ce7fbf matched its handoff. Open PRs: #145 only (CI success on 71d1f48). No in-progress runs. Nothing to resume.
+
+**PR #145 reviewed and merged.** [Review](https://github.com/shaden7/emergence-lab/pull/145#issuecomment-7687819929): **PASS**.
+- §1 table, exploratory fit (μ 0.8019, c 0.0606), interval widths and all §3 sizing reproduced from the E5 `summary.json`.
+- Review edit ff1b20a (§7, value-blind), three binding prereg inputs:
+  - The ≈ 0.01 offset tracks L/ℓ (fit and transport have L/ℓ = 2.5; hops has 3.5), or is noise. Keep L/ℓ fixed between fit and held-out-x arms.
+  - Define x per pair, not by bin midpoint.
+  - Do not fit on hop-conditioned curves.
+- Option A recommended.
+- CI success on ff1b20a; squash-merged with the expected-head guard → main **4eb00af**.
+
+**PR #146 (engineering, unreviewed)**, head d93c1e5: `src/emergence_lab/causal_set_lean.py` (memory-lean witness path), probe script and batch spec.
+- How it avoids the N × N relation: streamed in-degree; rows of A only; volumes from indeg − A-predecessors (Fut(A) = ∁A, asserted); pair minima over the Fut(p) columns; exact pair cut s < 2T.
+- The sampler gains a `hard_max` keyword; the dense default is unchanged.
+- Byte-identity (numerical observation, engineering): 8 tests, and the sandbox dense comparison at E5 fit size (N 71 662): identical; lean 95 s / 0.44 GB vs dense 671 s / 2.24 GB.
+- Hosted probe 49215590574 failed at the draw (sampler ceiling; no compute spent). Fixed and re-dispatched → [49217178509](https://github.com/shaden7/emergence-lab/actions/runs/49217178509) success: N ≈ 287 000, n_A ≈ 12 700, 20.4–20.7 M of 80–81 M pairs computed, 823–1 048 s, 1.89 GB peak.
+- Sandbox target probe (seed 3): 1 691 s, 1.88 GB.
+
+**Evidence level:** E6 = design (reviewed) plus engineering (unreviewed). No science namespace drawn. Gate 1 not passed; Issue #37 UNDECIDABLE.
+
+**Compute:**
+- Hosted runners: ≈ 0.5 job-hours of probe chunks, plus tests and CI.
+- Sandbox (2 vCPU / 7.7 GiB): ≈ 12 CPU-min dense comparison at fit size, ≈ 28 CPU-min target probe, < 2 CPU-min tests and review arithmetic.
+- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261214T043944Z-e6cef9681d72: start 2026-12-14T04:39:35Z, end 2026-12-14T05:40:22Z, duration 60 min
+
 ## Research Director handoff — PR #144 integrated (E5 results; later-pass review PASS with §10a); PR #145 opened (E6 design note) (2026-12-14, early morning, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261213T203942Z-7830396dd3dd` expired (not released). Main 061febd matched its handoff. Open PRs: #144 only (CI success on 9ebefa2). No in-progress runs. Nothing to resume.

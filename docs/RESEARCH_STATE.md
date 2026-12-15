@@ -2,20 +2,19 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-14, 21:00 UTC)
+## Current state (2026-12-15, 01:00 UTC)
 
-**Main:** 2d510fd (PR #147 merged after second later-pass review PASS, [record](https://github.com/shaden7/emergence-lab/pull/147#issuecomment-7706528983)) plus handoff commits. **Open PRs:** #148 (E6 results, unreviewed). **Open issue:** #37.
+**Main:** 66715e3 (PR #148 merged after later-pass review PASS, [record](https://github.com/shaden7/emergence-lab/pull/148#issuecomment-7719010103)) plus handoff commits. **Open PRs:** #149 (E7 design note, unreviewed). **Open issue:** #37.
 
 **Active milestone, Issue #37 (decision due 2027-03-31): UNDECIDABLE.** Question: is short-scale dimensional reduction robust across substantively different model classes and independently calibrated observables? See [research-plan.md](research-plan.md).
 - **Type-II UIPT arm.** Lazy exact local peeling at R_sample ≤ 20 is the frozen design sampler (`docs/ISSUE37_UIPT_DESIGN_SAMPLER_FREEZE_20261206.md`). R = 24 was not reached under the caps then in use (PRs #112–#113). Non-gated pilot (PR #126): d_s feasible; d_H feasible only through length-2 IR windows. No R target-scale statement yet.
-- **Causal-set arm (2+1 D Poisson slab, ESV spatial construction, minimal-element antichain).** E1 (PR #131): zero-volume degeneracy, gate 1 not passed. E2 (PR #137): CONVENTION-SENSITIVE. E3 (PR #139, reviewed): VERTEX-BELOW. E4 (PR #141, reviewed): INCONCLUSIVE (Δ_P at the band edge).
-- **E5 (PR #144, reviewed PASS; run 49162314862): transport = INCONCLUSIVE, hops = INCONCLUSIVE** (reviewed numerical observation). R_T 0.997 [0.961, 1.017]; R_H 0.972 [0.948, 0.986]. κ₂₄ is not admissible for gate 1. Review §10a: hop number and x = s/ℓ are confounded. E6 design note (PR #145) and lean exact witness path (PR #146) merged after review PASS.
-- **E6 preregistration FROZEN (PR #147, merged 2d510fd; `PREREGISTERED = True`)**: `docs/ISSUE37_CAUSAL_SET_E6_SCALEFREE_PREREG_20261214.md`. Arms fit/heldout/transport (ℓ 24, 24, 32; namespaces 12, 13, 14; 10 reps each), all at L = 5.5ℓ. Fit d/s = μ + c/x on x ∈ [0.5, 2.5); P1/P2 within-replicate contrasts m(3,4) − m(1,2) (±0.005) with the §5a boundary-proximity cap (B·tv > 0.0025 → INCONCLUSIVE, boundary-limited); P3 level ratio (±0.02). Second review note: B·tv is a first-order bound for medians (≤ 1.18× exceedance in synthetic checks, absorbed by the TOL_D/2 threshold).
-- **E6 run complete (run [49339920641](https://github.com/shaden7/emergence-lab/actions/runs/49339920641), 30/30 chunks, manifest COMPLETE, hashes verified). Results in PR #148, not yet reviewed:** overall **INCONCLUSIVE**. Fit μ̂ 0.7991, ĉ 0.0616. P1 INCONCLUSIVE (Δ −0.0277 [−0.0299, −0.0268] vs −0.0240 ± 0.005). P2 PASS uncapped → INCONCLUSIVE (boundary-limited; bound 0.0026 > 0.0025). P3 TRANSPORTS (R 0.987 [0.984, 0.992]). Controls pass. Numerical observation pending later-pass review. Namespaces 12–14 consumed; never re-dispatch.
+- **Causal-set arm (2+1 D Poisson slab, ESV spatial construction, minimal-element antichain).** E1 (PR #131): zero-volume degeneracy, gate 1 not passed. E2 (PR #137): CONVENTION-SENSITIVE. E3 (PR #139): VERTEX-BELOW. E4 (PR #141): INCONCLUSIVE. E5 (PR #144, run 49162314862): transport and hops INCONCLUSIVE.
+- **E6 (PR #148 merged, later-pass review PASS; run [49339920641](https://github.com/shaden7/emergence-lab/actions/runs/49339920641)): overall INCONCLUSIVE** (reviewed numerical observation). Prereg `docs/ISSUE37_CAUSAL_SET_E6_SCALEFREE_PREREG_20261214.md` §11–§13. Fit μ̂ 0.7991, ĉ 0.0616. P1 INCONCLUSIVE (Δ −0.0277 [−0.0299, −0.0268] vs −0.0240 ± 0.005). P2 uncapped PASS → INCONCLUSIVE (boundary-limited; bound 0.00265 > 0.0025). P3 TRANSPORTS (R 0.987 [0.984, 0.992]). Controls pass. Namespaces 12–14 consumed.
+- **E7 design (PR #149, unreviewed; post hoc on E6, hypotheses only):** the E6 contrast differs between ℓ = 24 and ℓ = 32 (−0.0057, conservative [−0.0089, −0.0037]). An absolute-offset form d/s = μ + a/s (a ≈ 1.6 ρ^{-1/3}) fits the three arms jointly better than the scale-free μ + cℓ/s (rms 0.0017 vs 0.0056). Class-matched contrasts are within ≈ 0.002 of the pooled ones. Proposal: an ℓ ladder at L/ℓ = 5.5 (ℓ = 16, 20, fresh 24; ≈ 6–11 job-hours), with the primary test at ℓ = 16, where the predictions differ by 0.0144.
 
 **Next discriminating steps:**
-1. Later-pass review of PR #148: re-download the assets, reproduce `summary.json`, recompute P1/P2/P3 and the §5a bound independently, check that the §12 wording stays at hypothesis level; merge if PASS.
-2. Then an E7 design note. L/ℓ = 5.5 cannot separate x from boundary proximity at TOL_D/2 (P2 capped). Options: a larger L/ℓ (cost ∝ (L/ℓ)²), or a preregistered class-matched contrast. The post-hoc class-matched look at the E6 histograms may inform the design but not a verdict. Also: transport held-out levels sit ≈ 0.0085 below the fit prediction (a possible slow ℓ drift of μ; hypothesis).
+1. Later-pass review of PR #149: re-run the post-hoc script on the E6 release tarball, check the projections and the candidate design; merge if PASS.
+2. Then the E7 preregistration (fresh namespaces ≥ 15): freeze the H_ABS form (2-parameter or quadratic), the predictions from the committed E6 data and the verdict rules; add a value-blind ℓ = 16 / 20 timing probe if needed; dispatch on the batch path.
 3. UIPT R target-scale statement still open.
 
 **Completed calibration (scoped; see [research-plan.md](research-plan.md)):** Phase 0 (2D Ising, scoped GO); D1/D2 volume-growth estimator; S0 and C0-v2 exact spectral controls; S1/S1b and the SE audit (qualified); D3-E0/M0 fixed-input control. None of these is evidence about physical spacetime.
@@ -30,6 +29,31 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
 
+
+## Research Director handoff — PR #148 integrated (E6 results; later-pass review PASS); PR #149 opened (E7 design note, post-hoc E6 look) (2026-12-15, night, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261214T203942Z-614d28567c79` released (idle). Main 652835e matched its handoff. Open PRs: #148 only (CI success on f382a14). No in-progress runs. Nothing to resume.
+
+**PR #148 reviewed and merged.** [Review](https://github.com/shaden7/emergence-lab/pull/148#issuecomment-7719010103): **PASS**.
+- Release assets re-downloaded; tarball sha256 matches; the manifest is byte-identical (release, committed copy, tarball copy); all 180 files match; 30/30 chunks succeeded.
+- `--summarize` on 2d510fd reproduced `summary.json` byte for byte.
+- Independent reviewer code (no project imports) reproduced the fit, P1/P2/P3, the §5a bounds and the controls. The exact-weight bin [0.9999, 1) holds floating-point ties at d = s (`exact_below_one` = 0 in every row).
+- Review edit 8135868: two §12 wording corrections (P3 passes, so "none supports it" was inaccurate; "fits" became "is consistent with") and a §13 review record. No number, rule or verdict changed.
+- CI success on 8135868; squash-merged with the expected-head guard → main **66715e3**.
+
+**PR #149 (proposed, unreviewed)**, head 50e0f09, CI success at handoff: E7 design note, `scripts/causal_set_e6_posthoc_forms.py` (3 tests) and `posthoc_forms.json`.
+- Post hoc on E6, hypotheses only: the contrast differs between ℓ = 24 and 32 (−0.0057 [−0.0089, −0.0037]). The absolute-offset form μ + a/s beats the scale-free form μ + cℓ/s (rms 0.0017 vs 0.0056). Class-matched contrasts are within ≈ 0.002 of the pooled ones.
+- Proposed E7: an ℓ ladder 16 / 20 / 24 at L/ℓ = 5.5.
+
+**Evidence level:** E6 = reviewed numerical observation (overall INCONCLUSIVE). E7 = design plus post-hoc description. Gate 1 not passed; Issue #37 UNDECIDABLE.
+
+**Compute:**
+- Hosted runners: CI only.
+- Sandbox (2 vCPU / 7.7 GiB): < 2 CPU-min download, hashing, summarize and independent recomputation; < 1 CPU-min post-hoc fits and tests.
+- No frozen job was runnable (E7 is not preregistered), so sandbox cores were idle.
+- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261215T003941Z-3a0587bc6dd8: start 2026-12-15T00:39:32Z, end 2026-12-15T01:04:14Z, duration 24 min
 
 ## Research Director handoff — E6 run verified complete and summarized (overall INCONCLUSIVE); results PR #148 opened, unreviewed (2026-12-14, evening, scheduled)
 
@@ -146,33 +170,3 @@ Director run rd-claude-20261214T123954Z-3bc98ed42ef9: start 2026-12-14T12:39:42Z
 Director run rd-claude-20261214T083931Z-7ddbd2a02da0: start 2026-12-14T08:39:24Z, end 2026-12-14T10:13:39Z, duration 94 min
 
 **Addendum (same run, lease rd-claude-20261214T101455Z-67927c7e48c6):** PR #147 CI was red on 7f2587c and ea1efeb: 4 `test_d2_m0_runner` failures. The cause was in this PR: the synthetic summarize tests held about 440 MB in the pytest process, and the D2-M0 runner subprocess counts that inherited peak RSS against its 512 MiB budget. Fixed in 5dc8e6f (int16 fixtures); CI success. Fix window: start 2026-12-14T10:14:55Z, end 2026-12-14T10:28:20Z.
-
-## Research Director handoff — PR #145 integrated (E6 design note; later-pass review PASS with §7); PR #146 opened (E6 option A lean witness path, hosted target probe) (2026-12-14, morning, scheduled)
-
-**Start audit:** previous lease `rd-claude-20261214T003936Z-f81ebd6db2fa` expired (not released). Main 8ce7fbf matched its handoff. Open PRs: #145 only (CI success on 71d1f48). No in-progress runs. Nothing to resume.
-
-**PR #145 reviewed and merged.** [Review](https://github.com/shaden7/emergence-lab/pull/145#issuecomment-7687819929): **PASS**.
-- §1 table, exploratory fit (μ 0.8019, c 0.0606), interval widths and all §3 sizing reproduced from the E5 `summary.json`.
-- Review edit ff1b20a (§7, value-blind), three binding prereg inputs:
-  - The ≈ 0.01 offset tracks L/ℓ (fit and transport have L/ℓ = 2.5; hops has 3.5), or is noise. Keep L/ℓ fixed between fit and held-out-x arms.
-  - Define x per pair, not by bin midpoint.
-  - Do not fit on hop-conditioned curves.
-- Option A recommended.
-- CI success on ff1b20a; squash-merged with the expected-head guard → main **4eb00af**.
-
-**PR #146 (engineering, unreviewed)**, head d93c1e5: `src/emergence_lab/causal_set_lean.py` (memory-lean witness path), probe script and batch spec.
-- How it avoids the N × N relation: streamed in-degree; rows of A only; volumes from indeg − A-predecessors (Fut(A) = ∁A, asserted); pair minima over the Fut(p) columns; exact pair cut s < 2T.
-- The sampler gains a `hard_max` keyword; the dense default is unchanged.
-- Byte-identity (numerical observation, engineering): 8 tests, and the sandbox dense comparison at E5 fit size (N 71 662): identical; lean 95 s / 0.44 GB vs dense 671 s / 2.24 GB.
-- Hosted probe 49215590574 failed at the draw (sampler ceiling; no compute spent). Fixed and re-dispatched → [49217178509](https://github.com/shaden7/emergence-lab/actions/runs/49217178509) success: N ≈ 287 000, n_A ≈ 12 700, 20.4–20.7 M of 80–81 M pairs computed, 823–1 048 s, 1.89 GB peak.
-- Sandbox target probe (seed 3): 1 691 s, 1.88 GB.
-
-**Evidence level:** E6 = design (reviewed) plus engineering (unreviewed). No science namespace drawn. Gate 1 not passed; Issue #37 UNDECIDABLE.
-
-**Compute:**
-- Hosted runners: ≈ 0.5 job-hours of probe chunks, plus tests and CI.
-- Sandbox (2 vCPU / 7.7 GiB): ≈ 12 CPU-min dense comparison at fit size, ≈ 28 CPU-min target probe, < 2 CPU-min tests and review arithmetic.
-- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
-
-Director run rd-claude-20261214T043944Z-e6cef9681d72: start 2026-12-14T04:39:35Z, end 2026-12-14T05:40:22Z, duration 60 min
-
