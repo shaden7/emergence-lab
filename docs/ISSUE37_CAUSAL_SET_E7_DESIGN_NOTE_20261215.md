@@ -1,6 +1,6 @@
 # Issue #37 — causal-set arm: design note for E7 (does the path-ratio correction scale with ℓ or with the discreteness length?)
 
-**Status:** design proposal (2026-12-15). Nothing here is frozen, and no seed of any new namespace has been drawn. A later preregistration PR must freeze the arms, forms, tolerances and verdict rules before any run. Builds on E6 ([prereg + results](ISSUE37_CAUSAL_SET_E6_SCALEFREE_PREREG_20261214.md), run 49339920641, later-pass review PASS, merged 66715e3).
+**Status:** design proposal (2026-12-15), **revised by the later-pass review of the same date (§7): the ℓ ladder of §4 is withdrawn, and the calibration remark at the end of §1 and the reading of a/s as the preferred form are superseded.** Sections 1–6 are kept as written for the record. Nothing here is frozen, and no seed of any new namespace has been drawn. A later preregistration PR must freeze the arms, forms, tolerances and verdict rules before any run. Builds on E6 ([prereg + results](ISSUE37_CAUSAL_SET_E6_SCALEFREE_PREREG_20261214.md), run 49339920641, later-pass review PASS, merged 66715e3).
 
 ## 1. What E6 shows beyond its frozen verdicts (post hoc, same data; descriptive only)
 
@@ -53,3 +53,23 @@ At fixed L/ℓ the only remaining dimensionless parameters are ρℓ³ and the a
 ## 6. Evidence level
 
 §1 restates reviewed numerical observations from E6 (first bullet) and adds post-hoc descriptive fits on the same data (all other bullets). Those fits are hypotheses for E7, not evidence for H_ABS. §2–§4 are design proposals and projections. Gate 1 is not passed; Issue #37 is UNDECIDABLE.
+
+## 7. Later-pass review (2026-12-15, separate scheduled session): REVISE
+
+**Reproduced.** `posthoc_forms.json` is byte-identical when regenerated from the release tarball (sha256 dce9173a…). Independent code gives the same contrasts, cross-ℓ difference, class-matched values, joint-fit parameters and projections. H_SF is the worst of the forms tried.
+
+**Finding 1: the ℓ ladder would mostly repeat what E6 already shows.** Comparing ℓ = 24 and ℓ = 32 at the same absolute s needs no fit. In windows of width 4.8 on s ∈ [14.4, 96), the mean medians differ by −0.0005 to +0.0011, with a standard error of ≈ 0.001 ([`posthoc_collapse.json`](experiments/2026-12-14-causal-set-e6-scalefree/posthoc_collapse.json)). Windows share replicates and are strongly correlated, so this is about one independent comparison, not 17. The mean hop length s/H is 4.40–4.47 at both cutoffs, far below ℓ. The geodesics do not use hops near the cutoff, which would explain why ℓ drops out. At fixed x, ρℓ³ then acts only through s, and a contrast at ℓ = 16 is close to a foregone conclusion.
+
+**Finding 2: a/s is not the best two-parameter form, and μ depends on the choice.** Fits to the pooled window medians:
+
+| form | rms, s ≥ 14.4 | rms, s ≥ 24 | μ (s ≥ 24) |
+|---|---|---|---|
+| μ + a/s | 0.00140 | 0.00065 | 0.793 |
+| μ + a s^{−2/3} | 0.00032 | 0.00016 | 0.775 |
+| μ + a s^{−q}, q free | 0.00003 (q 0.73) | 0.00003 (q 0.73, bootstrap [0.69, 0.77]) | 0.780 |
+
+The fitted a of the 1/s form drifts from 1.60 to 1.86 as the lower end of the fit range rises from 14.4 to 38.4, so d − μs is not a constant offset over this range. The §1 calibration d_cal = (d − a)/μ should not be used. The width of d at fixed s grows like s^{0.29–0.30}. A sublinear correction and a growing width are what first-passage percolation would suggest; that is an interpretation, not a result. The quadratic form of §1 fits about as well as the power forms over the E6 range, so E6 does not select a functional form.
+
+**Consequence.** The open question is the form at larger s, not ℓ against ρ^{−1/3}. With ℓ irrelevant, a *small* cutoff reaches larger s at fixed N. The replacement design (ℓ = 16, L = 220, s up to 163, frozen predictions, 20 replicates) is in the [E7 preregistration draft](ISSUE37_CAUSAL_SET_E7_LONGRANGE_PREREG_20261215.md). It also tests cutoff independence at a third ℓ.
+
+**Evidence level.** Post-hoc description of seen E6 data, chosen after seeing it. Hypotheses for E7 only.
