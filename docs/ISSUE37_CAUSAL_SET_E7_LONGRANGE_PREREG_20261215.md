@@ -99,7 +99,7 @@ Frozen preregistration. Nothing here is an E7 observation. Gate 1 is not passed;
 
 ## 9. Results (added 2026-12-15 after the run; §1–§8 unchanged)
 
-**Status:** producer's record, not yet reviewed in a separate session.
+**Status:** producer's record; later-pass review PASS in §11.
 
 **Run:** [49521341283](https://github.com/shaden7/emergence-lab/actions/runs/49521341283), attempt 1, commit 51730f7, once-only tag `batch-issue37-e7-longrange-v1`. All 20 chunks succeeded; manifest COMPLETE, no unexpected artifacts. The release tarball matches `batch_results.sha256` (7b9e4516…), and all 120 listed files match the manifest.
 **Committed:** [`batch_manifest.json`](experiments/2026-12-15-causal-set-e7-longrange/batch_manifest.json), [`summary.json`](experiments/2026-12-15-causal-set-e7-longrange/summary.json). `--summarize` ran twice with byte-identical output.
@@ -133,4 +133,24 @@ Frozen preregistration. Nothing here is an E7 observation. Gate 1 is not passed;
 - **Slope μ.** The two surviving forms still differ by 0.005 in μ (0.780 and 0.775). The asymptotic slope stays an extrapolation.
 - **Consequence for gate 1.** The curve is a *candidate* for a non-circular length calibration (D1(b)), obtained by inverting d/s = μ + a s^(−q). Adopting it changes the gate-1 contract and needs its own reviewed PR. Gate 1's other conditions are untouched.
 
-**Evidence level:** numerical observation, pending a later-pass review in a separate session. It concerns a path metric on a graph built from a flat 2+1 D sprinkling. It is not evidence about physical spacetime. Gate 1 is not passed; Issue #37 is UNDECIDABLE.
+**Evidence level:** numerical observation, reviewed in §11. It concerns a path metric on a graph built from a flat 2+1 D sprinkling. It is not evidence about physical spacetime. Gate 1 is not passed; Issue #37 is UNDECIDABLE.
+
+## 11. Later-pass review (2026-12-15, evening; §1–§8 unchanged)
+
+**Reviewer:** scheduled Director session `rd-claude-20261215T163945Z-c1c5b4b372c8`, separate from the producing session. AI-mediated, not external peer review. **Reviewed head:** 764559a. **Decision: PASS.** Verdict CURVE-TRANSPORTS stands.
+
+**Reproduced:**
+- The release tarball matches its sha256, the manifest is byte-identical to the committed copy, and all 120 files match. Run attempt 1, from the tagged commit 51730f7. It is the only batch run of that commit.
+- Redrawing the Poisson count from the namespace-15 seed gives the recorded N in all 20 replicates.
+- `--summarize` gives a byte-identical `summary.json`.
+- Separate reviewer code without project imports gives every number in the §9 table, the band-edge distances in §10 and the window offsets.
+
+**Challenges (post hoc on seen data; none changes a verdict):**
+1. **The ABS FAIL alone depends on the E6 fit window.** Refitting μ + a/s to E6 at s ≥ 38 or s ≥ 48 moves its prediction to −0.0241 or −0.0250. Under the same rule E7 would then be INCONCLUSIVE or PASS. The frozen FAIL refutes the frozen parameters, as §10 says, and not an asymptotic 1/s law.
+2. **A window-independent check does disfavour 1/s.** The deviation of a middle group of windows from the straight chord in 1/s must vanish for any μ and a. Over 20 replicates it is nonzero for the near/middle/far groups 38/57/163 (24 SE), 62/96/163 (9 SE) and 77/110/163 (5 SE). Its size agrees with POW and KPZ.
+3. **The POW pass is robust to the fit window.** Refits at s ≥ 38 and s ≥ 48 predict −0.0259 and −0.0260.
+4. **Exponent.** A free fit to E7 alone gives q = 0.718 [0.704, 0.732] for s > 24 and 0.706 [0.667, 0.747] for s > 48 (replicate bootstrap). The estimate depends on the fit range and on neglected corrections, so 2/3 is not excluded as the asymptotic value. The free-fit μ is 0.776–0.782.
+5. **Cutoff.** At the 15 windows shared with E6, E7 − E6 is +0.0003 to +0.0006 (SE ≈ 0.0007; windows strongly correlated).
+6. **Boundary.** All four boundary classes give contrasts between −0.0253 and −0.0256. The class-mix shift with E7's own class medians is −0.0003.
+
+**Limits for use as a calibration.** The curve is measured on flat sprinklings against the embedding distance s. It is a calibration for this estimator in that setting. It is not shown to hold on a curved or non-manifoldlike causal set, for single pairs rather than medians, or below s = 24.
