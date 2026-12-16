@@ -57,8 +57,31 @@ def test_z2_ball_is_the_unsubdivided_case():
     assert [m.ball_sub(r, 1) for r in range(6)] == [m.ball_z2(r) for r in range(6)]
 
 
+@pytest.mark.parametrize("cells,level", [(5, 1), (4, 2), (3, 3)])
+def test_gasket_spectrum_matches_dense_matrix(cells, level):
+    adj = m.gasket_lattice(cells, level)[0].toarray()
+    z, w, vertices = m.gasket_spectrum(cells, level, 0.0)
+    assert len(adj) == vertices * cells ** 2 and w.sum() == pytest.approx(1)
+    p = adj / adj.sum(1, keepdims=True)
+    for t in (2, 3, 10, 51):
+        assert np.sum(w * (1 - z) ** t) == pytest.approx(np.trace(np.linalg.matrix_power(p, t)) / len(p), rel=1e-9)
+
+
+def test_gasket_balls_match_all_vertex_average():
+    adj, _ = m.gasket_lattice(9, 2)
+    dist = shortest_path(adj, unweighted=True)
+    balls = m.balls_gasket(2)
+    for r in range(16):                          # below wrapping on the 9-cell torus
+        assert balls[r] == pytest.approx((dist <= r).sum() / len(dist), rel=1e-12)
+
+
+def test_lifshitz_grid_is_converged_at_the_largest_time():
+    q = [m.slope_s(lambda t: m.q_lif(t, 64, mu), 16 * 64 ** 2) for mu in (m.mu_grid(m.NK_LIF), m.mu_grid(1536, 0.3))]
+    assert q[0] == pytest.approx(q[1], abs=1e-5)
+
+
 def test_committed_output_reproduces(capsys):
-    m.main((8, 16))                              # the larger lengths take about a minute
+    m.main((8, 16), (3, 4))                             # the larger lengths take about a minute
     new = json.loads(capsys.readouterr().out)
     old = json.loads((ROOT / "docs/experiments/2026-12-15-scale-separation-controls/controls.json").read_text())
     assert all(
@@ -67,3 +90,6 @@ def test_committed_output_reproduces(capsys):
         for n in new[k]:
             for c in ("d_s", "d_H"):
                 assert np.allclose(new[k][n][c], old[k][n][c], rtol=1e-9)
+    for n in new["GAS"]:
+        for c in new["GAS"][n]:
+            assert np.allclose(new["GAS"][n][c], old["GAS"][n][c], rtol=1e-9)
