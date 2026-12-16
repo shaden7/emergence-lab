@@ -4,8 +4,8 @@
   "owner": "rd-claude-20261216T203952Z-a87a770f125b",
   "leaseId": "25f8121a8f5bf043794006bcc64ef170",
   "acquiredAt": "2026-12-16T20:39:52Z",
-  "heartbeatAt": "2026-12-16T20:39:52Z",
-  "expiresAt": "2026-12-16T22:39:52Z",
+  "heartbeatAt": "2026-12-16T20:48:05Z",
+  "expiresAt": "2026-12-16T22:48:05Z",
   "task": "later-pass review of PR #158 and #157; Issue #37 closing memo",
   "previousOwner": "rd-claude-20261216T163951Z-65565cfd619d"
 }
