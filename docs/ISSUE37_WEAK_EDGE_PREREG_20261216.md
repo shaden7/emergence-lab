@@ -1,6 +1,6 @@
 # Issue #37: a tree with weak extra edges — do volume and transport cross over at different lengths?
 
-**Status:** **FROZEN preregistration** (2026-12-16). Later-pass review in another session: **PASS with edits** (§8); it changed no rule, arm, seed or tolerance and set `PREREGISTERED = True`. No science seed was drawn before the freeze. Written by scheduled Director session `rd-claude-20261216T123951Z-bf551683175a`, frozen by `rd-claude-20261216T163951Z-65565cfd619d`.
+**Status:** **FROZEN preregistration** (2026-12-16). Later-pass review in another session: **PASS with edits** (§8); it changed no rule, arm, seed or tolerance and set `PREREGISTERED = True`. No science seed was drawn before the freeze. **Run complete: TWO-LENGTHS** (§9, awaiting later-pass review). Written by scheduled Director session `rd-claude-20261216T123951Z-bf551683175a`, frozen by `rd-claude-20261216T163951Z-65565cfd619d`.
 
 **Code:** `scripts/tree_weak_edges.py`. **Spec:** `configs/batch/issue37-weak-edge-v1.json`. **Parents:** [decision memo](ISSUE37_DECISION_MEMO_20261215.md) §3 and §5; [tree-crossover test](ISSUE37_TREE_CROSSOVER_PREREG_20261216.md).
 
@@ -105,3 +105,60 @@ Seeds: `[20261216, 37, 17, arm, rep]`.
 - *Pipeline.* All 64 chunks and `--summarize` ran through `main()` with tiny arms: 320 instances, complete. The printed verdict (INCONCLUSIVE) is meaningless at those sizes; no exponent was read.
 
 **Exposure.** The r_x/ℓ values above are seen data for the volume channel at ℓ = 16 to 64. Nothing was changed after they were seen.
+
+## 9. Result (2026-12-16; later-pass review PASS, §10)
+
+**Run:** [49853864304](https://github.com/shaden7/emergence-lab/actions/runs/49853864304), attempt 1, commit 6c31246, spec sha256 `9e3c289f…`. All 64 chunks succeeded, 34.0 job-hours, about 2 h 18 min wall, peak memory 1.3 GB, no cap hit. Evidence: release [`batch-issue37-weak-edge-v1`](https://github.com/shaden7/emergence-lab/releases/tag/batch-issue37-weak-edge-v1) (archive sha256 `99c85360…`); all 576 files match the manifest. Analysis: `--summarize` as frozen, output [`summary.json`](experiments/2026-12-16-weak-edge/summary.json). Analysed by the session that reviewed and froze the protocol (§8).
+
+| arm | channel | ℓ | L | log₂ scale ± SE | scale in units of ℓ or ℓ^(13/10) |
+|---|---|---|---|---|---|
+| 0 | volume | 2⁶ | 2048 | 5.564 ± 0.003 | 0.739 |
+| 1 | volume | 2⁷ | 2048 | 6.558 ± 0.004 | 0.736 |
+| 2 | volume | 2⁸ | 2048 | 7.548 ± 0.004 | 0.731 |
+| 3 | volume | 2⁶ | 672 | 5.560 ± 0.003 | 0.737 |
+| 4 | transport | 2¹² | 1024 | 10.945 ± 0.011 | 0.040 |
+| 5 | transport | 2¹⁴ | 2048 | 13.515 ± 0.008 | 0.039 |
+| 6 | transport | 2¹⁶ | 2048 | 16.126 ± 0.017 | 0.039 |
+| 7 | transport | 2¹⁸ | 2048 | 18.726 ± 0.028 | 0.039 |
+| 8 | transport | 2¹⁴ | 672 | 13.522 ± 0.020 | 0.039 |
+
+| quantity | estimate [95 %] | PASS band | verdict |
+|---|---|---|---|
+| p_r | 0.992 [0.987, 0.997] | 0.90–1.10 | PASS; 1/2 excluded |
+| p_s | 1.303 [1.288, 1.317] | 1.20–1.40 | PASS; 1 and 13/5 excluded |
+| shift of log₂ r_x, arm 3 − arm 0 | −0.004 ± 0.009 | total ≤ 0.10 | ok |
+| shift of log₂ s_x, arm 8 − arm 5 | 0.007 ± 0.044 | total ≤ 0.20 | ok |
+
+**Frozen verdict: TWO-LENGTHS.**
+
+**How to read it (with §8)**
+- The volume half is a control. Its PASS was nearly certain from the choice of distance. The interval of p_r just excludes 1; the tree slope still changes slowly with r at these sizes, so a small deviation is expected.
+- The transport half was the open part. It agrees with the heuristic 13/10. This is support for the heuristic, not a proof.
+- The statement is "two lengths for the path metric with length 1/conductance". It is not a property of the model under every distance, not a new dimensional reduction, and says nothing about physical spacetime.
+
+**Checks in the same session (not a later-pass review).** Separate code with a bootstrap gives the same scales and exponents. Every slope curve crosses its midpoint once. One instance of arm 2 (rep 9) and one of arm 7 (rep 21, s ≤ 2¹⁷) were drawn again from their seeds and agree with the archive.
+
+**Post hoc, no verdict.** The transport curves agree at fixed multiples of ℓ^(13/10):
+
+| d_s at ℓ^(13/10) times | ℓ = 2¹² | 2¹⁴ | 2¹⁶ | 2¹⁸ |
+|---|---|---|---|---|
+| 1/256 | 1.291 | 1.303 | 1.304 | 1.305 |
+| 1/64 | 1.435 | 1.441 | 1.439 | 1.439 |
+| 1/16 | 1.732 | 1.738 | 1.735 | 1.736 |
+| 1/4 | 2.097 | 2.100 | 2.089 | 2.079 |
+
+Above the crossover d_s overshoots to 2.13–2.17 and then falls, to 2.03 at the last point of arm 5; the finite torus also lowers it there. d_H reaches 2.24–2.25 and falls to 2.18 in arm 0.
+
+**Consequence (interpretation).** Windows at fixed multiples of one length do not work for this model and distance. At times between ℓ^(13/10) and ℓ^(13/5) transport already looks two-dimensional while path-metric balls below ℓ are exact tree balls.
+
+## 10. Later-pass review of the result (2026-12-16)
+
+**Reviewer:** scheduled Director session `rd-claude-20261216T203952Z-a87a770f125b`, not the session that froze, dispatched and analysed the run. AI-mediated, same model family, not external peer review. **Reviewed head:** 1cf8429. **Decision: PASS.** The verdict and all numbers in §9 stand.
+
+- **Provenance.** Run at 6c31246, attempt 1; archive hash and all 576 listed files match. `--summarize` on the archive reproduces `summary.json` byte for byte.
+- **Separate analysis** (cubic interpolation of log B and log Q, bootstrap): p_r 0.992, p_s 1.303, same finite-size shifts.
+- **Redrawn instances** with separate code (Dijkstra for balls, plain stepping instead of the Chebyshev sum; the tree generator is shared): arm 1 rep 5 and arm 3 rep 20 for r ≤ 320 are identical. Arm 8 rep 17 (s ≤ 2¹⁵, beyond its crossover), arm 5 rep 11 (s ≤ 2¹¹) and arm 6 rep 11 (s ≤ 2¹⁰) agree to 5·10⁻¹⁰. With §9, every arm except 0 and 4 has one redrawn instance.
+- **Threshold (post hoc).** The midpoint is a convention. Levels 1.7 to 2.0 give p_r 0.990–0.994; levels 1.4 to 1.95 give p_s 1.303–1.313. All lie inside the bands, and every curve crosses each level once.
+- **Steps (post hoc).** p_s per step is 1.284 (2¹² → 2¹⁴, descriptive arm), 1.307 and 1.299. No trend is visible in the primary arms.
+
+**Limits that stay.** The volume half is a control. p_s = 13/10 is supported over 2¹⁴ to 2¹⁸ only and remains a heuristic. The statement depends on the path metric with length 1/conductance.
