@@ -106,7 +106,7 @@ Seeds: `[20261216, 37, 17, arm, rep]`.
 
 **Exposure.** The r_x/ℓ values above are seen data for the volume channel at ℓ = 16 to 64. Nothing was changed after they were seen.
 
-## 9. Result (2026-12-16; awaiting later-pass review)
+## 9. Result (2026-12-16; later-pass review PASS, §10)
 
 **Run:** [49853864304](https://github.com/shaden7/emergence-lab/actions/runs/49853864304), attempt 1, commit 6c31246, spec sha256 `9e3c289f…`. All 64 chunks succeeded, 34.0 job-hours, about 2 h 18 min wall, peak memory 1.3 GB, no cap hit. Evidence: release [`batch-issue37-weak-edge-v1`](https://github.com/shaden7/emergence-lab/releases/tag/batch-issue37-weak-edge-v1) (archive sha256 `99c85360…`); all 576 files match the manifest. Analysis: `--summarize` as frozen, output [`summary.json`](experiments/2026-12-16-weak-edge/summary.json). Analysed by the session that reviewed and froze the protocol (§8).
 
@@ -150,3 +150,15 @@ Seeds: `[20261216, 37, 17, arm, rep]`.
 Above the crossover d_s overshoots to 2.13–2.17 and then falls, to 2.03 at the last point of arm 5; the finite torus also lowers it there. d_H reaches 2.24–2.25 and falls to 2.18 in arm 0.
 
 **Consequence (interpretation).** Windows at fixed multiples of one length do not work for this model and distance. At times between ℓ^(13/10) and ℓ^(13/5) transport already looks two-dimensional while path-metric balls below ℓ are exact tree balls.
+
+## 10. Later-pass review of the result (2026-12-16)
+
+**Reviewer:** scheduled Director session `rd-claude-20261216T203952Z-a87a770f125b`, not the session that froze, dispatched and analysed the run. AI-mediated, same model family, not external peer review. **Reviewed head:** 1cf8429. **Decision: PASS.** The verdict and all numbers in §9 stand.
+
+- **Provenance.** Run at 6c31246, attempt 1; archive hash and all 576 listed files match. `--summarize` on the archive reproduces `summary.json` byte for byte.
+- **Separate analysis** (cubic interpolation of log B and log Q, bootstrap): p_r 0.992, p_s 1.303, same finite-size shifts.
+- **Redrawn instances** with separate code (Dijkstra for balls, plain stepping instead of the Chebyshev sum; the tree generator is shared): arm 1 rep 5 and arm 3 rep 20 for r ≤ 320 are identical. Arm 8 rep 17 (s ≤ 2¹⁵, beyond its crossover), arm 5 rep 11 (s ≤ 2¹¹) and arm 6 rep 11 (s ≤ 2¹⁰) agree to 5·10⁻¹⁰. With §9, every arm except 0 and 4 has one redrawn instance.
+- **Threshold (post hoc).** The midpoint is a convention. Levels 1.7 to 2.0 give p_r 0.990–0.994; levels 1.4 to 1.95 give p_s 1.303–1.313. All lie inside the bands, and every curve crosses each level once.
+- **Steps (post hoc).** p_s per step is 1.284 (2¹² → 2¹⁴, descriptive arm), 1.307 and 1.299. No trend is visible in the primary arms.
+
+**Limits that stay.** The volume half is a control. p_s = 13/10 is supported over 2¹⁴ to 2¹⁸ only and remains a heuristic. The statement depends on the path metric with length 1/conductance.
