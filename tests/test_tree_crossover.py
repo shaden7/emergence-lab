@@ -72,6 +72,22 @@ def test_crossover_takes_the_last_upward_crossing():
     assert np.isnan(m.crossover(x, np.ones(6), 1.5)) and np.isnan(m.crossover(x, np.full(6, 2.0), 1.5))
 
 
+def test_crossover_ignores_the_finite_size_drop_beyond_the_maximum():
+    """Regression: on a finite torus d_s falls to 0 once the walk has mixed. The first draft returned nan for that curve."""
+    x = 2.0 ** np.arange(7)
+    assert m.crossover(x, np.array([1, 1.5, 2, 2.1, 1.9, 1.0, 0.2]), 1.75) == pytest.approx(1.5)
+    assert m.crossover(x, np.array([1, 1.5, 2, 2.1, 1.0, 1.8, 0.2]), 1.75) == pytest.approx(1.5)
+
+
+def test_work_items_cover_the_design_once():
+    assert sorted(m.ITEMS) == [(a, i) for a in m.ARMS for i in range(m.REPS[a])]
+    assert len(m.ITEMS) == 3 * 96
+    small, large = m.FINITE_SIZE_PAIR
+    assert m.ARMS[small][0] == m.ARMS[large][0]
+    ratio = {a: side / lam ** 0.8 for a, (lam, side, *_) in m.ARMS.items()}
+    assert ratio[small] <= min(ratio[a] for a in m.PRIMARY) + 0.01
+
+
 def test_verdict_rules():
     assert m.verdict(0.95, 1.05, 1, 0.1) == "PASS"
     assert m.verdict(0.85, 1.05, 1, 0.1) == "INCONCLUSIVE"
@@ -95,12 +111,12 @@ def test_summarize_end_to_end_on_synthetic_curves(tmp_path):
             r = np.arange(1, r_max + 1)
             t = m.time_grid(log2_s)
             b0 = r ** 1.6 * (1 + (r / rx) ** 4) ** 0.1
-            q0 = t ** (-8 / 13) * (1 + (t / rx ** z) ** 2) ** (-(5 / 13) / 2)
-            for i in range(m.REPS):
+            q0 = t ** (-8 / 13) * (1 + (t / (0.1 * rx ** z)) ** 2) ** (-(5 / 13) / 2)
+            for i in range(m.REPS[a]):
                 f = np.exp(0.002 * rng.normal(size=2))
                 doc = {"meta": {"arm": a, "rep": i, "timing": False},
                        "data": {"balls": [1, *(b0 ** f[0])], "times": t.tolist(), "q": (q0 ** f[1]).tolist()}}
-                (tmp_path / f"instance_{a}_{i:02d}.json").write_text(json.dumps(doc))
+                (tmp_path / f"instance_{a}_{i:03d}.json").write_text(json.dumps(doc))
         return m.summarize([str(tmp_path)])
 
     good = write(1.0, 2.6)
@@ -109,7 +125,7 @@ def test_summarize_end_to_end_on_synthetic_curves(tmp_path):
     bad = write(0.625, 2.0 / 0.625)
     assert bad["verdicts"] == {"p_r": "FAIL", "p_s": "FAIL"}
     assert bad["overall"] == "NOT-AS-PREDICTED"
-    (tmp_path / "instance_0_00.json").unlink()
+    (tmp_path / "instance_0_000.json").unlink()
     assert m.summarize([str(tmp_path)])["overall"] == "INCOMPLETE"
 
 

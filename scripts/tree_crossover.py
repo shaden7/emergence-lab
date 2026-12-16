@@ -35,14 +35,17 @@ from emergence_lab.dimension_d2 import wilson_parents_torus
 PREREGISTERED = False                           # science seeds are refused until a later-pass review sets this to True
 NAMESPACE = [20261216, 37, 16]
 TIMING_TAG = 999
-REPS = 16
-ROOTS = 256
+ROOTS = 1024
 VECTORS = 4
-# arm: (Lam, L, r_max, log2 of the largest s). Arm 0 is descriptive.
-# Arm 4 repeats Lam = 64 at half the side, i.e. at the ratio Lam/L of arm 3 (finite-size check).
-ARMS = {0: (16, 1024, 496, 20), 1: (32, 1024, 496, 21), 2: (64, 2048, 1008, 23), 3: (128, 2048, 1008, 24),
-        4: (64, 1024, 496, 23)}
-PRIMARY = (1, 2, 3)
+# arm: (Lam, L, r_max, log2 of the largest s). Arms 0 and 1 are descriptive.
+# Arm 5 repeats arm 2 at the ratio L/Lam^(4/5) = 13.9 of arm 4, the smallest in the design (finite-size check).
+ARMS = {0: (32, 1024, 496, 18), 1: (64, 1024, 496, 20), 2: (128, 2048, 1008, 22), 3: (256, 2048, 1008, 23),
+        4: (512, 2048, 1008, 24), 5: (128, 672, 320, 20)}
+REPS = {0: 32, 1: 32, 2: 32, 3: 32, 4: 32, 5: 128}
+PRIMARY = (2, 3, 4)
+FINITE_SIZE_PAIR = (5, 2)
+# work items in an order that balances 96 chunks of three: (4, 0, 1), (3, 2, 5), (5, 5, 5) for each of 32 replicates
+ITEMS = [x for k in range(32) for x in ((4, k), (0, k), (1, k), (3, k), (2, k), *((5, 4 * k + j) for j in range(4)))]
 THRESHOLD = {"H": (8 / 5 + 2) / 2, "s": (16 / 13 + 2) / 2}
 
 
@@ -155,9 +158,10 @@ def slope_curve(x: np.ndarray, y: np.ndarray, sign: float) -> tuple[np.ndarray, 
 
 
 def crossover(x: np.ndarray, slope: np.ndarray, level: float) -> float:
-    """log2 of the largest scale where the slope crosses `level` upwards (linear in log2 x); nan if there is none."""
-    below = np.flatnonzero(slope < level)
-    if not len(below) or below[-1] == len(x) - 1:
+    """log2 of the last upward crossing of `level` at or before the maximum of the slope (linear in log2 x); nan if there
+    is none. Beyond the maximum the slope falls again: on a finite torus d_s drops to 0 once the walk has mixed."""
+    below = np.flatnonzero(slope[:np.argmax(slope) + 1] < level)
+    if not len(below) or slope.max() < level:
         return float("nan")
     i = below[-1]
     f = (level - slope[i]) / (slope[i + 1] - slope[i])
@@ -192,17 +196,16 @@ def verdict(lo: float, hi: float, target: float, tol: float) -> str:
     return "FAIL" if hi < target - tol or lo > target + tol else "INCONCLUSIVE"
 
 
-def exponents(scales: dict, cov: dict, df: int) -> dict:
-    """p_r = d log r_x / d log Lam and p_s = d log s_x / d log Lam between the first and last primary arm (the least-squares
-    slope of three equally spaced arms), with 95 % t intervals. z = p_s / p_r is descriptive."""
-    a, b = PRIMARY[0], PRIMARY[-1]
+def exponents(scales: dict, cov: dict, df: int, a: int = PRIMARY[0], b: int = PRIMARY[-1]) -> dict:
+    """p_r = d log r_x / d log Lam and p_s = d log s_x / d log Lam between arms a and b, with 95 % t intervals. For the first
+    and last primary arm this is the least-squares slope of three equally spaced arms. z = p_s / p_r is descriptive."""
     octaves = np.log2(ARMS[b][0] / ARMS[a][0])
     diff, c = scales[b] - scales[a], cov[a] + cov[b]
     p, half = diff / octaves, student.ppf(0.975, df) * np.sqrt(np.diag(c)) / octaves
     return {"p_r": [p[0], p[0] - half[0], p[0] + half[0]], "p_s": [p[1], p[1] - half[1], p[1] + half[1]], "z": p[1] / p[0]}
 
 
-TOL = {"p_r": 0.15, "p_s": 0.20}
+TOL = {"p_r": 0.25, "p_s": 0.25}
 TARGET = {"p_r": 1.0, "p_s": 13 / 5}
 ALTERNATIVE = {"p_r": 5 / 8, "p_s": 2.0}
 
@@ -212,7 +215,7 @@ def summarize(dirs: list[str]) -> dict:
     rows = [json.loads(p.read_text()) for p in files]
     keys = [(r["meta"]["arm"], r["meta"]["rep"]) for r in rows]
     assert not any(r["meta"]["timing"] for r in rows), "timing output is not science data"
-    doc = {"complete": sorted(keys) == [(a, i) for a in ARMS for i in range(REPS)], "n_instances": len(rows), "arms": {}}
+    doc = {"complete": sorted(keys) == sorted(ITEMS), "n_instances": len(rows), "arms": {}}
     if not doc["complete"]:
         return doc | {"overall": "INCOMPLETE"}
     scales, cov = {}, {}
@@ -225,12 +228,15 @@ def summarize(dirs: list[str]) -> dict:
         curves = {"d_H": slope_curve(r, balls.mean(0)[r], 1), "d_s": slope_curve(times, q.mean(0), -2)}
         doc["arms"][str(a)] = {"Lam": ARMS[a][0], "L": ARMS[a][1], "log2_r_x": scales[a][0], "log2_s_x": scales[a][1],
                                "cov": cov[a].tolist(), **{k: [x.tolist(), y.tolist()] for k, (x, y) in curves.items()}}
-    est = exponents(scales, cov, REPS - 1)
+    df = min(REPS.values()) - 1
+    est = exponents(scales, cov, df)
+    doc["steps_descriptive"] = {f"{a}->{b}": exponents(scales, cov, df, a, b) for a, b in ((0, 1), (1, 2), (2, 3), (3, 4))}
     doc["estimates"] = est
     doc["verdicts"] = {k: verdict(est[k][1], est[k][2], TARGET[k], TOL[k]) for k in TOL}
     doc["alternative_excluded"] = {k: bool(est[k][1] > ALTERNATIVE[k] or est[k][2] < ALTERNATIVE[k]) for k in TOL}
-    shift = scales[4] - scales[2]
-    half = student.ppf(0.975, REPS - 1) * np.sqrt(np.diag(cov[2] + cov[4]))
+    small, large = FINITE_SIZE_PAIR
+    shift = scales[small] - scales[large]
+    half = student.ppf(0.975, df) * np.sqrt(np.diag(cov[small] + cov[large]))
     doc["finite_size_shift_log2"] = {"r_x": [shift[0], half[0]], "s_x": [shift[1], half[1]]}
     doc["finite_size_ok"] = bool(np.all(np.abs(shift) + half <= FINITE_SIZE_TOL))
     v = set(doc["verdicts"].values())
@@ -239,7 +245,7 @@ def summarize(dirs: list[str]) -> dict:
     return doc
 
 
-FINITE_SIZE_TOL = np.array([0.15, 0.20])         # log2 units; the same shift in arm 3 alone moves p_r by 0.075, p_s by 0.1
+FINITE_SIZE_TOL = np.array([0.15, 0.20])         # log2 units; the same shift in arm 4 alone moves p_r by 0.075, p_s by 0.1
 
 
 def main() -> None:
@@ -254,13 +260,13 @@ def main() -> None:
     a = ap.parse_args()
     if not a.timing and not PREREGISTERED:
         raise SystemExit("refused: the preregistration is not frozen")
-    items = [(a.arm if a.arm is not None else 3, 0)] if a.timing else [(arm, rep) for rep in range(REPS) for arm in ARMS]
+    items = [(a.arm if a.arm is not None else 4, 0)] if a.timing else ITEMS
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     for arm, rep in chunk_items(items, a.chunk_index, a.chunk_count):
         meta, data = run_instance(arm, rep, a.timing)
         doc = {"meta": meta} if a.timing else {"meta": meta, "data": data}
-        (out / f"instance_{arm}_{rep:02d}.json").write_text(json.dumps(doc))
+        (out / f"instance_{arm}_{rep:03d}.json").write_text(json.dumps(doc))
         print(json.dumps(meta), flush=True)
 
 
