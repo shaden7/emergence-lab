@@ -36,7 +36,7 @@ Both channels decrease towards short scales. The frozen rule guards against this
 
 Use models with a second length Λ that can be varied independently of the spacing a. Put the UV and IR windows at fixed multiples of Λ (radii) and of the crossover time t_Λ (times). Then increase Λ/a.
 
-**t_Λ is not Λ² in general.** A walk needs about Λ^(d_w) steps to cover graph distance Λ, where d_w is the walk dimension *below* Λ. It is 2 for SUB, log 5/log 2 ≈ 2.32 for a Sierpinski gasket and 13/5 for the 2D uniform spanning tree ([Barlow & Masson](https://arxiv.org/pdf/0912.4765), Theorem 1.4). For LIF, t_Λ = Λ² follows from the operator. With windows at fixed multiples of Λ² and d_w > 2, the IR window slides into the short-scale regime as Λ grows. The contrast then goes to zero although the reduction is real. d_w must be known or fixed before the target run.
+**t_Λ is not Λ² in general.** It is set by volume times resistance at scale Λ. If nothing special sits at Λ itself, this is Λ^(d_w), where d_w is the walk dimension *below* Λ. A bottleneck at Λ changes it: blocks of side Λ in 3D joined by single edges have d_w = 2 inside, but t_Λ ~ Λ³. The walk dimension d_w is 2 for SUB, log 5/log 2 ≈ 2.32 for a Sierpinski gasket and 13/5 for the 2D uniform spanning tree ([Barlow & Masson](https://arxiv.org/pdf/0912.4765), Theorem 1.4). For LIF, t_Λ = Λ² follows from the operator. With windows at fixed multiples of Λ² and d_w > 2, the IR window slides into the short-scale regime as Λ grows. In the limit the reduction is lost from the windows although it is real. At moderate Λ the loss can be slow and hard to see. t_Λ must be known or fixed before the target run.
 
 - **Reduction at Λ:** the UV−IR contrast converges to a nonzero value beyond its margin.
 - **Discreteness effect:** the contrast in those windows goes to zero.
@@ -61,7 +61,7 @@ Deterministic computations, no sampling. Values for Λ/a = 8, 16, 32, 64:
 | | d_H at r = Λ/8 | 1.090 | 1.355 | 1.492 | 1.562 |
 | | d_H at r = 4 Λ | 2.035 | 2.046 | 2.051 | 2.053 |
 
-For GAS, t_Λ = 5^n with Λ = 2^n. Its short-scale values are d_H = 1.585 and d_s = 1.365.
+For GAS, t_Λ = 5^n with Λ = 2^n. Its short-scale values are d_H = 1.585 and d_s = 1.365. Times are rounded to integers: t_Λ/64 is s = 2 at Λ = 8, so the 1.795 there is a lattice-scale value.
 
 **Time unit, GAS.** d_s at one unit of time, for growing Λ/a:
 
@@ -73,7 +73,7 @@ For GAS, t_Λ = 5^n with Λ = 2^n. Its short-scale values are d_H = 1.585 and d_
 **What this shows (exact for these controls):**
 - SUB reduces in both channels, and both contrasts survive Λ/a → 64. A positive control for the conjunction exists.
 - LIF reduces in transport only. Its d_H contrast shrinks from −0.60 to −0.09, the lattice artefact of Z². So the two channels can disagree at a genuine second scale. Agreement cannot be assumed.
-- GAS reduces in both channels with a short-scale walk dimension other than 2. Its windows collapse in units of t_Λ and drift in units of Λ². At s = 16 Λ² the drift is still invisible up to Λ/a = 512, because 16 (4/5)^n falls slowly. It would be faster for the spanning tree, where Λ²/t_Λ = Λ^(−3/5).
+- GAS reduces in both channels with a short-scale walk dimension other than 2. Its windows collapse in units of t_Λ and drift in units of Λ². At s = 16 Λ² the drift is small up to Λ/a = 512 (2.009 to 2.045, against 2.004–2.005 at 16 t_Λ) and at first points away from the gasket value. The loss needs much larger Λ, because 16 (4/5)^n falls slowly. In the limit the contrast vanishes only up to small oscillations (a separate uncommitted decimation check). It would be faster for the spanning tree, where Λ²/t_Λ = Λ^(−3/5).
 - At Λ/a = 8 the d_H contrast of LIF looks like a reduction. One value of Λ is not enough.
 
 **Limits.** All three are built by hand, so their reductions are inputs and not discoveries. LIF is not a Markov process; its Q is a heat trace. It is a lattice analogue of the z = 2 case of [Hořava 2009](https://arxiv.org/abs/0902.3657), where the spectral dimension 1 + D/z flows with the operator. The contrast between operator and graph is therefore known physics.
@@ -94,9 +94,9 @@ For GAS, t_Λ = 5^n with Λ = 2^n. Its short-scale values are d_H = 1.585 and d_
 
 The first is the proposed start: both expected contrasts are large (0.4 and 0.77), and the tree end has existing records: D2 for volume growth (GO within limits), S1/S1b for transport (qualified; size stability not certified).
 
-**Crossover length of the first model (heuristic, not a proof and not tested).** An added edge matters at Euclidean scale R only if it joins branches that are separate up to scale R. Such edges lie along branch boundaries, which have the dimension 5/4 of a loop-erased walk, because the dual of a planar spanning tree is again one. A box of side R holds about ε R^(5/4) of them. This reaches one at ξ ~ ε^(−4/5). Graph distance along the tree grows as R^(5/4), so **Λ ~ ξ^(5/4) ~ 1/ε** and t_Λ ~ ε^(−13/5). The amplitudes are unknown.
+**Crossover length of the first model (heuristic, not a proof and not tested).** An added edge matters at Euclidean scale R only if it joins branches that are separate up to scale R. Such edges lie along branch boundaries, which have the dimension 5/4 of a loop-erased walk, because the dual of a planar spanning tree is again one. (On the torus this holds only locally, for R well below the side.) A box of side R holds about ε R^(5/4) of them. This reaches one at ξ ~ ε^(−4/5). Graph distance along the tree grows as R^(5/4), so **Λ ~ ξ^(5/4) ~ 1/ε** and t_Λ ~ ε^(−13/5). The amplitudes are unknown.
 
-**Target scale for it (planning assumption, §3a item 1).** Windows from Λ/8 to 4Λ in r need balls up to 8Λ. With Λ = 32 and 64 and no wrapping, the torus side must exceed 16Λ, so L ≥ 1024, or about 10⁶ vertices. That side is a safe bound, because graph distance is never shorter than lattice distance. With t_Λ = Λ^(13/5) the IR window at Λ = 64 needs about 16 × 5·10⁴ ≈ 8·10⁵ half-time steps. Stepwise evolution at that length is expensive; a polynomial (Chebyshev) evaluation of P^(2s) needs far fewer products. Cost is unmeasured.
+**Target scale for it (planning assumption, §3a item 1).** Windows from Λ/8 to 4Λ in r need balls up to 8Λ. With Λ = 32 and 64 and no wrapping, the torus side must exceed 16Λ, so L > 1024, or a little over 10⁶ vertices. For balls that side is a safe bound, because graph distance is never shorter than lattice distance. Wrapping of the walk needs its own check. With t_Λ = Λ^(13/5) the IR window at Λ = 64 needs about 16 × 5·10⁴ ≈ 8·10⁵ half-time steps, and d_s there also needs Q at twice that time. Stepwise evolution at that length is expensive; a polynomial (Chebyshev) evaluation of P^(2s) needs far fewer products. Cost is unmeasured.
 
 **What would refute the approach.** If the crossover of the first model does not collapse when windows are scaled by one length, or if the two channels need different lengths, the criterion needs a length per channel.
 
@@ -131,3 +131,5 @@ The first is the proposed start: both expected contrasts are large (0.4 and 0.77
 **Scope of the decision.** Issue #37 lists "undecidable with the available resources" as a valid outcome and allows a revised scope. The dropped d_s-only UIPT run could at most give a description, not a verdict. Its sampler and design records stay usable.
 
 **Citations.** Hořava, Barlow–Masson, Belenchia et al. and 2604.14122 were checked on fetched pages, the last one in part.
+
+**Second check of the revision.** A separate tool-backed skeptic pass on 0c25a02 (same model family, not external review) returned PASS with edits. Its own code reproduces the GAS entries at Λ = 8 and 16. It found three overstatements, now corrected: t_Λ = Λ^(d_w) fails with a bottleneck at Λ; the GAS drift at 16 Λ² is small, not invisible; and the cost and size statements were slightly low. It could not break Λ ~ 1/ε.
