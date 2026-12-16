@@ -2,6 +2,40 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — E7 run verified complete (CURVE-TRANSPORTS, unreviewed); results PR #151 and UIPT target-scale PR #150 opened (2026-12-15, afternoon, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261215T083942Z-c05a1565ad7b` released (idle). Main 2d10ef2 matched its handoff. Open PRs: none. Run 49521341283 was still running (1 of 20 chunks done) and finished with success at ≈ 13:42.
+
+**E7 verification (run [49521341283](https://github.com/shaden7/emergence-lab/actions/runs/49521341283), from 51730f7):**
+- Attempt 1; all 20 chunks succeeded; manifest COMPLETE.
+- Release tarball matches its sha256; all 120 files match the manifest.
+- `--summarize` ran twice with byte-identical output. Separate code without project imports gives the same verdicts (same session, so not an independent review).
+
+**Numerical observation (frozen rules):**
+- T1 contrast −0.02577 [−0.02637, −0.02522]: POW PASS (pred. −0.02578), ABS FAIL (−0.02253), KPZ PASS (−0.02663), tolerance 0.0015.
+- T2 level 0.83726 [0.83641, 0.83858] vs 0.83665 ± 0.005: PASS.
+- Class [16, 24): POW PASS, ABS FAIL, KPZ INCONCLUSIVE; not boundary-limited. Controls pass.
+- **Overall CURVE-TRANSPORTS.**
+- Caveats: the exponent is not resolved; window medians sit 0.0004–0.0012 above the power law, which mostly cancels in the contrast.
+
+**PR #151 (proposed, unreviewed)**, head 764559a, CI success: prereg §9–§10, manifest, `summary.json`. §1–§8 unchanged.
+
+**PR #150 (proposed, unreviewed)**, head 6c85425, CI success: UIPT target-scale statement, no seeds drawn.
+- d_s: R = 20 suffices; 1700–3500 maps (≈ 31–63 CPU-h) resolve 0.05 beyond δ.
+- d_H: needs R ≈ 56–61 under an offset-form planning assumption; the frozen sampler already fails at R = 24.
+- Hypothesis for review: the UIPT has no scale besides its edge length, so it can serve as an estimator control but not support ROBUST.
+
+Both PRs were written by this session, so it did not review or merge them.
+
+**Evidence level:** E7 = numerical observation pending review. Gate 1 not passed; Issue #37 UNDECIDABLE.
+
+**Compute:**
+- Hosted runners: E7, 49.1 job-hours (98–173 min per replicate, peak RSS 7.75 GB; projection was ≈ 35), plus CI.
+- Sandbox (2 vCPU): a few CPU-min. No sandbox-runnable frozen job existed, so cores were idle for ≈ 1 h while waiting on E7.
+- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261215T123951Z-51dca3229f3a: start 2026-12-15T12:39:38Z, end 2026-12-15T13:52:38Z, duration 73 min
+
 ## Research Director handoff — PR #149 integrated (E7 preregistration frozen; second later-pass review PASS); once-only E7 run dispatched (2026-12-15, morning, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261215T043936Z-bffc2aa127ea` released (idle). Main 0795e00 matched its handoff. Open PRs: #149 only (CI success on 7bb7438). Probe run 49466615600, "running" in the last handoff, had **failed** after 35 min.

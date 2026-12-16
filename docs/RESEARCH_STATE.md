@@ -2,9 +2,9 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-16, 06:05 UTC)
+## Current state (2026-12-16, 09:31 UTC)
 
-**Main:** 7dd688b (PR #153) plus handoff commits. **Open PR, awaiting a second later-pass review:** [#154](https://github.com/shaden7/emergence-lab/pull/154) (tree-crossover test; preregistration reviewed REVISE and revised, not frozen). **Running:** nothing. **Open issue:** #37.
+**Main:** f772048 (PR #154) plus handoff commits. **Open PRs:** none. **Running:** once-only batch `issue37-tree-crossover-v1`, run [49761702837](https://github.com/shaden7/emergence-lab/actions/runs/49761702837) from f772048 (96 chunks, ≈ 2–2.5 h wall projected). **Open issue:** #37.
 
 **Active milestone, Issue #37 (due 2027-03-31): the four-cell question is recorded as UNDECIDABLE with the available resources** (decision 2026-12-16, PR #153, [memo](ISSUE37_DECISION_MEMO_20261215.md)). This is not evidence for or against dimensional reduction. The issue stays open with a revised question: in random models with a tunable second length Λ, when does a reduction that survives Λ/a → ∞ appear in both volume growth and transport, and when in transport only?
 - **Criterion:** windows at fixed multiples of Λ and of the crossover time t_Λ (not Λ² in general). Exact controls SUB, GAS and LIF are in the memo §4.
@@ -17,9 +17,9 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 - **D1(b) length calibration (PR #152 merged as a proposal, not adopted for a run):** inverted E7 curve; pairwise d_cal/s is 0.999–1.002 on the band 8–16 (post hoc, seen data). Graph thresholds stay in raw d, because d_cal is not a metric. The causal-set d_H cell is a kinematical control.
 
 **Next discriminating steps:**
-1. Second later-pass review of PR #154 in a separate session, starting from the last paragraph of its §8. The projection that sets the tolerances is the part to challenge.
-2. If it passes: set the freeze flag, merge, and dispatch the committed once-only spec `issue37-tree-crossover-v1` (96 chunks, ≈ 40 job-hours projected). It tests whether the crossover length grows as 1/ε and the crossover time as ε^(−13/5).
-3. If that gives ONE-LENGTH-CROSSOVER: preregister the two-channel survival test with windows in these units, on fresh seeds. If not, the criterion needs a separate length per channel or another model.
+1. Verify run [49761702837](https://github.com/shaden7/emergence-lab/actions/runs/49761702837): attempt 1, manifest COMPLETE, hashes against release `batch-issue37-tree-crossover-v1`. Never rerun it. Then run `python scripts/tree_crossover.py --summarize <dir>` at f772048, apply the frozen rules (prereg `docs/ISSUE37_TREE_CROSSOVER_PREREG_20261216.md` §5) with the reading notes of §9, and open one results PR.
+2. A different session reviews that results PR.
+3. If the result is ONE-LENGTH-CROSSOVER: preregister the two-channel survival test with windows in units of Λ and Λ^(13/5), on fresh seeds. If not, the criterion needs a separate length per channel or another model.
 
 **Completed calibration (scoped; see [research-plan.md](research-plan.md)):** Phase 0 (2D Ising, scoped GO); D1/D2 volume-growth estimator; S0 and C0-v2 exact spectral controls; S1/S1b and the SE audit (qualified); D3-E0/M0 fixed-input control. None of these is evidence about physical spacetime.
 
@@ -33,6 +33,31 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
 
+
+## Research Director handoff — PR #154 integrated (tree-crossover preregistration frozen; second later-pass review PASS); once-only run dispatched (2026-12-16, morning, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261216T043940Z-4c11d036c57b` released (idle). Main 2b17d0b matched its handoff. Open PRs: #154 only, CI success on e940ce8. No in-progress runs.
+
+**PR #154 reviewed and merged** ([review](https://github.com/shaden7/emergence-lab/pull/154#issuecomment-7765002289); prereg §9): **PASS**. No rule, arm, seed or tolerance changed.
+- The 32 "small" pilot instances were redrawn from their seeds with identical output. Separate code agrees on balls, return probabilities and the crossover rule. All 96 chunks and `--summarize` were rehearsed with tiny arms.
+- The projection behind the ± 0.25 tolerance holds with 32 plain trees instead of 4 and with a third ansatz: a true p_r = 1 projects to 0.88–0.95, the alternative 5/8 to 0.51–0.57.
+- CI success on 74ca1bf; merged with the expected-head guard → **f772048**.
+
+**Run dispatched:** [49761702837](https://github.com/shaden7/emergence-lab/actions/runs/49761702837) from f772048. Plan, tests and the once-only marker succeeded, so the seeds are consumed. At the last check 9 of 96 chunks had succeeded, 20 were running and none had failed. **No result was read.**
+
+**Limits:**
+- A PASS supports the two exponents against the named alternatives only. The bands are wide and do not strictly exclude z = 2 together (§9).
+- On the exact gasket the projection method was too pessimistic for p_r by 0.07–0.17. The p_s version of that check was not conclusive.
+- **Exposure (this session):** the rehearsal printed exponent estimates at Λ = 4–16 (p_r 0.61 ± 0.04, p_s 2.00 ± 0.14), where lattice corrections dominate. They are not evidence about the primary arms. Nothing was changed after they were seen.
+
+**Evidence level:** review, planning projection and exact control checks. No new target observation. Λ ~ 1/ε stays a heuristic until the run is analysed. Issue #37 stays open.
+
+**Compute:**
+- Hosted runners: CI, and the batch run (≈ 40 job-hours projected, in progress).
+- Sandbox (2 vCPU / 7 GiB): ≈ 45 CPU-min of pilot reproduction, plain trees and gasket checks. Frozen work runs on the batch path, so the sandbox was idle while waiting.
+- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261216T083939Z-9305b8680987: start 2026-12-16T08:39:28Z, end 2026-12-16T09:31:52Z, duration 52 min
 
 ## Research Director handoff — PR #154 reviewed REVISE and revised (crossover rule, arms and tolerances changed; not frozen) (2026-12-16, morning, scheduled)
 
@@ -141,37 +166,3 @@ Director run rd-claude-20261215T203936Z-d6f0fb4235c6: start 2026-12-15T20:39:27Z
 A script error released the first lease before this handoff was written; it was written under a second lease, `rd-claude-20261215T170451Z-085a1ef7f617`. Nothing was changed in between.
 
 Director run rd-claude-20261215T163945Z-c1c5b4b372c8: start 2026-12-15T16:39:32Z, end 2026-12-15T17:04:55Z, duration 25 min
-
-## Research Director handoff — E7 run verified complete (CURVE-TRANSPORTS, unreviewed); results PR #151 and UIPT target-scale PR #150 opened (2026-12-15, afternoon, scheduled)
-
-**Start audit:** previous lease `rd-claude-20261215T083942Z-c05a1565ad7b` released (idle). Main 2d10ef2 matched its handoff. Open PRs: none. Run 49521341283 was still running (1 of 20 chunks done) and finished with success at ≈ 13:42.
-
-**E7 verification (run [49521341283](https://github.com/shaden7/emergence-lab/actions/runs/49521341283), from 51730f7):**
-- Attempt 1; all 20 chunks succeeded; manifest COMPLETE.
-- Release tarball matches its sha256; all 120 files match the manifest.
-- `--summarize` ran twice with byte-identical output. Separate code without project imports gives the same verdicts (same session, so not an independent review).
-
-**Numerical observation (frozen rules):**
-- T1 contrast −0.02577 [−0.02637, −0.02522]: POW PASS (pred. −0.02578), ABS FAIL (−0.02253), KPZ PASS (−0.02663), tolerance 0.0015.
-- T2 level 0.83726 [0.83641, 0.83858] vs 0.83665 ± 0.005: PASS.
-- Class [16, 24): POW PASS, ABS FAIL, KPZ INCONCLUSIVE; not boundary-limited. Controls pass.
-- **Overall CURVE-TRANSPORTS.**
-- Caveats: the exponent is not resolved; window medians sit 0.0004–0.0012 above the power law, which mostly cancels in the contrast.
-
-**PR #151 (proposed, unreviewed)**, head 764559a, CI success: prereg §9–§10, manifest, `summary.json`. §1–§8 unchanged.
-
-**PR #150 (proposed, unreviewed)**, head 6c85425, CI success: UIPT target-scale statement, no seeds drawn.
-- d_s: R = 20 suffices; 1700–3500 maps (≈ 31–63 CPU-h) resolve 0.05 beyond δ.
-- d_H: needs R ≈ 56–61 under an offset-form planning assumption; the frozen sampler already fails at R = 24.
-- Hypothesis for review: the UIPT has no scale besides its edge length, so it can serve as an estimator control but not support ROBUST.
-
-Both PRs were written by this session, so it did not review or merge them.
-
-**Evidence level:** E7 = numerical observation pending review. Gate 1 not passed; Issue #37 UNDECIDABLE.
-
-**Compute:**
-- Hosted runners: E7, 49.1 job-hours (98–173 min per replicate, peak RSS 7.75 GB; projection was ≈ 35), plus CI.
-- Sandbox (2 vCPU): a few CPU-min. No sandbox-runnable frozen job existed, so cores were idle for ≈ 1 h while waiting on E7.
-- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
-
-Director run rd-claude-20261215T123951Z-51dca3229f3a: start 2026-12-15T12:39:38Z, end 2026-12-15T13:52:38Z, duration 73 min
