@@ -8,7 +8,7 @@ Per instance:
  Q(s)  (1/N) tr P^{2s}, Hutchinson estimate with +-1 vectors. P^{2s} is applied through its Chebyshev expansion, so one
        recursion gives all s. The truncated weight is below 1e-12.
 d_H(r) = log2[B(2r)/B(r)]; d_s(s) = -2 log2[Q(2s)/Q(s)], both from instance means. The crossover scale of a channel is the
-largest scale at which its slope is below the midpoint between the short- and the large-scale value.
+last upward crossing of the midpoint between the short- and the large-scale value, at or before the maximum of the slope.
 
 Usage (batch chunk contract): python scripts/tree_crossover.py --chunk-index i --chunk-count n --out DIR [--timing]
        python scripts/tree_crossover.py --summarize DIR [DIR ...] > summary.json
@@ -32,7 +32,7 @@ from scipy.stats import t as student
 from emergence_lab.batch_spec import add_chunk_arguments, chunk_items
 from emergence_lab.dimension_d2 import wilson_parents_torus
 
-PREREGISTERED = False                           # science seeds are refused until a later-pass review sets this to True
+PREREGISTERED = True                            # frozen by the second later-pass review (prereg section 9)
 NAMESPACE = [20261216, 37, 16]
 TIMING_TAG = 999
 ROOTS = 1024

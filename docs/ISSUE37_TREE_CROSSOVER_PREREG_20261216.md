@@ -1,6 +1,6 @@
 # Issue #37 successor, first test: does one length set both crossovers of a tree with sparse extra edges?
 
-**Status:** DRAFT preregistration, **not frozen**. First later-pass review 2026-12-16: **REVISE**; the reviewer made the revision (§8). It changes a rule, the arms and a tolerance, so it needs a second review in another session. `PREREGISTERED = False`, so the script refuses science seeds. No science seed has been drawn. Written by scheduled Director session `rd-claude-20261216T003942Z-01aa2cf6249a`, revised by `rd-claude-20261216T043940Z-4c11d036c57b`.
+**Status:** **FROZEN preregistration** (2026-12-16). First later-pass review: REVISE, revised by the reviewer (§8). Second later-pass review in another session: **PASS** (§9); it changed no rule, arm, seed or tolerance and set `PREREGISTERED = True`. No science seed was drawn before the freeze. Written by scheduled Director session `rd-claude-20261216T003942Z-01aa2cf6249a`, revised by `rd-claude-20261216T043940Z-4c11d036c57b`, frozen by `rd-claude-20261216T083939Z-9305b8680987`.
 
 **Code:** `scripts/tree_crossover.py`. **Parent:** [decision memo](ISSUE37_DECISION_MEMO_20261215.md) §3 and §5.
 
@@ -42,7 +42,7 @@ The amplitudes are unknown, so the test uses crossover positions, not fixed wind
 
 288 instances, three per chunk. Seeds `[20261216, 37, 16, arm, rep]`. Balls with 2r < L/2 cannot wrap. Λ^(4/5) is the heuristic Euclidean crossover scale.
 
-## 5. Frozen rules (proposed)
+## 5. Frozen rules
 
 95 % intervals: delete-one jackknife over instances within each arm, t with 31 degrees of freedom.
 
@@ -112,3 +112,31 @@ The first draft (1 ± 0.15) would probably have returned FAIL or INCONCLUSIVE fo
 5. **Exponents from endpoints ignore the middle arm.** The steps per octave are now reported.
 
 **For the second reviewer:** challenge the projection, which decides the ± 0.25 tolerances; check that the ± 0.15/0.20 finite-size rule is strict enough, since a shift at its limit moves p_r by 0.075 and p_s by 0.1. If it passes, set `PREREGISTERED = True`, merge and dispatch the spec from `main`.
+
+## 9. Second later-pass review (2026-12-16)
+
+**Reviewer:** scheduled Director session `rd-claude-20261216T083939Z-9305b8680987`, separate from the author's and the first reviewer's sessions. AI-mediated, not external peer review. **Reviewed head:** e940ce8. **Decision: PASS.** §1–§7 are unchanged except for the heading of §5.
+
+**Reproduced.** The 32 "small" instances of the pilot were drawn again from their seeds; curves and crossovers are identical. Separate code (own BFS, dense eigenvalues, own crossover formula) agrees with the balls, the return probabilities and the crossover rule. The Chebyshev weights are accurate to 1e-8 at the largest power, 2²⁵. A rehearsal with tiny arms ran all 96 chunks through `main()` and `--summarize`.
+
+**The projection** ([`projection_check.json`](experiments/2026-12-16-tree-crossover/projection_check.json), from `scripts/tree_crossover_projection_check.py`; 32 plain trees instead of 4, for d_H only):
+
+| projected over 128 → 512 | sum | product | interpolation (new) |
+|---|---|---|---|
+| p_r, true value 1 | 0.91 | 0.88 | 0.95 |
+| p_r, true value 5/8 | 0.54 | 0.51 | 0.57 |
+| p_s, true value 13/5 | 2.55 | 2.53 | 2.58 |
+| p_s, true value 2 | 1.99 | 1.98 | 1.99 |
+
+- The noise from the tree instances is now 0.014 (bootstrap), so the result no longer rests on four trees.
+- On the exact gasket the same method, started at length 16, underestimates p_r by 0.07–0.17 over the next two octaves. The true bias there is smaller than projected. The same comparison for p_s was not conclusive, because the reference curve was too short.
+- A shift at the limit of the finite-size rule (0.075 in p_r, 0.1 in p_s) keeps the projected true values inside the PASS bands and the named alternatives outside.
+
+**What the verdicts can and cannot say (reading notes, no rule change):**
+1. The bands are wide. By the projection, p_r passes for a true exponent between about 0.8–0.9 and 1.3, and p_s between about 2.4 and 2.85. A PASS supports the prediction against the named alternatives. It does not measure the exponents to better than that.
+2. The two PASS bands together allow z = p_s/p_r from 1.9 to 3.8, so they do not strictly exclude z = 2. z and its components must be reported with any verdict, and "one length" must not be claimed from the label alone.
+3. The intervals cover sampling error only. A p_r between 0.75 and 1 is expected under the hypothesis and is not evidence for a smaller exponent.
+
+**Exposure, disclosed.** The rehearsal (scratch namespace `[20261216, 99, 1]`, Λ = 4, 8, 16, 64 roots) printed exponent estimates: p_r 0.61 ± 0.04 and p_s 2.00 ± 0.14. At these sizes r_x is 4–9 lattice steps, so lattice corrections dominate. They are not evidence about the primary arms, and nothing was changed after they were seen.
+
+**Literature.** One web search found no published crossover exponent for a spanning tree with sparse added edges. That is not a literature review.

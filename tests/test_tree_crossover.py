@@ -142,3 +142,12 @@ def test_estimator_on_the_exact_gasket_control():
     d = np.diff(np.array(out), axis=0)
     assert d[-1, 0] == pytest.approx(1, abs=0.1)
     assert d[-1, 1] == pytest.approx(np.log2(5), abs=0.05)
+
+
+def test_projection_check_recovers_the_exponent_without_lattice_corrections():
+    p = load("tree_crossover_projection_check")
+    x = 2.0 ** np.arange(0, 9, 0.25)
+    curve = [x, 1.6 + 0.6 * x / (x + 20)]
+    for name in p.ANSATZ:
+        for true in (0.625, 1.0):
+            assert p.projected(curve, x, np.full(len(x), 1.6), 1.8, 1.6, true, name) == pytest.approx(true, abs=0.01)
