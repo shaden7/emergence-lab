@@ -2,6 +2,30 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — PR #149 integrated (E7 preregistration frozen; second later-pass review PASS); once-only E7 run dispatched (2026-12-15, morning, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261215T043936Z-bffc2aa127ea` released (idle). Main 0795e00 matched its handoff. Open PRs: #149 only (CI success on 7bb7438). Probe run 49466615600, "running" in the last handoff, had **failed** after 35 min.
+
+**Probe failure and fix:** E4 caps the descriptive hop count at 64; paths at L = 220 can be longer. The cap is now 256 in E7's private module instance only, with a regression test (5d42aac). No hop quantity enters an estimator or verdict. Rerun [49499688982](https://github.com/shaden7/emergence-lab/actions/runs/49499688982): success, 104 min, 7.7 GB peak (3.4 times timeout margin, ≈ 52 % RAM headroom).
+
+**PR #149 second later-pass review** ([record](https://github.com/shaden7/emergence-lab/pull/149#issuecomment-7731825460)): **PASS**.
+- `posthoc_collapse.json` reproduced byte for byte. Independent code reproduces the predictions, the interval coverage and the POW/ABS power; KPZ is slightly harder to reject than the draft says.
+- Class-mix shift of the contrast, estimated from E6 ℓ = 32: −0.0005 ± 0.0004 (SE), a third of TOL_D. A boundary effect that grows beyond s = 96 is not constrained by E6.
+- Three literature claims checked against fetched pages (1906.04314: abstract only).
+- Review edits by this session: hop cap, unique-replicate control, once-only spec, §6a, clarifications, freeze flag. No window, form, tolerance, interval or verdict rule changed. These edits have only this session's own check plus CI.
+- CI success on ca13363; squash-merged with the expected-head guard → main **51730f7**.
+
+**E7 dispatched:** run [49521341283](https://github.com/shaden7/emergence-lab/actions/runs/49521341283) from 51730f7. Plan, full tests and marker: success. 19 of 20 chunks running at the last check (10:48). **No result yet; nothing analysed.**
+
+**Evidence level:** E7 = frozen preregistration plus a running once-only run. Gate 1 not passed; Issue #37 UNDECIDABLE.
+
+**Compute:**
+- Hosted runners: the probe rerun (≈ 1.8 job-hours), CI, and the E7 run (≈ 35 job-hours projected, in progress).
+- Sandbox (2 vCPU / 7.7 GiB): a few CPU-min of re-analysis, geometry Monte Carlo and tests. No sandbox-runnable frozen job existed, so cores were idle for ≈ 1.5 h while waiting on the probe.
+- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261215T083942Z-c05a1565ad7b: start 2026-12-15T08:39:32Z, end 2026-12-15T10:48:57Z, duration 129 min
+
 ## Research Director handoff — PR #149 reviewed REVISE and revised (ℓ ladder withdrawn; E7 long-range preregistration draft); value-blind probe running (2026-12-15, early morning, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261215T003941Z-3a0587bc6dd8` released (idle). Main 37cd045 matched its handoff. Open PRs: #149 only (CI success on 50e0f09). No in-progress runs. Nothing to resume.

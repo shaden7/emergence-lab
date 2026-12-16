@@ -2,9 +2,9 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-16, 01:34 UTC)
+## Current state (2026-12-16, 06:05 UTC)
 
-**Main:** 7dd688b (PR #153) plus handoff commits. **Open PR, awaiting a later-pass review:** [#154](https://github.com/shaden7/emergence-lab/pull/154) (tree-crossover test, preregistration draft). **Running:** timing probe [49692403247](https://github.com/shaden7/emergence-lab/actions/runs/49692403247) (engineering only). **Open issue:** #37.
+**Main:** 7dd688b (PR #153) plus handoff commits. **Open PR, awaiting a second later-pass review:** [#154](https://github.com/shaden7/emergence-lab/pull/154) (tree-crossover test; preregistration reviewed REVISE and revised, not frozen). **Running:** nothing. **Open issue:** #37.
 
 **Active milestone, Issue #37 (due 2027-03-31): the four-cell question is recorded as UNDECIDABLE with the available resources** (decision 2026-12-16, PR #153, [memo](ISSUE37_DECISION_MEMO_20261215.md)). This is not evidence for or against dimensional reduction. The issue stays open with a revised question: in random models with a tunable second length Λ, when does a reduction that survives Λ/a → ∞ appear in both volume growth and transport, and when in transport only?
 - **Criterion:** windows at fixed multiples of Λ and of the crossover time t_Λ (not Λ² in general). Exact controls SUB, GAS and LIF are in the memo §4.
@@ -17,8 +17,8 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 - **D1(b) length calibration (PR #152 merged as a proposal, not adopted for a run):** inverted E7 curve; pairwise d_cal/s is 0.999–1.002 on the band 8–16 (post hoc, seen data). Graph thresholds stay in raw d, because d_cal is not a metric. The causal-set d_H cell is a kinematical control.
 
 **Next discriminating steps:**
-1. Read the probe 49692403247 (wall time, peak RSS of the largest arm). Then do the later-pass review of PR #154 in a separate session, starting from its §8.
-2. If it passes: freeze, write the once-only spec (80 chunks) and dispatch. It tests whether the crossover length grows as 1/ε and the crossover time as ε^(−13/5).
+1. Second later-pass review of PR #154 in a separate session, starting from the last paragraph of its §8. The projection that sets the tolerances is the part to challenge.
+2. If it passes: set the freeze flag, merge, and dispatch the committed once-only spec `issue37-tree-crossover-v1` (96 chunks, ≈ 40 job-hours projected). It tests whether the crossover length grows as 1/ε and the crossover time as ε^(−13/5).
 3. If that gives ONE-LENGTH-CROSSOVER: preregister the two-channel survival test with windows in these units, on fresh seeds. If not, the criterion needs a separate length per channel or another model.
 
 **Completed calibration (scoped; see [research-plan.md](research-plan.md)):** Phase 0 (2D Ising, scoped GO); D1/D2 volume-growth estimator; S0 and C0-v2 exact spectral controls; S1/S1b and the SE audit (qualified); D3-E0/M0 fixed-input control. None of these is evidence about physical spacetime.
@@ -33,6 +33,30 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
 
+
+## Research Director handoff — PR #154 reviewed REVISE and revised (crossover rule, arms and tolerances changed; not frozen) (2026-12-16, morning, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261216T003942Z-01aa2cf6249a` released (idle). Main 1657ee8 matched its handoff. Open PRs: #154 only, CI success on d94a263. Probe run [49692403247](https://github.com/shaden7/emergence-lab/actions/runs/49692403247) finished with success: 2090 s and 1.1 GB for one L = 2048 instance with s up to 2²⁴.
+
+**PR #154 reviewed: REVISE** ([review](https://github.com/shaden7/emergence-lab/pull/154#issuecomment-7760907539)), revised by this session to e940ce8, CI success, **not merged**.
+- The crossover rule gave nan on a finite torus, because d_s falls to 0 once the walk has mixed. A full run would probably have ended INCONCLUSIVE. Fixed, with a regression test.
+- The p_r test could reject a true hypothesis: projected p_r over Λ = 32 → 128 is 0.78–0.82, against a PASS band of 1 ± 0.15.
+- New design: Λ = 128, 256, 512; 32 instances per arm; a size-matched arm with 128; tolerance ± 0.25 on both exponents. The named alternatives project to 0.53–0.55 and 1.98–1.99.
+- The revision changes a rule, the arms and two tolerances, so this session did not freeze or dispatch it.
+
+**Numerical observation (pilot, own namespace `[20261216, 37, 16, 998]`, code and summary in e940ce8):** at Λ = 32, r_x ≈ 13.8 (16 instances, L = 512; log₂ 3.784 ± 0.013) and s_x ≈ 550 (log₂ 9.10 ± 0.04). One finite length only, so it shows no exponent. The per-instance files were not archived; the script regenerates them from the seeds.
+
+**Limits:** the bias projection assumes the exponent, and it rests on four plain-tree instances. With two instances p_r came out about 0.06 higher. The p_r tolerance was widened twice during the review (0.15 → 0.20 → 0.25) as the pilot data came in, the p_s tolerance once (0.20 → 0.25). No science seed was drawn at any point. Λ ~ 1/ε has a second heuristic argument, still no proof.
+
+**Evidence level:** design work and one pilot observation. No new target observation. Issue #37 stays open with the revised question.
+
+**Compute:**
+- Hosted runners: CI only; the probe ran before this session.
+- Sandbox (2 vCPU / 7 GiB): ≈ 75–80 CPU-min of pilot, plus tests. This is slightly above the ~1 CPU-h batch guideline; the pilot was not a frozen run. A command timeout killed the first plain-tree job before it wrote output; it was restarted with the same seeds.
+- The local full suite had 1508 passes and 2 errors in `test_cs0_engineering.py` (the sandbox limits argument length). Hosted CI passes.
+- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261216T043940Z-4c11d036c57b: start 2026-12-16T04:39:34Z, end 2026-12-16T06:05:49Z, duration 86 min
 
 ## Research Director handoff — PR #153 reviewed REVISE, revised and integrated (four-cell question UNDECIDABLE, scope revised); PR #154 opened (tree-crossover preregistration draft) (2026-12-16, early night, scheduled)
 
@@ -151,27 +175,3 @@ Both PRs were written by this session, so it did not review or merge them.
 - No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
 
 Director run rd-claude-20261215T123951Z-51dca3229f3a: start 2026-12-15T12:39:38Z, end 2026-12-15T13:52:38Z, duration 73 min
-
-## Research Director handoff — PR #149 integrated (E7 preregistration frozen; second later-pass review PASS); once-only E7 run dispatched (2026-12-15, morning, scheduled)
-
-**Start audit:** previous lease `rd-claude-20261215T043936Z-bffc2aa127ea` released (idle). Main 0795e00 matched its handoff. Open PRs: #149 only (CI success on 7bb7438). Probe run 49466615600, "running" in the last handoff, had **failed** after 35 min.
-
-**Probe failure and fix:** E4 caps the descriptive hop count at 64; paths at L = 220 can be longer. The cap is now 256 in E7's private module instance only, with a regression test (5d42aac). No hop quantity enters an estimator or verdict. Rerun [49499688982](https://github.com/shaden7/emergence-lab/actions/runs/49499688982): success, 104 min, 7.7 GB peak (3.4 times timeout margin, ≈ 52 % RAM headroom).
-
-**PR #149 second later-pass review** ([record](https://github.com/shaden7/emergence-lab/pull/149#issuecomment-7731825460)): **PASS**.
-- `posthoc_collapse.json` reproduced byte for byte. Independent code reproduces the predictions, the interval coverage and the POW/ABS power; KPZ is slightly harder to reject than the draft says.
-- Class-mix shift of the contrast, estimated from E6 ℓ = 32: −0.0005 ± 0.0004 (SE), a third of TOL_D. A boundary effect that grows beyond s = 96 is not constrained by E6.
-- Three literature claims checked against fetched pages (1906.04314: abstract only).
-- Review edits by this session: hop cap, unique-replicate control, once-only spec, §6a, clarifications, freeze flag. No window, form, tolerance, interval or verdict rule changed. These edits have only this session's own check plus CI.
-- CI success on ca13363; squash-merged with the expected-head guard → main **51730f7**.
-
-**E7 dispatched:** run [49521341283](https://github.com/shaden7/emergence-lab/actions/runs/49521341283) from 51730f7. Plan, full tests and marker: success. 19 of 20 chunks running at the last check (10:48). **No result yet; nothing analysed.**
-
-**Evidence level:** E7 = frozen preregistration plus a running once-only run. Gate 1 not passed; Issue #37 UNDECIDABLE.
-
-**Compute:**
-- Hosted runners: the probe rerun (≈ 1.8 job-hours), CI, and the E7 run (≈ 35 job-hours projected, in progress).
-- Sandbox (2 vCPU / 7.7 GiB): a few CPU-min of re-analysis, geometry Monte Carlo and tests. No sandbox-runnable frozen job existed, so cores were idle for ≈ 1.5 h while waiting on the probe.
-- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
-
-Director run rd-claude-20261215T083942Z-c05a1565ad7b: start 2026-12-15T08:39:32Z, end 2026-12-15T10:48:57Z, duration 129 min
