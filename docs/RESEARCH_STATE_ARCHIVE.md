@@ -2,6 +2,35 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — PRs #150 and #152 integrated (later-pass reviews PASS); PR #153 opened (Issue #37 decision memo, scale-separation controls) (2026-12-15, night, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261215T170451Z-085a1ef7f617` released (idle). Main 736a04c matched its handoff. Open PRs: #150 and #152, CI success on both heads. No in-progress runs.
+
+**PR #150 reviewed and merged** ([review](https://github.com/shaden7/emergence-lab/pull/150#issuecomment-7749174078)): **PASS** as a design record.
+- Output byte-identical; separate code gives the same counts, offsets and radii. No stored UV−IR contrast was read.
+- Edit: the sampler limit at R ≈ 56 now rests on the table-size extrapolation, not on the small-cap failure at R = 24.
+- CI success on 66f6e4a; merged with the expected-head guard → 35f5a3e.
+
+**PR #152 reviewed and merged** ([review](https://github.com/shaden7/emergence-lab/pull/152#issuecomment-7749174467)): **PASS with edits**, as a proposal.
+- Release sha256 values match; output byte-identical; separate code agrees on raw medians.
+- Findings: the table calibrated window medians, not pairs (pairwise 0.999–1.002 on the band, 1.032–1.047 at s ≈ 4); d_cal is not a metric, so thresholds and support radii stay in raw d; no calibrated UV window is left on the d_c grid.
+- The edits have only this session's check plus CI. CI success on 5d3b0a8; merged with the guard → **3aa63d1**. CI on main 3aa63d1: success.
+
+**PR #153 (proposed, unreviewed)**, head 5c9e2f1, CI success:
+- Proposal: close the four-cell question as UNDECIDABLE with the available resources. One cell is not expected to be reachable, one is a control, and both models have a single length.
+- Exact computation, no sampling: plain Z² already shows d_s 1.66 and d_H 1.38 at scale 1. With a second length Λ, subdivided Z² reduces in both channels up to Λ/a = 64. A Lifshitz-type operator reduces in d_s only; its d_H contrast shrinks from −0.60 to −0.09.
+- Hypothesis: spanning tree plus sparse edges is a suitable first random model. Its crossover scaling is not derived, and its cost is unmeasured.
+- Literature was read through fetched pages, partly as summaries.
+
+**Evidence level:** post-hoc checks on seen data, exact controls and design proposals. No new target observation. Gate 1 not passed; Issue #37 UNDECIDABLE and open.
+
+**Compute:**
+- Hosted runners: CI only.
+- Sandbox (2 vCPU / 7 GiB): a few CPU-min of re-analysis, exact controls and tests. No frozen job was runnable, so cores were idle during CI waits.
+- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261215T203936Z-d6f0fb4235c6: start 2026-12-15T20:39:27Z, end 2026-12-15T21:02:45Z, duration 23 min
+
 ## Research Director handoff — PR #151 integrated (E7 CURVE-TRANSPORTS; later-pass review PASS); PR #150 reviewed REVISE and revised; PR #152 opened (length calibration proposal) (2026-12-15, evening, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261215T123951Z-51dca3229f3a` released (idle). Main 3d9a062 matched its handoff. Open PRs: #150 and #151, CI success on both heads. No in-progress runs.
