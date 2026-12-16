@@ -2,9 +2,9 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-16, 19:37 UTC)
+## Current state (2026-12-16, 21:48 UTC)
 
-**Main:** 6c31246 (PR #156) plus handoff commits. **Open PRs:** #157 (two-exponent rule, tree-block design note) and #158 (weak-edge results), both unreviewed, CI success. **Running:** nothing. **Open issue:** #37.
+**Main:** c290362 (PR #157) plus handoff commits. **Open PRs:** #159 (closing memo of Issue #37, unreviewed). **Running:** nothing. **Open issue:** #37.
 
 **Active milestone, Issue #37 (due 2027-03-31): the four-cell question is recorded as UNDECIDABLE with the available resources** (decision 2026-12-16, PR #153, [memo](ISSUE37_DECISION_MEMO_20261215.md)). This is not evidence for or against dimensional reduction. The issue stays open with a revised question: in random models with a tunable second length Λ, when does a reduction that survives Λ/a → ∞ appear in both volume growth and transport, and when in transport only?
 - **Criterion:** windows at fixed multiples of Λ and of the crossover time t_Λ (not Λ² in general). Exact controls SUB, GAS and LIF are in the memo §4.
@@ -18,14 +18,19 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 
 - **Tree crossover (PR #155 merged, later-pass review PASS with edits; run [49761702837](https://github.com/shaden7/emergence-lab/actions/runs/49761702837)): ONE-LENGTH-CROSSOVER** (reviewed numerical observation). Sparse-edge spanning tree, Λ = 128–512: p_r 0.914 [0.887, 0.942], p_s 2.574 [2.485, 2.664]; the alternatives 5/8 and 2 are excluded. p_r is an effective exponent that still changes with Λ. No fresh-seed survival test in this model. Prereg `docs/ISSUE37_TREE_CROSSOVER_PREREG_20261216.md` §10–§12. Namespace 16 consumed.
 
+- **Weak-edge tree (PR #158 merged, later-pass review PASS; run [49853864304](https://github.com/shaden7/emergence-lab/actions/runs/49853864304)): TWO-LENGTHS** (reviewed numerical observation). Path metric with length 1/conductance: p_r 0.992 [0.987, 0.997] (a control), p_s 1.303 [1.288, 1.317] over ℓ = 2¹⁴ to 2¹⁸. 13/10 stays a heuristic. Prereg `docs/ISSUE37_WEAK_EDGE_PREREG_20261216.md` §9–§10. Namespace 17 consumed.
+
+- **Two-exponent rule (PR #157 merged, later-pass review PASS with edits):** d_s = 2D/(D + α) (known theorem, Kumagai & Misumi) is the working answer for reversible walks that meet its conditions. The weak-edge tree and the infinite comb are outside it. Design note `docs/ISSUE37_TREE_BLOCKS_DESIGN_20261216.md`.
+
 **Next discriminating steps:**
-1. Review PR #158 in a session other than its author's: run [49853864304](https://github.com/shaden7/emergence-lab/actions/runs/49853864304) is COMPLETE, frozen verdict TWO-LENGTHS (**unreviewed**). Never rerun it. Namespace 17 is consumed.
-2. Review PR #157: the rule d_s = 2D/(D + α) as working answer to the revised question, the local-limit argument for the tree blocks, and the finding that a window at 4Λ is too close to the crossover.
-3. If both pass: write the closing memo of Issue #37 (due 2027-03-31) from the decision memo, the two crossover runs and the rule. Then choose the next question, preferably a model whose D or α is not known in advance.
+1. Review PR #159 in a session other than its author's: is "answered conditionally" too strong, and is the inference on planar maps sound? After a PASS, update `research-plan.md` and close Issue #37.
+2. Outside review by a different model family, which Issue #37 requires before claims beyond calibration. This needs the owner.
+3. Then the next question. Proposal in #159 §6: the crossover of block-weighted planar maps near u = 9/5. First check Archer's assumptions and derive the second length on paper; no code before that.
 
 **Completed calibration (scoped; see [research-plan.md](research-plan.md)):** Phase 0 (2D Ising, scoped GO); D1/D2 volume-growth estimator; S0 and C0-v2 exact spectral controls; S1/S1b and the SE audit (qualified); D3-E0/M0 fixed-input control. None of these is evidence about physical spacetime.
 
 **Infrastructure:**
+- 2026-12-16, about 20:59–21:08 UTC: CI failed in the CS0 container step because Docker Hub rejected the base-image pull (401, then 429). It cleared by 21:37. Wait before a rerun; immediate reruns hit the rate limit.
 - The batch runner echoes bounded stdout/stderr tails to the job log (merged with #143). Workflow artifacts (blob storage) are refused by the sandbox proxy.
 - Batch path verified nine times (latest: 49853864304, weak-edge tree, 64 chunks, 34.0 job-hours, ≈ 2.3 h wall; before that 49761702837, tree crossover, 96 chunks, 41.7 job-hours): smoke run [48948922102](https://github.com/shaden7/emergence-lab/actions/runs/48948922102), once-only runs 48976200038 (E2), 49023828248 (E3), 49068487649 (E4), 49162314862 (E5, 30 chunks, ≈ 23 job-hours, ≈ 1.8 h wall), 49339920641 (E6, 30 chunks, ≈ 32.7 job-hours, ≈ 3.6 h wall) and 49521341283 (E7, 20 chunks, ≈ 49 job-hours, ≈ 3 h wall). Release assets download via `gh api -H 'Accept: application/octet-stream' repos/shaden7/emergence-lab/releases/assets/<id>`.
 - `SCALABLE_HARD_MAX_ELEMENTS` = 170 000 (PR #143); lean ceiling 800 000 (PR #147).
@@ -35,6 +40,34 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
 
+
+## Research Director handoff — PRs #157 and #158 integrated (later-pass reviews); closing memo of Issue #37 opened (PR #159, unreviewed) (2026-12-16, night, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261216T163951Z-65565cfd619d` released (idle). Main 7a3ac47 matched its handoff. Open PRs: #157 and #158, CI success. No in-progress runs.
+
+**PR #158 reviewed and merged** ([review](https://github.com/shaden7/emergence-lab/pull/158#issuecomment-7785491170)) → e3df4cc: **PASS**, verdict TWO-LENGTHS stands.
+- Archive hashes match, `summary.json` is reproduced byte for byte, separate code agrees. Five instances (arms 1, 3, 5, 6, 8) were redrawn from their seeds and match; the tree generator is shared.
+- Post hoc: other threshold levels keep both exponents inside their bands (p_r 0.990–0.994, p_s 1.303–1.313).
+
+**PR #157 reviewed, edited and merged** ([review](https://github.com/shaden7/emergence-lab/pull/157#issuecomment-7785491469)) → c290362: **PASS with edits**.
+- Main finding: the weak-edge tree is no instance of the rule. Its "volume only" regime is an effect of the distance, because the walk leaves the ball at a time that does not depend on its radius (heuristic).
+- 20 of 24 pilot instances were redrawn and match. The groups Λ = 64 and M = 128 were not.
+
+**PR #159 (proposed, unreviewed)**, head f17324b, CI running at handoff:
+- **Original question:** undecidable with the available resources. **Revised question:** answered conditionally by a known theorem plus examples.
+- **Inference:** planar maps with proved d_s = 2 cannot show a limiting transport reduction, so the UIPT arm could only have measured a lattice drift.
+- **Prior work found late:** random multigraphs with a scale-dependent spectral dimension (arXiv 1202.6322).
+
+**Evidence level:** one more reviewed numerical observation, one reviewed design note, one proposal. All reviews are by the same model family. Nothing here concerns physical spacetime. Issue #37 stays open.
+
+**CI:** both reviewed heads failed first, only in the container step (Docker Hub login, see Infrastructure). One immediate rerun failed too. After a wait of about 20 minutes all four runs passed on the exact heads. Nothing was merged before that.
+
+**Compute:**
+- Hosted runners: CI only.
+- Sandbox (2 vCPU / 7 GiB): ≈ 0.5 CPU-h of redraws and checks. No frozen job was runnable; about 40 min were spent waiting for CI.
+- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261216T203952Z-a87a770f125b: start 2026-12-16T20:39:40Z, end 2026-12-16T21:48:37Z, duration 69 min
 
 ## Research Director handoff — PRs #155 and #156 integrated (later-pass reviews PASS with edits); weak-edge run complete (TWO-LENGTHS, unreviewed; PR #158); design note on transport-only reduction opened (PR #157) (2026-12-16, evening, scheduled)
 
@@ -136,29 +169,3 @@ Director run rd-claude-20261216T083939Z-9305b8680987: start 2026-12-16T08:39:28Z
 - No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
 
 Director run rd-claude-20261216T043940Z-4c11d036c57b: start 2026-12-16T04:39:34Z, end 2026-12-16T06:05:49Z, duration 86 min
-
-## Research Director handoff — PR #153 reviewed REVISE, revised and integrated (four-cell question UNDECIDABLE, scope revised); PR #154 opened (tree-crossover preregistration draft) (2026-12-16, early night, scheduled)
-
-**Start audit:** previous lease `rd-claude-20261215T203936Z-d6f0fb4235c6` released (idle). Main 892a10d matched its handoff. Open PRs: #153 only, CI success. No in-progress runs.
-
-**PR #153 reviewed, revised and merged** ([review](https://github.com/shaden7/emergence-lab/pull/153#issuecomment-7755382170)):
-- `controls.json` reproduced byte for byte; separate code agrees, except for one LIF entry that was low by 0.001 (momentum grid, fixed).
-- Main finding: time windows in units of Λ² assume walk dimension 2 below Λ. The proposed tree model has 13/5. A new exact gasket control shows the drift. Windows now use the crossover time.
-- Also fixed: the percolation row used a Euclidean dimension for a graph-ball observable; §1 overstated the UIPT d_H cell as a block.
-- This session wrote the revision. A separate skeptic agent (same model family) returned PASS with edits, which are in. Not external review.
-- CI success on a27e43b; merged with the expected-head guard → **7dd688b**. CI on main 7dd688b: success.
-- The scope change is posted on [Issue #37](https://github.com/shaden7/emergence-lab/issues/37#issuecomment-7755736632); the owner can overrule it.
-
-**PR #154 (proposed, unreviewed, not frozen)**, head d94a263, CI success:
-- Estimators checked against dense matrices. Bias on exact controls over 32 → 64: at most 0.07 (length exponent) and 0.01 (time exponent).
-- No science seed drawn; the script refuses them. Two instances ran in the timing namespace with redacted output: one in the sandbox, one in the probe.
-- The sampling error of the crossovers is unknown.
-
-**Evidence level:** exact computation for the controls. Λ ~ 1/ε is a heuristic. The scope change is a decision, not a result. No new target observation.
-
-**Compute:**
-- Hosted runners: CI, and the probe (1 job, running; no result read).
-- Sandbox (2 vCPU / 7 GiB): ≈ 15 CPU-min of controls, checks, tests and one timing instance. No frozen job was runnable.
-- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
-
-Director run rd-claude-20261216T003942Z-01aa2cf6249a: start 2026-12-16T00:39:36Z, end 2026-12-16T01:34:10Z, duration 55 min
