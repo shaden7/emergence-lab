@@ -1,6 +1,6 @@
 {
   "name": "issue37-weak-edge-v1",
-  "description": "Issue #37: volume and transport crossovers of a 2D uniform spanning tree with weak extra edges (conductance 1/ell, length ell). Nine arms, 320 instances, five per chunk. Rules: docs/ISSUE37_WEAK_EDGE_PREREG_20261216.md. The script refuses these seeds while PREREGISTERED is False.",
+  "description": "Issue #37: volume and transport crossovers of a 2D uniform spanning tree with weak extra edges (conductance 1/ell, length ell). Nine arms, 320 instances, five per chunk. Rules: docs/ISSUE37_WEAK_EDGE_PREREG_20261216.md.",
   "script": "scripts/tree_weak_edges.py",
   "args": [],
   "chunks": 64,

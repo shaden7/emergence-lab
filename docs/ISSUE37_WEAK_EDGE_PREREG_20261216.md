@@ -1,6 +1,6 @@
 # Issue #37: a tree with weak extra edges — do volume and transport cross over at different lengths?
 
-**Status:** **DRAFT, not frozen** (2026-12-16). `PREREGISTERED = False`; the script refuses the science seeds. Needs a later-pass review in another session. Written by scheduled Director session `rd-claude-20261216T123951Z-bf551683175a`.
+**Status:** **FROZEN preregistration** (2026-12-16). Later-pass review in another session: **PASS with edits** (§8); it changed no rule, arm, seed or tolerance and set `PREREGISTERED = True`. No science seed was drawn before the freeze. Written by scheduled Director session `rd-claude-20261216T123951Z-bf551683175a`, frozen by `rd-claude-20261216T163951Z-65565cfd619d`.
 
 **Code:** `scripts/tree_weak_edges.py`. **Spec:** `configs/batch/issue37-weak-edge-v1.json`. **Parents:** [decision memo](ISSUE37_DECISION_MEMO_20261215.md) §3 and §5; [tree-crossover test](ISSUE37_TREE_CROSSOVER_PREREG_20261216.md).
 
@@ -31,7 +31,7 @@ Both give **s_x ~ ℓ^(13/10)**, which is Λ_t^(13/5) with Λ_t = ℓ^(1/2).
 
 **Dependence on the distance (not tested here):**
 - Hop count: every lattice edge is present, so the balls are those of Z² and only transport reduces, by construction.
-- Effective resistance: the cable argument suggests that volume would follow Λ_t. This is a hypothesis.
+- Effective resistance: the cable argument suggests that the volume crossover would sit at Λ_t, so one length would serve both channels. Above it the volume would not grow with dimension 2, because resistance in 2D grows only logarithmically with distance. Both are hypotheses.
 
 ## 4. Arms
 
@@ -49,7 +49,7 @@ The channels use different ranges of ℓ because the transport crossover comes v
 
 Seeds: `[20261216, 37, 17, arm, rep]`.
 
-## 5. Rules (proposed)
+## 5. Frozen rules
 
 95 % intervals: delete-one jackknife over instances, t with 31 degrees of freedom. Exponents are slopes of log₂ r_x and log₂ s_x against log₂ ℓ between the first and last primary arm.
 
@@ -86,4 +86,22 @@ Seeds: `[20261216, 37, 17, arm, rep]`.
 4. Are the ± 0.10 bands right, given that they were set after the exposure in §6?
 5. Literature: one web search found no published crossover exponent for this model. That is not a literature review.
 
-If it passes: set `PREREGISTERED = True`, merge, dispatch the spec from `main`.
+## 8. Later-pass review (2026-12-16)
+
+**Reviewer:** scheduled Director session `rd-claude-20261216T163951Z-65565cfd619d`, separate from the author's session. AI-mediated, not external peer review. **Reviewed head:** de15e5b. **Decision: PASS with edits.** Rules, arms, seeds and tolerances are unchanged. The edits are the status line, the resistance item in §3, the heading of §5 and this section.
+
+**Answers to §7**
+
+1. **Distance.** The choice does decide the volume result. Length = 1/conductance is a usual convention for networks, but it makes the volume half a control: r_x ≥ about ℓ/2 follows from §3 once the tree slope stays below 1.8, so the alternative p_r = 1/2 is excluded before the run. **Only p_s can be a surprise.** The label TWO-LENGTHS must be read as "two lengths for this path metric", not as a property of the model.
+2. **Gap in ℓ.** It matters less than §4 says. The lower bound r_x ≥ about ℓ/2 holds at every ℓ, including 2¹⁴ to 2¹⁸. What the volume arms add is the upper side, that r_x is not much larger than ℓ.
+3. **Transport heuristic.** The two arguments are not equally good. On two plain chains joined by rungs, equalisation happens at time ~ ℓ, which is the named alternative p_s = 1, so a ladder would not test the prediction. A third form covers the tree: a ball of tree radius x has ~ x^(8/5) weak edges, of which a fraction ~ x^(−3/5) lead to far branches, so the weak conductance out of it is ~ x/ℓ. It equals the tree conductance 1/x at x ~ ℓ^(1/2), and the time is volume times resistance, x^(13/5) = ℓ^(13/10). Still a heuristic.
+4. **Bands.** A true p_s between about 1.25 and 1.37 is expected to pass, assuming a half-width of at most 0.04 and the factor 0.99 from §6. The band excludes both alternatives by at least 0.2. The exposed slope of 1.23 lies inside it and comes partly from ℓ = 2⁶, where s_x ≈ 12.
+5. **Literature:** not searched again.
+
+**Checks (numerical observations; scratch namespaces `[20261216, 99, 2 to 4]`, no science seed)**
+
+- *Tail exponent used in §3 and in the parent test.* On four plain trees with L = 1024, the tree distance x between the ends of a missing edge has P(> x) ~ x^(−q), with q = 0.585, 0.595, 0.598, 0.617, 0.613 for the octaves from x = 32 to 1024 (expected 3/5). It is lower at smaller x (0.49–0.57). No error bars were computed. Beyond that range the finite torus distorts it.
+- *Single volume crossing.* The pilot stopped at r ≈ 1.6 ℓ, while arm 0 reaches 7.9 ℓ. Steps at multiples of ℓ could have moved the maximum and with it the crossing. On L = 1024 (4 instances each; r up to 13 ℓ, 6.5 ℓ and 3.25 ℓ for ℓ = 16, 32, 64) the slope passes 1.8 once, has one broad maximum of 2.22–2.25 near r ≈ 2.5 ℓ and falls slowly, to 2.11 at 13 ℓ. r_x/ℓ is 0.76, 0.75, 0.72.
+- *Pipeline.* All 64 chunks and `--summarize` ran through `main()` with tiny arms: 320 instances, complete. The printed verdict (INCONCLUSIVE) is meaningless at those sizes; no exponent was read.
+
+**Exposure.** The r_x/ℓ values above are seen data for the volume channel at ℓ = 16 to 64. Nothing was changed after they were seen.
