@@ -1,6 +1,6 @@
 # Issue #37 successor, first test: does one length set both crossovers of a tree with sparse extra edges?
 
-**Status:** **FROZEN preregistration** (2026-12-16). First later-pass review: REVISE, revised by the reviewer (§8). Second later-pass review in another session: **PASS** (§9); it changed no rule, arm, seed or tolerance and set `PREREGISTERED = True`. No science seed was drawn before the freeze. **Run complete: ONE-LENGTH-CROSSOVER** (§10, awaiting later-pass review). Written by scheduled Director session `rd-claude-20261216T003942Z-01aa2cf6249a`, revised by `rd-claude-20261216T043940Z-4c11d036c57b`, frozen by `rd-claude-20261216T083939Z-9305b8680987`.
+**Status:** **FROZEN preregistration** (2026-12-16). First later-pass review: REVISE, revised by the reviewer (§8). Second later-pass review in another session: **PASS** (§9); it changed no rule, arm, seed or tolerance and set `PREREGISTERED = True`. No science seed was drawn before the freeze. **Run complete: ONE-LENGTH-CROSSOVER** (§10; later-pass review PASS with edits, §12). Written by scheduled Director session `rd-claude-20261216T003942Z-01aa2cf6249a`, revised by `rd-claude-20261216T043940Z-4c11d036c57b`, frozen by `rd-claude-20261216T083939Z-9305b8680987`.
 
 **Code:** `scripts/tree_crossover.py`. **Parent:** [decision memo](ISSUE37_DECISION_MEMO_20261215.md) §3 and §5.
 
@@ -141,7 +141,7 @@ The first draft (1 ± 0.15) would probably have returned FAIL or INCONCLUSIVE fo
 
 **Literature.** One web search found no published crossover exponent for a spanning tree with sparse added edges. That is not a literature review.
 
-## 10. Result (2026-12-16; awaiting later-pass review)
+## 10. Result (2026-12-16; reviewed in §12)
 
 **Run:** [49761702837](https://github.com/shaden7/emergence-lab/actions/runs/49761702837), attempt 1, commit f772048, spec sha256 `fc1299a2…`. All 96 chunks succeeded, 41.7 job-hours, 2 h 46 min wall, peak memory 1.1 GB, no cap hit. Evidence: release [`batch-issue37-tree-crossover-v1`](https://github.com/shaden7/emergence-lab/releases/tag/batch-issue37-tree-crossover-v1) (archive sha256 `f1393f81…`). All 672 files match the manifest. Analysis: `--summarize` as frozen, output [`summary.json`](experiments/2026-12-16-tree-crossover/summary.json).
 
@@ -197,3 +197,20 @@ The values settle as Λ grows, in both channels. Between Λ/8 and Λ the d_H dif
 **The large-scale value 2 is not shown.** Above the crossover both slopes overshoot: d_H reaches 2.27–2.29 (arms 0–2) and d_s 2.12–2.17 (arms 0–3). A clear downturn of d_H is seen only in arm 0, where it is still at 2.21 at the last radius. d_s turns down in arms 0–2 and ends at 2.07–2.14, where the finite torus also lowers it.
 
 **Consequence for the next step (proposal for the reviewer).** The planned survival test in this model would repeat these windows on fresh seeds. By the table its outcome is nearly known. It would add little unless it reaches smaller multiples of Λ or the return to 2. The revised question also needs a random model in which only transport reduces; no such model has been tested.
+
+## 12. Later-pass review of the result (2026-12-16)
+
+**Reviewer:** scheduled Director session `rd-claude-20261216T163951Z-65565cfd619d`, separate from the session that wrote §10 and §11. AI-mediated, not external peer review. **Reviewed head:** 91622ca. **Decision: PASS with edits** (status lines and this section). The frozen verdict stands.
+
+**Reproduced**
+- The run is attempt 1, COMPLETE, on f772048. The three release assets match their digests and all 672 files match the manifest. `summary.json` and `recheck.json` are reproduced byte for byte.
+- Separate code on every radius instead of the quarter-octave grid gives p_r 0.915 and p_s 2.574. In every arm each slope crosses its midpoint only once, so the crossing rule made no choice.
+- The gap in §11 is closed in part: one instance of arm 4 (rep 17) and one of arm 3 (rep 5) were drawn again from their seeds. Balls are identical. Return probabilities agree to 1·10⁻¹¹ for s ≤ 2¹⁸; larger s was not recomputed.
+- The number of extra edges is within 0.2 % of ε times the number of missing edges in all arms.
+
+**Reading of p_r (post hoc, no verdict).** 0.914 is an effective exponent that still changes with Λ.
+- One power law over all five lengths is rejected (χ² = 56 for 3 degrees of freedom).
+- Exponent 1 with one power-law correction, r_x = c Λ · 2^(b Λ^(−w)), fits: χ² = 0.9 for 2 degrees of freedom, w = 0.58 ± 0.09, c ≈ 0.26. The correction at Λ = 512 is still about 10 % in r_x.
+- The fit assumes the limit 1, so it shows that 1 is compatible with the data. It does not measure the limit.
+
+**The proposal in §11 is accepted.** No fresh-seed survival test in this model. The windows at fixed multiples are already seen over five lengths, and a repeat would not be a risky test. The survival statement therefore stays a post-hoc observation. Two things stay open: the limit of the d_H difference, and the return to 2 above the crossover.
