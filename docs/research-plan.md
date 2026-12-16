@@ -2,6 +2,8 @@
 
 **Current guiding question (Issue #37; milestone 2027-03-31):** Is reported short-scale "dimensional reduction" robust across substantively different model classes and independently calibrated observables, or is it estimator/model/finite-size dependent?
 
+**Decision (2026-12-16, PR #153; [memo](ISSUE37_DECISION_MEMO_20261215.md)):** the four-cell comparison of the UIPT and the causal-set slab is recorded as **UNDECIDABLE with the available resources**. Target-directed work on both arms stops. Issue #37 stays open with a revised scope: *in random models with a tunable second length Λ, when does a reduction that survives Λ/a → ∞ appear in both volume growth and transport, and when in transport only?* The sections below that describe the four-cell design are kept as history.
+
 The motivating literature reports several scale-dependent dimensions, but comparability and universality are **open questions**. A negative or resource-limited result is acceptable. We do not infer that spacetime is a graph or discrete substrate.
 
 ## Completed calibration and its limits
