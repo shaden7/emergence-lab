@@ -1,6 +1,6 @@
 # Issue #37 successor, first test: does one length set both crossovers of a tree with sparse extra edges?
 
-**Status:** **FROZEN preregistration** (2026-12-16). First later-pass review: REVISE, revised by the reviewer (§8). Second later-pass review in another session: **PASS** (§9); it changed no rule, arm, seed or tolerance and set `PREREGISTERED = True`. No science seed was drawn before the freeze. Written by scheduled Director session `rd-claude-20261216T003942Z-01aa2cf6249a`, revised by `rd-claude-20261216T043940Z-4c11d036c57b`, frozen by `rd-claude-20261216T083939Z-9305b8680987`.
+**Status:** **FROZEN preregistration** (2026-12-16). First later-pass review: REVISE, revised by the reviewer (§8). Second later-pass review in another session: **PASS** (§9); it changed no rule, arm, seed or tolerance and set `PREREGISTERED = True`. No science seed was drawn before the freeze. **Run complete: ONE-LENGTH-CROSSOVER** (§10, awaiting later-pass review). Written by scheduled Director session `rd-claude-20261216T003942Z-01aa2cf6249a`, revised by `rd-claude-20261216T043940Z-4c11d036c57b`, frozen by `rd-claude-20261216T083939Z-9305b8680987`.
 
 **Code:** `scripts/tree_crossover.py`. **Parent:** [decision memo](ISSUE37_DECISION_MEMO_20261215.md) §3 and §5.
 
@@ -140,3 +140,60 @@ The first draft (1 ± 0.15) would probably have returned FAIL or INCONCLUSIVE fo
 **Exposure, disclosed.** The rehearsal (scratch namespace `[20261216, 99, 1]`, Λ = 4, 8, 16, 64 roots) printed exponent estimates: p_r 0.61 ± 0.04 and p_s 2.00 ± 0.14. At these sizes r_x is 4–9 lattice steps, so lattice corrections dominate. They are not evidence about the primary arms, and nothing was changed after they were seen.
 
 **Literature.** One web search found no published crossover exponent for a spanning tree with sparse added edges. That is not a literature review.
+
+## 10. Result (2026-12-16; awaiting later-pass review)
+
+**Run:** [49761702837](https://github.com/shaden7/emergence-lab/actions/runs/49761702837), attempt 1, commit f772048, spec sha256 `fc1299a2…`. All 96 chunks succeeded, 41.7 job-hours, 2 h 46 min wall, peak memory 1.1 GB, no cap hit. Evidence: release [`batch-issue37-tree-crossover-v1`](https://github.com/shaden7/emergence-lab/releases/tag/batch-issue37-tree-crossover-v1) (archive sha256 `f1393f81…`). All 672 files match the manifest. Analysis: `--summarize` as frozen, output [`summary.json`](experiments/2026-12-16-tree-crossover/summary.json).
+
+| arm | Λ | L | log₂ r_x ± SE | log₂ s_x ± SE |
+|---|---|---|---|---|
+| 0 | 32 | 1024 | 3.781 ± 0.010 | 9.106 ± 0.015 |
+| 1 | 64 | 1024 | 4.540 ± 0.013 | 11.620 ± 0.036 |
+| 2 | 128 | 2048 | 5.373 ± 0.014 | 14.173 ± 0.021 |
+| 3 | 256 | 2048 | 6.251 ± 0.018 | 16.743 ± 0.049 |
+| 4 | 512 | 2048 | 7.202 ± 0.023 | 19.321 ± 0.085 |
+| 5 | 128 | 672 | 5.378 ± 0.009 | 14.214 ± 0.043 |
+
+| quantity | estimate [95 %] | PASS band | verdict |
+|---|---|---|---|
+| p_r | 0.914 [0.887, 0.942] | 0.75–1.25 | PASS; 5/8 excluded |
+| p_s | 2.574 [2.485, 2.664] | 2.35–2.85 | PASS; 2 excluded |
+| shift of log₂ r_x, arm 5 − arm 2 | 0.006 ± 0.034 | total ≤ 0.15 | ok (0.040) |
+| shift of log₂ s_x, arm 5 − arm 2 | 0.042 ± 0.098 | total ≤ 0.20 | ok (0.140) |
+
+**Frozen verdict: ONE-LENGTH-CROSSOVER.**
+
+Reported without a verdict: z = p_s/p_r = 2.82. Steps per octave of Λ, from 32 → 64 to 256 → 512:
+- p_r: 0.76, 0.83, 0.88, 0.95 (last step [0.89, 1.01])
+- p_s: 2.51, 2.55, 2.57, 2.58 (last step [2.38, 2.78])
+
+**How to read it (with §9):**
+- The interval of p_r excludes 1. §9 projected 0.88–0.95 for a true value of 1, so this is the expected bias and not evidence for a smaller exponent. It is also not evidence that the limit is exactly 1.
+- The measured z is above 13/5 because p_r is biased low. The label does not establish z = 13/5. It supports the two predictions against the two named alternatives.
+- This is a numerical observation about one model with known short-scale values. Λ ~ 1/ε is still not proved.
+
+## 11. Separate recheck and post-hoc description
+
+**Recheck.** `scripts/tree_crossover_recheck.py` shares no code with the analysis and uses a bootstrap. Its crossovers and exponents are the same; its intervals are p_r [0.889, 0.940] and p_s [2.492, 2.660]. Six archived instances (arms 0, 1 and 5) were drawn again from their seeds in the sandbox: balls identical, return probabilities equal to 4·10⁻¹¹ (relative). Same session as the analysis, so this is not a later-pass review.
+
+**Post hoc, chosen after the result was seen** ([`recheck.json`](experiments/2026-12-16-tree-crossover/recheck.json)). No verdict.
+
+*Other crossing levels.* p_r rises with the level: 0.82 at d_H = 1.7, 0.91 at 1.8, 0.99 [0.97, 1.01] at 1.95. p_s is 2.56 at d_s = 1.4 and 2.70 [2.56, 2.85] at 1.8. The curves are therefore not exact copies of each other at these sizes. Low levels are reached at small radii, where lattice corrections are larger.
+
+*Fixed multiples of Λ and Λ^(13/5).* Standard errors are 0.001–0.003 for d_H and up to 0.017 for d_s.
+
+| window | Λ = 32 | 64 | 128 | 256 | 512 |
+|---|---|---|---|---|---|
+| d_H at Λ/16 | 1.216 | 1.385 | 1.507 | 1.572 | 1.610 |
+| d_H at Λ/8 | 1.438 | 1.550 | 1.624 | 1.663 | 1.676 |
+| d_H at Λ/2 | 1.848 | 1.887 | 1.907 | 1.918 | 1.916 |
+| d_H at Λ | 2.069 | 2.087 | 2.106 | 2.106 | out of range |
+| d_s at Λ^(13/5)/256 | 1.323 | 1.355 | 1.369 | 1.371 | 1.374 |
+| d_s at Λ^(13/5)/16 | 1.605 | 1.613 | 1.618 | 1.620 | 1.622 |
+| d_s at Λ^(13/5) | 2.056 | 2.055 | 2.046 | 2.053 | out of range |
+
+The values settle as Λ grows, in both channels. Between Λ/8 and Λ the d_H difference is 0.63, 0.54, 0.48, 0.44 for Λ = 32 to 256: it shrinks, with decreasing steps, and these data do not fix its limit.
+
+**The large-scale value 2 is not shown.** Above the crossover both slopes overshoot: d_H reaches 2.27–2.29 (arms 0–2) and d_s 2.12–2.17 (arms 0–3). A clear downturn of d_H is seen only in arm 0, where it is still at 2.21 at the last radius. d_s turns down in arms 0–2 and ends at 2.07–2.14, where the finite torus also lowers it.
+
+**Consequence for the next step (proposal for the reviewer).** The planned survival test in this model would repeat these windows on fresh seeds. By the table its outcome is nearly known. It would add little unless it reaches smaller multiples of Λ or the return to 2. The revised question also needs a random model in which only transport reduces; no such model has been tested.
