@@ -2,20 +2,22 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-15, 17:04 UTC)
+## Current state (2026-12-15, 21:02 UTC)
 
-**Main:** f47c96c (PR #151) plus handoff commits. **Open PRs, both awaiting a later-pass review:** [#152](https://github.com/shaden7/emergence-lab/pull/152) (gate-1 length calibration proposal), [#150](https://github.com/shaden7/emergence-lab/pull/150) (UIPT target scale, revised after REVISE). **Running:** nothing. **Open issue:** #37.
+**Main:** 3aa63d1 (PRs #150 and #152) plus handoff commits. **Open PR, awaiting a later-pass review:** [#153](https://github.com/shaden7/emergence-lab/pull/153) (Issue #37 decision memo and scale-separation controls). **Running:** nothing. **Open issue:** #37.
 
 **Active milestone, Issue #37 (decision due 2027-03-31): UNDECIDABLE.** Question: is short-scale dimensional reduction robust across substantively different model classes and independently calibrated observables? See [research-plan.md](research-plan.md).
-- **Type-II UIPT arm.** Lazy exact local peeling at R_sample ≤ 20 is the frozen design sampler (`docs/ISSUE37_UIPT_DESIGN_SAMPLER_FREEZE_20261206.md`). R = 24 was not reached under the caps then in use (PRs #112–#113). Non-gated pilot (PR #126): d_s feasible; d_H feasible only through length-2 IR windows. No R target-scale statement yet.
+- **Type-II UIPT arm.** Lazy exact local peeling at R_sample ≤ 20 is the frozen design sampler (`docs/ISSUE37_UIPT_DESIGN_SAMPLER_FREEZE_20261206.md`). R = 24 was not reached under the caps then in use (PRs #112–#113). Non-gated pilot (PR #126): d_s feasible; d_H feasible only through length-2 IR windows. Target scale (PR #150, design record): d_s needs 1700–3500 maps at R = 20 (≈ 31–63 CPU-h); d_H needs R ≈ 42–69 for a reference near 4, not expected to be reachable with this sampler.
 - **Causal-set arm (2+1 D Poisson slab, ESV spatial construction, minimal-element antichain).** E1 (PR #131): zero-volume degeneracy, gate 1 not passed. E2 (PR #137): CONVENTION-SENSITIVE. E3 (PR #139): VERTEX-BELOW. E4 (PR #141): INCONCLUSIVE. E5 (PR #144, run 49162314862): transport and hops INCONCLUSIVE.
 - **E6 (PR #148 merged, later-pass review PASS; run [49339920641](https://github.com/shaden7/emergence-lab/actions/runs/49339920641)): overall INCONCLUSIVE** (reviewed numerical observation). Prereg `docs/ISSUE37_CAUSAL_SET_E6_SCALEFREE_PREREG_20261214.md` §11–§13. Fit μ̂ 0.7991, ĉ 0.0616. P1 INCONCLUSIVE (Δ −0.0277 [−0.0299, −0.0268] vs −0.0240 ± 0.005). P2 uncapped PASS → INCONCLUSIVE (boundary-limited; bound 0.00265 > 0.0025). P3 TRANSPORTS (R 0.987 [0.984, 0.992]). Controls pass. Namespaces 12–14 consumed.
 - **E7 (PR #151 merged, later-pass review PASS; run [49521341283](https://github.com/shaden7/emergence-lab/actions/runs/49521341283)): CURVE-TRANSPORTS** (reviewed numerical observation). One arm ℓ = 16, L = 220, 20 replicates. Contrast −0.02577 [−0.02637, −0.02522]: power law (q 0.73) PASS, constant offset FAIL, q = 2/3 PASS; level PASS. The exponent is not resolved. The constant-offset FAIL holds for the frozen parameters only; a post-hoc curvature check also disfavours 1/s. Prereg `docs/ISSUE37_CAUSAL_SET_E7_LONGRANGE_PREREG_20261215.md` §9–§11. Namespace 15 consumed.
 
+- **D1(b) length calibration (PR #152 merged as a proposal, not adopted for a run):** inverted E7 curve; pairwise d_cal/s is 0.999–1.002 on the band 8–16 (post hoc, seen data). Graph thresholds stay in raw d, because d_cal is not a metric. The causal-set d_H cell is a kinematical control.
+
 **Next discriminating steps:**
-1. Later-pass review of PR #152 in a separate session, above all its §4 argument that the causal-set d_H cell is only a kinematical control. If it passes, preregister a confirmation of the calibrated D1(b) on a fresh namespace.
-2. Further later-pass review of PR #150 (head 0ae7b0f). Its reviewer saw the pilot's UV−IR contrasts by mistake and should not set UIPT windows or margins.
-3. Decide on the Issue #37 question before 2027-03-31: keep the four-cell ROBUST rule with a limited meaning, or pose a new question with a model that has a second scale (PR #150 §5, PR #152 §5).
+1. Later-pass review of PR #153 in a separate session. It proposes to record the four-cell question as UNDECIDABLE with the available resources and to replace it with a scale-separation question. Challenge first what its §6 lists.
+2. If it passes: update research-plan.md and Issue #37, then write one target-scale statement and preregistration for the first two-length model (2D uniform spanning tree plus sparse extra edges), including the crossover-length scaling from the literature.
+3. If it fails: the affordable step on the old question is the UIPT d_s design run. Its windows and margins must not be chosen by the session that saw the pilot contrasts (PR #150 §7). Do not spend a run on confirming D1(b) first (PR #152 §8).
 
 **Completed calibration (scoped; see [research-plan.md](research-plan.md)):** Phase 0 (2D Ising, scoped GO); D1/D2 volume-growth estimator; S0 and C0-v2 exact spectral controls; S1/S1b and the SE audit (qualified); D3-E0/M0 fixed-input control. None of these is evidence about physical spacetime.
 
@@ -29,6 +31,35 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
 
+
+## Research Director handoff — PRs #150 and #152 integrated (later-pass reviews PASS); PR #153 opened (Issue #37 decision memo, scale-separation controls) (2026-12-15, night, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261215T170451Z-085a1ef7f617` released (idle). Main 736a04c matched its handoff. Open PRs: #150 and #152, CI success on both heads. No in-progress runs.
+
+**PR #150 reviewed and merged** ([review](https://github.com/shaden7/emergence-lab/pull/150#issuecomment-7749174078)): **PASS** as a design record.
+- Output byte-identical; separate code gives the same counts, offsets and radii. No stored UV−IR contrast was read.
+- Edit: the sampler limit at R ≈ 56 now rests on the table-size extrapolation, not on the small-cap failure at R = 24.
+- CI success on 66f6e4a; merged with the expected-head guard → 35f5a3e.
+
+**PR #152 reviewed and merged** ([review](https://github.com/shaden7/emergence-lab/pull/152#issuecomment-7749174467)): **PASS with edits**, as a proposal.
+- Release sha256 values match; output byte-identical; separate code agrees on raw medians.
+- Findings: the table calibrated window medians, not pairs (pairwise 0.999–1.002 on the band, 1.032–1.047 at s ≈ 4); d_cal is not a metric, so thresholds and support radii stay in raw d; no calibrated UV window is left on the d_c grid.
+- The edits have only this session's check plus CI. CI success on 5d3b0a8; merged with the guard → **3aa63d1**. CI on main 3aa63d1: success.
+
+**PR #153 (proposed, unreviewed)**, head 5c9e2f1, CI success:
+- Proposal: close the four-cell question as UNDECIDABLE with the available resources. One cell is not expected to be reachable, one is a control, and both models have a single length.
+- Exact computation, no sampling: plain Z² already shows d_s 1.66 and d_H 1.38 at scale 1. With a second length Λ, subdivided Z² reduces in both channels up to Λ/a = 64. A Lifshitz-type operator reduces in d_s only; its d_H contrast shrinks from −0.60 to −0.09.
+- Hypothesis: spanning tree plus sparse edges is a suitable first random model. Its crossover scaling is not derived, and its cost is unmeasured.
+- Literature was read through fetched pages, partly as summaries.
+
+**Evidence level:** post-hoc checks on seen data, exact controls and design proposals. No new target observation. Gate 1 not passed; Issue #37 UNDECIDABLE and open.
+
+**Compute:**
+- Hosted runners: CI only.
+- Sandbox (2 vCPU / 7 GiB): a few CPU-min of re-analysis, exact controls and tests. No frozen job was runnable, so cores were idle during CI waits.
+- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261215T203936Z-d6f0fb4235c6: start 2026-12-15T20:39:27Z, end 2026-12-15T21:02:45Z, duration 23 min
 
 ## Research Director handoff — PR #151 integrated (E7 CURVE-TRANSPORTS; later-pass review PASS); PR #150 reviewed REVISE and revised; PR #152 opened (length calibration proposal) (2026-12-15, evening, scheduled)
 
@@ -144,28 +175,3 @@ Director run rd-claude-20261215T083942Z-c05a1565ad7b: start 2026-12-15T08:39:32Z
 - No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
 
 Director run rd-claude-20261215T043936Z-bffc2aa127ea: start 2026-12-15T04:39:24Z, end 2026-12-15T05:11:10Z, duration 31 min
-
-## Research Director handoff — PR #148 integrated (E6 results; later-pass review PASS); PR #149 opened (E7 design note, post-hoc E6 look) (2026-12-15, night, scheduled)
-
-**Start audit:** previous lease `rd-claude-20261214T203942Z-614d28567c79` released (idle). Main 652835e matched its handoff. Open PRs: #148 only (CI success on f382a14). No in-progress runs. Nothing to resume.
-
-**PR #148 reviewed and merged.** [Review](https://github.com/shaden7/emergence-lab/pull/148#issuecomment-7719010103): **PASS**.
-- Release assets re-downloaded; tarball sha256 matches; the manifest is byte-identical (release, committed copy, tarball copy); all 180 files match; 30/30 chunks succeeded.
-- `--summarize` on 2d510fd reproduced `summary.json` byte for byte.
-- Independent reviewer code (no project imports) reproduced the fit, P1/P2/P3, the §5a bounds and the controls. The exact-weight bin [0.9999, 1) holds floating-point ties at d = s (`exact_below_one` = 0 in every row).
-- Review edit 8135868: two §12 wording corrections (P3 passes, so "none supports it" was inaccurate; "fits" became "is consistent with") and a §13 review record. No number, rule or verdict changed.
-- CI success on 8135868; squash-merged with the expected-head guard → main **66715e3**.
-
-**PR #149 (proposed, unreviewed)**, head 50e0f09, CI success at handoff: E7 design note, `scripts/causal_set_e6_posthoc_forms.py` (3 tests) and `posthoc_forms.json`.
-- Post hoc on E6, hypotheses only: the contrast differs between ℓ = 24 and 32 (−0.0057 [−0.0089, −0.0037]). The absolute-offset form μ + a/s beats the scale-free form μ + cℓ/s (rms 0.0017 vs 0.0056). Class-matched contrasts are within ≈ 0.002 of the pooled ones.
-- Proposed E7: an ℓ ladder 16 / 20 / 24 at L/ℓ = 5.5.
-
-**Evidence level:** E6 = reviewed numerical observation (overall INCONCLUSIVE). E7 = design plus post-hoc description. Gate 1 not passed; Issue #37 UNDECIDABLE.
-
-**Compute:**
-- Hosted runners: CI only.
-- Sandbox (2 vCPU / 7.7 GiB): < 2 CPU-min download, hashing, summarize and independent recomputation; < 1 CPU-min post-hoc fits and tests.
-- No frozen job was runnable (E7 is not preregistered), so sandbox cores were idle.
-- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
-
-Director run rd-claude-20261215T003941Z-3a0587bc6dd8: start 2026-12-15T00:39:32Z, end 2026-12-15T01:04:14Z, duration 24 min
