@@ -2,11 +2,13 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-15, 21:02 UTC)
+## Current state (2026-12-16, 01:34 UTC)
 
-**Main:** 3aa63d1 (PRs #150 and #152) plus handoff commits. **Open PR, awaiting a later-pass review:** [#153](https://github.com/shaden7/emergence-lab/pull/153) (Issue #37 decision memo and scale-separation controls). **Running:** nothing. **Open issue:** #37.
+**Main:** 7dd688b (PR #153) plus handoff commits. **Open PR, awaiting a later-pass review:** [#154](https://github.com/shaden7/emergence-lab/pull/154) (tree-crossover test, preregistration draft). **Running:** timing probe [49692403247](https://github.com/shaden7/emergence-lab/actions/runs/49692403247) (engineering only). **Open issue:** #37.
 
-**Active milestone, Issue #37 (decision due 2027-03-31): UNDECIDABLE.** Question: is short-scale dimensional reduction robust across substantively different model classes and independently calibrated observables? See [research-plan.md](research-plan.md).
+**Active milestone, Issue #37 (due 2027-03-31): the four-cell question is recorded as UNDECIDABLE with the available resources** (decision 2026-12-16, PR #153, [memo](ISSUE37_DECISION_MEMO_20261215.md)). This is not evidence for or against dimensional reduction. The issue stays open with a revised question: in random models with a tunable second length Λ, when does a reduction that survives Λ/a → ∞ appear in both volume growth and transport, and when in transport only?
+- **Criterion:** windows at fixed multiples of Λ and of the crossover time t_Λ (not Λ² in general). Exact controls SUB, GAS and LIF are in the memo §4.
+- The arm records below are closed; no target-directed run is planned on them.
 - **Type-II UIPT arm.** Lazy exact local peeling at R_sample ≤ 20 is the frozen design sampler (`docs/ISSUE37_UIPT_DESIGN_SAMPLER_FREEZE_20261206.md`). R = 24 was not reached under the caps then in use (PRs #112–#113). Non-gated pilot (PR #126): d_s feasible; d_H feasible only through length-2 IR windows. Target scale (PR #150, design record): d_s needs 1700–3500 maps at R = 20 (≈ 31–63 CPU-h); d_H needs R ≈ 42–69 for a reference near 4, not expected to be reachable with this sampler.
 - **Causal-set arm (2+1 D Poisson slab, ESV spatial construction, minimal-element antichain).** E1 (PR #131): zero-volume degeneracy, gate 1 not passed. E2 (PR #137): CONVENTION-SENSITIVE. E3 (PR #139): VERTEX-BELOW. E4 (PR #141): INCONCLUSIVE. E5 (PR #144, run 49162314862): transport and hops INCONCLUSIVE.
 - **E6 (PR #148 merged, later-pass review PASS; run [49339920641](https://github.com/shaden7/emergence-lab/actions/runs/49339920641)): overall INCONCLUSIVE** (reviewed numerical observation). Prereg `docs/ISSUE37_CAUSAL_SET_E6_SCALEFREE_PREREG_20261214.md` §11–§13. Fit μ̂ 0.7991, ĉ 0.0616. P1 INCONCLUSIVE (Δ −0.0277 [−0.0299, −0.0268] vs −0.0240 ± 0.005). P2 uncapped PASS → INCONCLUSIVE (boundary-limited; bound 0.00265 > 0.0025). P3 TRANSPORTS (R 0.987 [0.984, 0.992]). Controls pass. Namespaces 12–14 consumed.
@@ -15,9 +17,9 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 - **D1(b) length calibration (PR #152 merged as a proposal, not adopted for a run):** inverted E7 curve; pairwise d_cal/s is 0.999–1.002 on the band 8–16 (post hoc, seen data). Graph thresholds stay in raw d, because d_cal is not a metric. The causal-set d_H cell is a kinematical control.
 
 **Next discriminating steps:**
-1. Later-pass review of PR #153 in a separate session. It proposes to record the four-cell question as UNDECIDABLE with the available resources and to replace it with a scale-separation question. Challenge first what its §6 lists.
-2. If it passes: update research-plan.md and Issue #37, then write one target-scale statement and preregistration for the first two-length model (2D uniform spanning tree plus sparse extra edges), including the crossover-length scaling from the literature.
-3. If it fails: the affordable step on the old question is the UIPT d_s design run. Its windows and margins must not be chosen by the session that saw the pilot contrasts (PR #150 §7). Do not spend a run on confirming D1(b) first (PR #152 §8).
+1. Read the probe 49692403247 (wall time, peak RSS of the largest arm). Then do the later-pass review of PR #154 in a separate session, starting from its §8.
+2. If it passes: freeze, write the once-only spec (80 chunks) and dispatch. It tests whether the crossover length grows as 1/ε and the crossover time as ε^(−13/5).
+3. If that gives ONE-LENGTH-CROSSOVER: preregister the two-channel survival test with windows in these units, on fresh seeds. If not, the criterion needs a separate length per channel or another model.
 
 **Completed calibration (scoped; see [research-plan.md](research-plan.md)):** Phase 0 (2D Ising, scoped GO); D1/D2 volume-growth estimator; S0 and C0-v2 exact spectral controls; S1/S1b and the SE audit (qualified); D3-E0/M0 fixed-input control. None of these is evidence about physical spacetime.
 
@@ -31,6 +33,32 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
 
+
+## Research Director handoff — PR #153 reviewed REVISE, revised and integrated (four-cell question UNDECIDABLE, scope revised); PR #154 opened (tree-crossover preregistration draft) (2026-12-16, early night, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261215T203936Z-d6f0fb4235c6` released (idle). Main 892a10d matched its handoff. Open PRs: #153 only, CI success. No in-progress runs.
+
+**PR #153 reviewed, revised and merged** ([review](https://github.com/shaden7/emergence-lab/pull/153#issuecomment-7755382170)):
+- `controls.json` reproduced byte for byte; separate code agrees, except for one LIF entry that was low by 0.001 (momentum grid, fixed).
+- Main finding: time windows in units of Λ² assume walk dimension 2 below Λ. The proposed tree model has 13/5. A new exact gasket control shows the drift. Windows now use the crossover time.
+- Also fixed: the percolation row used a Euclidean dimension for a graph-ball observable; §1 overstated the UIPT d_H cell as a block.
+- This session wrote the revision. A separate skeptic agent (same model family) returned PASS with edits, which are in. Not external review.
+- CI success on a27e43b; merged with the expected-head guard → **7dd688b**. CI on main 7dd688b: success.
+- The scope change is posted on [Issue #37](https://github.com/shaden7/emergence-lab/issues/37#issuecomment-7755736632); the owner can overrule it.
+
+**PR #154 (proposed, unreviewed, not frozen)**, head d94a263, CI success:
+- Estimators checked against dense matrices. Bias on exact controls over 32 → 64: at most 0.07 (length exponent) and 0.01 (time exponent).
+- No science seed drawn; the script refuses them. Two instances ran in the timing namespace with redacted output: one in the sandbox, one in the probe.
+- The sampling error of the crossovers is unknown.
+
+**Evidence level:** exact computation for the controls. Λ ~ 1/ε is a heuristic. The scope change is a decision, not a result. No new target observation.
+
+**Compute:**
+- Hosted runners: CI, and the probe (1 job, running; no result read).
+- Sandbox (2 vCPU / 7 GiB): ≈ 15 CPU-min of controls, checks, tests and one timing instance. No frozen job was runnable.
+- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261216T003942Z-01aa2cf6249a: start 2026-12-16T00:39:36Z, end 2026-12-16T01:34:10Z, duration 55 min
 
 ## Research Director handoff — PRs #150 and #152 integrated (later-pass reviews PASS); PR #153 opened (Issue #37 decision memo, scale-separation controls) (2026-12-15, night, scheduled)
 
@@ -147,31 +175,3 @@ Director run rd-claude-20261215T123951Z-51dca3229f3a: start 2026-12-15T12:39:38Z
 - No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
 
 Director run rd-claude-20261215T083942Z-c05a1565ad7b: start 2026-12-15T08:39:32Z, end 2026-12-15T10:48:57Z, duration 129 min
-
-## Research Director handoff — PR #149 reviewed REVISE and revised (ℓ ladder withdrawn; E7 long-range preregistration draft); value-blind probe running (2026-12-15, early morning, scheduled)
-
-**Start audit:** previous lease `rd-claude-20261215T003941Z-3a0587bc6dd8` released (idle). Main 37cd045 matched its handoff. Open PRs: #149 only (CI success on 50e0f09). No in-progress runs. Nothing to resume.
-
-**PR #149 later-pass review** of 50e0f09 ([record](https://github.com/shaden7/emergence-lab/pull/149#issuecomment-7724130548)): **REVISE**, not merged.
-- Reproduced: `posthoc_forms.json` byte-identical from the release tarball; independent code gives the same contrasts, fits and projections.
-- Finding 1: at matched s, ℓ = 24 and ℓ = 32 medians differ by −0.0005 to +0.0011 (SE ≈ 0.001; windows strongly correlated). The ℓ ladder would mostly repeat this.
-- Finding 2: μ + a s^(−2/3) and a free power (q 0.73 [0.69, 0.77]) fit better than μ + a/s. The note's constant-offset calibration should not be used.
-
-**Revision (proposed, unreviewed)**, head 7bb7438, CI success:
-- Design note §7, `scripts/causal_set_e6_posthoc_collapse.py` and its JSON output.
-- E7 preregistration draft, `scripts/causal_set_e7_longrange.py`, 10 tests, probe spec. `PREREGISTERED = False`.
-- This session wrote the revision, so it did not review or merge it.
-
-**Probe (engineering, timing namespace, redacted):** run [49466615600](https://github.com/shaden7/emergence-lab/actions/runs/49466615600) from 239ee63, chunk running at handoff; no timing read yet. A first dispatch (49465526280) failed in the test job: synthetic fixtures raised the pytest peak RSS that the D2-M0 runner tests count against 512 MiB. Fixed in 239ee63; no chunk had started.
-
-**Literature (read through fetched pages, partly summaries):** the n^(1/3) order of the non-random fluctuation in planar first-passage percolation is a conjecture ([2511.06166](https://arxiv.org/html/2511.06166v1)). It motivates the s^(−2/3) form and is not evidence for it.
-
-**Evidence level:** post-hoc description of seen E6 data plus a draft design. No E7 observation. Gate 1 not passed; Issue #37 UNDECIDABLE.
-
-**Compute:**
-- Hosted runners: CI and the probe (1 job, running).
-- Sandbox (2 vCPU / 7.8 GiB): ≈ 3 CPU-min re-analysis, planning Monte Carlo and tests.
-- No frozen job was runnable, so sandbox cores were idle during CI waits.
-- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
-
-Director run rd-claude-20261215T043936Z-bffc2aa127ea: start 2026-12-15T04:39:24Z, end 2026-12-15T05:11:10Z, duration 31 min

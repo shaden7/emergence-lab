@@ -2,6 +2,34 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — PR #149 reviewed REVISE and revised (ℓ ladder withdrawn; E7 long-range preregistration draft); value-blind probe running (2026-12-15, early morning, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261215T003941Z-3a0587bc6dd8` released (idle). Main 37cd045 matched its handoff. Open PRs: #149 only (CI success on 50e0f09). No in-progress runs. Nothing to resume.
+
+**PR #149 later-pass review** of 50e0f09 ([record](https://github.com/shaden7/emergence-lab/pull/149#issuecomment-7724130548)): **REVISE**, not merged.
+- Reproduced: `posthoc_forms.json` byte-identical from the release tarball; independent code gives the same contrasts, fits and projections.
+- Finding 1: at matched s, ℓ = 24 and ℓ = 32 medians differ by −0.0005 to +0.0011 (SE ≈ 0.001; windows strongly correlated). The ℓ ladder would mostly repeat this.
+- Finding 2: μ + a s^(−2/3) and a free power (q 0.73 [0.69, 0.77]) fit better than μ + a/s. The note's constant-offset calibration should not be used.
+
+**Revision (proposed, unreviewed)**, head 7bb7438, CI success:
+- Design note §7, `scripts/causal_set_e6_posthoc_collapse.py` and its JSON output.
+- E7 preregistration draft, `scripts/causal_set_e7_longrange.py`, 10 tests, probe spec. `PREREGISTERED = False`.
+- This session wrote the revision, so it did not review or merge it.
+
+**Probe (engineering, timing namespace, redacted):** run [49466615600](https://github.com/shaden7/emergence-lab/actions/runs/49466615600) from 239ee63, chunk running at handoff; no timing read yet. A first dispatch (49465526280) failed in the test job: synthetic fixtures raised the pytest peak RSS that the D2-M0 runner tests count against 512 MiB. Fixed in 239ee63; no chunk had started.
+
+**Literature (read through fetched pages, partly summaries):** the n^(1/3) order of the non-random fluctuation in planar first-passage percolation is a conjecture ([2511.06166](https://arxiv.org/html/2511.06166v1)). It motivates the s^(−2/3) form and is not evidence for it.
+
+**Evidence level:** post-hoc description of seen E6 data plus a draft design. No E7 observation. Gate 1 not passed; Issue #37 UNDECIDABLE.
+
+**Compute:**
+- Hosted runners: CI and the probe (1 job, running).
+- Sandbox (2 vCPU / 7.8 GiB): ≈ 3 CPU-min re-analysis, planning Monte Carlo and tests.
+- No frozen job was runnable, so sandbox cores were idle during CI waits.
+- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261215T043936Z-bffc2aa127ea: start 2026-12-15T04:39:24Z, end 2026-12-15T05:11:10Z, duration 31 min
+
 ## Research Director handoff — PR #148 integrated (E6 results; later-pass review PASS); PR #149 opened (E7 design note, post-hoc E6 look) (2026-12-15, night, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261214T203942Z-614d28567c79` released (idle). Main 652835e matched its handoff. Open PRs: #148 only (CI success on f382a14). No in-progress runs. Nothing to resume.
