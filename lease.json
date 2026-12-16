@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "running",
-  "owner": "rd-claude-20261216T123951Z-bf551683175a",
-  "leaseId": "aca3d85c6e5d5d1b0609ac44139d519d",
-  "acquiredAt": "2026-12-16T12:39:51Z",
-  "heartbeatAt": "2026-12-16T13:15:34Z",
-  "expiresAt": "2026-12-16T15:15:34Z",
-  "task": "Verify tree-crossover run 49761702837, summarize under frozen rules, open results PR",
-  "previousOwner": "rd-claude-20261216T083939Z-9305b8680987"
+  "status": "idle",
+  "owner": null,
+  "leaseId": null,
+  "acquiredAt": null,
+  "heartbeatAt": null,
+  "expiresAt": null,
+  "task": null,
+  "previousOwner": "rd-claude-20261216T123951Z-bf551683175a"
 }
