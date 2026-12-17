@@ -2,6 +2,30 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — tree-crossover run complete (ONE-LENGTH-CROSSOVER, unreviewed; PR #155); weak-edge draft preregistration opened (PR #156) (2026-12-16, midday, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261216T083939Z-9305b8680987` released (idle). Main 2bfc60b matched its handoff. No open PRs, no in-progress runs.
+
+**PR #155 (results, unreviewed)**, head 91622ca, CI success. Run [49761702837](https://github.com/shaden7/emergence-lab/actions/runs/49761702837), commit f772048, attempt 1, 96/96 chunks, seeds `[20261216, 37, 16, arm, rep]`, 672/672 files match the [release](https://github.com/shaden7/emergence-lab/releases/tag/batch-issue37-tree-crossover-v1) manifest.
+- **Numerical observation:** p_r 0.914 [0.887, 0.942] (PASS, 1 ± 0.25), p_s 2.574 [2.485, 2.664] (PASS, 13/5 ± 0.25). The alternatives 5/8 and 2 are excluded; finite-size checks pass. Frozen verdict ONE-LENGTH-CROSSOVER.
+- The interval of p_r excludes 1, within the bias projected before the run (0.88–0.95). z = 2.82 does not establish 13/5.
+- Separate code with a bootstrap agrees. Seven archived instances redrawn from their seeds match (arms 0, 1, 2, 5; none from arms 3 and 4).
+- Post hoc: both slope curves settle in units of Λ and Λ^(13/5). Both overshoot 2 above the crossover; the return to 2 is not shown.
+
+**PR #156 (proposed, unreviewed, not frozen)**, head de15e5b, CI success: the same tree with every missing edge present at conductance 1/ℓ.
+- **Hypothesis:** volume crosses over at r ~ ℓ, transport at time ℓ^(13/10), so the channels need two lengths. The volume part is nearly exact for the chosen distance. The transport part is heuristic.
+- Pilot (namespace `[20261216, 37, 17, 998]`): r_x ≈ 0.74 ℓ at ℓ = 64; s_x ≈ 2040 at ℓ = 2¹². No science seed drawn.
+- **Exposure:** a code check at ℓ = 64 and the pilot together show a transport slope of 1.23. Bands and arms were set after that.
+
+**Evidence level:** #155 is an unreviewed numerical observation with a frozen rule. #156 is a design with heuristics. Λ ~ 1/ε is not proved. Nothing here concerns physical spacetime. Issue #37 stays open.
+
+**Compute:**
+- Hosted runners: CI only in this session; the batch run used 41.7 job-hours.
+- Sandbox (2 vCPU / 7 GiB): ≈ 50 CPU-min, mostly redrawn instances. The redraw of one arm-4 instance was stopped unfinished to end the session.
+- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261216T123951Z-bf551683175a: start 2026-12-16T12:39:37Z, end 2026-12-16T13:15:37Z, duration 36 min
+
 ## Research Director handoff — PR #154 integrated (tree-crossover preregistration frozen; second later-pass review PASS); once-only run dispatched (2026-12-16, morning, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261216T043940Z-4c11d036c57b` released (idle). Main 2b17d0b matched its handoff. Open PRs: #154 only, CI success on e940ce8. No in-progress runs.
