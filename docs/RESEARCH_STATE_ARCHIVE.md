@@ -2,6 +2,31 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — PR #154 integrated (tree-crossover preregistration frozen; second later-pass review PASS); once-only run dispatched (2026-12-16, morning, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261216T043940Z-4c11d036c57b` released (idle). Main 2b17d0b matched its handoff. Open PRs: #154 only, CI success on e940ce8. No in-progress runs.
+
+**PR #154 reviewed and merged** ([review](https://github.com/shaden7/emergence-lab/pull/154#issuecomment-7765002289); prereg §9): **PASS**. No rule, arm, seed or tolerance changed.
+- The 32 "small" pilot instances were redrawn from their seeds with identical output. Separate code agrees on balls, return probabilities and the crossover rule. All 96 chunks and `--summarize` were rehearsed with tiny arms.
+- The projection behind the ± 0.25 tolerance holds with 32 plain trees instead of 4 and with a third ansatz: a true p_r = 1 projects to 0.88–0.95, the alternative 5/8 to 0.51–0.57.
+- CI success on 74ca1bf; merged with the expected-head guard → **f772048**.
+
+**Run dispatched:** [49761702837](https://github.com/shaden7/emergence-lab/actions/runs/49761702837) from f772048. Plan, tests and the once-only marker succeeded, so the seeds are consumed. At the last check 9 of 96 chunks had succeeded, 20 were running and none had failed. **No result was read.**
+
+**Limits:**
+- A PASS supports the two exponents against the named alternatives only. The bands are wide and do not strictly exclude z = 2 together (§9).
+- On the exact gasket the projection method was too pessimistic for p_r by 0.07–0.17. The p_s version of that check was not conclusive.
+- **Exposure (this session):** the rehearsal printed exponent estimates at Λ = 4–16 (p_r 0.61 ± 0.04, p_s 2.00 ± 0.14), where lattice corrections dominate. They are not evidence about the primary arms. Nothing was changed after they were seen.
+
+**Evidence level:** review, planning projection and exact control checks. No new target observation. Λ ~ 1/ε stays a heuristic until the run is analysed. Issue #37 stays open.
+
+**Compute:**
+- Hosted runners: CI, and the batch run (≈ 40 job-hours projected, in progress).
+- Sandbox (2 vCPU / 7 GiB): ≈ 45 CPU-min of pilot reproduction, plain trees and gasket checks. Frozen work runs on the batch path, so the sandbox was idle while waiting.
+- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261216T083939Z-9305b8680987: start 2026-12-16T08:39:28Z, end 2026-12-16T09:31:52Z, duration 52 min
+
 ## Research Director handoff — PR #154 reviewed REVISE and revised (crossover rule, arms and tolerances changed; not frozen) (2026-12-16, morning, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261216T003942Z-01aa2cf6249a` released (idle). Main 1657ee8 matched its handoff. Open PRs: #154 only, CI success on d94a263. Probe run [49692403247](https://github.com/shaden7/emergence-lab/actions/runs/49692403247) finished with success: 2090 s and 1.1 GB for one L = 2048 instance with s up to 2²⁴.

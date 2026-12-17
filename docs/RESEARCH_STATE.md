@@ -2,9 +2,9 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-17, 01:10 UTC)
+## Current state (2026-12-17, 04:53 UTC)
 
-**Main:** d94a979 (PR #159) plus handoff commits. **Open PRs:** none. **Running:** nothing. **Open issues:** none.
+**Main:** d94a979 (PR #159) plus handoff commits. **Open PRs:** #160 (proposal, unreviewed, documentation only). **Running:** nothing. **Open issues:** none.
 
 **No active milestone. Issue #37 was closed on 2026-12-17 as UNDECIDABLE with the available resources** (PR #159, [closing memo](ISSUE37_CLOSING_MEMO_20261216.md); earlier [decision memo](ISSUE37_DECISION_MEMO_20261215.md)). This is not evidence for or against dimensional reduction. The revised question (when do volume and transport both reduce, when transport only) is answered for recurrent reversible walks only, by a known theorem. Reductions from 4 to 2 are not covered. The review by a different model family that the issue asks for has not happened.
 - **Criterion:** windows at fixed multiples of Λ and of the crossover time t_Λ (not Λ² in general). Exact controls SUB, GAS and LIF are in the memo §4.
@@ -24,7 +24,8 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 
 **Next steps:**
 1. **Owner:** choose the next guiding question (candidates in memo §6) and arrange the outside review. The owner can reopen Issue #37.
-2. **Default if the owner has not chosen:** a literature search and a one-page proposal for the case the rule leaves out: a random model with large-scale d_s > 2 whose short scales are recurrent, without the reduction being an input. Name a concrete model, what is already known, and a target scale. No code and no run before a review. If no such model is found, record that and stop.
+2. **Later-pass review of PR #160** (proposal: near-critical percolation as the 4-to-recurrent example; recommends no run). Its §8 lists the weak points. After a PASS, merge it and record the gap in closing memo §4 as answered for *existence* only.
+   - No further default step is defined after that. If the owner has not chosen, keep sessions short and do not invent a run.
 3. Block-weighted planar maps near u = 9/5 are **dropped** as a run: the crossover has a paper prediction (memo §6, heuristic).
 
 **Completed calibration (scoped; see [research-plan.md](research-plan.md)):** Phase 0 (2D Ising, scoped GO); D1/D2 volume-growth estimator; S0 and C0-v2 exact spectral controls; S1/S1b and the SE audit (qualified); D3-E0/M0 fixed-input control. None of these is evidence about physical spacetime.
@@ -40,6 +41,31 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
 
+
+## Research Director handoff — proposal for the case left open by Issue #37 (PR #160, unreviewed); no run recommended (2026-12-17, early morning, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261217T003950Z-be7178ebb271` released (idle). Main 6e8b609 matched its handoff, CI success. No open PRs or issues, no in-progress runs.
+
+**PR #160 (proposed, unreviewed)**, head c6f4963, CI success. It carries out default step 2 of the previous state: literature and paper scaling, no code, no seed.
+- **Established results, quoted:** bond percolation on Z^d has d_s = 4/3 on the critical infinite cluster and d_s = d for every p > p_c. Both ends are theorems in high dimension (d ≥ 11, where that step was not checked in its source). In d = 4 only the upper end is a theorem. New to the project: arXiv 2611.30115, diffusivity and chemical distance just above p_c.
+- **Inference from published exponents, d = 4:** graph volume exponent ≈ 1.90, short-scale d_s ≈ 1.34 (range 1.31–1.35). Both channels reduce.
+- **Heuristic, written in this session:** the two volume laws agree at the correlation length for d < 6 and miss by ξ^(d − 6) for d > 6. Comparing both laws at the crossover is a free check before any two-window test.
+- **Limits:** the large-scale dimension comes from the lattice, p must be tuned to p_c, and the small value is not 2.
+
+**Recommendation:** no run; it would mostly confirm known physics. A target scale is in §7 of the proposal.
+
+**Literature access:** web search first, then arXiv pages opened without a block. Most were read in part, through a fetch agent.
+
+**Evidence level:** no new observation and no review in this session. The author did not review its own proposal. Nothing here concerns physical spacetime.
+
+**Blocker:** the project has no active milestone. The owner's choice of the next question and the outside review are still open.
+
+**Compute:**
+- Hosted runners: CI only.
+- Sandbox (2 vCPU / 7 GiB): under 1 CPU-min of arithmetic. No frozen job was runnable.
+- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261217T043940Z-45ed1040e2ed: start 2026-12-17T04:39:32Z, end 2026-12-17T04:53:06Z, duration 14 min
 
 ## Research Director handoff — PR #159 integrated (later-pass review PASS with edits); Issue #37 closed as undecidable (2026-12-17, night, scheduled)
 
@@ -143,28 +169,3 @@ Director run rd-claude-20261216T163951Z-65565cfd619d: start 2026-12-16T16:39:43Z
 - No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
 
 Director run rd-claude-20261216T123951Z-bf551683175a: start 2026-12-16T12:39:37Z, end 2026-12-16T13:15:37Z, duration 36 min
-
-## Research Director handoff — PR #154 integrated (tree-crossover preregistration frozen; second later-pass review PASS); once-only run dispatched (2026-12-16, morning, scheduled)
-
-**Start audit:** previous lease `rd-claude-20261216T043940Z-4c11d036c57b` released (idle). Main 2b17d0b matched its handoff. Open PRs: #154 only, CI success on e940ce8. No in-progress runs.
-
-**PR #154 reviewed and merged** ([review](https://github.com/shaden7/emergence-lab/pull/154#issuecomment-7765002289); prereg §9): **PASS**. No rule, arm, seed or tolerance changed.
-- The 32 "small" pilot instances were redrawn from their seeds with identical output. Separate code agrees on balls, return probabilities and the crossover rule. All 96 chunks and `--summarize` were rehearsed with tiny arms.
-- The projection behind the ± 0.25 tolerance holds with 32 plain trees instead of 4 and with a third ansatz: a true p_r = 1 projects to 0.88–0.95, the alternative 5/8 to 0.51–0.57.
-- CI success on 74ca1bf; merged with the expected-head guard → **f772048**.
-
-**Run dispatched:** [49761702837](https://github.com/shaden7/emergence-lab/actions/runs/49761702837) from f772048. Plan, tests and the once-only marker succeeded, so the seeds are consumed. At the last check 9 of 96 chunks had succeeded, 20 were running and none had failed. **No result was read.**
-
-**Limits:**
-- A PASS supports the two exponents against the named alternatives only. The bands are wide and do not strictly exclude z = 2 together (§9).
-- On the exact gasket the projection method was too pessimistic for p_r by 0.07–0.17. The p_s version of that check was not conclusive.
-- **Exposure (this session):** the rehearsal printed exponent estimates at Λ = 4–16 (p_r 0.61 ± 0.04, p_s 2.00 ± 0.14), where lattice corrections dominate. They are not evidence about the primary arms. Nothing was changed after they were seen.
-
-**Evidence level:** review, planning projection and exact control checks. No new target observation. Λ ~ 1/ε stays a heuristic until the run is analysed. Issue #37 stays open.
-
-**Compute:**
-- Hosted runners: CI, and the batch run (≈ 40 job-hours projected, in progress).
-- Sandbox (2 vCPU / 7 GiB): ≈ 45 CPU-min of pilot reproduction, plain trees and gasket checks. Frozen work runs on the batch path, so the sandbox was idle while waiting.
-- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
-
-Director run rd-claude-20261216T083939Z-9305b8680987: start 2026-12-16T08:39:28Z, end 2026-12-16T09:31:52Z, duration 52 min
