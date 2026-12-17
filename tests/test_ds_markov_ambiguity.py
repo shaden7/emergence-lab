@@ -42,3 +42,21 @@ def test_periodic_walks_respect_the_one_sided_bound(seed):
     for t in (0.1, 1.0, 10.0):                       # trace bound used in the note
         assert np.exp(-t * lam).sum(-1).mean() >= np.exp(-t * quad_form).mean()
 
+
+
+def test_walks_in_steps_need_the_extra_term():
+    """Discrete time: D < d by an algebraic amount is possible, within d(d+2)/(4t) (note, section 2)."""
+    from scipy.special import gammaln
+    t = np.array([10.0, 40.0, 200.0])                # lazy walk on Z: return probability C(2t, t)/4^t
+    ratio = np.sqrt(np.pi * t) * np.exp(gammaln(2 * t + 1) - 2 * gammaln(t + 1) - 2 * t * np.log(2))
+    assert (ratio < 1 - 0.1 / t).all()               # the continuous-time bound (epsilon tiny here) fails
+    assert (ratio >= 1 - 3 / (4 * t)).all()
+    rng = np.random.default_rng(5)
+    cx, cy = np.exp(rng.normal(0, 1.2, (2, 3, 3)))
+    deg = cx + np.roll(cx, 1, 0) + cy + np.roll(cy, 1, 1)
+    A = M.effective_matrix(cx, cy, deg)
+    th = -np.pi + 2 * np.pi * (np.arange(40) + 0.5) / 40
+    mu = np.array([[1 - np.linalg.eigvalsh(M.periodic_walk(cx, cy, deg, (a, b))) for b in th] for a in th])
+    q = np.array([[np.array((a, b)) @ A @ np.array((a, b)) for b in th] for a in th])
+    for n in (2, 10, 40):
+        assert (mu**n).sum(-1).mean() >= (np.exp(-n * q) * (1 - n * q**2)).mean()

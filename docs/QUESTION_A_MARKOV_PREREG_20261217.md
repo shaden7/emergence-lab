@@ -1,6 +1,6 @@
 # Question A, second test: do ordinary diffusions show the same ambiguity?
 
-**Status:** protocol §1–§6 frozen at commit 10add34 before any comparison with a published curve or any fit; results in §7–§9, **not yet reviewed** by a later session. Session `rd-claude-20261217T123954Z-db18c0c5b599`, 2026-12-17. Parent: [extrapolation test](QUESTION_A_EXTRAPOLATION_PREREG_20261217.md), open point in §11 and §12.
+**Status:** protocol §1–§6 frozen at commit 10add34 before any comparison with a published curve or any fit; results in §7–§9. Later-pass review 2026-12-17: **PASS with edits** (§10; §2 corrected to continuous time, §6 limits extended). Session `rd-claude-20261217T123954Z-db18c0c5b599`, 2026-12-17. Parent: [extrapolation test](QUESTION_A_EXTRAPOLATION_PREREG_20261217.md), open point in §11 and §12.
 
 ## 1. Question
 
@@ -10,7 +10,7 @@ The first test used operators that are not Markov processes. The simulations mea
 
 ## 2. Why a single periodic space cannot do it
 
-**Claim.** Take a reversible diffusion or finite-range random walk that is invariant under translations in d independent directions, with a finite cell of mass M. Let A be its effective diffusion matrix, K(t) the return density averaged over the cell, and D(t) = −2 dln K/dln t. Then:
+**Claim (continuous time; corrected in review, see §10 for steps).** Take a reversible diffusion or finite-range random walk in continuous time that is invariant under translations in d independent directions, with a finite cell of mass M. Let A be its effective diffusion matrix, K(t) the return density averaged over the cell, and D(t) = −2 dln K/dln t. Then:
 1. The lowest Bloch eigenvalue satisfies λ₀(θ) ≤ θ·Aθ for every θ, in cell units.
 2. t^(d/2) K(t) ≥ L (1 − ε(t)), where L is its limit at large t and ε(t) is the part of the Gaussian weight exp(−t θ·Aθ) outside the cell |θᵢ| ≤ π.
 3. The integral of D(s) − d over ln s from t to ∞ is at least 2 ln(1 − ε(t)).
@@ -20,9 +20,11 @@ The first test used operators that are not Markov processes. The simulations mea
 2. K(t) is (1/M) times the mean over θ of Σ exp(−tλₙ(θ)). Keep n = 0 and use step 1.
 3. ln(t^(d/2) K(t)/L) equals half the integral of D − d over ln s from t to ∞. ∎
 
-**Meaning.** ε(t) is exponentially small once the walk has crossed a few cells. After that D cannot stay below d by any algebraic amount; if it differs, it must on balance lie above. This is why the layered models of the first test overshoot 4.
+**Steps instead of continuous time (added in review).** The claim as first written also named random walks without saying "continuous time". For a walk that moves in steps it is false: the lazy walk on Z has D = 1 − 1/(4σ) + …, and the simple walk on Z⁴ has D ≈ 4 − 2/σ. Replacement for an even number of steps t: t^(d/2) K(t) ≥ L (1 − ε(t) − d(d + 2)/(4t)). Proof: the eigenvalue is at least 1 − x with x = θ·Aθ; for 0 ≤ x ≤ 1, (1 − x)^t ≥ exp(−tx)(1 − x²)^t ≥ exp(−tx)(1 − t x²); for x > 1 the right side is negative and even powers are not. The Gaussian mean of x² is d(d + 2)/(4t²). If the walk is bipartite, the eigenvalues −μ add an equal second copy to K and to L. So the shortfall allowed by the steps does not grow with the cell: for d = 4 it is on balance at most about 12/σ. The published 2005 form has 119/σ.
 
-**Status of the claim:** short proof written in this session, checked numerically on random two-dimensional periodic walks (`tests/test_ds_markov_ambiguity.py`), not reviewed. The sign of the fourth-order term of λ₀ in periodic media is known: it is negative semi-definite ([Dohnal, Lamacz & Schweizer](https://arxiv.org/pdf/1401.7839), who cite an earlier paper). We do not claim novelty.
+**Meaning.** ε(t) is exponentially small once the walk has crossed a few cells. After that, in continuous time, D cannot stay below d by any algebraic amount; if it differs, it must on balance lie above. This is why the layered models of the first test overshoot 4.
+
+**Status of the claim:** short proof, checked numerically on random two-dimensional periodic walks (`tests/test_ds_markov_ambiguity.py`), both time conventions; reviewed by a later session of the same model family only. The sign of the fourth-order term of λ₀ in periodic media is known: it is negative semi-definite ([Dohnal, Lamacz & Schweizer](https://arxiv.org/pdf/1401.7839), who cite an earlier paper). We do not claim novelty.
 
 **Not covered:** random media without a cell, finite or curved spaces, averages over spaces with very different cell sizes. Simulated geometries are all of these.
 
@@ -84,11 +86,20 @@ Commit 10add34, clean tree, [summary.json](experiments/2026-12-17-ds-markov/summ
 
 - **Supported:** averages over ordinary random walks with limits 2, 1 and 0 can all follow the 2005 curve within 0.04 over its whole range. The ambiguity found in the first test is therefore not an effect of non-Markov operators.
 - **Supported, against a stronger claim:** in this family the published fit form orders the models correctly, with errors of about +0.02, +0.4 and +0.9. The very large errors of the first test do not all carry over.
-- **Derived (§2, unreviewed):** one periodic space cannot approach its large-scale dimension from below by an algebraic amount. Among the models used here only an average over many cell sizes does.
+- **Derived (§2, corrected in review):** in continuous time one periodic space cannot approach its large-scale dimension from below by an algebraic amount. Steps allow a small one, about 12/σ at most. Among the models used here only an average over many cell sizes does.
 - **Not decided:** 2 against 3/2. This family contains integer limits only.
 - **Not supported:** that simulated geometries are such averages, or any statement about their true limit. The W2 result says only that this family does not fit the finest 2014 point.
-- **Limits:** one averaging law; τ is an estimate of fit misfit, not a measured error band; noise and correlations are left out.
+- **Limits:** the models run in continuous time, the simulated walks in steps. On Z⁴ steps alone lower D by about 2/σ, 0.05 at σ = 40, which is as large as τ. One averaging law; τ is an estimate of fit misfit, not a measured error band; noise and correlations are left out.
 
 **For the reviewer:** is the proof in §2 complete, above all the claim on the test function for walks with masses? Is τ = 0.04 fair now that the intercept is known to be so sensitive? Would a Markov family with limit 3/2, for example a fractal factor, overlap with 2?
 
 Nothing here is evidence about physical spacetime.
+
+## 10. Later-pass review (2026-12-17, session `rd-claude-20261217T163943Z-fc60a282a71d`)
+
+**PASS with edits.** Same model family as the author, so not an independent review.
+- **Reproduced:** rerun at 10add34 and the post-hoc script give identical numbers.
+- **Separate code** (Gauss-Legendre panels, numerical derivative, differential evolution, direct fit of the first form; no shared functions): all eight distances agree to four digits, and the W1 values of D(0) are 2.02, 1.37 and 0.90.
+- **Proof, §2:** the test function is valid for walks with masses, because |u| = 1 makes its norm the total mass. The statement was too wide: it fails for walks in steps. Corrected above, with a test.
+- **τ:** 0.04 was fixed in the parent test and is kept. The distance alone is a weak filter, as §8 shows; a follow-up should also require the fitted intercept to lie within the published error.
+- **2 against 3/2:** remains open here. It needs a family whose limit varies continuously.
