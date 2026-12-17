@@ -1,6 +1,6 @@
 # Question A, second test: do ordinary diffusions show the same ambiguity?
 
-**Status:** protocol §1–§6 frozen before any comparison with a published curve or any fit. Session `rd-claude-20261217T123954Z-db18c0c5b599`, 2026-12-17. Parent: [extrapolation test](QUESTION_A_EXTRAPOLATION_PREREG_20261217.md), open point in §11 and §12.
+**Status:** protocol §1–§6 frozen at commit 10add34 before any comparison with a published curve or any fit; results in §7–§9, **not yet reviewed** by a later session. Session `rd-claude-20261217T123954Z-db18c0c5b599`, 2026-12-17. Parent: [extrapolation test](QUESTION_A_EXTRAPOLATION_PREREG_20261217.md), open point in §11 and §12.
 
 ## 1. Question
 
@@ -54,3 +54,41 @@ For each window of the parent test (W1: 2005 curve, τ = 0.04; W2: finest 2014 p
 - The published curves are themselves fits. They have no error band in this test.
 
 **Budget:** under 40 CPU-min on one core. Command: `python scripts/ds_markov_ambiguity.py --out DIR`.
+
+## 7. Result (numerical observation, no sampling error)
+
+Commit 10add34, clean tree, [summary.json](experiments/2026-12-17-ds-markov/summary.json), sandbox (2 vCPU, one core), 5 CPU-min. The two routes agree to 2·10⁻¹².
+
+**W1 (2005 curve): AMBIGUOUS. W2 (finest 2014 point): NONE.**
+
+| short-scale value | W1 distance (τ = 0.04) | γ | D at σ = 20, 10, 1 | within 0.1 of the limit below σ ≈ | first form D(0) | power form D(0) |
+|---|---|---|---|---|---|---|
+| 3 | 0.306 | 3 (bound) | no match | | | |
+| 2 | **0.016** | 0.57 | 2.48, 2.27, 2.03 | 3.3 | 2.02 | 2.03 |
+| 1 | **0.024** | 0.30 | 2.26, 1.82, 1.11 | 0.9 | 1.37 | 1.13 |
+| 0 | **0.038** | 0.21 | 2.14, 1.52, 0.26 | 0.4 | 0.90 | 0.26 |
+
+- All three matching curves rise throughout the window. The exponential form is not admissible for any of them.
+- **W2:** smallest distances 0.26 (truth 2), 0.14 (truth 1), 0.31 (truth 0), tolerance 0.03. For truth 1 and 0 γ sits on its lower bound.
+- **A prediction in §5.1 was wrong.** The first form does *not* return nearly the published 1.82 for a matching model. It returns 2.02, 1.37 and 0.90. A change of the curve by 0.02 to 0.04 inside the window moves the extrapolated value by up to 0.9.
+
+## 8. Post-hoc checks (seen data)
+
+`scripts/ds_markov_posthoc.py`, [posthoc.json](experiments/2026-12-17-ds-markov/posthoc.json), 5 CPU-min.
+
+1. **All matching parameters in W1, on a grid.** The first form gives D(0) from 2.00 to 2.06 for truth 2, from 1.29 to 1.42 for truth 1, and 0.90 for truth 0 (one grid point). The ranges do not overlap.
+2. **Against the published value 1.80 ± 0.25:** truth 2 is within one quoted error. Truth 1 is at least 1.5 quoted errors away, truth 0 about 3.6. This reading weakens the AMBIGUOUS verdict: the curve alone within 0.04 does not decide, but curve plus fitted intercept favours 2 over 1 and 0 *in this family*.
+3. **W2 with γ down to 0.01:** still no match; the smallest distance is 0.13.
+
+## 9. Conclusion and limits
+
+- **Supported:** averages over ordinary random walks with limits 2, 1 and 0 can all follow the 2005 curve within 0.04 over its whole range. The ambiguity found in the first test is therefore not an effect of non-Markov operators.
+- **Supported, against a stronger claim:** in this family the published fit form orders the models correctly, with errors of about +0.02, +0.4 and +0.9. The very large errors of the first test do not all carry over.
+- **Derived (§2, unreviewed):** one periodic space cannot approach its large-scale dimension from below by an algebraic amount. Among the models used here only an average over many cell sizes does.
+- **Not decided:** 2 against 3/2. This family contains integer limits only.
+- **Not supported:** that simulated geometries are such averages, or any statement about their true limit. The W2 result says only that this family does not fit the finest 2014 point.
+- **Limits:** one averaging law; τ is an estimate of fit misfit, not a measured error band; noise and correlations are left out.
+
+**For the reviewer:** is the proof in §2 complete, above all the claim on the test function for walks with masses? Is τ = 0.04 fair now that the intercept is known to be so sensitive? Would a Markov family with limit 3/2, for example a fractal factor, overlap with 2?
+
+Nothing here is evidence about physical spacetime.
