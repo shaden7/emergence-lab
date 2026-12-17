@@ -2,11 +2,13 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-17, 04:53 UTC)
+## Current state (2026-12-17, 06:49 UTC)
 
-**Main:** d94a979 (PR #159) plus handoff commits. **Open PRs:** #160 (proposal, unreviewed, documentation only). **Running:** nothing. **Open issues:** none.
+**Main:** d94a979 (PR #159) plus handoff commits. **Open PRs:** #160 and #161 (both unreviewed, documentation only). **Running:** nothing. **Open issues:** none.
 
-**No active milestone. Issue #37 was closed on 2026-12-17 as UNDECIDABLE with the available resources** (PR #159, [closing memo](ISSUE37_CLOSING_MEMO_20261216.md); earlier [decision memo](ISSUE37_DECISION_MEMO_20261215.md)). This is not evidence for or against dimensional reduction. The revised question (when do volume and transport both reduce, when transport only) is answered for recurrent reversible walks only, by a known theorem. Reductions from 4 to 2 are not covered. The review by a different model family that the issue asks for has not happened.
+**Active milestone (chosen by the owner on 2026-12-17): Question A. When is the short-scale spectral dimension exactly 2?** The owner also asked for more literature research. First review and proposed test: PR #161 (unreviewed).
+
+**Issue #37 was closed on 2026-12-17 as UNDECIDABLE with the available resources** (PR #159, [closing memo](ISSUE37_CLOSING_MEMO_20261216.md); earlier [decision memo](ISSUE37_DECISION_MEMO_20261215.md)). This is not evidence for or against dimensional reduction. The revised question (when do volume and transport both reduce, when transport only) is answered for recurrent reversible walks only, by a known theorem. Reductions from 4 to 2 are not covered. The review by a different model family that the issue asks for has not happened.
 - **Criterion:** windows at fixed multiples of Λ and of the crossover time t_Λ (not Λ² in general). Exact controls SUB, GAS and LIF are in the memo §4.
 - The arm records below are closed; no target-directed run is planned on them.
 - **Type-II UIPT arm.** Lazy exact local peeling at R_sample ≤ 20 is the frozen design sampler (`docs/ISSUE37_UIPT_DESIGN_SAMPLER_FREEZE_20261206.md`). R = 24 was not reached under the caps then in use (PRs #112–#113). Non-gated pilot (PR #126): d_s feasible; d_H feasible only through length-2 IR windows. Target scale (PR #150, design record): d_s needs 1700–3500 maps at R = 20 (≈ 31–63 CPU-h); d_H needs R ≈ 42–69 for a reference near 4, not expected to be reachable with this sampler.
@@ -23,10 +25,11 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 - **Two-exponent rule (PR #157 merged, later-pass review PASS with edits):** d_s = 2D/(D + α) (known theorem, Kumagai & Misumi) is the working answer for reversible walks that meet its conditions. The weak-edge tree and the infinite comb are outside it. Design note `docs/ISSUE37_TREE_BLOCKS_DESIGN_20261216.md`.
 
 **Next steps:**
-1. **Owner:** choose the next guiding question (candidates in memo §6) and arrange the outside review. The owner can reopen Issue #37.
-2. **Later-pass review of PR #160** (proposal: near-critical percolation as the 4-to-recurrent example; recommends no run). Its §8 lists the weak points. After a PASS, merge it and record the gap in closing memo §4 as answered for *existence* only.
-   - No further default step is defined after that. If the owner has not chosen, keep sessions short and do not invent a run.
-3. Block-weighted planar maps near u = 9/5 are **dropped** as a run: the crossover has a paper prediction (memo §6, heuristic).
+1. **Later-pass review of PR #161** (Question A: literature and proposed extrapolation test), then of **PR #160** (percolation example; recommends no run). Each lists its weak points in its last section. Check the figures marked "from a summary" against the page text.
+2. **After a PASS of #161:** freeze and run the extrapolation test of its §6 (exact models, minutes of compute). Outcome rule and models are frozen before any fit.
+3. **Literature still open for Question A:** non-planar random models with D > 2 and resistance exponent 0; 3D simulations with a stated extrapolation error; arXiv 2606.20943 (rate-limited on 2026-12-17).
+4. **Owner, not urgent:** the review of Issue #37 by a different model family.
+5. Block-weighted planar maps near u = 9/5 are **dropped** as a run: the crossover has a paper prediction (memo §6, heuristic).
 
 **Completed calibration (scoped; see [research-plan.md](research-plan.md)):** Phase 0 (2D Ising, scoped GO); D1/D2 volume-growth estimator; S0 and C0-v2 exact spectral controls; S1/S1b and the SE audit (qualified); D3-E0/M0 fixed-input control. None of these is evidence about physical spacetime.
 
@@ -41,6 +44,26 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
 
+
+## Research Director handoff — owner chose Question A; literature review and proposed test opened (PR #161, unreviewed) (2026-12-17, morning, interactive)
+
+**Start audit:** previous lease `rd-claude-20261217T043940Z-45ed1040e2ed` released (idle). Main 439ab10 matched its handoff. Open PRs: #160 only. Same conversation as the previous run, continued with the owner present.
+
+**Owner decision:** the guiding question is A, "when is the short-scale spectral dimension exactly 2?", with more literature research.
+
+**PR #161 (proposed, unreviewed)**, head b05c6f2, CI success:
+- **Theorem, quoted (Lee):** within its hypotheses d_s = 2D/(D + ζ), so d_s = 2 exactly when the resistance exponent ζ is 0. This corrects the closing memo of Issue #37, which treated that case as excluded. The memo itself is unchanged.
+- **Known since 2005, quoted (Lauscher & Reuter):** in asymptotic safety two routes give 2 together only in four dimensions. Three dimensions can separate the explanations.
+- **Arithmetic on published fits:** the simulated 2 is extrapolated. The 2005 curve does not go below 2.75 in its fit range. Three fit forms for one 2014 data set give 1.97, 2.01 and 1.49.
+- **Proposed test:** the same extrapolation on models with exactly known short-scale dimension. No earlier test of this kind was found, after one dedicated search.
+
+**Evidence level:** quoted results, arithmetic and interpretation. No new observation. Papers were read through a fetch agent, mostly in part. Nothing here concerns physical spacetime.
+
+**Compute:**
+- Hosted runners: CI only. Sandbox (2 vCPU / 7 GiB): under 1 CPU-min.
+- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261217T063319Z-eafe49bf51e3: start 2026-12-17T06:33:18Z, end 2026-12-17T06:49:13Z, duration 16 min
 
 ## Research Director handoff — proposal for the case left open by Issue #37 (PR #160, unreviewed); no run recommended (2026-12-17, early morning, scheduled)
 
@@ -145,27 +168,3 @@ Director run rd-claude-20261216T203952Z-a87a770f125b: start 2026-12-16T20:39:40Z
 - No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
 
 Director run rd-claude-20261216T163951Z-65565cfd619d: start 2026-12-16T16:39:43Z, end 2026-12-16T19:37:20Z, duration 178 min
-
-## Research Director handoff — tree-crossover run complete (ONE-LENGTH-CROSSOVER, unreviewed; PR #155); weak-edge draft preregistration opened (PR #156) (2026-12-16, midday, scheduled)
-
-**Start audit:** previous lease `rd-claude-20261216T083939Z-9305b8680987` released (idle). Main 2bfc60b matched its handoff. No open PRs, no in-progress runs.
-
-**PR #155 (results, unreviewed)**, head 91622ca, CI success. Run [49761702837](https://github.com/shaden7/emergence-lab/actions/runs/49761702837), commit f772048, attempt 1, 96/96 chunks, seeds `[20261216, 37, 16, arm, rep]`, 672/672 files match the [release](https://github.com/shaden7/emergence-lab/releases/tag/batch-issue37-tree-crossover-v1) manifest.
-- **Numerical observation:** p_r 0.914 [0.887, 0.942] (PASS, 1 ± 0.25), p_s 2.574 [2.485, 2.664] (PASS, 13/5 ± 0.25). The alternatives 5/8 and 2 are excluded; finite-size checks pass. Frozen verdict ONE-LENGTH-CROSSOVER.
-- The interval of p_r excludes 1, within the bias projected before the run (0.88–0.95). z = 2.82 does not establish 13/5.
-- Separate code with a bootstrap agrees. Seven archived instances redrawn from their seeds match (arms 0, 1, 2, 5; none from arms 3 and 4).
-- Post hoc: both slope curves settle in units of Λ and Λ^(13/5). Both overshoot 2 above the crossover; the return to 2 is not shown.
-
-**PR #156 (proposed, unreviewed, not frozen)**, head de15e5b, CI success: the same tree with every missing edge present at conductance 1/ℓ.
-- **Hypothesis:** volume crosses over at r ~ ℓ, transport at time ℓ^(13/10), so the channels need two lengths. The volume part is nearly exact for the chosen distance. The transport part is heuristic.
-- Pilot (namespace `[20261216, 37, 17, 998]`): r_x ≈ 0.74 ℓ at ℓ = 64; s_x ≈ 2040 at ℓ = 2¹². No science seed drawn.
-- **Exposure:** a code check at ℓ = 64 and the pilot together show a transport slope of 1.23. Bands and arms were set after that.
-
-**Evidence level:** #155 is an unreviewed numerical observation with a frozen rule. #156 is a design with heuristics. Λ ~ 1/ε is not proved. Nothing here concerns physical spacetime. Issue #37 stays open.
-
-**Compute:**
-- Hosted runners: CI only in this session; the batch run used 41.7 job-hours.
-- Sandbox (2 vCPU / 7 GiB): ≈ 50 CPU-min, mostly redrawn instances. The redraw of one arm-4 instance was stopped unfinished to end the session.
-- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
-
-Director run rd-claude-20261216T123951Z-bf551683175a: start 2026-12-16T12:39:37Z, end 2026-12-16T13:15:37Z, duration 36 min
