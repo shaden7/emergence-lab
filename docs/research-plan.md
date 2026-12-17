@@ -4,6 +4,8 @@
 
 **Decision (2026-12-16, PR #153; [memo](ISSUE37_DECISION_MEMO_20261215.md)):** the four-cell comparison of the UIPT and the causal-set slab is recorded as **UNDECIDABLE with the available resources**. Target-directed work on both arms stops. Issue #37 stays open with a revised scope: *in random models with a tunable second length Λ, when does a reduction that survives Λ/a → ∞ appear in both volume growth and transport, and when in transport only?* The sections below that describe the four-cell design are kept as history.
 
+**Closing (2026-12-17, PR #159; [memo](ISSUE37_CLOSING_MEMO_20261216.md)):** the original question stays **undecidable with the available resources**. The revised question is answered for one class only: recurrent reversible walks, where d_s = 2D/(D + α) with 0 < α ≤ 1 (known theorem). Reductions from 4 to 2 are not covered. No run is planned on any arm. The review by a different model family that Issue #37 asks for has not happened, so these are internal working conclusions. **The next guiding question is not chosen**; candidates are in memo §6.
+
 The motivating literature reports several scale-dependent dimensions, but comparability and universality are **open questions**. A negative or resource-limited result is acceptable. We do not infer that spacetime is a graph or discrete substrate.
 
 ## Completed calibration and its limits

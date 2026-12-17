@@ -61,9 +61,9 @@ The proposal was: **can one local rule with one parameter move a random geometry
 - *Second length.* The block tree has mean offspring m = 8u/(3(3 + u)) for u ≤ 9/5 (Fleurat & Salvy, Theorem 1), so 1 − m = (9 − 5u)/(3(3 + u)). A subcritical tree is cut off at height **Λ ~ 1/(1 − m)**, linear in 1/(9/5 − u). An exact iteration of the offspring law shows this cut-off ([output](experiments/2026-12-17-block-tree-cutoff/cutoff.json), `scripts/block_tree_cutoff.py`).
 - *Structure.* One giant block holds a fraction 1 − m of the edges (Theorem 2). A typical point sits in a tree of height up to Λ attached to it.
 - *Volume.* Far below Λ a typical ball grows as r³. Far above Λ it grows as **Λ r⁴**: every vertex of the giant block carries a tree of mean size ~ Λ. The factor agrees with the published normalisation, in which distance scales as ((9 − 5u) n)^(1/4).
-- *No single scaling function.* At r = Λ the two laws give Λ³ and Λ⁵. A crossover with one length would need them to agree. The volume must therefore jump by a factor of about Λ² near r = Λ, and the local slope there grows like log Λ.
-- *Transport.* The same argument gives t_Λ ~ Λ⁴, up to logarithms. The return probability is ~ t^(−3/4) below and ~ 1/t above, so it drops by a factor of about Λ.
-- *Typical and averaged balls differ.* Blocks with a heavy-tailed size near the root dominate the mean. At u = 9/5 the mean ball volume should grow as r⁴ and not r³. An estimator that averages volumes over roots would then report 4 where a typical root sees 3.
+- *No single scaling function.* At r = Λ the two laws give Λ³ and Λ⁵. A crossover with one length would need them to agree. The volume must therefore rise by an extra factor of about Λ² within a bounded factor in r. After averaging log V over roots the local slope there grows like log Λ; for a single root it is steeper. The mean volume has no such jump, but it changes form already at r ~ Λ^(1/2).
+- *Transport.* The same argument gives t_Λ ~ Λ⁴, up to logarithms. The return probability is ~ t^(−3/4) below and ~ 1/t above, so it drops by a factor of about Λ, spread over times from Λ⁴ to about Λ⁴ log Λ.
+- *Typical and averaged balls differ.* Blocks with a heavy-tailed size near the root dominate the mean. At u = 9/5 the mean ball volume of the infinite map should grow as r⁴ and not r³. At finite n the largest block has size ~ n^(2/3), so the mean grows as r⁴ only for r ≪ n^(1/6) and then as n^(1/3) r² up to n^(1/3). An estimator that averages volumes over roots would then report 4 or 2, depending on the window, where a typical root sees 3.
 
 **Consequences**
 1. No run. The limits are known or expected, and the crossover has a paper prediction. A simulation would mainly confirm it.
@@ -87,7 +87,7 @@ The proposal was: **can one local rule with one parameter move a random geometry
 
 ## 8. Later-pass review (2026-12-17)
 
-**Reviewer:** scheduled Director session `rd-claude-20261217T003950Z-be7178ebb271`, separate from the author's session. AI-mediated, same model family, not external peer review. **Reviewed head:** f17324b. **Decision: PASS with edits**, made above by the reviewer. §6 was largely rewritten; that new text has had no second reader.
+**Reviewer:** scheduled Director session `rd-claude-20261217T003950Z-be7178ebb271`, separate from the author's session. AI-mediated, same model family, not external peer review. **Reviewed head:** f17324b. **Decision: PASS with edits**, made above by the reviewer. §6 was largely rewritten; a separate tool-backed skeptic pass (same model family) then checked its heuristics. It confirmed the exponents and found two overstatements, now corrected: the mean volume at finite n, and the meaning of the slope at Λ.
 
 **Answers to §7**
 1. *§1 item 2 was too strong.* The theorem covers only 0 < α ≤ 1, that is d_s < 2. It says nothing about 4 → 2. Corrected in §1 and §4.
