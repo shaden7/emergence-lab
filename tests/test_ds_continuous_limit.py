@@ -48,3 +48,35 @@ def test_posthoc_examples_meet_all_conditions():
         assert np.abs(y[:-1] - C.X.published("2005", s)).max() <= 0.04
         assert abs(C.X.fit("rational", s, y[:-1])["d0"] - 1.80) <= 0.25
         assert abs(y[-1] - r["truth"]) <= 0.25
+
+
+def _steps():
+    s = importlib.util.spec_from_file_location(
+        "ds_continuous_limit_steps", Path(__file__).parents[1] / "scripts" / "ds_continuous_limit_steps.py")
+    m = importlib.util.module_from_spec(s)
+    s.loader.exec_module(m)
+    return m
+
+
+def test_step_returns_against_fourier_sum():
+    """For fewer steps than grid points the Fourier sum over a uniform grid is exact."""
+    T = _steps()
+    e = np.cos(2 * np.pi * np.arange(20) / 20)
+    for n in (3, 4):
+        x = sum(np.meshgrid(*[e] * n, indexing="ij")) / n
+        for s, p in ((2, 0.3), (17, 0.5), (18, 0.8)):
+            assert T.lazy_return(n, s, p) == pytest.approx(((1 - p + p * x) ** s).mean(), rel=1e-12)
+
+
+def test_walks_in_steps_do_not_separate_the_limits():
+    """Review, section 9: step walks with limits 2 and 3/2 follow the 2005 curve; one post-hoc example does not survive."""
+    import json
+    T = _steps()
+    d = json.loads((Path(__file__).parents[1] / "docs/experiments/2026-12-17-ds-continuous-limit/steps.json").read_text())
+    ok = {}
+    for r in d["examples"]:
+        if r["window"] == "W1" and r["c"] == 0.5 and r["truth"] in (1.5, 2.0) and r["m"] in (2.0, 4.0) and r["n"] == 4:
+            q = r["refitted"]
+            p, _ = T.parts("W1", r["m"], 4, r["truth"], q["gamma"], q["t0"], 0.5, every=15)
+            ok[r["m"], r["truth"]] = max(p["distance"], p["near"]) <= 1 and q["score"] <= 1
+    assert ok == {(2.0, 1.5): True, (2.0, 2.0): True, (4.0, 2.0): False}
