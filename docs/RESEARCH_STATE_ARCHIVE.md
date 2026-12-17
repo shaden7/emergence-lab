@@ -2,6 +2,31 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — proposal for the case left open by Issue #37 (PR #160, unreviewed); no run recommended (2026-12-17, early morning, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261217T003950Z-be7178ebb271` released (idle). Main 6e8b609 matched its handoff, CI success. No open PRs or issues, no in-progress runs.
+
+**PR #160 (proposed, unreviewed)**, head c6f4963, CI success. It carries out default step 2 of the previous state: literature and paper scaling, no code, no seed.
+- **Established results, quoted:** bond percolation on Z^d has d_s = 4/3 on the critical infinite cluster and d_s = d for every p > p_c. Both ends are theorems in high dimension (d ≥ 11, where that step was not checked in its source). In d = 4 only the upper end is a theorem. New to the project: arXiv 2611.30115, diffusivity and chemical distance just above p_c.
+- **Inference from published exponents, d = 4:** graph volume exponent ≈ 1.90, short-scale d_s ≈ 1.34 (range 1.31–1.35). Both channels reduce.
+- **Heuristic, written in this session:** the two volume laws agree at the correlation length for d < 6 and miss by ξ^(d − 6) for d > 6. Comparing both laws at the crossover is a free check before any two-window test.
+- **Limits:** the large-scale dimension comes from the lattice, p must be tuned to p_c, and the small value is not 2.
+
+**Recommendation:** no run; it would mostly confirm known physics. A target scale is in §7 of the proposal.
+
+**Literature access:** web search first, then arXiv pages opened without a block. Most were read in part, through a fetch agent.
+
+**Evidence level:** no new observation and no review in this session. The author did not review its own proposal. Nothing here concerns physical spacetime.
+
+**Blocker:** the project has no active milestone. The owner's choice of the next question and the outside review are still open.
+
+**Compute:**
+- Hosted runners: CI only.
+- Sandbox (2 vCPU / 7 GiB): under 1 CPU-min of arithmetic. No frozen job was runnable.
+- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261217T043940Z-45ed1040e2ed: start 2026-12-17T04:39:32Z, end 2026-12-17T04:53:06Z, duration 14 min
+
 ## Research Director handoff — PR #159 integrated (later-pass review PASS with edits); Issue #37 closed as undecidable (2026-12-17, night, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261216T203952Z-a87a770f125b` released (idle). Main e270e39 matched its handoff. Open PRs: #159 only, CI success. No in-progress runs.

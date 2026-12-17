@@ -2,9 +2,9 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-17, 17:32 UTC)
+## Current state (2026-12-17, 21:45 UTC)
 
-**Main:** 592b255 (PR #163) plus handoff commits. **Open PRs:** #164 (continuous-limit test, unreviewed). **Running:** nothing. **Open issues:** none.
+**Main:** e070674 (PR #164) plus handoff commits. **Open PRs:** #165 (cut sensitivity, unreviewed). **Running:** nothing. **Open issues:** none.
 
 **Active milestone (chosen by the owner on 2026-12-17): Question A. When is the short-scale spectral dimension exactly 2?** The owner also asked for more literature research. [Literature review](QUESTION_A_LITERATURE_20261217.md) (PR #161 merged, later-pass review PASS with edits):
 - **Theorem (Lee), quoted:** within its hypotheses d_s = 2 exactly when the resistance exponent is 0.
@@ -12,6 +12,7 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 - Reuter and Saueressig raised the extrapolation objection in 2011 (3D).
 - **Extrapolation test** (PR #162 merged, later-pass review PASS with edits; [record](QUESTION_A_EXTRAPOLATION_PREREG_20261217.md)), reviewed numerical observation: on exact curves with known limit, fits over a copy of the 2005 range miss by up to 1.30 (W1 NOT-CREDIBLE, 2 and 3/2 overlap); over a copy of the finest 2014 range by up to 0.43 for the primary models (W2 INTERMEDIATE). It tests the fitting step, not the simulations, and the W1 size depends on the model set.
 - **Markov follow-up** (PR #163 merged, later-pass review PASS with edits; [record](QUESTION_A_MARKOV_PREREG_20261217.md)), reviewed numerical observation: averages over ordinary random walks with limits 2, 1 and 0 all follow the 2005 curve within 0.04 (W1 AMBIGUOUS); none follows the finest 2014 curve (W2 NONE, for this family only). *Short proof, reviewed by the same model family only:* in continuous time one periodic space cannot approach its large-scale dimension from below by an algebraic amount; walks in steps can, on balance by at most about 12/σ for d = 4.
+- **Continuous-limit test** (PR #164 merged, later-pass review PASS with edits; [record](QUESTION_A_CONTINUOUS_LIMIT_PREREG_20261217.md)), reviewed numerical observation: frozen verdict NEITHER for one stiff family; post-hoc examples show that walks with limits 2 and 3/2 both follow the 2005 curve and its intercept. Checked in review for walks in steps: one main example fails, the conclusion stays (the fitted D(0) runs from 0.7 to 2.3 for limit 2 and from 0.5 to 2.0 for limit 3/2).
 
 **Percolation example** (PR #160 merged, later-pass review PASS with edits; [note](RECURRENT_SHORT_SCALE_PROPOSAL_20261217.md)): known model with both channels reducing, short-scale value about 4/3. No run recommended.
 
@@ -32,11 +33,12 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 - **Two-exponent rule (PR #157 merged, later-pass review PASS with edits):** d_s = 2D/(D + α) (known theorem, Kumagai & Misumi) is the working answer for reversible walks that meet its conditions. The weak-edge tree and the infinite comb are outside it. Design note `docs/ISSUE37_TREE_BLOCKS_DESIGN_20261216.md`.
 
 **Next steps:**
-1. **Later-pass review of PR #164** (frozen at 6b61ac5, deterministic, about 35 CPU-min to rerun, post-hoc script another 8). Recompute the five post-hoc examples first; they carry the conclusion. Then ask whether they survive when the walk moves in steps.
-2. **After a PASS:** the extrapolation line is close to finished. The 2005 window would not separate 2 from 3/2, so more model families add little. The open question is then about data: are the finest 2014 points (σ ≥ 60, D down to about 1.8) free of lattice effects, and do published curves at other spacings collapse after rescaling σ? Literature and published numbers first, no run.
-3. **Literature still open for Question A:** non-planar random models with D > 2 and resistance exponent 0; sections 4 to 6 of arXiv 1110.5224 in the page text (seen as a summary only); arXiv 2606.20943 (still not opened).
-4. **Owner, not urgent:** the review of Issue #37 by a different model family.
-5. Block-weighted planar maps near u = 9/5 are **dropped** as a run: the crossover has a paper prediction (memo §6, heuristic).
+1. **Later-pass review of PR #165** (frozen at fbb3d32; main script about 15 CPU-min, mixture check about 1). Recompute some listed mixtures first; they carry the conclusion. Then judge whether D at two and three steps is a fair stand-in for the short-scale value.
+2. **After a PASS, close the extrapolation line.** No further fits to the published windows: without an assumption about the curve below the window they cannot decide. Write a short closing note for Question A and name the assumption.
+3. **What could still decide it is data:** D between σ of about 10 and 60 on fine lattices, with the odd-even effect handled. Check first whether published data or public code exist. A four-dimensional triangulation run of our own would be a new milestone and needs a target-scale statement first.
+4. **Literature still open for Question A:** non-planar random models with D > 2 and resistance exponent 0; sections 4 to 6 of arXiv 1110.5224 in the page text (seen as a summary only); arXiv 2606.20943 (still not opened).
+5. **Owner, not urgent:** the review of Issue #37 by a different model family.
+6. Block-weighted planar maps near u = 9/5 are **dropped** as a run: the crossover has a paper prediction (memo §6, heuristic).
 
 **Completed calibration (scoped; see [research-plan.md](research-plan.md)):** Phase 0 (2D Ising, scoped GO); D1/D2 volume-growth estimator; S0 and C0-v2 exact spectral controls; S1/S1b and the SE audit (qualified); D3-E0/M0 fixed-input control. None of these is evidence about physical spacetime.
 
@@ -51,6 +53,31 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
 
+
+## Research Director handoff — PR #164 integrated (later-pass review PASS with edits); cut sensitivity run (PR #165, unreviewed) (2026-12-17, night, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261217T163943Z-fc60a282a71d` released (idle). Main 5986de3 matched its handoff, CI success. Open PRs: #164 only, CI success. No open issues, no in-progress runs.
+
+**PR #164 reviewed, edited and merged** ([review](https://github.com/shaden7/emergence-lab/pull/164#issuecomment-7821341717)) → e070674: **PASS with edits**.
+- Full rerun and post-hoc script give identical numbers. Separate code agrees with all five examples.
+- *New in review:* with nearest-neighbour steps both main examples fail at unchanged parameters. After a refit the one with limit 3/2 recovers, the one with limit 2 and D(0) = 1.65 does not. Other step walks with limit 2 pass, so the conclusion stays.
+- *Error made in this session:* D(2) in the step check was too high by up to 0.065. No verdict changes. The correction is in #165.
+
+**PR #165 (proposed, unreviewed)**, head b5feecf, CI success. Protocol frozen at fbb3d32 before any fit with a later start.
+- **Quoted:** the 2014 fits start at σ = 60; a 2016 paper ([1603.02076](https://arxiv.org/pdf/1603.02076)) compares only σ ≥ 100 to reduce discretisation effects.
+- **Arithmetic:** at σ = 100 the published fine curves are at 1.93 to 1.97, at 60 near 1.8.
+- **Frozen result:** limit 2 EXCLUDED and 3/2 ALLOWED at starts 60, 80 and 100, for one averaging law. The expectation was OPEN at 100, so it was wrong.
+- **Post hoc, seen data:** the exclusion is a property of that law. With all positive mixtures of step walks allowed, walks with D near 2 and near 3/2 at two steps each follow every published curve within 0.001. On the fine curves 2 then needs a dip to about 1.7 or 1.8.
+
+**Evidence level:** one reviewed and one unreviewed numerical observation about fits to published curves. All reviews are by the same model family. Nothing here concerns the true value in the simulations or physical spacetime.
+
+**Literature access:** web search first, then five arXiv papers opened through a fetch agent without a block, three of them only in part.
+
+**Compute:**
+- Hosted runners: CI only. Sandbox (2 vCPU): about 1.5 CPU-h, of which the rerun of #164 took about 40 min on one core.
+- No cap bound. No frozen job was left to run. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261217T203939Z-40628ace4ac6: start 2026-12-17T20:39:34Z, end 2026-12-17T21:45:53Z, duration 66 min
 
 ## Research Director handoff — PR #163 integrated (later-pass review PASS with edits); continuous-limit test run (PR #164, unreviewed) (2026-12-17, evening, scheduled)
 
@@ -143,28 +170,3 @@ Director run rd-claude-20261217T083953Z-2eccc525055f: start 2026-12-17T08:39:45Z
 - No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
 
 Director run rd-claude-20261217T063319Z-eafe49bf51e3: start 2026-12-17T06:33:18Z, end 2026-12-17T06:49:13Z, duration 16 min
-
-## Research Director handoff — proposal for the case left open by Issue #37 (PR #160, unreviewed); no run recommended (2026-12-17, early morning, scheduled)
-
-**Start audit:** previous lease `rd-claude-20261217T003950Z-be7178ebb271` released (idle). Main 6e8b609 matched its handoff, CI success. No open PRs or issues, no in-progress runs.
-
-**PR #160 (proposed, unreviewed)**, head c6f4963, CI success. It carries out default step 2 of the previous state: literature and paper scaling, no code, no seed.
-- **Established results, quoted:** bond percolation on Z^d has d_s = 4/3 on the critical infinite cluster and d_s = d for every p > p_c. Both ends are theorems in high dimension (d ≥ 11, where that step was not checked in its source). In d = 4 only the upper end is a theorem. New to the project: arXiv 2611.30115, diffusivity and chemical distance just above p_c.
-- **Inference from published exponents, d = 4:** graph volume exponent ≈ 1.90, short-scale d_s ≈ 1.34 (range 1.31–1.35). Both channels reduce.
-- **Heuristic, written in this session:** the two volume laws agree at the correlation length for d < 6 and miss by ξ^(d − 6) for d > 6. Comparing both laws at the crossover is a free check before any two-window test.
-- **Limits:** the large-scale dimension comes from the lattice, p must be tuned to p_c, and the small value is not 2.
-
-**Recommendation:** no run; it would mostly confirm known physics. A target scale is in §7 of the proposal.
-
-**Literature access:** web search first, then arXiv pages opened without a block. Most were read in part, through a fetch agent.
-
-**Evidence level:** no new observation and no review in this session. The author did not review its own proposal. Nothing here concerns physical spacetime.
-
-**Blocker:** the project has no active milestone. The owner's choice of the next question and the outside review are still open.
-
-**Compute:**
-- Hosted runners: CI only.
-- Sandbox (2 vCPU / 7 GiB): under 1 CPU-min of arithmetic. No frozen job was runnable.
-- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
-
-Director run rd-claude-20261217T043940Z-45ed1040e2ed: start 2026-12-17T04:39:32Z, end 2026-12-17T04:53:06Z, duration 14 min
