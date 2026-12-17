@@ -1,6 +1,6 @@
 # Question A, first test: does the extrapolation of the spectral dimension recover a known answer?
 
-**Status:** frozen before any model curve was fitted. Session `rd-claude-20261217T083953Z-2eccc525055f`, 2026-12-17. Parent: [literature review](QUESTION_A_LITERATURE_20261217.md) §4 and §6.
+**Status:** protocol §1–§8 frozen at commit 98258bd before any model curve was fitted; results in §9–§11, **not yet reviewed** by a later session. Session `rd-claude-20261217T083953Z-2eccc525055f`, 2026-12-17. Parent: [literature review](QUESTION_A_LITERATURE_20261217.md) §4 and §6.
 
 ## 1. Question
 
@@ -63,3 +63,50 @@ Over all admissible pairs (primary model, form) with equal weights, let E be the
 - Reuter and Saueressig (2011) argued the same point for one curve in three dimensions. The new part is a set of exact curves and the frozen rule.
 
 **Budget:** under 10 CPU-min on one core. Command: `python scripts/ds_extrapolation_test.py --out DIR`.
+
+## 9. Result (numerical observation, no sampling error)
+
+Commit 98258bd, clean tree, [summary.json](experiments/2026-12-17-ds-extrapolation/summary.json), sandbox (2 vCPU), about 2 CPU-min. A second run is byte-identical. The first call was stopped by a two-minute tool limit before it wrote any output; nothing was changed.
+
+| window | verdict | largest error E | admissible pairs | 2 against 3/2 |
+|---|---|---|---|---|
+| **W1** (2005 fit) | **NOT-CREDIBLE** | 1.30 | 24 of 30 | **OVERLAP** |
+| **W2** (finest 2014 point) | **INTERMEDIATE** | 0.43 | 12 of 18 | not evaluated, truth 2 is never reached |
+
+Range of admissible D_S(0):
+
+| truth | W1 | W2 |
+|---|---|---|
+| 2 | 1.94 to 2.66 | (value 1.828 never reached) |
+| 3/2 | 1.40 to 2.64 | 1.62 to 1.78 |
+| 4/3 | 1.22 to 2.63 | 1.53 to 1.77 |
+
+- **Sensitivity (§6.1):** weights 1/σ and τ = 0.01 give the same verdicts in both windows (E = 1.27 and 0.95 in W1, 0.43 and 0.43 in W2).
+- **A small residual does not protect.** In W1 the power form fits the model k = 8/3, m = 1 to 0.0014 everywhere and returns 2.15 for a truth of 3/2. The secondary model with truth 1 gives 2.03 at residual 0.0015.
+- **W2 errors are all positive** for the primary models (+0.12 to +0.43): the fit stops too high. The power form hit its lower bound for d there in every operator model, so W2 rests on two forms.
+- **Look-alikes.** W1: none within 0.04 (closest 0.061, truth 2). W2: two within 0.03, with limits **4/3** (k = 3, m = 2, distance 0.022) and **2** (hidden middle regime, 0.020).
+- The layered models never gave an admissible fit in W1, because their curves overshoot 4.
+- The two fitters agree to 4·10⁻⁸ on every admissible pair.
+
+## 10. Post-hoc check (seen data)
+
+The largest W1 errors come from models whose curve ends far from the published 3.758 at σ = 400. Restricting to models that end close to it:
+
+| distance allowed at σ = 400 | pairs | E | 2 against 3/2 |
+|---|---|---|---|
+| 0.10 | 3 (truth 2 only) | 0.32 | one truth only |
+| 0.15 | 8 | 0.70 | OVERLAP |
+| 0.20 | 13 | 1.01 | OVERLAP |
+
+So the W1 verdict does not depend on the badly matching models alone, but its size does. Within 0.15 the published main form, a − b/(c + σ), is off by only 0.06 to 0.12. Within 0.20 it is off by up to 0.96. The published curve lies between the models with m = 1 and m = 2, so this choice matters.
+
+## 11. Conclusion and limits
+
+- **Supported:** for data like those of 2005, a fit with small residuals can return about 2 when the true limit is 2, 3/2, 4/3 or 1. The extrapolated number then carries no information on 2 against 3/2 unless the shape of the crossover is known.
+- **Supported:** for the finest 2014 point the step is smaller and the error is bounded by 0.43 in this model set. If the curve keeps falling below σ = 60, the limit is below 1.83 and the fit overestimates it. A limit of 2 is then possible only if the curve rises again, as in the hidden-regime model.
+- **Not supported:** any statement about the true value in the simulations, or that such errors are typical.
+- **Limits:** one family of smooth operators carries nearly all pairs, and it contains no Markov process. Noise, finite volume and lattice effects at σ ≈ 60 are left out. The same session wrote and ran the protocol.
+
+**For the reviewer:** is the placement by the value at the first σ fair? Is τ strict enough? Does a Markov model with a monotone curve and large-scale value 4 give the same result?
+
+Nothing here is evidence about physical spacetime.
