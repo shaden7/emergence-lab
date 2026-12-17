@@ -49,7 +49,7 @@ def log_ratio(n, sigma, c, kmax=KMAX):
     out = np.zeros(len(Y))
     for j in np.nonzero((Y > -25) & (Y < 25))[0]:
         rate = np.exp(Y[j])
-        k = max(1, int(np.ceil(rate / c - 1e-12)))
+        k = max(1, int(np.ceil(rate / c - 1e-9)))
         q, u = rate / k, min(k, kmax) * sigma
         out[j] = (np.log(lazy_return(n, u, q)) - n * np.log(ive(0, q * u / n))) * u / (k * sigma)
     return out

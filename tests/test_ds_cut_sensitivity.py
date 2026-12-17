@@ -26,3 +26,22 @@ def test_search_recovers_a_model_of_the_family():
     q = (np.log(0.6), -6.0, np.log(2.0))
     _, d = Q.search(4, 1.5, lambda s: Q.curve(4, 1.5, q, np.atleast_1d(s)), 100)
     assert d < 1e-3
+
+
+def test_listed_mixtures_reach_both_values():
+    """Post-hoc, section 6: positive mixtures with D near 2 and near 3/2 at two steps follow the same published curve."""
+    import json
+    s = importlib.util.spec_from_file_location("ds_mixture_lp", Path(__file__).parents[1] / "scripts" / "ds_mixture_lp.py")
+    P = importlib.util.module_from_spec(s)
+    s.loader.exec_module(P)
+    key = [(0, 0.0)] + [(n, round(float(y), 4)) for n in (1, 2, 3, 4) for y in P.T.Y[P.IDX]]
+    rows = json.loads((Path(__file__).parents[1] / "docs/experiments/2026-12-17-ds-cut-sensitivity/mixtures.json").read_text())
+    f = Q.CURVES["4.4,0.6 pow"]
+    for limit in (2.0, 1.5):
+        r = next(r for r in rows if (r["case"], r["limit"], r["kind"]) == ("4.4,0.6 pow from 60", limit, "end"))
+        w = np.zeros(len(key))
+        for n, y, v in r["components"]:
+            assert v > 0
+            w[key.index((n, y))] = v
+        assert abs(P.quotient(w, 2) - limit) < 0.101
+        assert max(abs(P.quotient(w, k) - f(k)) for k in (60, 100, 240, 488)) < 0.001

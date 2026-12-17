@@ -1,6 +1,6 @@
 # Question A, fourth test: does the case against 2 depend on where the fits start?
 
-**Status:** protocol §1–§4 frozen before any model was fitted with a later start; §2 (arithmetic on published fits) was known. Results in §5 and later. Session `rd-claude-20261217T203939Z-40628ace4ac6`, 2026-12-17. Parents: [third test](QUESTION_A_CONTINUOUS_LIMIT_PREREG_20261217.md), [literature review](QUESTION_A_LITERATURE_20261217.md).
+**Status:** protocol §1–§4 frozen before any model was fitted with a later start; §2 (arithmetic on published fits) was known. Results in §5 to §7, **not yet reviewed** by a later session. Session `rd-claude-20261217T203939Z-40628ace4ac6`, 2026-12-17. Parents: [third test](QUESTION_A_CONTINUOUS_LIMIT_PREREG_20261217.md), [literature review](QUESTION_A_LITERATURE_20261217.md).
 
 ## 1. Question
 
@@ -50,3 +50,50 @@ The same labels are reported for 3/2. **Expected:** EXCLUDES-2 at 60 (this follo
 A failed search is no proof. τ and τ′ are not measured error bands. The curves are fits made from σ = 60, not refitted at the later start; a refit needs the raw data. All fits share the assumption that D rises with σ.
 
 Command: `python scripts/ds_cut_sensitivity.py OUT.json`, a few CPU-min, no seeds.
+
+## 5. Result of the frozen test (numerical observation, no sampling error)
+
+Commit fbb3d32, [summary.json](experiments/2026-12-17-ds-cut-sensitivity/summary.json), sandbox (2 vCPU, one core), about 15 CPU-min.
+
+| start σ | limit 2, n = 4: distance to the four curves | verdict | limit 3/2, n = 4 | verdict |
+|---|---|---|---|---|
+| 60 | 0.20 to 0.25 | EXCLUDED | 0.003 to 0.029 | ALLOWED |
+| 80 | 0.18 to 0.21 | EXCLUDED | 0.004 to 0.020 | ALLOWED |
+| 100 | 0.16 to 0.18 | EXCLUDED | 0.003 to 0.014 | ALLOWED |
+
+- n = 3 is worse for limit 2 (0.25 and more).
+- **The expectation OPEN at 100 was wrong.**
+- **Warning sign:** every best fit for limit 2 has γ at or near 3 and m at or near 32, the edges of their ranges. In the second and third test such a result was a property of the family and not of the data. §6 checks this.
+
+## 6. Post-hoc check with all mixtures (seen data)
+
+`scripts/ds_mixture_lp.py`, [mixtures.json](experiments/2026-12-17-ds-cut-sensitivity/mixtures.json), under 2 CPU-min. The averaging law is dropped: every positive mixture of step walks on R^(4−n) × (aZ)^n, n = 0 to 4, is allowed, on a grid of spacings. Then "D within δ of the curve" is linear in the weights and the smallest δ follows from linear programs. There is no local search that could get stuck.
+
+Two conditions at small σ: **end** (D(2) and D(3) within 0.1 of the wanted value) and **no dip** (in addition D never more than 0.05 below that value, up to σ = 488).
+
+| curve, start σ | 2, end only | 2, no dip | 3/2, no dip |
+|---|---|---|---|
+| 2005, 40 | < 0.001 | < 0.001 | < 0.001 |
+| finest 2014, 60 | < 0.001 | 0.10 to 0.17 | < 0.001 |
+| finest 2014, 80 | < 0.001 | 0.04 to 0.09 | < 0.001 |
+| finest 2014, 100 | < 0.001 | 0.002 to 0.018 | < 0.001 |
+
+- **The EXCLUDED verdicts of §5 are a property of the averaging law.** Ordinary random walks with D ≈ 2 at two or three steps reproduce every published curve within 0.001, at every start.
+- The price on the finest curves is a curve that does not rise steadily: D falls from 2 to about 1.7 or 1.8 near σ = 20 to 30 and rises again.
+- If such dips are forbidden, 2 misses the curves from 60 by 0.10 or more. From 100 it fits within 0.02, but then D has a bump of 2.2 to 2.7 near σ = 20. For a curve that only rises, the bound of §2 applies: 0.03 to 0.07 from 100.
+- **2005:** walks that show 2 and walks that show 3/2 at two or three steps both follow the published form within 0.001. A fit of that form then returns the same intercept, about 1.8, for both.
+
+Each mixture is listed in the file and can be checked directly. Separate code (own step returns, no linear programs) agrees on the distances to 0.001 and on D between 2 and 40 to rounding (0.005). This check found two small errors in the step code, both fixed; the frozen distances of §5 were computed before the fix, which changes D there by less than 0.001.
+
+## 7. Conclusion and limits
+
+- **Frozen:** limit 2 EXCLUDED and 3/2 ALLOWED at all three starts, for one averaging law. §6 shows that this must not be read as a statement about the data.
+- **Supported by explicit examples, found post hoc:** the published curves alone do not fix the short-scale value, not even on the finest lattices. Every conclusion on 2 against 3/2 also uses an assumption about the shape of the curve below the window.
+- **Under the assumption that D only rises with σ,** the finest curves speak against 2, and how strongly depends on the start: at least 0.15 at σ = 60, at least 0.03 at σ = 100. The quoted error of D(0) there is 0.06. The 2016 paper treats only σ ≥ 100 as safe for comparisons.
+- **What would help:** measured D between about 10 and 60 on the fine lattices with a correction for the odd-even effect. That is where the curves with 2 and with 3/2 differ. More fits to the published windows will not decide it.
+- **Not supported:** any statement about the true short-scale value in the simulations, or that they are mixtures of this kind.
+- **Limits:** fit curves without error bands; mixtures chosen only to match, so they may look artificial; the value at two or three steps stands in for a limit, which a walk in steps does not have; the papers were read through a fetch agent, the 2016 one without its last part.
+
+**For the reviewer:** is "D within 0.1 at σ = 2 and 3" a fair stand-in for the short-scale value? Does any mixture rely on one single spacing? Is the elementary bound at 100 robust if the curves are refitted from 100?
+
+Nothing here is evidence about physical spacetime.
