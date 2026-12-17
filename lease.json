@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "idle",
-  "owner": null,
-  "leaseId": null,
-  "acquiredAt": null,
-  "heartbeatAt": null,
-  "expiresAt": null,
-  "task": null,
+  "status": "running",
+  "owner": "rd-claude-20261217T083953Z-2eccc525055f",
+  "leaseId": "4da27887b345f07350cb4373a8594604",
+  "acquiredAt": "2026-12-17T08:39:53Z",
+  "heartbeatAt": "2026-12-17T08:39:53Z",
+  "expiresAt": "2026-12-17T10:39:53Z",
+  "task": "later-pass review of PRs #161 and #160; freeze extrapolation test",
   "previousOwner": "rd-claude-20261217T063319Z-eafe49bf51e3"
 }
