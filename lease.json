@@ -4,8 +4,8 @@
   "owner": "rd-claude-20261217T063319Z-eafe49bf51e3",
   "leaseId": "d96e5245347d89180ff0cc738d93911d",
   "acquiredAt": "2026-12-17T06:33:19Z",
-  "heartbeatAt": "2026-12-17T06:33:19Z",
-  "expiresAt": "2026-12-17T08:33:19Z",
+  "heartbeatAt": "2026-12-17T06:36:56Z",
+  "expiresAt": "2026-12-17T08:36:56Z",
   "task": "owner chose question A (when is short-scale d_s exactly 2): literature review",
   "previousOwner": "rd-claude-20261217T043940Z-45ed1040e2ed"
 }
