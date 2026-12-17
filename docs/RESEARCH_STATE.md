@@ -2,14 +2,15 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-17, 09:10 UTC)
+## Current state (2026-12-17, 13:19 UTC)
 
-**Main:** ab1b548 (PRs #160 and #161) plus handoff commits. **Open PRs:** #162 (extrapolation test, unreviewed). **Running:** nothing. **Open issues:** none.
+**Main:** e9409c4 (PR #162) plus handoff commits. **Open PRs:** #163 (Markov follow-up, unreviewed). **Running:** nothing. **Open issues:** none.
 
 **Active milestone (chosen by the owner on 2026-12-17): Question A. When is the short-scale spectral dimension exactly 2?** The owner also asked for more literature research. [Literature review](QUESTION_A_LITERATURE_20261217.md) (PR #161 merged, later-pass review PASS with edits):
 - **Theorem (Lee), quoted:** within its hypotheses d_s = 2 exactly when the resistance exponent is 0.
 - **Simulations:** the 2005 fit range stops at 2.75, so its 2 is an extrapolation. At the two finest 2014 points the published fitted curves are already near 1.8 at σ = 60, inside the range (our arithmetic).
 - Reuter and Saueressig raised the extrapolation objection in 2011 (3D).
+- **Extrapolation test** (PR #162 merged, later-pass review PASS with edits; [record](QUESTION_A_EXTRAPOLATION_PREREG_20261217.md)), reviewed numerical observation: on exact curves with known limit, fits over a copy of the 2005 range miss by up to 1.30 (W1 NOT-CREDIBLE, 2 and 3/2 overlap); over a copy of the finest 2014 range by up to 0.43 for the primary models (W2 INTERMEDIATE). It tests the fitting step, not the simulations, and the W1 size depends on the model set.
 
 **Percolation example** (PR #160 merged, later-pass review PASS with edits; [note](RECURRENT_SHORT_SCALE_PROPOSAL_20261217.md)): known model with both channels reducing, short-scale value about 4/3. No run recommended.
 
@@ -30,8 +31,8 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 - **Two-exponent rule (PR #157 merged, later-pass review PASS with edits):** d_s = 2D/(D + α) (known theorem, Kumagai & Misumi) is the working answer for reversible walks that meet its conditions. The weak-edge tree and the infinite comb are outside it. Design note `docs/ISSUE37_TREE_BLOCKS_DESIGN_20261216.md`.
 
 **Next steps:**
-1. **Later-pass review of PR #162** (extrapolation test; frozen at 98258bd, deterministic, ≈ 2 CPU-min to rerun). Open points: §11 of its document, above all a *Markov* model with a monotone curve and large-scale value 4.
-2. **After a PASS:** the sharper question is whether the finest 2014 data (σ ≥ 60) are free of lattice effects, because there the value falls below 2 without extrapolation. Literature first, no run.
+1. **Later-pass review of PR #163** (Markov follow-up; frozen at 10add34, deterministic, ≈ 5 CPU-min to rerun, post-hoc check another 5). Check the proof in §2 of its document first, then the tolerance τ.
+2. **After a PASS:** 2 against 3/2 is still open for random walks, because that family has integer limits only. The other open question is whether the finest 2014 data (σ ≥ 60) are free of lattice effects, where the value falls below 2 without extrapolation. Literature first, no run. The 2014 paper discusses odd-even oscillations (seen as a summary only).
 3. **Literature still open for Question A:** non-planar random models with D > 2 and resistance exponent 0; sections 4 to 6 of arXiv 1110.5224 in the page text (seen as a summary only); arXiv 2606.20943 (still not opened).
 4. **Owner, not urgent:** the review of Issue #37 by a different model family.
 5. Block-weighted planar maps near u = 9/5 are **dropped** as a run: the crossover has a paper prediction (memo §6, heuristic).
@@ -49,6 +50,30 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
 
+
+## Research Director handoff — PR #162 integrated (later-pass review PASS with edits); Markov follow-up run (PR #163, unreviewed) (2026-12-17, midday, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261217T083953Z-2eccc525055f` released (idle). Main 8ede88b matched its handoff, CI success. Open PRs: #162 only, CI success. No open issues, no in-progress runs.
+
+**PR #162 reviewed, edited and merged** ([review](https://github.com/shaden7/emergence-lab/pull/162#issuecomment-7806830232)) → e9409c4: **PASS with edits**.
+- The rerun at the frozen commit is byte-identical. Separate code agrees on all admissible fits of two of the three forms; the power form was not recoded.
+- *Corrected:* the W2 error bound 0.43 holds for the primary models only. A secondary model misses by 0.65.
+
+**PR #163 (proposed, unreviewed)**, head f913233, CI success. Protocol frozen at 10add34 before any comparison with a published curve; no seeds.
+- **Numerical observation:** averages over ordinary random walks with short-scale values 2, 1 and 0 all follow the 2005 curve within 0.04 (W1 AMBIGUOUS). None follows the finest 2014 curve (W2 NONE; smallest distance 0.14, tolerance 0.03).
+- **Failed prediction:** the frozen text expected the published fit form to return about 1.82 for every match. It returns 2.02, 1.37 and 0.90.
+- **Post hoc:** against the published 1.80 ± 0.25 this favours 2 over 1 and 0 within this family, which weakens the W1 verdict.
+- **Derived, short proof, unreviewed:** one periodic space with a reversible walk cannot approach its large-scale dimension from below by an algebraic amount. No novelty claimed; related sign results were known.
+
+**Evidence level:** one reviewed and one unreviewed numerical observation about fits to published curves, one unreviewed proof. All reviews are by the same model family. Nothing here concerns physical spacetime.
+
+**Literature access:** search first, then arXiv pages opened without a block. Papers were read in part through a fetch agent.
+
+**Compute:**
+- Hosted runners: CI only. Sandbox (2 vCPU / 7 GiB): about 25 CPU-min, including an independent check that was stopped once by a tool time limit and repeated.
+- No cap bound. No frozen job was left to run. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261217T123954Z-db18c0c5b599: start 2026-12-17T12:39:43Z, end 2026-12-17T13:19:56Z, duration 40 min
 
 ## Research Director handoff — PRs #160 and #161 integrated (later-pass reviews PASS with edits); extrapolation test run (PR #162, unreviewed) (2026-12-17, morning, scheduled)
 
@@ -142,31 +167,3 @@ Director run rd-claude-20261217T043940Z-45ed1040e2ed: start 2026-12-17T04:39:32Z
 - No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
 
 Director run rd-claude-20261217T003950Z-be7178ebb271: start 2026-12-17T00:39:37Z, end 2026-12-17T01:10:49Z, duration 31 min
-
-## Research Director handoff — PRs #157 and #158 integrated (later-pass reviews); closing memo of Issue #37 opened (PR #159, unreviewed) (2026-12-16, night, scheduled)
-
-**Start audit:** previous lease `rd-claude-20261216T163951Z-65565cfd619d` released (idle). Main 7a3ac47 matched its handoff. Open PRs: #157 and #158, CI success. No in-progress runs.
-
-**PR #158 reviewed and merged** ([review](https://github.com/shaden7/emergence-lab/pull/158#issuecomment-7785491170)) → e3df4cc: **PASS**, verdict TWO-LENGTHS stands.
-- Archive hashes match, `summary.json` is reproduced byte for byte, separate code agrees. Five instances (arms 1, 3, 5, 6, 8) were redrawn from their seeds and match; the tree generator is shared.
-- Post hoc: other threshold levels keep both exponents inside their bands (p_r 0.990–0.994, p_s 1.303–1.313).
-
-**PR #157 reviewed, edited and merged** ([review](https://github.com/shaden7/emergence-lab/pull/157#issuecomment-7785491469)) → c290362: **PASS with edits**.
-- Main finding: the weak-edge tree is no instance of the rule. Its "volume only" regime is an effect of the distance, because the walk leaves the ball at a time that does not depend on its radius (heuristic).
-- 20 of 24 pilot instances were redrawn and match. The groups Λ = 64 and M = 128 were not.
-
-**PR #159 (proposed, unreviewed)**, head f17324b, CI running at handoff:
-- **Original question:** undecidable with the available resources. **Revised question:** answered conditionally by a known theorem plus examples.
-- **Inference:** planar maps with proved d_s = 2 cannot show a limiting transport reduction, so the UIPT arm could only have measured a lattice drift.
-- **Prior work found late:** random multigraphs with a scale-dependent spectral dimension (arXiv 1202.6322).
-
-**Evidence level:** one more reviewed numerical observation, one reviewed design note, one proposal. All reviews are by the same model family. Nothing here concerns physical spacetime. Issue #37 stays open.
-
-**CI:** both reviewed heads failed first, only in the container step (Docker Hub login, see Infrastructure). One immediate rerun failed too. After a wait of about 20 minutes all four runs passed on the exact heads. Nothing was merged before that.
-
-**Compute:**
-- Hosted runners: CI only.
-- Sandbox (2 vCPU / 7 GiB): ≈ 0.5 CPU-h of redraws and checks. No frozen job was runnable; about 40 min were spent waiting for CI.
-- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
-
-Director run rd-claude-20261216T203952Z-a87a770f125b: start 2026-12-16T20:39:40Z, end 2026-12-16T21:48:37Z, duration 69 min
