@@ -1,6 +1,6 @@
 # Question A, third test: can ordinary random walks separate the short-scale values 2 and 3/2?
 
-**Status:** protocol §1–§5 frozen before any comparison with a published curve; only the curve controls were run. Session `rd-claude-20261217T163943Z-fc60a282a71d`, 2026-12-17. Parents: [first test](QUESTION_A_EXTRAPOLATION_PREREG_20261217.md), [second test](QUESTION_A_MARKOV_PREREG_20261217.md), whose family had integer limits only.
+**Status:** protocol §1–§5 frozen at commit 6b61ac5 before any comparison with a published curve; only the curve controls had been run. Results in §6–§8, **not yet reviewed** by a later session. Session `rd-claude-20261217T163943Z-fc60a282a71d`, 2026-12-17. Parents: [first test](QUESTION_A_EXTRAPOLATION_PREREG_20261217.md), [second test](QUESTION_A_MARKOV_PREREG_20261217.md), whose family had integer limits only.
 
 ## 1. Question
 
@@ -42,3 +42,51 @@ Values tested: 0.5 to 3.0 in steps of 0.1. Verdict from the values 2.0 and 1.5: 
 - One averaging law. The allowed range can only grow with more models.
 
 **Budget:** under 2 CPU-h on one core. Command: `python scripts/ds_continuous_limit.py --out DIR`.
+
+## 6. Result of the frozen test (numerical observation, no sampling error)
+
+Commit 6b61ac5, clean tree, [summary.json](experiments/2026-12-17-ds-continuous-limit/summary.json), sandbox (2 vCPU, one core), about 35 CPU-min.
+
+**W1: NEITHER.** No tested value is allowed. W2 and the halved tolerances: no value either.
+
+The score is the largest of the conditions, each divided by its limit; allowed means ≤ 1.
+
+| window | best value, n = 4 | score | score at 3/2 | score at 2 |
+|---|---|---|---|---|
+| W1 (2005) | 1.2 | 1.20 | 1.47 | 2.22 |
+| W2 (finest 2014) | 1.1 | 1.03 | 3.46 | 10.3 |
+
+- n = 3 is worse everywhere (best 1.76 and 3.78). The second optimiser agrees at 2 and 3/2.
+- **The expectation in §4 was wrong.** It was NOT-SEPARATED.
+- The verdict says little about 2 against 3/2. The second test's family with limit 2 (n = 2) meets all three conditions: distance 0.016, intercept 2.02, D(1) = 2.03. So the new family is simply too stiff.
+
+## 7. Post-hoc check: is the averaging law too smooth? (seen data)
+
+`scripts/ds_continuous_limit_posthoc.py`, [posthoc.json](experiments/2026-12-17-ds-continuous-limit/posthoc.json). The law gets a sharper bend, (1 + g^m)^(−(γ+β)/m); m = 1 is the frozen one. I chose m after seeing the frozen scores: three values for W1, four for W2. 40 searches in total; five have a score below 1:
+
+| window | m, n | true limit | distance | first form D(0) | D at σ = 1 |
+|---|---|---|---|---|---|
+| W1 | 2, 4 | 1.5 | 0.019 | **1.68** | 1.62 |
+| W1 | 2, 4 | 1.8 | 0.018 | 1.91 | 1.87 |
+| W1 | 4, 4 | 2.0 | 0.024 | **1.65** | 2.03 |
+| W1 | 16, 3 | 2.0 | 0.024 | 1.95 | 2.10 |
+| W2 | 2, 4 | 1.5 | 0.012 | 1.61 | 1.52 |
+
+All five were recomputed with separate code (own quadrature, numerical derivative, direct fit).
+
+- The examples do not depend on the search: each one exists and meets the conditions.
+- **The intercept does not order the limits.** A walk with limit 2 gives 1.65, one with limit 3/2 gives 1.68. Both follow the 2005 curve within 0.024 over the whole range. The second test had found the right order, but inside one narrow family.
+- The finest 2014 curve is matched by a limit of 3/2. The NONE of the second test was therefore a property of its family. A limit of 2 cannot match there if D rises with σ, since that curve is already at 1.83 at σ = 60.
+
+## 8. Conclusion and limits
+
+- **Frozen:** NEITHER, for one averaging law.
+- **Supported by explicit examples, found post hoc:** ordinary random walks with limits 2 and 3/2 both agree with the published 2005 curve and its intercept, with the limit nearly reached at one step. The 2005 window alone does not separate the two.
+- **Consequence for the question:** what can separate them is data below σ = 40, where the two main examples differ most at small σ: 1.62 against 2.03 at σ = 1, 1.87 against 2.13 at σ = 5, 2.08 against 2.24 at σ = 10. Lattice effects are large exactly there.
+- **Asymmetry:** the finest 2014 curve lies below 2 inside its window. If it is free of lattice effects, a limit of 2 needs a curve that does not rise monotonically.
+- **Not supported:** that simulated geometries are such averages, or any statement about their true limit. The 2005 and 2014 data belong to different lattice spacings; they are not one curve.
+- **Limits:** the limit is put in by hand; continuous time instead of steps; τ is not a measured error band; noise is left out.
+
+**For the reviewer:** is condition 3 a fair way to exclude hidden limits? Do the five examples hold when the walk moves in steps? Is the shift near 0.05 at σ = 40 enough to break them?
+
+Nothing here is evidence about physical spacetime.
