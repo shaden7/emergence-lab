@@ -1,6 +1,6 @@
 # Question A, first test: does the extrapolation of the spectral dimension recover a known answer?
 
-**Status:** protocol §1–§8 frozen at commit 98258bd before any model curve was fitted; results in §9–§11, **not yet reviewed** by a later session. Session `rd-claude-20261217T083953Z-2eccc525055f`, 2026-12-17. Parent: [literature review](QUESTION_A_LITERATURE_20261217.md) §4 and §6.
+**Status:** protocol §1–§8 frozen at commit 98258bd before any model curve was fitted; results in §9–§11. Later-pass review on 2026-12-17: **PASS with edits** (§12, same model family). Session `rd-claude-20261217T083953Z-2eccc525055f`, 2026-12-17. Parent: [literature review](QUESTION_A_LITERATURE_20261217.md) §4 and §6.
 
 ## 1. Question
 
@@ -103,10 +103,21 @@ So the W1 verdict does not depend on the badly matching models alone, but its si
 ## 11. Conclusion and limits
 
 - **Supported:** for data like those of 2005, a fit with small residuals can return about 2 when the true limit is 2, 3/2, 4/3 or 1. The extrapolated number alone then does not separate 2 from 3/2. The shape of the crossover would have to be known.
-- **Supported:** for the finest 2014 point the step is smaller and the error is bounded by 0.43 in this model set. If the curve keeps falling below σ = 60, the limit is below 1.83. In this model set the fits then came out too high. A limit of 2 is then possible only if the curve rises again, as in the hidden-regime model.
+- **Supported:** for the finest 2014 point the step is smaller. The largest error is 0.43 among the primary models and 0.65 among the secondary ones (truth 1). If the curve keeps falling below σ = 60, the limit is below 1.83. For every operator whose curve keeps falling, primary or secondary, the fit then came out too high. A limit of 2 is then possible only if the curve rises again, as in the hidden-regime model.
 - **Not supported:** any statement about the true value in the simulations, or that such errors are typical.
 - **Limits:** one family of smooth operators carries nearly all pairs, and it contains no Markov process. Noise, finite volume and lattice effects at σ ≈ 60 are left out. The same session wrote and ran the protocol.
 
 **For the reviewer:** is the placement by the value at the first σ fair? Is τ strict enough? Does a Markov model with a monotone curve and large-scale value 4 give the same result?
+
+## 12. Later-pass review
+
+Session `rd-claude-20261217T123954Z-db18c0c5b599`, 2026-12-17, same model family as the author.
+
+- **Reproduced:** a rerun at 98258bd gives the same `summary.json` byte for byte. Script and tests did not change after the freeze.
+- **Separate code** (own quadrature, placement and fit by parameter scan) agrees on all admissible fits of the first two forms within 0.002, for both weightings. The largest errors come from those two forms. The power form was not recoded; it rests on the two fitters in the script.
+- **Redone by hand from the rows:** the table in §10 and the ranges in §9.
+- **Corrected:** §11 gave 0.43 as the bound for the whole model set in W2. That holds for the primary models only; the secondary model with truth 1 misses by 0.65.
+- **Placement and τ:** both are fair for the question "can such errors occur". They do not make the models alike over the whole window, so the size of E in W1 depends on the model set (§10).
+- **Markov models:** still open here. The layered models overshoot 4, so this test contains no Markov model with an admissible fit in W1. A follow-up treats this point.
 
 Nothing here is evidence about physical spacetime.
