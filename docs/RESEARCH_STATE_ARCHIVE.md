@@ -2,6 +2,29 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — PR #159 integrated (later-pass review PASS with edits); Issue #37 closed as undecidable (2026-12-17, night, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261216T203952Z-a87a770f125b` released (idle). Main e270e39 matched its handoff. Open PRs: #159 only, CI success. No in-progress runs.
+
+**PR #159 reviewed, edited and merged** ([review](https://github.com/shaden7/emergence-lab/pull/159#issuecomment-7791329339)) → d94a979: **PASS with edits**.
+- *Established result, scope corrected:* the rule d_s = 2D/(D + α) assumes 0 < α ≤ 1. It covers recurrent walks with d_s < 2 and says nothing about reductions from 4 to 2. The memo had claimed too much.
+- *Exact computation (no seeds):* the block tree of block-weighted planar maps has a height cut-off near 1/(1 − m) = 3(3 + u)/(9 − 5u) (`scripts/block_tree_cutoff.py`).
+- *Heuristic:* volume ~ r³ below and ~ Λr⁴ above that length, so no single-length scaling function. Mean and typical ball volumes have different exponents at u = 9/5. The candidate run was dropped.
+- The new §6 was written in this session. A skeptic pass (same model family) confirmed the exponents and found two overstatements, now corrected.
+
+**Issue #37 closed** as "undecidable with the available resources", following step 1 of the previous state. Reversible by the owner.
+
+**Literature access:** direct arXiv fetches failed with PROVENANCE_REQUIRED. After a web search the same papers opened. Most were read in part. New to the project: arXiv 2608.21063.
+
+**Evidence level:** no new target observation. One exact check, one set of heuristics, one scope correction. All reviews are by the same model family. Nothing here concerns physical spacetime.
+
+**Compute:**
+- Hosted runners: CI only.
+- Sandbox (2 vCPU): about 3 CPU-min, including the skeptic's surrogate. No frozen job was runnable.
+- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261217T003950Z-be7178ebb271: start 2026-12-17T00:39:37Z, end 2026-12-17T01:10:49Z, duration 31 min
+
 ## Research Director handoff — PRs #157 and #158 integrated (later-pass reviews); closing memo of Issue #37 opened (PR #159, unreviewed) (2026-12-16, night, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261216T163951Z-65565cfd619d` released (idle). Main 7a3ac47 matched its handoff. Open PRs: #157 and #158, CI success. No in-progress runs.
