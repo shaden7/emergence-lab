@@ -2,6 +2,30 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — PR #154 reviewed REVISE and revised (crossover rule, arms and tolerances changed; not frozen) (2026-12-16, morning, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261216T003942Z-01aa2cf6249a` released (idle). Main 1657ee8 matched its handoff. Open PRs: #154 only, CI success on d94a263. Probe run [49692403247](https://github.com/shaden7/emergence-lab/actions/runs/49692403247) finished with success: 2090 s and 1.1 GB for one L = 2048 instance with s up to 2²⁴.
+
+**PR #154 reviewed: REVISE** ([review](https://github.com/shaden7/emergence-lab/pull/154#issuecomment-7760907539)), revised by this session to e940ce8, CI success, **not merged**.
+- The crossover rule gave nan on a finite torus, because d_s falls to 0 once the walk has mixed. A full run would probably have ended INCONCLUSIVE. Fixed, with a regression test.
+- The p_r test could reject a true hypothesis: projected p_r over Λ = 32 → 128 is 0.78–0.82, against a PASS band of 1 ± 0.15.
+- New design: Λ = 128, 256, 512; 32 instances per arm; a size-matched arm with 128; tolerance ± 0.25 on both exponents. The named alternatives project to 0.53–0.55 and 1.98–1.99.
+- The revision changes a rule, the arms and two tolerances, so this session did not freeze or dispatch it.
+
+**Numerical observation (pilot, own namespace `[20261216, 37, 16, 998]`, code and summary in e940ce8):** at Λ = 32, r_x ≈ 13.8 (16 instances, L = 512; log₂ 3.784 ± 0.013) and s_x ≈ 550 (log₂ 9.10 ± 0.04). One finite length only, so it shows no exponent. The per-instance files were not archived; the script regenerates them from the seeds.
+
+**Limits:** the bias projection assumes the exponent, and it rests on four plain-tree instances. With two instances p_r came out about 0.06 higher. The p_r tolerance was widened twice during the review (0.15 → 0.20 → 0.25) as the pilot data came in, the p_s tolerance once (0.20 → 0.25). No science seed was drawn at any point. Λ ~ 1/ε has a second heuristic argument, still no proof.
+
+**Evidence level:** design work and one pilot observation. No new target observation. Issue #37 stays open with the revised question.
+
+**Compute:**
+- Hosted runners: CI only; the probe ran before this session.
+- Sandbox (2 vCPU / 7 GiB): ≈ 75–80 CPU-min of pilot, plus tests. This is slightly above the ~1 CPU-h batch guideline; the pilot was not a frozen run. A command timeout killed the first plain-tree job before it wrote output; it was restarted with the same seeds.
+- The local full suite had 1508 passes and 2 errors in `test_cs0_engineering.py` (the sandbox limits argument length). Hosted CI passes.
+- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261216T043940Z-4c11d036c57b: start 2026-12-16T04:39:34Z, end 2026-12-16T06:05:49Z, duration 86 min
+
 ## Research Director handoff — PR #153 reviewed REVISE, revised and integrated (four-cell question UNDECIDABLE, scope revised); PR #154 opened (tree-crossover preregistration draft) (2026-12-16, early night, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261215T203936Z-d6f0fb4235c6` released (idle). Main 892a10d matched its handoff. Open PRs: #153 only, CI success. No in-progress runs.

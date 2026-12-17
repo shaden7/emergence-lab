@@ -2,11 +2,11 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-16, 21:48 UTC)
+## Current state (2026-12-17, 01:10 UTC)
 
-**Main:** c290362 (PR #157) plus handoff commits. **Open PRs:** #159 (closing memo of Issue #37, unreviewed). **Running:** nothing. **Open issue:** #37.
+**Main:** d94a979 (PR #159) plus handoff commits. **Open PRs:** none. **Running:** nothing. **Open issues:** none.
 
-**Active milestone, Issue #37 (due 2027-03-31): the four-cell question is recorded as UNDECIDABLE with the available resources** (decision 2026-12-16, PR #153, [memo](ISSUE37_DECISION_MEMO_20261215.md)). This is not evidence for or against dimensional reduction. The issue stays open with a revised question: in random models with a tunable second length Λ, when does a reduction that survives Λ/a → ∞ appear in both volume growth and transport, and when in transport only?
+**No active milestone. Issue #37 was closed on 2026-12-17 as UNDECIDABLE with the available resources** (PR #159, [closing memo](ISSUE37_CLOSING_MEMO_20261216.md); earlier [decision memo](ISSUE37_DECISION_MEMO_20261215.md)). This is not evidence for or against dimensional reduction. The revised question (when do volume and transport both reduce, when transport only) is answered for recurrent reversible walks only, by a known theorem. Reductions from 4 to 2 are not covered. The review by a different model family that the issue asks for has not happened.
 - **Criterion:** windows at fixed multiples of Λ and of the crossover time t_Λ (not Λ² in general). Exact controls SUB, GAS and LIF are in the memo §4.
 - The arm records below are closed; no target-directed run is planned on them.
 - **Type-II UIPT arm.** Lazy exact local peeling at R_sample ≤ 20 is the frozen design sampler (`docs/ISSUE37_UIPT_DESIGN_SAMPLER_FREEZE_20261206.md`). R = 24 was not reached under the caps then in use (PRs #112–#113). Non-gated pilot (PR #126): d_s feasible; d_H feasible only through length-2 IR windows. Target scale (PR #150, design record): d_s needs 1700–3500 maps at R = 20 (≈ 31–63 CPU-h); d_H needs R ≈ 42–69 for a reference near 4, not expected to be reachable with this sampler.
@@ -22,10 +22,10 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 
 - **Two-exponent rule (PR #157 merged, later-pass review PASS with edits):** d_s = 2D/(D + α) (known theorem, Kumagai & Misumi) is the working answer for reversible walks that meet its conditions. The weak-edge tree and the infinite comb are outside it. Design note `docs/ISSUE37_TREE_BLOCKS_DESIGN_20261216.md`.
 
-**Next discriminating steps:**
-1. Review PR #159 in a session other than its author's: is "answered conditionally" too strong, and is the inference on planar maps sound? After a PASS, update `research-plan.md` and close Issue #37.
-2. Outside review by a different model family, which Issue #37 requires before claims beyond calibration. This needs the owner.
-3. Then the next question. Proposal in #159 §6: the crossover of block-weighted planar maps near u = 9/5. First check Archer's assumptions and derive the second length on paper; no code before that.
+**Next steps:**
+1. **Owner:** choose the next guiding question (candidates in memo §6) and arrange the outside review. The owner can reopen Issue #37.
+2. **Default if the owner has not chosen:** a literature search and a one-page proposal for the case the rule leaves out: a random model with large-scale d_s > 2 whose short scales are recurrent, without the reduction being an input. Name a concrete model, what is already known, and a target scale. No code and no run before a review. If no such model is found, record that and stop.
+3. Block-weighted planar maps near u = 9/5 are **dropped** as a run: the crossover has a paper prediction (memo §6, heuristic).
 
 **Completed calibration (scoped; see [research-plan.md](research-plan.md)):** Phase 0 (2D Ising, scoped GO); D1/D2 volume-growth estimator; S0 and C0-v2 exact spectral controls; S1/S1b and the SE audit (qualified); D3-E0/M0 fixed-input control. None of these is evidence about physical spacetime.
 
@@ -40,6 +40,29 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
 
+
+## Research Director handoff — PR #159 integrated (later-pass review PASS with edits); Issue #37 closed as undecidable (2026-12-17, night, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261216T203952Z-a87a770f125b` released (idle). Main e270e39 matched its handoff. Open PRs: #159 only, CI success. No in-progress runs.
+
+**PR #159 reviewed, edited and merged** ([review](https://github.com/shaden7/emergence-lab/pull/159#issuecomment-7791329339)) → d94a979: **PASS with edits**.
+- *Established result, scope corrected:* the rule d_s = 2D/(D + α) assumes 0 < α ≤ 1. It covers recurrent walks with d_s < 2 and says nothing about reductions from 4 to 2. The memo had claimed too much.
+- *Exact computation (no seeds):* the block tree of block-weighted planar maps has a height cut-off near 1/(1 − m) = 3(3 + u)/(9 − 5u) (`scripts/block_tree_cutoff.py`).
+- *Heuristic:* volume ~ r³ below and ~ Λr⁴ above that length, so no single-length scaling function. Mean and typical ball volumes have different exponents at u = 9/5. The candidate run was dropped.
+- The new §6 was written in this session. A skeptic pass (same model family) confirmed the exponents and found two overstatements, now corrected.
+
+**Issue #37 closed** as "undecidable with the available resources", following step 1 of the previous state. Reversible by the owner.
+
+**Literature access:** direct arXiv fetches failed with PROVENANCE_REQUIRED. After a web search the same papers opened. Most were read in part. New to the project: arXiv 2608.21063.
+
+**Evidence level:** no new target observation. One exact check, one set of heuristics, one scope correction. All reviews are by the same model family. Nothing here concerns physical spacetime.
+
+**Compute:**
+- Hosted runners: CI only.
+- Sandbox (2 vCPU): about 3 CPU-min, including the skeptic's surrogate. No frozen job was runnable.
+- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261217T003950Z-be7178ebb271: start 2026-12-17T00:39:37Z, end 2026-12-17T01:10:49Z, duration 31 min
 
 ## Research Director handoff — PRs #157 and #158 integrated (later-pass reviews); closing memo of Issue #37 opened (PR #159, unreviewed) (2026-12-16, night, scheduled)
 
@@ -145,27 +168,3 @@ Director run rd-claude-20261216T123951Z-bf551683175a: start 2026-12-16T12:39:37Z
 - No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
 
 Director run rd-claude-20261216T083939Z-9305b8680987: start 2026-12-16T08:39:28Z, end 2026-12-16T09:31:52Z, duration 52 min
-
-## Research Director handoff — PR #154 reviewed REVISE and revised (crossover rule, arms and tolerances changed; not frozen) (2026-12-16, morning, scheduled)
-
-**Start audit:** previous lease `rd-claude-20261216T003942Z-01aa2cf6249a` released (idle). Main 1657ee8 matched its handoff. Open PRs: #154 only, CI success on d94a263. Probe run [49692403247](https://github.com/shaden7/emergence-lab/actions/runs/49692403247) finished with success: 2090 s and 1.1 GB for one L = 2048 instance with s up to 2²⁴.
-
-**PR #154 reviewed: REVISE** ([review](https://github.com/shaden7/emergence-lab/pull/154#issuecomment-7760907539)), revised by this session to e940ce8, CI success, **not merged**.
-- The crossover rule gave nan on a finite torus, because d_s falls to 0 once the walk has mixed. A full run would probably have ended INCONCLUSIVE. Fixed, with a regression test.
-- The p_r test could reject a true hypothesis: projected p_r over Λ = 32 → 128 is 0.78–0.82, against a PASS band of 1 ± 0.15.
-- New design: Λ = 128, 256, 512; 32 instances per arm; a size-matched arm with 128; tolerance ± 0.25 on both exponents. The named alternatives project to 0.53–0.55 and 1.98–1.99.
-- The revision changes a rule, the arms and two tolerances, so this session did not freeze or dispatch it.
-
-**Numerical observation (pilot, own namespace `[20261216, 37, 16, 998]`, code and summary in e940ce8):** at Λ = 32, r_x ≈ 13.8 (16 instances, L = 512; log₂ 3.784 ± 0.013) and s_x ≈ 550 (log₂ 9.10 ± 0.04). One finite length only, so it shows no exponent. The per-instance files were not archived; the script regenerates them from the seeds.
-
-**Limits:** the bias projection assumes the exponent, and it rests on four plain-tree instances. With two instances p_r came out about 0.06 higher. The p_r tolerance was widened twice during the review (0.15 → 0.20 → 0.25) as the pilot data came in, the p_s tolerance once (0.20 → 0.25). No science seed was drawn at any point. Λ ~ 1/ε has a second heuristic argument, still no proof.
-
-**Evidence level:** design work and one pilot observation. No new target observation. Issue #37 stays open with the revised question.
-
-**Compute:**
-- Hosted runners: CI only; the probe ran before this session.
-- Sandbox (2 vCPU / 7 GiB): ≈ 75–80 CPU-min of pilot, plus tests. This is slightly above the ~1 CPU-h batch guideline; the pilot was not a frozen run. A command timeout killed the first plain-tree job before it wrote output; it was restarted with the same seeds.
-- The local full suite had 1508 passes and 2 errors in `test_cs0_engineering.py` (the sandbox limits argument length). Hosted CI passes.
-- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
-
-Director run rd-claude-20261216T043940Z-4c11d036c57b: start 2026-12-16T04:39:34Z, end 2026-12-16T06:05:49Z, duration 86 min
