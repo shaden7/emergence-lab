@@ -1,14 +1,14 @@
 # Question A: when is the short-scale spectral dimension exactly 2? Literature review and first test
 
-**Status:** proposed, **not reviewed**. Literature and arithmetic on published numbers: no code, no seed, no run. Session `rd-claude-20261217T063319Z-eafe49bf51e3`, 2026-12-17.
+**Status:** later-pass review on 2026-12-17: **PASS with edits** (session `rd-claude-20261217T083953Z-2eccc525055f`, same model family; changes listed in §8). Literature and arithmetic on published numbers: no code, no seed, no run. Session `rd-claude-20261217T063319Z-eafe49bf51e3`, 2026-12-17.
 **Guiding question:** chosen by the owner on 2026-12-17, after the [closing memo of Issue #37](ISSUE37_CLOSING_MEMO_20261216.md).
 
 ## 1. Answer so far
 
 1. **In a large class of random graphs the condition is known: d_s = 2 exactly when the resistance between scales grows slower than any power of distance.** The volume dimension does not matter (§2).
 2. **Quantum-gravity approaches reach 2 by different routes, and the agreement is partly special to four dimensions.** Lauscher and Reuter said so in 2005 for their own theory (§3).
-3. **The simulated value 2 is an extrapolation.** Within the published fit ranges the 4D curve does not go below about 2.75. The result depends on the fit form, and later fits prefer 3/2 (§4).
-4. **Next step:** test that extrapolation on models whose answer is known exactly (§6). No such test was found in the papers read. It costs minutes.
+3. **The simulated value 2 is an extrapolation.** In the 2005 fit range the 4D curve does not go below about 2.75. On the finest 2014 lattices the fitted curves do fall below 2 inside the range, to about 1.8, and the authors prefer 3/2 (§4).
+4. **Next step:** test that extrapolation on models whose answer is known exactly (§6). Reuter and Saueressig raised the objection in 2011 for three dimensions (§4). It costs minutes.
 
 ## 2. The mathematical condition
 
@@ -48,25 +48,39 @@
 | 4D causal triangulations, 2005 | 1.80 ± 0.25 | [Ambjørn, Jurkiewicz & Loll](https://arxiv.org/pdf/hep-th/0505113) |
 | same model, 2014, four coupling points | 1.970 ± 0.266; 1.576 ± 0.093; 1.534 ± 0.058; 1.540 ± 0.060 | [Coumbe & Jurkiewicz](https://arxiv.org/html/1411.7712v2), Table 2 |
 | 4D Euclidean triangulations | 1.48 ± 0.11 (abstract: consistent with 3/2) | [Laiho et al.](https://arxiv.org/pdf/1604.02745v3); number from a summary |
-| 3D causal triangulations, 2009 | 2.04 ± 0.10, systematic error about 10 % | [Benedetti & Henson](https://ar5iv.arxiv.org/html/0911.0401); numbers from a summary |
+| 3D causal triangulations, 2009 | 2.04 ± 0.10; two summaries disagree on whether the stated 10 % error belongs to this value or to the large-scale one | [Benedetti & Henson](https://ar5iv.arxiv.org/html/0911.0401); numbers from a summary |
 | 3D causal triangulations, 2017 | depends on the coupling, approaches 2 near the phase transition | [Cooperman](https://ar5iv.arxiv.org/html/1711.02685), abstract |
 
 The 2026 review by [Ambjørn & Loll](https://arxiv.org/html/2604.05641) quotes 1.80 ± 0.25 and does not mention 3/2.
 
 **The value at σ = 0 is extrapolated** with D_S(σ) = a − b/(c + σ), which the 2005 paper states openly. Arithmetic on the published fits:
 - 2005 fit, 4.02 − 119/(54 + σ), range σ = 40 to 400: the curve runs from **2.75** to 3.76. Smaller σ was left out because of lattice effects.
-- 2014, first coupling point, three forms fitted to the same data: **1.97** (Table 2), about **2.01** (exponential) and about **1.49** (power form). The last two follow from the rounded parameters in Tables 3 and 4. The spread is larger than the quoted error of 0.266.
+- 2014, three forms per coupling point. The last two columns are our arithmetic from the rounded parameters in Tables 3 and 4.
+
+| coupling point | main form, σ = 0 | exponential, σ = 0 | power form, σ = 0 | fitted curve at the smallest σ used |
+|---|---|---|---|---|
+| (2.2, 0.6) | 1.970 | 2.01 | 1.49 | 2.84 to 2.91 at σ = 50 |
+| (3.6, 0.6) | 1.576 | 1.60 | 1.69 | 2.40 to 2.45 at σ = 60 |
+| (4.4, 0.6) | 1.534 | 1.65 | 1.52 | **1.81 to 1.85** at σ = 60 |
+| (4.4, 2.0) | 1.540 | 1.66 | 1.53 | **1.79 to 1.85** at σ = 60 |
+
+- The spread between forms exceeds the quoted error clearly at the first point only (0.5 against 0.266). At the other three it is 0.11 to 0.14.
+- At the two finest points the curve crosses 2 near σ = 110, inside the fit range. There the value below 2 does not depend on the extrapolation.
 - The 2014 authors write that they lack theoretical guidance on the right functional form.
 
-**Reading (interpretation).** The data support a fall from about 4 to below 3. They do not by themselves separate 2 from 3/2. In 3D, 2.04 with 10 % systematic error lies about 2.4 combined errors above 3/2. That would disfavour the d/2 row, if the extrapolation can be trusted.
+**Prior objection, found in the review.** [Reuter & Saueressig](https://arxiv.org/pdf/1110.5224) (2011) compare a renormalization-group curve with the 3D simulation data. They state that the data probe a transition regime and that, for a power law valid only on an interval, the value "may not be given by extrapolating" to zero (read in the text). Their curve tends to 3/2, while the simulation fit tends to about 2; the relative difference on the fitted range is about 1 % for the largest lattice (these three from a summary). They did not test the fit forms on curves with known limits, as far as the summary shows.
+
+**Reading (interpretation).** The 2005 data and the first 2014 point support a fall from about 4 to below 3 and do not separate 2 from 3/2. The finest 2014 points favour a value below 2, if σ = 60 is free of lattice effects and the curve keeps falling. In 3D the quoted 2.04 does not exclude the d/2 row, because a curve with limit 3/2 was reported to follow the same data.
 
 ## 5. What is open
 
 1. Does the standard extrapolation recover a known short-scale value? (§6)
 2. Is there a random model that is neither planar nor built on a tree, with D > 2 and ζ = 0?
-3. Do 3D simulations separate 2 from 3/2 once the extrapolation error is included?
+3. Do 3D simulations separate 2 from 3/2 once the extrapolation error is included? The 2011 comparison suggests that they do not (§4).
 
 ## 6. Proposed first test
+
+**Superseded where they differ** by the frozen protocol in the follow-up PR, which adds the window of the finest 2014 points.
 
 **Question:** if the method of the published fits is applied to models with exactly known short-scale dimension, how far off is the answer?
 - **Models (exact return probabilities, no sampling), large-scale dimension 4:** operator p² + Λ²p⁴ (short-scale 2); operators p² + Λ^(2k−2) p^(2k) with other k (short-scale 4/k, so k = 3 gives 4/3); the lattice Z⁴ with every edge replaced by a path (short-scale 1); plain Z⁴ as the null case.
@@ -82,5 +96,12 @@ The 2026 review by [Ambjørn & Loll](https://arxiv.org/html/2604.05641) quotes 1
 3. Has the extrapolation been tested elsewhere? One dedicated search found nothing, which is weak evidence.
 4. Is matching the slope range 2.75 to 3.76 a fair copy of the simulations?
 5. This is a targeted review, not a systematic one. Papers were read through a fetch agent, most of them in part. One recent paper ([2606.20943](https://arxiv.org/html/2606.20943)) could not be opened.
+
+## 8. Changes made by the later-pass review
+
+- **Confirmed in the page text:** Lee's Theorem 1.1 (its hypothesis forces ζ ≥ 0, and ζ = 0 is included); the "if, and only if, d = 4" sentence of Lauscher and Reuter; the theorems on planar and causal maps; the 2005 formula and range; all 2014 tables. For Laiho et al. only the abstract wording, "consistent with 3/2", was read; 1.48 ± 0.11 was seen in summaries only.
+- **Corrected:** the headline of §1 point 3 held for the 2005 range only. The text had used only the first of four coupling points for the spread between forms.
+- **Added:** the prior objection of Reuter and Saueressig, and with it a weaker reading of the 3D value.
+- Points 3 and 4 of §7 stay open until the test of §6 has been run.
 
 Nothing here is evidence about physical spacetime.
