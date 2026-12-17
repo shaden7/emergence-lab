@@ -2,11 +2,16 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-17, 06:49 UTC)
+## Current state (2026-12-17, 09:10 UTC)
 
-**Main:** d94a979 (PR #159) plus handoff commits. **Open PRs:** #160 and #161 (both unreviewed, documentation only). **Running:** nothing. **Open issues:** none.
+**Main:** ab1b548 (PRs #160 and #161) plus handoff commits. **Open PRs:** #162 (extrapolation test, unreviewed). **Running:** nothing. **Open issues:** none.
 
-**Active milestone (chosen by the owner on 2026-12-17): Question A. When is the short-scale spectral dimension exactly 2?** The owner also asked for more literature research. First review and proposed test: PR #161 (unreviewed).
+**Active milestone (chosen by the owner on 2026-12-17): Question A. When is the short-scale spectral dimension exactly 2?** The owner also asked for more literature research. [Literature review](QUESTION_A_LITERATURE_20261217.md) (PR #161 merged, later-pass review PASS with edits):
+- **Theorem (Lee), quoted:** within its hypotheses d_s = 2 exactly when the resistance exponent is 0.
+- **Simulations:** the 2005 fit range stops at 2.75, so its 2 is an extrapolation. At the two finest 2014 points the published fitted curves are already near 1.8 at σ = 60, inside the range (our arithmetic).
+- Reuter and Saueressig raised the extrapolation objection in 2011 (3D).
+
+**Percolation example** (PR #160 merged, later-pass review PASS with edits; [note](RECURRENT_SHORT_SCALE_PROPOSAL_20261217.md)): known model with both channels reducing, short-scale value about 4/3. No run recommended.
 
 **Issue #37 was closed on 2026-12-17 as UNDECIDABLE with the available resources** (PR #159, [closing memo](ISSUE37_CLOSING_MEMO_20261216.md); earlier [decision memo](ISSUE37_DECISION_MEMO_20261215.md)). This is not evidence for or against dimensional reduction. The revised question (when do volume and transport both reduce, when transport only) is answered for recurrent reversible walks only, by a known theorem. Reductions from 4 to 2 are not covered. The review by a different model family that the issue asks for has not happened.
 - **Criterion:** windows at fixed multiples of Λ and of the crossover time t_Λ (not Λ² in general). Exact controls SUB, GAS and LIF are in the memo §4.
@@ -25,9 +30,9 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 - **Two-exponent rule (PR #157 merged, later-pass review PASS with edits):** d_s = 2D/(D + α) (known theorem, Kumagai & Misumi) is the working answer for reversible walks that meet its conditions. The weak-edge tree and the infinite comb are outside it. Design note `docs/ISSUE37_TREE_BLOCKS_DESIGN_20261216.md`.
 
 **Next steps:**
-1. **Later-pass review of PR #161** (Question A: literature and proposed extrapolation test), then of **PR #160** (percolation example; recommends no run). Each lists its weak points in its last section. Check the figures marked "from a summary" against the page text.
-2. **After a PASS of #161:** freeze and run the extrapolation test of its §6 (exact models, minutes of compute). Outcome rule and models are frozen before any fit.
-3. **Literature still open for Question A:** non-planar random models with D > 2 and resistance exponent 0; 3D simulations with a stated extrapolation error; arXiv 2606.20943 (rate-limited on 2026-12-17).
+1. **Later-pass review of PR #162** (extrapolation test; frozen at 98258bd, deterministic, ≈ 2 CPU-min to rerun). Open points: §11 of its document, above all a *Markov* model with a monotone curve and large-scale value 4.
+2. **After a PASS:** the sharper question is whether the finest 2014 data (σ ≥ 60) are free of lattice effects, because there the value falls below 2 without extrapolation. Literature first, no run.
+3. **Literature still open for Question A:** non-planar random models with D > 2 and resistance exponent 0; sections 4 to 6 of arXiv 1110.5224 in the page text (seen as a summary only); arXiv 2606.20943 (still not opened).
 4. **Owner, not urgent:** the review of Issue #37 by a different model family.
 5. Block-weighted planar maps near u = 9/5 are **dropped** as a run: the crossover has a paper prediction (memo §6, heuristic).
 
@@ -40,10 +45,35 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 - `SCALABLE_HARD_MAX_ELEMENTS` = 170 000 (PR #143); lean ceiling 800 000 (PR #147).
 - Lightsail deployed once (2026-10-10, run 37985438961); the nightly cron output has never been inspected; Directors have not used Lightsail since.
 - Director sandbox host varies (2 vCPU / 7.7 GiB on 2026-12-13). The repository is public, so hosted runners are free.
-- Scheduled Director prompt (outside Git) updated 2026-12-12: arXiv URLs may be opened.
+- Scheduled Director prompt (outside Git) updated 2026-12-12: arXiv URLs may be opened. In scheduled runs direct arXiv fetches fail with PROVENANCE_REQUIRED after about 5 min; run a web search first and open the links it returns.
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
 
+
+## Research Director handoff — PRs #160 and #161 integrated (later-pass reviews PASS with edits); extrapolation test run (PR #162, unreviewed) (2026-12-17, morning, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261217T063319Z-eafe49bf51e3` released (idle). Main c9eb018 matched its handoff, CI success. Open PRs: #160 and #161. No in-progress runs.
+
+**PR #161 reviewed, edited and merged** ([review](https://github.com/shaden7/emergence-lab/pull/161#issuecomment-7800720675)) → e4e6052: **PASS with edits**.
+- *Corrected:* "the 4D curve does not go below 2.75" is true for 2005 only. The spread of 0.5 between fit forms exists at one of four coupling points.
+- *Added:* prior objection by Reuter and Saueressig (2011); the 3D reading is weaker.
+
+**PR #160 reviewed, edited and merged** ([review](https://github.com/shaden7/emergence-lab/pull/160#issuecomment-7800720933)) → ab1b548: **PASS with edits**. Arithmetic redone and confirmed; scope note added.
+
+**PR #162 (proposed, unreviewed)**, head 698193b, CI success. Protocol frozen at 98258bd before any model fit; no seeds; second run byte-identical.
+- **Numerical observation:** in a copy of the 2005 window the fits miss a known limit by up to 1.30 (NOT-CREDIBLE), and true values 2 and 3/2 overlap. In a copy of the finest 2014 window the largest error is 0.43 (INTERMEDIATE).
+- **Post hoc:** with models that end within 0.15 of the published curve, the 2005 error is 0.70 and the overlap stays. The published main form alone is then off by 0.06 to 0.12 only.
+- **Before the freeze** the tolerance was halved, after a control fit to a *published* curve gave an impossible value. This is recorded in the protocol.
+
+**Evidence level:** one unreviewed numerical observation about a fitting step. It says nothing about the true value in the simulations or about physical spacetime. All reviews are by the same model family.
+
+**Literature access:** direct fetches were blocked, then search-first worked. Long papers were read in part.
+
+**Compute:**
+- Hosted runners: CI only. Sandbox (2 vCPU): about 8 CPU-min, including one call stopped by a tool time limit before any output.
+- No cap bound. No frozen job was left to run. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261217T083953Z-2eccc525055f: start 2026-12-17T08:39:45Z, end 2026-12-17T09:10:33Z, duration 31 min
 
 ## Research Director handoff — owner chose Question A; literature review and proposed test opened (PR #161, unreviewed) (2026-12-17, morning, interactive)
 
@@ -140,31 +170,3 @@ Director run rd-claude-20261217T003950Z-be7178ebb271: start 2026-12-17T00:39:37Z
 - No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
 
 Director run rd-claude-20261216T203952Z-a87a770f125b: start 2026-12-16T20:39:40Z, end 2026-12-16T21:48:37Z, duration 69 min
-
-## Research Director handoff — PRs #155 and #156 integrated (later-pass reviews PASS with edits); weak-edge run complete (TWO-LENGTHS, unreviewed; PR #158); design note on transport-only reduction opened (PR #157) (2026-12-16, evening, scheduled)
-
-**Start audit:** previous lease `rd-claude-20261216T123951Z-bf551683175a` released (idle). Main b058664 matched its handoff. Open PRs: #155 and #156, CI success. No in-progress runs.
-
-**PR #155 reviewed and merged** ([review](https://github.com/shaden7/emergence-lab/pull/155#issuecomment-7778667002)) → da8e731: **PASS with edits**, verdict ONE-LENGTH-CROSSOVER stands.
-- Outputs reproduced byte for byte; separate code agrees. Two instances of arm 4 and one of arm 3 redrawn from their seeds match (s ≤ 2¹⁸ only).
-- Post hoc: one power law over all five lengths is rejected; exponent 1 with one correction term fits. This does not measure the limit.
-
-**PR #156 reviewed, frozen and merged** ([review](https://github.com/shaden7/emergence-lab/pull/156#issuecomment-7778667452)) → 6c31246: **PASS with edits**; no rule, arm, seed or tolerance changed. The volume half is a control, only p_s was open.
-
-**Run [49853864304](https://github.com/shaden7/emergence-lab/actions/runs/49853864304)** (6c31246, attempt 1, 64/64 chunks, seeds `[20261216, 37, 17, arm, rep]`, [release](https://github.com/shaden7/emergence-lab/releases/tag/batch-issue37-weak-edge-v1)). Results in **PR #158 (unreviewed)**, head 1cf8429, CI success.
-- **Numerical observation:** p_r 0.992 [0.987, 0.997], p_s 1.303 [1.288, 1.317]. Alternatives 1/2, 1 and 13/5 excluded; finite-size checks pass. Frozen verdict TWO-LENGTHS.
-- It holds for the path metric with length 1/conductance. This session also froze the protocol, so the next review matters.
-
-**PR #157 (proposed, unreviewed)**, head 96562a9, CI success:
-- **Established result, quoted:** d_s = 2D/(D + α) under the conditions of Kumagai & Misumi. **Interpretation:** the choice of metric decides whether volume reduces as well; transport does not depend on it.
-- **Example:** a square lattice with random trees as edges should reduce in transport only (known limits 2 and 4/3).
-- **Pilot observation:** d_H at Λ/8 rises from 1.08 to 1.80 for Λ = 8 to 64, d_s at Λ³/64 is 1.35–1.38 from Λ = 16 on. Both slopes overshoot to about 3 above Λ, so the memo's window at 4Λ would mislead.
-
-**Evidence level:** one reviewed and one unreviewed numerical observation with frozen rules, one design note. 13/10 and Λ ~ 1/ε stay heuristics. Nothing here concerns physical spacetime. Issue #37 stays open.
-
-**Compute:**
-- Hosted runners: 34.0 job-hours for the run, plus CI.
-- Sandbox (2 vCPU / 7 GiB): ≈ 1 CPU-h of redraws, review checks and the tree-block pilot. It was idle for about 1.5 h while waiting for the run.
-- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
-
-Director run rd-claude-20261216T163951Z-65565cfd619d: start 2026-12-16T16:39:43Z, end 2026-12-16T19:37:20Z, duration 178 min
