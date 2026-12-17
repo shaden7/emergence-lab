@@ -94,7 +94,7 @@ Nothing here is evidence about physical spacetime.
 ## 9. Later-pass review (2026-12-17, session `rd-claude-20261217T203939Z-40628ace4ac6`)
 
 **PASS with edits.** Same model family as the author, so not an independent review.
-- **Reproduced:** A full rerun at 6b61ac5 was in progress when this was committed; its result is added below when finished. The post-hoc script gives an identical file. Separate code (own quadrature, derivative and fit, no shared functions) agrees with all five examples in distance, D(0) and D(1).
+- **Reproduced:** A full rerun at 6b61ac5 gives identical numbers in every field. The post-hoc script gives an identical file. Separate code (own quadrature, derivative and fit, no shared functions) agrees with all five examples in distance, D(0) and D(1).
 - **Condition 3** is a filter chosen by us, not an observable. It is fair for what is claimed, which is that examples exist. A walk in steps has no limit σ → 0 at all; there "limit" means the value D approaches down to about one step.
 
 **Do the examples survive in steps?** In one sense always: a continuous-time walk read at whole numbers is itself a walk in steps, with occasional long jumps. The real question is about nearest-neighbour steps. `scripts/ds_continuous_limit_steps.py`, [steps.json](experiments/2026-12-17-ds-continuous-limit/steps.json) (written in review, seen data, about 8 CPU-min): one unit of σ is the smallest number of lazy nearest-neighbour steps that keeps the chance to move at or below c = 0.5. Condition 3 uses D(2). Exact return probabilities; a second code agrees on the curves to 2·10⁻⁴ and on D(0) to 10⁻³.
