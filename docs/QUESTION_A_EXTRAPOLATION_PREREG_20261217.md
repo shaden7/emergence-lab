@@ -102,8 +102,8 @@ So the W1 verdict does not depend on the badly matching models alone, but its si
 
 ## 11. Conclusion and limits
 
-- **Supported:** for data like those of 2005, a fit with small residuals can return about 2 when the true limit is 2, 3/2, 4/3 or 1. The extrapolated number then carries no information on 2 against 3/2 unless the shape of the crossover is known.
-- **Supported:** for the finest 2014 point the step is smaller and the error is bounded by 0.43 in this model set. If the curve keeps falling below σ = 60, the limit is below 1.83 and the fit overestimates it. A limit of 2 is then possible only if the curve rises again, as in the hidden-regime model.
+- **Supported:** for data like those of 2005, a fit with small residuals can return about 2 when the true limit is 2, 3/2, 4/3 or 1. The extrapolated number alone then does not separate 2 from 3/2. The shape of the crossover would have to be known.
+- **Supported:** for the finest 2014 point the step is smaller and the error is bounded by 0.43 in this model set. If the curve keeps falling below σ = 60, the limit is below 1.83. In this model set the fits then came out too high. A limit of 2 is then possible only if the curve rises again, as in the hidden-regime model.
 - **Not supported:** any statement about the true value in the simulations, or that such errors are typical.
 - **Limits:** one family of smooth operators carries nearly all pairs, and it contains no Markov process. Noise, finite volume and lattice effects at σ ≈ 60 are left out. The same session wrote and ran the protocol.
 
