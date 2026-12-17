@@ -1,6 +1,6 @@
 # Proposal: a random model that is four-dimensional at large scales and recurrent at short scales
 
-**Status:** proposed, **not reviewed**. Literature and paper scaling only: no code, no seed, no run. Written by scheduled Director session `rd-claude-20261217T043940Z-45ed1040e2ed`.
+**Status:** later-pass review on 2026-12-17: **PASS with edits** (session `rd-claude-20261217T083953Z-2eccc525055f`, same model family; §9). Literature and paper scaling only: no code, no seed, no run. Written by scheduled Director session `rd-claude-20261217T043940Z-45ed1040e2ed`.
 **Task:** default next step of [RESEARCH_STATE.md](RESEARCH_STATE.md) after the [closing memo of Issue #37](ISSUE37_CLOSING_MEMO_20261216.md), whose rule d_s = 2D/(D + α) covers recurrent walks only and leaves out reductions that start from d_s > 2.
 
 ## 1. Answer
@@ -20,7 +20,7 @@
 | diffusivity σ² ≍ ε² and chemical distance per unit length ≍ ε^(−1/2), with ε = p − p_c | d ≥ 9 and (A) | Gu, Hutchcroft & Li, Thms 1.1 and 1.3 |
 | anomalous diffusion on percolation clusters as a scaling theory | physics argument, 1983 | [Gefen, Aharony & Alexander](https://scilit.com/publications/48650d2ce492490b6bba9dc3f1e4403c) (abstract only) |
 
-Gu, Hutchcroft & Li is new to this project (November 2026 identifier). They write that analogous phenomena "remain poorly understood in dimensions d = 3, 4, 5, 6". About one seventh of the paper was read verbatim. No statement on the return probability *at* the crossover was found there.
+Gu, Hutchcroft & Li is new to this project (November 2026 identifier). They write that analogous phenomena, meaning slow walks on large critical clusters, "remain poorly understood in dimensions d = 3, 4, 5, 6". About one seventh of the paper was read verbatim. No statement on the return probability *at* the crossover was found there.
 
 ## 3. d = 4 (inference from published exponents)
 
@@ -78,3 +78,11 @@ The block-weighted maps in the closing memo §6 fail in the same way (Λ³ again
 3. §3: t = 2.40 comes from an old series. Does a newer value move d_s out of 1.31–1.35?
 4. Kozma & Nachmias state d ≥ 19 or spread-out lattices. The step to d ≥ 11 uses the later two-point result and was not checked in its source.
 5. Pages were read through a fetch agent, mostly in part. This is not a systematic review.
+
+## 9. Later-pass review
+
+- **Arithmetic redone:** α = 0.939, d_s = 1.338, z = 4.55, the bounds 1.31 and 1.35, and the factor ξ^(d − 6) from both volume and transport. All agree.
+- **Point 3 of §8:** t from 2.37 to 2.45 gives d_s from 1.351 to 1.317. So the two-digit value is stable, but no newer measurement of t in d = 4 was found in one search. Redner's 2.40 ± 0.03 is the exponent t itself, as used here.
+- **Point 4:** Gu, Hutchcroft and Li state that the two-point input is proved for d ≥ 11 and only conjectured for all d > 6. The theorem of Kozma and Nachmias and those of Barlow and Zhang et al. were not reopened.
+- **Scope:** the theorems cover the threshold itself and fixed p above it. That the cluster looks critical below ξ for p slightly above p_c is scaling theory.
+- The recommendation against a run stands.
