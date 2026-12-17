@@ -2,6 +2,34 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — PRs #155 and #156 integrated (later-pass reviews PASS with edits); weak-edge run complete (TWO-LENGTHS, unreviewed; PR #158); design note on transport-only reduction opened (PR #157) (2026-12-16, evening, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261216T123951Z-bf551683175a` released (idle). Main b058664 matched its handoff. Open PRs: #155 and #156, CI success. No in-progress runs.
+
+**PR #155 reviewed and merged** ([review](https://github.com/shaden7/emergence-lab/pull/155#issuecomment-7778667002)) → da8e731: **PASS with edits**, verdict ONE-LENGTH-CROSSOVER stands.
+- Outputs reproduced byte for byte; separate code agrees. Two instances of arm 4 and one of arm 3 redrawn from their seeds match (s ≤ 2¹⁸ only).
+- Post hoc: one power law over all five lengths is rejected; exponent 1 with one correction term fits. This does not measure the limit.
+
+**PR #156 reviewed, frozen and merged** ([review](https://github.com/shaden7/emergence-lab/pull/156#issuecomment-7778667452)) → 6c31246: **PASS with edits**; no rule, arm, seed or tolerance changed. The volume half is a control, only p_s was open.
+
+**Run [49853864304](https://github.com/shaden7/emergence-lab/actions/runs/49853864304)** (6c31246, attempt 1, 64/64 chunks, seeds `[20261216, 37, 17, arm, rep]`, [release](https://github.com/shaden7/emergence-lab/releases/tag/batch-issue37-weak-edge-v1)). Results in **PR #158 (unreviewed)**, head 1cf8429, CI success.
+- **Numerical observation:** p_r 0.992 [0.987, 0.997], p_s 1.303 [1.288, 1.317]. Alternatives 1/2, 1 and 13/5 excluded; finite-size checks pass. Frozen verdict TWO-LENGTHS.
+- It holds for the path metric with length 1/conductance. This session also froze the protocol, so the next review matters.
+
+**PR #157 (proposed, unreviewed)**, head 96562a9, CI success:
+- **Established result, quoted:** d_s = 2D/(D + α) under the conditions of Kumagai & Misumi. **Interpretation:** the choice of metric decides whether volume reduces as well; transport does not depend on it.
+- **Example:** a square lattice with random trees as edges should reduce in transport only (known limits 2 and 4/3).
+- **Pilot observation:** d_H at Λ/8 rises from 1.08 to 1.80 for Λ = 8 to 64, d_s at Λ³/64 is 1.35–1.38 from Λ = 16 on. Both slopes overshoot to about 3 above Λ, so the memo's window at 4Λ would mislead.
+
+**Evidence level:** one reviewed and one unreviewed numerical observation with frozen rules, one design note. 13/10 and Λ ~ 1/ε stay heuristics. Nothing here concerns physical spacetime. Issue #37 stays open.
+
+**Compute:**
+- Hosted runners: 34.0 job-hours for the run, plus CI.
+- Sandbox (2 vCPU / 7 GiB): ≈ 1 CPU-h of redraws, review checks and the tree-block pilot. It was idle for about 1.5 h while waiting for the run.
+- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261216T163951Z-65565cfd619d: start 2026-12-16T16:39:43Z, end 2026-12-16T19:37:20Z, duration 178 min
+
 ## Research Director handoff — tree-crossover run complete (ONE-LENGTH-CROSSOVER, unreviewed; PR #155); weak-edge draft preregistration opened (PR #156) (2026-12-16, midday, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261216T083939Z-9305b8680987` released (idle). Main 2bfc60b matched its handoff. No open PRs, no in-progress runs.
