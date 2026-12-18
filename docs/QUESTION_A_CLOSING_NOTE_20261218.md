@@ -30,6 +30,6 @@ Each frozen expectation was wrong at least once; the decisive statements are pos
 
 1. **Measured D between σ ≈ 10 and 60 on the fine lattices**, with the odd-even effect handled. That is where curves with 2 and 3/2 differ.
 2. **Public code (checked 2026-12-18, search plus three pages read in part):** the open-source CDT code of [Brunekreef, Görlich & Loll](https://arxiv.org/pdf/2310.16744) covers two and three dimensions only. The [tryggth/CDT](https://github.com/tryggth/CDT) collection contains a 3+1 code in LISP whose README does not mention the spectral dimension. No public four-dimensional code that measures the spectral dimension and no public data were found. The three-dimensional study of [Cooperman & Dorghabekov](https://arxiv.org/pdf/1812.09331) states no data release.
-3. A four-dimensional run of our own would be a **new milestone** and needs a target-scale statement first (WORKFLOW_POLICY §3a). Three dimensions with the public code are a cheaper option, where the asymptotic-safety prediction differs (literature review). The owner should choose.
+3. A four-dimensional run of our own would be a **new milestone** and needs a target-scale statement first (WORKFLOW_POLICY §3a). Three dimensions with the public code are a cheaper option: there two explanations of the value 2 in asymptotic safety give different values (literature review, Lauscher & Reuter 2005). The owner should choose.
 
 **Open literature:** non-planar random models with D > 2 and ζ = 0; §4 to §6 of arXiv 1110.5224 in the page text; arXiv 2606.20943.
