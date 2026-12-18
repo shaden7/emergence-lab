@@ -123,3 +123,5 @@ Nothing here is evidence about physical spacetime.
 - For n = 3, limit 2 gives 1.81 to 2.27 in steps. For n = 3 and limit 3/2 no parameters were found.
 
 **What this does not show:** D(0) here varies because τ = 0.04 is allowed as a smooth misfit. The published error 0.25 rests on the fit form being right; these examples are curves for which it is not. Neither says which curve the simulations follow.
+
+**Correction (same session, after the merge of PR #164):** D(2) in steps.json uses the scaled correction for k > 4, which is inaccurate at σ = 1 to 3. The exact values are lower by up to 0.065. No verdict in the table changes; the values in the fit windows are not affected. A rounding tolerance in the choice of k was also widened; it changes D by less than 0.001.
