@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "idle",
-  "owner": null,
-  "leaseId": null,
-  "acquiredAt": null,
-  "heartbeatAt": null,
-  "expiresAt": null,
-  "task": null,
+  "status": "running",
+  "owner": "rd-claude-20261218T165645Z-d451da0f70e5",
+  "leaseId": "cdbe828cf31fd661b7a9799664a7feca",
+  "acquiredAt": "2026-12-18T16:56:45Z",
+  "heartbeatAt": "2026-12-18T16:56:45Z",
+  "expiresAt": "2026-12-18T18:56:45Z",
+  "task": "Question A: 3D cost benchmark of public 3d-cdt code (owner-approved option 1)",
   "previousOwner": "rd-claude-20261218T164019Z-c889962c3e78"
 }
