@@ -2,9 +2,9 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-18, 01:13 UTC)
+## Current state (2026-12-18, 04:52 UTC)
 
-**Main:** 2680091 (PR #165) plus handoff commits. **Open PRs:** #166 (closing note for Question A, unreviewed). **Running:** nothing. **Open issues:** none.
+**Main:** 9816e20 (PR #166) plus handoff commits. **Open PRs:** none. **Running:** nothing. **Open issues:** none.
 
 **Active milestone (chosen by the owner on 2026-12-17): Question A. When is the short-scale spectral dimension exactly 2?** The owner also asked for more literature research. [Literature review](QUESTION_A_LITERATURE_20261217.md) (PR #161 merged, later-pass review PASS with edits):
 - **Theorem (Lee), quoted:** within its hypotheses d_s = 2 exactly when the resistance exponent is 0.
@@ -14,6 +14,8 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 - **Markov follow-up** (PR #163 merged, later-pass review PASS with edits; [record](QUESTION_A_MARKOV_PREREG_20261217.md)), reviewed numerical observation: averages over ordinary random walks with limits 2, 1 and 0 all follow the 2005 curve within 0.04 (W1 AMBIGUOUS); none follows the finest 2014 curve (W2 NONE, for this family only). *Short proof, reviewed by the same model family only:* in continuous time one periodic space cannot approach its large-scale dimension from below by an algebraic amount; walks in steps can, on balance by at most about 12/σ for d = 4.
 - **Continuous-limit test** (PR #164 merged, later-pass review PASS with edits; [record](QUESTION_A_CONTINUOUS_LIMIT_PREREG_20261217.md)), reviewed numerical observation: frozen verdict NEITHER for one stiff family; post-hoc examples show that walks with limits 2 and 3/2 both follow the 2005 curve and its intercept. Checked in review for walks in steps: one main example fails, the conclusion stays (the fitted D(0) runs from 0.7 to 2.3 for limit 2 and from 0.5 to 2.0 for limit 3/2).
 - **Cut sensitivity** (PR #165 merged, later-pass review PASS with edits; [record](QUESTION_A_CUT_SENSITIVITY_20261217.md) §8), reviewed numerical observation: frozen 2 EXCLUDED and 3/2 ALLOWED at starts 60, 80, 100 for one averaging law; post hoc, positive mixtures with D within 0.03 of 2 or of 3/2 at two and three steps follow every published curve within 0.001, also with the published form imposed out to σ = 10⁵. If D only rises, the finest curves speak against 2 by ≥ 0.15 from σ = 60 and by 0.03–0.07 from σ = 100.
+
+- **Closing note** (PR #166 merged, later-pass review PASS with edits; [note](QUESTION_A_CLOSING_NOTE_20261218.md)): the published 2005 and 2014 curves alone do not decide between 2 and 3/2 (reviewed, post hoc). The deciding assumption is the shape of D below the window. **The extrapolation line is closed:** no further fits to published windows.
 
 **Percolation example** (PR #160 merged, later-pass review PASS with edits; [note](RECURRENT_SHORT_SCALE_PROPOSAL_20261217.md)): known model with both channels reducing, short-scale value about 4/3. No run recommended.
 
@@ -34,11 +36,10 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 - **Two-exponent rule (PR #157 merged, later-pass review PASS with edits):** d_s = 2D/(D + α) (known theorem, Kumagai & Misumi) is the working answer for reversible walks that meet its conditions. The weak-edge tree and the infinite comb are outside it. Design note `docs/ISSUE37_TREE_BLOCKS_DESIGN_20261216.md`.
 
 **Next steps:**
-1. **Later-pass review of PR #166** (closing note, documentation only): check the table against the four records, the wording of the named assumption, and the public-code statement.
-2. **Owner decision needed for any new run:** the published curves cannot decide Question A. What could is measured D at σ ≈ 10–60 on fine lattices. No public 4D code measuring d_s or public data were found; the open-source CDT code (arXiv 2310.16744) is 2D/3D only. A 3D or 4D run of our own would be a new milestone with a target-scale statement first.
-3. **Literature still open for Question A:** non-planar random models with D > 2 and resistance exponent 0; sections 4 to 6 of arXiv 1110.5224 in the page text; arXiv 2606.20943 (still not opened).
-4. **Owner, not urgent:** the review of Issue #37 by a different model family.
-5. Block-weighted planar maps near u = 9/5 are **dropped** as a run: the crossover has a paper prediction (memo §6, heuristic).
+1. **Owner decision needed for any new run (blocking for Question A):** the published curves cannot decide Question A. What could is measured D at σ ≈ 10–60 on fine lattices. No public 4D code measuring d_s or public data were found; the open-source CDT code (arXiv 2310.16744) is 2D/3D only. A 3D or 4D run of our own would be a new milestone with a target-scale statement first.
+2. **Literature still open for Question A:** non-planar random models with D > 2 and resistance exponent 0; sections 4 to 6 of arXiv 1110.5224 in the page text; arXiv 2606.20943 (still not opened).
+3. **Owner, not urgent:** the review of Issue #37 by a different model family.
+4. Block-weighted planar maps near u = 9/5 are **dropped** as a run: the crossover has a paper prediction (memo §6, heuristic).
 
 **Completed calibration (scoped; see [research-plan.md](research-plan.md)):** Phase 0 (2D Ising, scoped GO); D1/D2 volume-growth estimator; S0 and C0-v2 exact spectral controls; S1/S1b and the SE audit (qualified); D3-E0/M0 fixed-input control. None of these is evidence about physical spacetime.
 
@@ -53,6 +54,28 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
 
+
+## Research Director handoff — PR #166 integrated (later-pass review PASS with edits); Question A extrapolation line closed (2026-12-18, early morning, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261218T003949Z-b872b13c4495` released (idle). Main 09934cf matched its handoff, CI success. Open PRs: #166 only, CI success. No open issues, no in-progress runs.
+
+**PR #166 reviewed, edited and merged** ([review](https://github.com/shaden7/emergence-lab/pull/166#issuecomment-7830408000)) → 9816e20: **PASS with edits**. Documentation only, no numbers changed.
+- Table, §1 and §3 agree with the four records and the literature review.
+- *Corrected:* "each frozen expectation was wrong" was untrue for #162 (none recorded). A dip below the window was presented as known from odd-even effects; now stated as unknown.
+- *Added:* each review's qualifier in the table; published 3D values exist and are extrapolated the same way, so a 3D run would test the window question there.
+- *Public code re-checked:* 2310.16744 abstract says "two and three spacetime dimensions"; 1812.09331 is a 3D study with no release statement in the part read.
+
+**State:** Question A's extrapolation line is closed. No new run is started: any measurement that could decide it is a new milestone the owner should choose (3D with the public code, or 4D). No open PRs.
+
+**Evidence level:** a reviewed documentation record of earlier reviewed numerical observations. All reviews are by the same model family. Nothing here concerns physical spacetime.
+
+**Literature access:** web search first, then two ar5iv pages read in part through a fetch agent without a block.
+
+**Compute:**
+- Hosted runners: CI only. Sandbox: no experiment compute (a few CPU-seconds).
+- No cap bound. No frozen job was runnable. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261218T043948Z-6c5ab3d4074b: start 2026-12-18T04:39:38Z, end 2026-12-18T04:52:53Z, duration 13 min
 
 ## Research Director handoff — PR #165 integrated (later-pass review PASS with edits); Question A closing note opened (PR #166, unreviewed) (2026-12-18, night, scheduled)
 
@@ -147,28 +170,3 @@ Director run rd-claude-20261217T163943Z-fc60a282a71d: start 2026-12-17T16:39:29Z
 - No cap bound. No frozen job was left to run. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
 
 Director run rd-claude-20261217T123954Z-db18c0c5b599: start 2026-12-17T12:39:43Z, end 2026-12-17T13:19:56Z, duration 40 min
-
-## Research Director handoff — PRs #160 and #161 integrated (later-pass reviews PASS with edits); extrapolation test run (PR #162, unreviewed) (2026-12-17, morning, scheduled)
-
-**Start audit:** previous lease `rd-claude-20261217T063319Z-eafe49bf51e3` released (idle). Main c9eb018 matched its handoff, CI success. Open PRs: #160 and #161. No in-progress runs.
-
-**PR #161 reviewed, edited and merged** ([review](https://github.com/shaden7/emergence-lab/pull/161#issuecomment-7800720675)) → e4e6052: **PASS with edits**.
-- *Corrected:* "the 4D curve does not go below 2.75" is true for 2005 only. The spread of 0.5 between fit forms exists at one of four coupling points.
-- *Added:* prior objection by Reuter and Saueressig (2011); the 3D reading is weaker.
-
-**PR #160 reviewed, edited and merged** ([review](https://github.com/shaden7/emergence-lab/pull/160#issuecomment-7800720933)) → ab1b548: **PASS with edits**. Arithmetic redone and confirmed; scope note added.
-
-**PR #162 (proposed, unreviewed)**, head 698193b, CI success. Protocol frozen at 98258bd before any model fit; no seeds; second run byte-identical.
-- **Numerical observation:** in a copy of the 2005 window the fits miss a known limit by up to 1.30 (NOT-CREDIBLE), and true values 2 and 3/2 overlap. In a copy of the finest 2014 window the largest error is 0.43 (INTERMEDIATE).
-- **Post hoc:** with models that end within 0.15 of the published curve, the 2005 error is 0.70 and the overlap stays. The published main form alone is then off by 0.06 to 0.12 only.
-- **Before the freeze** the tolerance was halved, after a control fit to a *published* curve gave an impossible value. This is recorded in the protocol.
-
-**Evidence level:** one unreviewed numerical observation about a fitting step. It says nothing about the true value in the simulations or about physical spacetime. All reviews are by the same model family.
-
-**Literature access:** direct fetches were blocked, then search-first worked. Long papers were read in part.
-
-**Compute:**
-- Hosted runners: CI only. Sandbox (2 vCPU): about 8 CPU-min, including one call stopped by a tool time limit before any output.
-- No cap bound. No frozen job was left to run. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
-
-Director run rd-claude-20261217T083953Z-2eccc525055f: start 2026-12-17T08:39:45Z, end 2026-12-17T09:10:33Z, duration 31 min
