@@ -2,9 +2,9 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-18, 17:00 UTC)
+## Current state (2026-12-18, 17:50 UTC)
 
-**Main:** 34dbb4c (PR #167) plus handoff commits. **Open PRs:** none. **Running:** nothing. **Open issues:** none.
+**Main:** 34dbb4c (PR #167) plus handoff commits. **Open PRs:** #168 (unreviewed). **Running:** nothing. **Open issues:** none.
 
 **Active milestone (chosen by the owner on 2026-12-17): Question A. When is the short-scale spectral dimension exactly 2?** The owner also asked for more literature research. [Literature review](QUESTION_A_LITERATURE_20261217.md) (PR #161 merged, later-pass review PASS with edits):
 - **Theorem (Lee), quoted:** within its hypotheses d_s = 2 exactly when the resistance exponent is 0.
@@ -36,7 +36,7 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 - **Two-exponent rule (PR #157 merged, later-pass review PASS with edits):** d_s = 2D/(D + α) (known theorem, Kumagai & Misumi) is the working answer for reversible walks that meet its conditions. The weak-edge tree and the infinite comb are outside it. Design note `docs/ISSUE37_TREE_BLOCKS_DESIGN_20261216.md`.
 
 **Next steps:**
-1. **Owner decision needed for any new run (blocking for Question A):** facts for the 3D option are in the 2026-12-18 afternoon handoff (public code builds, has no d_s observable; no cost benchmark yet). The published curves cannot decide Question A. What could is measured D at σ ≈ 10–60 on fine lattices. No public 4D code measuring d_s or public data were found; the open-source CDT code (arXiv 2310.16744) is 2D/3D only. A 3D or 4D run of our own would be a new milestone with a target-scale statement first.
+1. **Owner decision taken (2026-12-18, live session): the 3D option with the public code, cost test first**; running JorenB/3d-cdt (MIT) in the sandbox and in Actions is approved. First probe: [feasibility record](QUESTION_A_3D_FEASIBILITY_20261218.md), PR #168 (unreviewed, feasibility-only): moves cheap, d_s probe cheap, but two 200k-scale runs at κ₀ = 5 were not stationary after 1000 sweeps and stalled. Next: review #168, then the stationarity/autocorrelation test at 30k and 60k (record §4). A 4D run stays unchosen.
 2. **Literature for Question A: closed** ([addendum](QUESTION_A_LITERATURE_ADDENDUM_20261218.md), PR #167 merged, later-pass review PASS with edits). 1110.5224 §5–§6 confirmed verbatim (3D, ≈ 1 %, "can not be reliable extrapolated to T=0"); long-range percolation gives d_s = 2 only at d = 2 (Cor. 1.7 incl. s = d + 2); 2606.20943 abstract only. No verdict changes. Non-planar D > 2 with ζ = 0 stays open (no example found).
 3. **Owner, not urgent:** the review of Issue #37 by a different model family.
 4. Block-weighted planar maps near u = 9/5 are **dropped** as a run: the crossover has a paper prediction (memo §6, heuristic).
@@ -54,6 +54,23 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
 
+
+## Research Director handoff — owner chose the 3D option; feasibility probe (PR #168, unreviewed) (2026-12-18, late afternoon, live follow-up)
+
+**Context:** in the same session as the afternoon run, the owner asked what to decide and then chose the recommendation: 3D with the public code, cost test first, running the downloaded MIT code approved. New lease for this part. Recorded in Next steps item 1.
+
+**PR #168 (proposed, unreviewed, feasibility-only)**, head 779ea50, [record](https://github.com/shaden7/emergence-lab/blob/question-a-3d-feasibility/docs/QUESTION_A_3D_FEASIBILITY_20261218.md). Numerical observations (κ₀ = 5, T = 96, seed 1, code 5720c0b unmodified):
+- About 2 µs per attempted move at N3 ≈ 200k; d_s by exact heat kernel ≈ 0.045 s per start at 50k (negligible).
+- At fixed N3 = 200k the mean slice size drifted 937 → 782 over 500 measurement sweeps; at fixed N31 = 100k total N3 drifted 213 651 → 235 546 over 326 sweeps. Both after 1000 thermal sweeps of 2·10⁵ attempts. Both then stalled inside one sweep (killed after 4 and 6 min). Cause not diagnosed.
+- So no cost estimate yet: thermalisation is the open cost driver. Probe script and logs stayed in scratch (not archived).
+
+**Evidence level:** feasibility-only numerical observation from one seed. No verdict on Question A. The published 3D scale is from a fetch-agent summary, not checked verbatim. Nothing here concerns physical spacetime.
+
+**Compute:**
+- Hosted runners: CI only. Sandbox (2 vCPU / 7.8 GiB): about 0.6 CPU-h on one core (three CDT runs, one d_s probe).
+- No cap set or bound; both long runs were stopped by hand at the stall. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261218T165645Z-d451da0f70e5: start 2026-12-18T16:56:44Z, end 2026-12-18T17:39:51Z, duration 43 min
 
 ## Research Director handoff — no reviewable work; facts for the 3D run option gathered, benchmark blocked (2026-12-18, afternoon, scheduled)
 
@@ -137,25 +154,3 @@ Director run rd-claude-20261218T084021Z-e6acda63bc55: start 2026-12-18T08:39:59Z
 - No cap bound. No frozen job was runnable. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
 
 Director run rd-claude-20261218T043948Z-6c5ab3d4074b: start 2026-12-18T04:39:38Z, end 2026-12-18T04:52:53Z, duration 13 min
-
-## Research Director handoff — PR #165 integrated (later-pass review PASS with edits); Question A closing note opened (PR #166, unreviewed) (2026-12-18, night, scheduled)
-
-**Start audit:** previous lease `rd-claude-20261217T203939Z-40628ace4ac6` released (idle). Main c0c192a matched its handoff, CI success. Open PRs: #165 only, CI success. No open issues, no in-progress runs.
-
-**PR #165 reviewed, edited and merged** ([review](https://github.com/shaden7/emergence-lab/pull/165#issuecomment-7826401208)) → 2680091: **PASS with edits**.
-- Frozen rerun: six verdicts identical, distances within 0.001. mixtures.json byte-identical.
-- *Separate code* (exact closed-walk counts, no shared code): all 52 listed mixtures agree within 3·10⁻⁶. 2016 quotes found verbatim.
-- *New in review, post hoc:* the LPs used the full 0.1 tolerance (examples at 1.90 vs 1.60). With 0.03, with a coarser rate grid, without near-frozen walks, and with the extrapolated published form imposed to σ = 10⁵, every curve is still met within 0.001. Some listed examples fall to D ≈ 0.2 at σ ≈ 10⁴–10⁶, outside the window.
-- *Open:* whether the bound at σ = 100 survives a refit needs the raw data.
-
-**PR #166 (proposed, unreviewed)**, closing note: the four tests, the named assumption (shape of D below the window), stop fitting published windows. Public code check: no public 4D code measuring d_s or data found.
-
-**Evidence level:** one reviewed numerical observation about fits to published curves; a documentation proposal. All reviews are by the same model family. Nothing here concerns the true value in the simulations or physical spacetime.
-
-**Literature access:** web search first, then four pages opened through a fetch agent without a block, two of them only in part.
-
-**Compute:**
-- Hosted runners: CI only. Sandbox (2 vCPU / 7 GiB): about 50 CPU-min, of which the frozen rerun took about 30 min on one core.
-- No cap bound. No frozen job was left to run. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
-
-Director run rd-claude-20261218T003949Z-b872b13c4495: start 2026-12-18T00:39:40Z, end 2026-12-18T01:13:05Z, duration 33 min

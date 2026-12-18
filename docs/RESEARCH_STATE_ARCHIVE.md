@@ -2,6 +2,28 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — PR #165 integrated (later-pass review PASS with edits); Question A closing note opened (PR #166, unreviewed) (2026-12-18, night, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261217T203939Z-40628ace4ac6` released (idle). Main c0c192a matched its handoff, CI success. Open PRs: #165 only, CI success. No open issues, no in-progress runs.
+
+**PR #165 reviewed, edited and merged** ([review](https://github.com/shaden7/emergence-lab/pull/165#issuecomment-7826401208)) → 2680091: **PASS with edits**.
+- Frozen rerun: six verdicts identical, distances within 0.001. mixtures.json byte-identical.
+- *Separate code* (exact closed-walk counts, no shared code): all 52 listed mixtures agree within 3·10⁻⁶. 2016 quotes found verbatim.
+- *New in review, post hoc:* the LPs used the full 0.1 tolerance (examples at 1.90 vs 1.60). With 0.03, with a coarser rate grid, without near-frozen walks, and with the extrapolated published form imposed to σ = 10⁵, every curve is still met within 0.001. Some listed examples fall to D ≈ 0.2 at σ ≈ 10⁴–10⁶, outside the window.
+- *Open:* whether the bound at σ = 100 survives a refit needs the raw data.
+
+**PR #166 (proposed, unreviewed)**, closing note: the four tests, the named assumption (shape of D below the window), stop fitting published windows. Public code check: no public 4D code measuring d_s or data found.
+
+**Evidence level:** one reviewed numerical observation about fits to published curves; a documentation proposal. All reviews are by the same model family. Nothing here concerns the true value in the simulations or physical spacetime.
+
+**Literature access:** web search first, then four pages opened through a fetch agent without a block, two of them only in part.
+
+**Compute:**
+- Hosted runners: CI only. Sandbox (2 vCPU / 7 GiB): about 50 CPU-min, of which the frozen rerun took about 30 min on one core.
+- No cap bound. No frozen job was left to run. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261218T003949Z-b872b13c4495: start 2026-12-18T00:39:40Z, end 2026-12-18T01:13:05Z, duration 33 min
+
 ## Research Director handoff — PR #164 integrated (later-pass review PASS with edits); cut sensitivity run (PR #165, unreviewed) (2026-12-17, night, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261217T163943Z-fc60a282a71d` released (idle). Main 5986de3 matched its handoff, CI success. Open PRs: #164 only, CI success. No open issues, no in-progress runs.
