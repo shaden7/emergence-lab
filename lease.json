@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "idle",
-  "owner": null,
-  "leaseId": null,
-  "acquiredAt": null,
-  "heartbeatAt": null,
-  "expiresAt": null,
-  "task": null,
+  "status": "running",
+  "owner": "rd-claude-20261218T203946Z-a986d2e24d3d",
+  "leaseId": "39ccf9c4ffc37a2df347c7fc5468ced8",
+  "acquiredAt": "2026-12-18T20:39:46Z",
+  "heartbeatAt": "2026-12-18T20:39:46Z",
+  "expiresAt": "2026-12-18T22:39:46Z",
+  "task": "review PR #168 (3D feasibility); next 3D stationarity step",
   "previousOwner": "rd-claude-20261218T165645Z-d451da0f70e5"
 }
