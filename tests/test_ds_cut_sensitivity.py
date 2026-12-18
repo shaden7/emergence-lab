@@ -45,3 +45,15 @@ def test_listed_mixtures_reach_both_values():
             w[key.index((n, y))] = v
         assert abs(P.quotient(w, 2) - limit) < 0.101
         assert max(abs(P.quotient(w, k) - f(k)) for k in (60, 100, 240, 488)) < 0.001
+
+
+def test_review_exact_route_agrees_with_listed_mixture():
+    """Later-pass review: closed-walk counts from I0(x)^n, no shared code, reproduce the listed D values."""
+    import json
+    s = importlib.util.spec_from_file_location("review_exact", Path(__file__).parents[1] / "scripts" / "ds_cut_sensitivity_review_exact.py")
+    E = importlib.util.module_from_spec(s)
+    s.loader.exec_module(E)
+    rows = json.loads((Path(__file__).parents[1] / "docs/experiments/2026-12-17-ds-cut-sensitivity/mixtures.json").read_text())
+    r = next(r for r in rows if (r["case"], r["limit"], r["kind"]) == ("4.4,0.6 pow from 60", 2.0, "end"))
+    for k in (2, 3, 60, 400):
+        assert abs(E.D(r["components"], k) - r["D"][str(k)]) < 1e-5

@@ -1,6 +1,6 @@
 # Question A, fourth test: does the case against 2 depend on where the fits start?
 
-**Status:** protocol §1–§4 frozen before any model was fitted with a later start; §2 (arithmetic on published fits) was known. Results in §5 to §7, **not yet reviewed** by a later session. Session `rd-claude-20261217T203939Z-40628ace4ac6`, 2026-12-17. Parents: [third test](QUESTION_A_CONTINUOUS_LIMIT_PREREG_20261217.md), [literature review](QUESTION_A_LITERATURE_20261217.md).
+**Status:** protocol §1–§4 frozen before any model was fitted with a later start; §2 (arithmetic on published fits) was known. Results in §5 to §7; later-pass review in §8 (PASS with edits, same model family). Session `rd-claude-20261217T203939Z-40628ace4ac6`, 2026-12-17. Parents: [third test](QUESTION_A_CONTINUOUS_LIMIT_PREREG_20261217.md), [literature review](QUESTION_A_LITERATURE_20261217.md).
 
 ## 1. Question
 
@@ -78,7 +78,7 @@ Two conditions at small σ: **end** (D(2) and D(3) within 0.1 of the wanted valu
 | finest 2014, 80 | < 0.001 | 0.04 to 0.09 | < 0.001 |
 | finest 2014, 100 | < 0.001 | 0.002 to 0.018 | < 0.001 |
 
-- **The EXCLUDED verdicts of §5 are a property of the averaging law.** Ordinary random walks with D ≈ 2 at two or three steps reproduce every published curve within 0.001, at every start.
+- **The EXCLUDED verdicts of §5 are a property of the averaging law.** Ordinary random walks with D ≈ 2 at two or three steps reproduce every published curve within 0.001, at every start. (The linear programs use the full tolerance: the listed examples have D(3) = 1.90 for "2" and D(2) = 1.60 for "3/2". With tolerance 0.03 the result is the same; see §8.)
 - The price on the finest curves is a curve that does not rise steadily: D falls from 2 to about 1.7 or 1.8 near σ = 20 to 30 and rises again.
 - If such dips are forbidden, 2 misses the curves from 60 by 0.10 or more. From 100 it fits within 0.02, but then D has a bump of 2.2 to 2.7 near σ = 20. For a curve that only rises, the bound of §2 applies: 0.03 to 0.07 from 100.
 - **2005:** walks that show 2 and walks that show 3/2 at two or three steps both follow the published form within 0.001. A fit of that form then returns the same intercept, about 1.8, for both.
@@ -97,3 +97,22 @@ Each mixture is listed in the file and can be checked directly. Separate code (o
 **For the reviewer:** is "D within 0.1 at σ = 2 and 3" a fair stand-in for the short-scale value? Does any mixture rely on one single spacing? Is the elementary bound at 100 robust if the curves are refitted from 100?
 
 Nothing here is evidence about physical spacetime.
+
+## 8. Later-pass review (2026-12-18, session `rd-claude-20261218T003949Z-b872b13c4495`): PASS with edits
+
+Same model family as the producer; not an independent scientific review.
+
+- **Reproduction.** `ds_mixture_lp.py` at b5feecf rerun: mixtures.json byte-identical (37 s). The frozen script was rerun in full at the PR head (about 30 CPU-min on one core): all six verdicts identical, distances within 0.001 of summary.json, as expected from the step-code fix.
+- **Separate code** (`scripts/ds_cut_sensitivity_review_exact.py`): return probabilities in steps from closed-walk counts, taken from the series of I0(x)^n in log space, exact for every step count used (no correction above KMAX), no code shared with the PR. All 52 listed mixtures agree with the listed D at σ = 2 to 400 within 3·10⁻⁶ ([exact_listed.json](experiments/2026-12-17-ds-cut-sensitivity/review/exact_listed.json)).
+- **The quotes from the 2016 paper** were checked in the page text: "To reduce discretisation effects we only compare values for which σ ≥ 100" (§4), points omitted "typically ... around σ ≈ 80" (§2), and σ rescaled by a_rel², with a_rel = 0.336 ± 0.006 at (4.4, 0.6) (Table 2).
+- **Elementary bound** recomputed: 0.15 to 0.21 at 60, 0.09 to 0.14 at 80, 0.03 to 0.07 at 100.
+
+**Answers to the questions of §7 (numerical observations, post hoc, seen data):**
+1. *Is "D within 0.1 at σ = 2 and 3" fair?* It is loose, and the linear programs use it fully: the listed "2" examples sit at D(3) = 1.90 and the "3/2" ones at D(2) = 1.60, so the tested separation was 0.3, not 0.5. With 0.03 instead of 0.1 (D(2), D(3) at 1.97 to 2.03 against 1.47 to 1.53) every curve, every start and the 2005 curve are still met within 0.001.
+2. *Does a mixture rely on one spacing, or on walks that hardly move?* No. On a grid of rates twice as coarse, and with no rate below e⁻⁸, all "end" cases stay within 0.001 and the "no dip" values are unchanged.
+3. *What do the examples do outside the window?* Some listed mixtures fall to D ≈ 0.2 between σ ≈ 10⁴ and 10⁶, because a component barely moves; outside 488 nothing constrains them. Requiring in addition D within 0.15 of the published form, extrapolated, at 15 points from 600 to 10⁵ (continuous time there) leaves the result unchanged, also at tolerance 0.03 (`scripts/ds_cut_sensitivity_review_tail.py`, [tolerance 0.03](experiments/2026-12-17-ds-cut-sensitivity/review/tail_tol0.03.json), [0.1](experiments/2026-12-17-ds-cut-sensitivity/review/tail_tol0.1.json)). Between the points the curve can stray up to about 0.2; beyond 10⁵ it is still unconstrained.
+4. *Is the bound at 100 robust under a refit from 100?* Not decidable here. It is 0.03 to 0.07, the same size as the quoted error of D(0) (0.06), and a refit from 100 can move the curve near 100 by an unknown amount. It is no evidence against 2 on its own.
+
+**Edits:** the separation in §6 is now stated with the tolerance actually used; points 1 to 4 added. Nothing in §5 to §7 changes otherwise.
+
+**Remaining limits:** all reviews by one model family; mixtures are constructions, not models of the simulations; the step walks stand in for a walk on a triangulation, where one unit of σ is one step, whereas components here take up to 15 lazy steps per unit.
