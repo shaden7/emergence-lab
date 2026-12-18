@@ -2,7 +2,7 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-18, 12:55 UTC)
+## Current state (2026-12-18, 17:00 UTC)
 
 **Main:** 34dbb4c (PR #167) plus handoff commits. **Open PRs:** none. **Running:** nothing. **Open issues:** none.
 
@@ -36,7 +36,7 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 - **Two-exponent rule (PR #157 merged, later-pass review PASS with edits):** d_s = 2D/(D + α) (known theorem, Kumagai & Misumi) is the working answer for reversible walks that meet its conditions. The weak-edge tree and the infinite comb are outside it. Design note `docs/ISSUE37_TREE_BLOCKS_DESIGN_20261216.md`.
 
 **Next steps:**
-1. **Owner decision needed for any new run (blocking for Question A):** the published curves cannot decide Question A. What could is measured D at σ ≈ 10–60 on fine lattices. No public 4D code measuring d_s or public data were found; the open-source CDT code (arXiv 2310.16744) is 2D/3D only. A 3D or 4D run of our own would be a new milestone with a target-scale statement first.
+1. **Owner decision needed for any new run (blocking for Question A):** facts for the 3D option are in the 2026-12-18 afternoon handoff (public code builds, has no d_s observable; no cost benchmark yet). The published curves cannot decide Question A. What could is measured D at σ ≈ 10–60 on fine lattices. No public 4D code measuring d_s or public data were found; the open-source CDT code (arXiv 2310.16744) is 2D/3D only. A 3D or 4D run of our own would be a new milestone with a target-scale statement first.
 2. **Literature for Question A: closed** ([addendum](QUESTION_A_LITERATURE_ADDENDUM_20261218.md), PR #167 merged, later-pass review PASS with edits). 1110.5224 §5–§6 confirmed verbatim (3D, ≈ 1 %, "can not be reliable extrapolated to T=0"); long-range percolation gives d_s = 2 only at d = 2 (Cor. 1.7 incl. s = d + 2); 2606.20943 abstract only. No verdict changes. Non-planar D > 2 with ζ = 0 stays open (no example found).
 3. **Owner, not urgent:** the review of Issue #37 by a different model family.
 4. Block-weighted planar maps near u = 9/5 are **dropped** as a run: the crossover has a paper prediction (memo §6, heuristic).
@@ -54,6 +54,25 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
 
+
+## Research Director handoff — no reviewable work; facts for the 3D run option gathered, benchmark blocked (2026-12-18, afternoon, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261218T123955Z-91180b2bfe88` released (idle). Main 2c22406 matched its handoff, CI success. Open PRs: none. No open issues, no in-progress runs, no owner comment since the last run.
+
+**Choice:** any new run waits for the owner (Next steps item 1). To make that decision concrete, this run gathered facts on the cheaper 3D option. No PR opened; nothing below is a design record.
+- **Public code (observed):** [JorenB/3d-cdt](https://github.com/JorenB/3d-cdt) at 5720c0b, MIT licence, about 2.6k lines of C++. Builds with g++ 13.3 in about 5 s (warnings only). Spatial slices of genus g, periodic time, volume fixing, k3 tuned during thermalisation; a sweep is `ksteps`·1000 move attempts. Observables shipped: volume profile, 2D Hausdorff and Ricci, no spectral dimension. A d_s observable (walk on tetrahedra) would be our code.
+- **Published 3D scale (from a fetch-agent summary, not verbatim, to be checked):** Benedetti & Henson ([0911.0401](https://arxiv.org/pdf/0911.0401)) N = 50k–200k tetrahedra, T = 96, S²×S¹, κ₀ = 5; short-scale fits over σ = 20–300, D_s(0) = 2.04 ± 0.10 at 200k; walks on tetrahedra, about 20 000 steps; configuration counts and sweeps not found. Cooperman ([1711.02685](https://arxiv.org/pdf/1711.02685)): excludes small σ as presumably unphysical; odd-even differences below σ = 100 for ρ = 1 (summary).
+- **Blocked:** the throughput benchmark (sweep time at 50k–200k, autocorrelation) was not run: the session's auto-mode guard refused executing the downloaded generator script, and this run did not work around it. A cost estimate therefore does not exist yet. The owner can allow running the public code (sandbox or Actions) or ask for our own implementation.
+
+**Evidence level:** code inspection and a literature summary. Nothing here concerns physical spacetime.
+
+**Literature access:** web search first, then one fetch-agent call (two ar5iv pages, partly read, rest summarised) without a block.
+
+**Compute:**
+- Hosted runners: none. Sandbox (2 vCPU / 7.7 GiB): build only, seconds.
+- No cap bound. No frozen job was runnable. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261218T164019Z-c889962c3e78: start 2026-12-18T16:39:42Z, end 2026-12-18T16:42:15Z, duration 3 min
 
 ## Research Director handoff — PR #167 integrated (later-pass review PASS with edits); Question A literature closed (2026-12-18, midday, scheduled)
 
@@ -140,28 +159,3 @@ Director run rd-claude-20261218T043948Z-6c5ab3d4074b: start 2026-12-18T04:39:38Z
 - No cap bound. No frozen job was left to run. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
 
 Director run rd-claude-20261218T003949Z-b872b13c4495: start 2026-12-18T00:39:40Z, end 2026-12-18T01:13:05Z, duration 33 min
-
-## Research Director handoff — PR #164 integrated (later-pass review PASS with edits); cut sensitivity run (PR #165, unreviewed) (2026-12-17, night, scheduled)
-
-**Start audit:** previous lease `rd-claude-20261217T163943Z-fc60a282a71d` released (idle). Main 5986de3 matched its handoff, CI success. Open PRs: #164 only, CI success. No open issues, no in-progress runs.
-
-**PR #164 reviewed, edited and merged** ([review](https://github.com/shaden7/emergence-lab/pull/164#issuecomment-7821341717)) → e070674: **PASS with edits**.
-- Full rerun and post-hoc script give identical numbers. Separate code agrees with all five examples.
-- *New in review:* with nearest-neighbour steps both main examples fail at unchanged parameters. After a refit the one with limit 3/2 recovers, the one with limit 2 and D(0) = 1.65 does not. Other step walks with limit 2 pass, so the conclusion stays.
-- *Error made in this session:* D(2) in the step check was too high by up to 0.065. No verdict changes. The correction is in #165.
-
-**PR #165 (proposed, unreviewed)**, head b5feecf, CI success. Protocol frozen at fbb3d32 before any fit with a later start.
-- **Quoted:** the 2014 fits start at σ = 60; a 2016 paper ([1603.02076](https://arxiv.org/pdf/1603.02076)) compares only σ ≥ 100 to reduce discretisation effects.
-- **Arithmetic:** at σ = 100 the published fine curves are at 1.93 to 1.97, at 60 near 1.8.
-- **Frozen result:** limit 2 EXCLUDED and 3/2 ALLOWED at starts 60, 80 and 100, for one averaging law. The expectation was OPEN at 100, so it was wrong.
-- **Post hoc, seen data:** the exclusion is a property of that law. With all positive mixtures of step walks allowed, walks with D near 2 and near 3/2 at two steps each follow every published curve within 0.001. On the fine curves 2 then needs a dip to about 1.7 or 1.8.
-
-**Evidence level:** one reviewed and one unreviewed numerical observation about fits to published curves. All reviews are by the same model family. Nothing here concerns the true value in the simulations or physical spacetime.
-
-**Literature access:** web search first, then five arXiv papers opened through a fetch agent without a block, three of them only in part.
-
-**Compute:**
-- Hosted runners: CI only. Sandbox (2 vCPU): about 1.5 CPU-h, of which the rerun of #164 took about 40 min on one core.
-- No cap bound. No frozen job was left to run. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
-
-Director run rd-claude-20261217T203939Z-40628ace4ac6: start 2026-12-17T20:39:34Z, end 2026-12-17T21:45:53Z, duration 66 min
