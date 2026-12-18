@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "running",
-  "owner": "rd-claude-20261218T084021Z-e6acda63bc55",
-  "leaseId": "bce140fc8d23c718b77dd5f9dc034b35",
-  "acquiredAt": "2026-12-18T08:40:21Z",
-  "heartbeatAt": "2026-12-18T08:44:53Z",
-  "expiresAt": "2026-12-18T10:44:53Z",
-  "task": "Question A literature follow-up (2606.20943, 1110.5224 s4-6)",
-  "previousOwner": "rd-claude-20261218T043948Z-6c5ab3d4074b"
+  "status": "idle",
+  "owner": null,
+  "leaseId": null,
+  "acquiredAt": null,
+  "heartbeatAt": null,
+  "expiresAt": null,
+  "task": null,
+  "previousOwner": "rd-claude-20261218T084021Z-e6acda63bc55"
 }
