@@ -9,7 +9,7 @@
 - Code: [JorenB/3d-cdt](https://github.com/JorenB/3d-cdt) at `5720c0b98d809b35974d5c6fe067a828fe6b1267`, unmodified, `make` with g++ 13.3 (`-O3`). Initial geometry from its `3dcdt_gen_init.py 0 96` (sphere slices, T = 96, 1728 tetrahedra).
 - Host: sandbox, 2 vCPU, 7.8 GiB RAM; one job at a time on one core. Python 3, NumPy 2.5.3, SciPy 1.18.1.
 - Couplings: κ₀ = 5, start k3 = 1.703 (tuned by the code during thermalisation), ε = 4·10⁻⁵ (code default), seed 1. One sweep = `ksteps`·1000 move attempts.
-- Target scale (from a fetch-agent summary of Benedetti & Henson, [0911.0401](https://arxiv.org/pdf/0911.0401), **not yet checked word for word**): N = 50k–200k tetrahedra, T = 96, κ₀ = 5, short-scale fits over σ = 20–300.
+- Target scale (Benedetti & Henson, [0911.0401](https://arxiv.org/pdf/0911.0401); *checked in review, quotes read by a fetch agent from the arXiv PDF, 2026-12-18*): §4 "Values of N up to a maximum of 200k (meaning 2 × 10^5) were studied"; "The total number of time-steps was set to T = 96"; "All simulations were carried out with coupling constant κ0 = 5, in the "extended phase""; topology S² × S¹. Diffusion on tetrahedra, eq. (4.1), χ = 0.8 (stay weight 0.2), "of the order of 20 000 steps", start tetrahedron uniform outside the "stem" (slices < 20 simplices). §5.3 "The fit is taken between σ = 20 and σ = 300"; D_s(0, 200k) = 2.04 ± 0.10 (eq. 5.8), D_s(0, 70k) = 2.12 ± 0.04. **Not stated in the paper:** configuration counts, sweeps, thermalisation protocol; whether the fit σ is raw or rescaled. Sizes in the figures: 50k, 70k, 100k, 140k, 200k.
 
 ## 2. Numerical observations
 
@@ -22,7 +22,7 @@
 - **Move cost:** about 2–2.5 µs per attempted move at N3 ≈ 200k while the code runs normally.
 - **d_s cost** (our probe, exact heat kernel of the lazy walk on tetrahedra, χ = 0.8, 20 start tetrahedra, σ ≤ 300, sparse matrix–vector products): 0.9 s per configuration at N3 ≈ 50k, i.e. 0.045 s per start. This is negligible next to generation. The probe is not in the repository; it was a scratch script.
 - **Not stationary:** in both 200k-scale runs, a geometric quantity at fixed volume still drifted steadily after 1000 thermal sweeps (2·10⁸ attempts, about 1 000 per tetrahedron at the final size). Neither run reached a state from which an autocorrelation time could be estimated.
-- **Stall:** both runs stopped making progress inside one measurement sweep. Not diagnosed. A candidate is the exact-volume loop in `Simulation::start` (`do attemptMove() while (volume != target)`), which has no limit; the slow-down before the stall points to the geometry, not only to that loop. Unverified.
+- **Stall:** both runs stopped making progress inside one measurement sweep. Not diagnosed. A candidate is the exact-volume loop in `Simulation::start` (`do attemptMove() while (volume != target)`), which has no limit; the slow-down before the stall points to the geometry, not only to that loop. Unverified. *Added in review (code read at 5720c0b, `simulation.cpp` l. 105–113):* a second unbounded loop repeats moves until **some slice has exactly `target2volume` triangles**, then measures the 2D Ricci observable. The record does not state the `target2volume` used; the shipped example sets 1000. If that value was kept, slice sizes drifting away from 1000 (mean 937 → 782 in run B) would make this loop ever longer, which fits the slow-down and the stall. Also unverified. The next run should set `target2volume 0` (skips that loop and the 2D observable) and put a wall-clock limit per sweep.
 
 ## 3. What this means for cost (interpretation)
 
@@ -33,6 +33,8 @@
 ## 4. Next step (one run, bounded)
 
 A stationarity and autocorrelation test at N3 ≈ 30k and 60k (κ₀ = 5, T = 96), with a time-out per sweep, long enough to see whether N3/N31 and the mean slice size settle; then the integrated autocorrelation time of D(σ = 20, 60). If 60k settles within about 1 CPU-h, project to 200k from the scaling; if not, record the 3D option as blocked by thermalisation with this code. That is the next feasibility step, not a design run.
+
+**Execution blocker (2026-12-18, 20:40 UTC, scheduled run):** in the unattended session the auto-mode guard again refused executing the downloaded generator script (`3dcdt_gen_init.py`), which produces the T = 96 start geometry; the run did not work around it (no own re-implementation of the generator). Building the code was not refused. The owner's approval from the live session does not carry over to scheduled runs. This step therefore needs either a live session, a permission for running this code in scheduled sessions, or a GitHub Actions job that runs the code on a hosted runner.
 
 ## 5. Provenance
 
