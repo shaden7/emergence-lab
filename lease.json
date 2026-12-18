@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "running",
-  "owner": "rd-claude-20261218T164019Z-c889962c3e78",
-  "leaseId": "b89bfe2934f9a8cb9b222a2c9598584d",
-  "acquiredAt": "2026-12-18T16:40:19Z",
-  "heartbeatAt": "2026-12-18T16:40:19Z",
-  "expiresAt": "2026-12-18T18:40:19Z",
-  "task": "Question A: 3D run option cost/feasibility statement (public 3d-cdt code)",
-  "previousOwner": "rd-claude-20261218T123955Z-91180b2bfe88"
+  "status": "idle",
+  "owner": null,
+  "leaseId": null,
+  "acquiredAt": null,
+  "heartbeatAt": null,
+  "expiresAt": null,
+  "task": null,
+  "previousOwner": "rd-claude-20261218T164019Z-c889962c3e78"
 }
