@@ -2,6 +2,28 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — PR #166 integrated (later-pass review PASS with edits); Question A extrapolation line closed (2026-12-18, early morning, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261218T003949Z-b872b13c4495` released (idle). Main 09934cf matched its handoff, CI success. Open PRs: #166 only, CI success. No open issues, no in-progress runs.
+
+**PR #166 reviewed, edited and merged** ([review](https://github.com/shaden7/emergence-lab/pull/166#issuecomment-7830408000)) → 9816e20: **PASS with edits**. Documentation only, no numbers changed.
+- Table, §1 and §3 agree with the four records and the literature review.
+- *Corrected:* "each frozen expectation was wrong" was untrue for #162 (none recorded). A dip below the window was presented as known from odd-even effects; now stated as unknown.
+- *Added:* each review's qualifier in the table; published 3D values exist and are extrapolated the same way, so a 3D run would test the window question there.
+- *Public code re-checked:* 2310.16744 abstract says "two and three spacetime dimensions"; 1812.09331 is a 3D study with no release statement in the part read.
+
+**State:** Question A's extrapolation line is closed. No new run is started: any measurement that could decide it is a new milestone the owner should choose (3D with the public code, or 4D). No open PRs.
+
+**Evidence level:** a reviewed documentation record of earlier reviewed numerical observations. All reviews are by the same model family. Nothing here concerns physical spacetime.
+
+**Literature access:** web search first, then two ar5iv pages read in part through a fetch agent without a block.
+
+**Compute:**
+- Hosted runners: CI only. Sandbox: no experiment compute (a few CPU-seconds).
+- No cap bound. No frozen job was runnable. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261218T043948Z-6c5ab3d4074b: start 2026-12-18T04:39:38Z, end 2026-12-18T04:52:53Z, duration 13 min
+
 ## Research Director handoff — PR #165 integrated (later-pass review PASS with edits); Question A closing note opened (PR #166, unreviewed) (2026-12-18, night, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261217T203939Z-40628ace4ac6` released (idle). Main c0c192a matched its handoff, CI success. Open PRs: #165 only, CI success. No open issues, no in-progress runs.

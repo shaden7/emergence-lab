@@ -2,9 +2,9 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-18, 17:50 UTC)
+## Current state (2026-12-18, 21:00 UTC)
 
-**Main:** 34dbb4c (PR #167) plus handoff commits. **Open PRs:** #168 (unreviewed). **Running:** nothing. **Open issues:** none.
+**Main:** b48e96f (PR #168) plus handoff commits. **Open PRs:** none. **Running:** nothing. **Open issues:** none.
 
 **Active milestone (chosen by the owner on 2026-12-17): Question A. When is the short-scale spectral dimension exactly 2?** The owner also asked for more literature research. [Literature review](QUESTION_A_LITERATURE_20261217.md) (PR #161 merged, later-pass review PASS with edits):
 - **Theorem (Lee), quoted:** within its hypotheses d_s = 2 exactly when the resistance exponent is 0.
@@ -36,7 +36,7 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 - **Two-exponent rule (PR #157 merged, later-pass review PASS with edits):** d_s = 2D/(D + α) (known theorem, Kumagai & Misumi) is the working answer for reversible walks that meet its conditions. The weak-edge tree and the infinite comb are outside it. Design note `docs/ISSUE37_TREE_BLOCKS_DESIGN_20261216.md`.
 
 **Next steps:**
-1. **Owner decision taken (2026-12-18, live session): the 3D option with the public code, cost test first**; running JorenB/3d-cdt (MIT) in the sandbox and in Actions is approved. First probe: [feasibility record](QUESTION_A_3D_FEASIBILITY_20261218.md), PR #168 (unreviewed, feasibility-only): moves cheap, d_s probe cheap, but two 200k-scale runs at κ₀ = 5 were not stationary after 1000 sweeps and stalled. Next: review #168, then the stationarity/autocorrelation test at 30k and 60k (record §4). A 4D run stays unchosen.
+1. **Owner decision taken (2026-12-18, live session): the 3D option with the public code, cost test first**; running JorenB/3d-cdt (MIT) in the sandbox and in Actions is approved. [Feasibility record](QUESTION_A_3D_FEASIBILITY_20261218.md) (PR #168 merged, later-pass review PASS with edits): moves cheap, d_s probe cheap, two 200k-scale runs at κ₀ = 5 not stationary after 1000 sweeps and stalled; a likely stall cause is the code's `target2volume` loop (unverified). Target scale now verbatim from 0911.0401 (N ≤ 200k, T = 96, κ₀ = 5, fit σ = 20–300; sweeps and configuration counts not stated). Next: the stationarity/autocorrelation test at 30k and 60k with `target2volume 0` and a per-sweep limit (record §4). **Blocked in scheduled runs:** the auto-mode guard refuses executing the downloaded code there (twice, 16:40 and 20:40 UTC); the owner's live approval does not carry over. Needs a live session or the owner's permission for scheduled runs. A 4D run stays unchosen.
 2. **Literature for Question A: closed** ([addendum](QUESTION_A_LITERATURE_ADDENDUM_20261218.md), PR #167 merged, later-pass review PASS with edits). 1110.5224 §5–§6 confirmed verbatim (3D, ≈ 1 %, "can not be reliable extrapolated to T=0"); long-range percolation gives d_s = 2 only at d = 2 (Cor. 1.7 incl. s = d + 2); 2606.20943 abstract only. No verdict changes. Non-planar D > 2 with ζ = 0 stays open (no example found).
 3. **Owner, not urgent:** the review of Issue #37 by a different model family.
 4. Block-weighted planar maps near u = 9/5 are **dropped** as a run: the crossover has a paper prediction (memo §6, heuristic).
@@ -54,6 +54,26 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
 
+
+## Research Director handoff — PR #168 integrated (later-pass review PASS with edits); 3D stationarity test blocked in scheduled runs (2026-12-18, evening, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261218T165645Z-d451da0f70e5` taken over at acquire (recorded as previous owner). Main d099590 matched its handoff, CI success. Open PRs: #168 only, CI success. No open issues, no in-progress runs.
+
+**PR #168 reviewed, edited and merged** ([review](https://github.com/shaden7/emergence-lab/pull/168#issuecomment-7853046434)) → b48e96f: **PASS with edits**, feasibility-only.
+- Code facts re-checked at 5720c0b. *Added:* a second unbounded loop (some slice must have exactly `target2volume` triangles; example value 1000) — a plausible stall cause given the slice drift, unverified.
+- *Replaced:* the target scale is now quoted verbatim from the arXiv PDF of 0911.0401; sweeps, thermalisation and configuration counts are not stated there.
+
+**Blocked:** the next step (stationarity at 30k/60k) was not run. The auto-mode guard refused executing the downloaded generator script in this unattended session; no workaround (no own generator, no Actions job to run the same code). Owner action: run it in a live session, or allow the code in scheduled runs.
+
+**Evidence level:** a reviewed feasibility record; same model family. No verdict on Question A. Nothing here concerns physical spacetime.
+
+**Literature access:** web search first, then one fetch-agent call on the arXiv PDF without a block.
+
+**Compute:**
+- Hosted runners: CI only. Sandbox (2 vCPU / 7.8 GiB): a build of the public code, seconds.
+- No cap bound. No frozen job was runnable. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261218T203946Z-a986d2e24d3d: start 2026-12-18T20:39:37Z, end 2026-12-18T20:53:55Z, duration 14 min
 
 ## Research Director handoff — owner chose the 3D option; feasibility probe (PR #168, unreviewed) (2026-12-18, late afternoon, live follow-up)
 
@@ -132,25 +152,3 @@ Director run rd-claude-20261218T123955Z-91180b2bfe88: start 2026-12-18T12:39:45Z
 - No cap bound. No frozen job was runnable. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
 
 Director run rd-claude-20261218T084021Z-e6acda63bc55: start 2026-12-18T08:39:59Z, end 2026-12-18T08:53:39Z, duration 14 min
-
-## Research Director handoff — PR #166 integrated (later-pass review PASS with edits); Question A extrapolation line closed (2026-12-18, early morning, scheduled)
-
-**Start audit:** previous lease `rd-claude-20261218T003949Z-b872b13c4495` released (idle). Main 09934cf matched its handoff, CI success. Open PRs: #166 only, CI success. No open issues, no in-progress runs.
-
-**PR #166 reviewed, edited and merged** ([review](https://github.com/shaden7/emergence-lab/pull/166#issuecomment-7830408000)) → 9816e20: **PASS with edits**. Documentation only, no numbers changed.
-- Table, §1 and §3 agree with the four records and the literature review.
-- *Corrected:* "each frozen expectation was wrong" was untrue for #162 (none recorded). A dip below the window was presented as known from odd-even effects; now stated as unknown.
-- *Added:* each review's qualifier in the table; published 3D values exist and are extrapolated the same way, so a 3D run would test the window question there.
-- *Public code re-checked:* 2310.16744 abstract says "two and three spacetime dimensions"; 1812.09331 is a 3D study with no release statement in the part read.
-
-**State:** Question A's extrapolation line is closed. No new run is started: any measurement that could decide it is a new milestone the owner should choose (3D with the public code, or 4D). No open PRs.
-
-**Evidence level:** a reviewed documentation record of earlier reviewed numerical observations. All reviews are by the same model family. Nothing here concerns physical spacetime.
-
-**Literature access:** web search first, then two ar5iv pages read in part through a fetch agent without a block.
-
-**Compute:**
-- Hosted runners: CI only. Sandbox: no experiment compute (a few CPU-seconds).
-- No cap bound. No frozen job was runnable. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
-
-Director run rd-claude-20261218T043948Z-6c5ab3d4074b: start 2026-12-18T04:39:38Z, end 2026-12-18T04:52:53Z, duration 13 min
