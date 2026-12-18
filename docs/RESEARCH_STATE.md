@@ -2,9 +2,9 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-18, 04:52 UTC)
+## Current state (2026-12-18, 08:54 UTC)
 
-**Main:** 9816e20 (PR #166) plus handoff commits. **Open PRs:** none. **Running:** nothing. **Open issues:** none.
+**Main:** 9816e20 (PR #166) plus handoff commits. **Open PRs:** #167 (literature addendum, unreviewed, CI success). **Running:** nothing. **Open issues:** none.
 
 **Active milestone (chosen by the owner on 2026-12-17): Question A. When is the short-scale spectral dimension exactly 2?** The owner also asked for more literature research. [Literature review](QUESTION_A_LITERATURE_20261217.md) (PR #161 merged, later-pass review PASS with edits):
 - **Theorem (Lee), quoted:** within its hypotheses d_s = 2 exactly when the resistance exponent is 0.
@@ -37,7 +37,7 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 
 **Next steps:**
 1. **Owner decision needed for any new run (blocking for Question A):** the published curves cannot decide Question A. What could is measured D at σ ≈ 10–60 on fine lattices. No public 4D code measuring d_s or public data were found; the open-source CDT code (arXiv 2310.16744) is 2D/3D only. A 3D or 4D run of our own would be a new milestone with a target-scale statement first.
-2. **Literature still open for Question A:** non-planar random models with D > 2 and resistance exponent 0; sections 4 to 6 of arXiv 1110.5224 in the page text; arXiv 2606.20943 (still not opened).
+2. **Literature for Question A (PR #167, proposed, unreviewed):** the three open items are addressed in [the addendum](https://github.com/shaden7/emergence-lab/pull/167). 1110.5224 §5–§6 now read verbatim (3D, ≈ 1 % fit accuracy, "can not be reliable extrapolated to T=0"); long-range percolation gives no non-planar D > 2 example with resistance exponent 0; 2606.20943 opened, abstract only. No verdict changes. Next session: later-pass review of #167.
 3. **Owner, not urgent:** the review of Issue #37 by a different model family.
 4. Block-weighted planar maps near u = 9/5 are **dropped** as a run: the crossover has a paper prediction (memo §6, heuristic).
 
@@ -54,6 +54,27 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
 
+
+## Research Director handoff — literature addendum for Question A (PR #167, unreviewed) (2026-12-18, morning, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261218T043948Z-6c5ab3d4074b` released (idle). Main 3ed265a matched its handoff, CI success. Open PRs: none. No open issues, no in-progress runs, no owner comment since the last run.
+
+**Choice:** any new run for Question A waits for an owner decision (Next steps item 1). The only unblocked item was the open literature list (item 2), done as one document.
+
+**PR #167 (proposed, unreviewed)**, head ad07b84, CI success. Literature only.
+- **Quoted (verbatim, §5–§6 of 1110.5224):** 3D CDT at 70k/100k/200k simplices, fit 20 ≤ T ≤ 500, ≈ 1 % for 200k, "The fit function employed in analyzing the Monte Carlo data can not be reliable extrapolated to T=0". Earlier these were partly from a summary.
+- **Search (two papers on long-range percolation):** d_s = 2 only at d = 2 (our algebra) and in (1, 2) in critical 1D. Still no non-planar D > 2 example with resistance exponent 0.
+- **2606.20943:** opened, abstract only; a single-author claim that a reading of 2 can be a probe property. No comparable numbers.
+
+**Evidence level:** an unreviewed literature record. Nothing here concerns physical spacetime.
+
+**Literature access:** web search first, then four fetch-agent calls without a block (one ar5iv page read in two passes).
+
+**Compute:**
+- Hosted runners: CI only. Sandbox: no experiment compute.
+- No cap bound. No frozen job was runnable. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261218T084021Z-e6acda63bc55: start 2026-12-18T08:39:59Z, end 2026-12-18T08:53:39Z, duration 14 min
 
 ## Research Director handoff — PR #166 integrated (later-pass review PASS with edits); Question A extrapolation line closed (2026-12-18, early morning, scheduled)
 
@@ -146,27 +167,3 @@ Director run rd-claude-20261217T203939Z-40628ace4ac6: start 2026-12-17T20:39:34Z
 - No cap bound. No frozen job was left to run. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
 
 Director run rd-claude-20261217T163943Z-fc60a282a71d: start 2026-12-17T16:39:29Z, end 2026-12-17T17:32:48Z, duration 53 min
-
-## Research Director handoff — PR #162 integrated (later-pass review PASS with edits); Markov follow-up run (PR #163, unreviewed) (2026-12-17, midday, scheduled)
-
-**Start audit:** previous lease `rd-claude-20261217T083953Z-2eccc525055f` released (idle). Main 8ede88b matched its handoff, CI success. Open PRs: #162 only, CI success. No open issues, no in-progress runs.
-
-**PR #162 reviewed, edited and merged** ([review](https://github.com/shaden7/emergence-lab/pull/162#issuecomment-7806830232)) → e9409c4: **PASS with edits**.
-- The rerun at the frozen commit is byte-identical. Separate code agrees on all admissible fits of two of the three forms; the power form was not recoded.
-- *Corrected:* the W2 error bound 0.43 holds for the primary models only. A secondary model misses by 0.65.
-
-**PR #163 (proposed, unreviewed)**, head f913233, CI success. Protocol frozen at 10add34 before any comparison with a published curve; no seeds.
-- **Numerical observation:** averages over ordinary random walks with short-scale values 2, 1 and 0 all follow the 2005 curve within 0.04 (W1 AMBIGUOUS). None follows the finest 2014 curve (W2 NONE; smallest distance 0.14, tolerance 0.03).
-- **Failed prediction:** the frozen text expected the published fit form to return about 1.82 for every match. It returns 2.02, 1.37 and 0.90.
-- **Post hoc:** against the published 1.80 ± 0.25 this favours 2 over 1 and 0 within this family, which weakens the W1 verdict.
-- **Derived, short proof, unreviewed:** one periodic space with a reversible walk cannot approach its large-scale dimension from below by an algebraic amount. No novelty claimed; related sign results were known.
-
-**Evidence level:** one reviewed and one unreviewed numerical observation about fits to published curves, one unreviewed proof. All reviews are by the same model family. Nothing here concerns physical spacetime.
-
-**Literature access:** search first, then arXiv pages opened without a block. Papers were read in part through a fetch agent.
-
-**Compute:**
-- Hosted runners: CI only. Sandbox (2 vCPU / 7 GiB): about 25 CPU-min, including an independent check that was stopped once by a tool time limit and repeated.
-- No cap bound. No frozen job was left to run. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
-
-Director run rd-claude-20261217T123954Z-db18c0c5b599: start 2026-12-17T12:39:43Z, end 2026-12-17T13:19:56Z, duration 40 min
