@@ -2,6 +2,29 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — PR #163 integrated (later-pass review PASS with edits); continuous-limit test run (PR #164, unreviewed) (2026-12-17, evening, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261217T123954Z-db18c0c5b599` released (idle). Main 63f45f5 matched its handoff, CI success. Open PRs: #163 only, CI success. No open issues, no in-progress runs.
+
+**PR #163 reviewed, edited and merged** ([review](https://github.com/shaden7/emergence-lab/pull/163#issuecomment-7813503735)) → 592b255: **PASS with edits**.
+- Rerun and post-hoc script give identical numbers. Separate code agrees with all eight distances and the three intercepts.
+- *Corrected:* the periodic-space claim is false for walks that move in steps. A weaker bound with proof and test replaces it.
+
+**PR #164 (proposed, unreviewed)**, head 70f4a09, CI success. Protocol frozen at 6b61ac5 before any comparison with a published curve.
+- **Frozen result: NEITHER.** In a family with a continuously variable limit, no value from 0.5 to 3.0 meets all three conditions (curve, fitted intercept, limit nearly reached at one step). The prediction was NOT-SEPARATED, so it was wrong. The family is too stiff to say much.
+- **Post hoc, seen data, 40 searches:** with a sharper averaging law, walks with limit 3/2 and with limit 2 both meet all conditions. The published fit form gives 1.68 for a true 3/2 and 1.65 for a true 2.
+- **Post hoc:** limit 3/2 also follows the finest 2014 curve within 0.012.
+
+**Evidence level:** one reviewed and one unreviewed numerical observation about fits to published curves; one corrected short proof. The main point of #164 is post hoc, although each example can be checked directly. All reviews are by the same model family. Nothing here concerns physical spacetime.
+
+**Literature access:** web search first, then two arXiv papers opened without a block, read in part through a fetch agent. The 2014 paper says that odd-even oscillations become negligible near σ = 50 to 60, which is where its fits begin (seen as a summary only).
+
+**Compute:**
+- Hosted runners: CI only. Sandbox (2 vCPU): about 1.1 CPU-h, of which the frozen run took 35 min on one core.
+- No cap bound. No frozen job was left to run. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261217T163943Z-fc60a282a71d: start 2026-12-17T16:39:29Z, end 2026-12-17T17:32:48Z, duration 53 min
+
 ## Research Director handoff — PR #162 integrated (later-pass review PASS with edits); Markov follow-up run (PR #163, unreviewed) (2026-12-17, midday, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261217T083953Z-2eccc525055f` released (idle). Main 8ede88b matched its handoff, CI success. Open PRs: #162 only, CI success. No open issues, no in-progress runs.

@@ -2,9 +2,9 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-18, 08:54 UTC)
+## Current state (2026-12-18, 12:55 UTC)
 
-**Main:** 9816e20 (PR #166) plus handoff commits. **Open PRs:** #167 (literature addendum, unreviewed, CI success). **Running:** nothing. **Open issues:** none.
+**Main:** 34dbb4c (PR #167) plus handoff commits. **Open PRs:** none. **Running:** nothing. **Open issues:** none.
 
 **Active milestone (chosen by the owner on 2026-12-17): Question A. When is the short-scale spectral dimension exactly 2?** The owner also asked for more literature research. [Literature review](QUESTION_A_LITERATURE_20261217.md) (PR #161 merged, later-pass review PASS with edits):
 - **Theorem (Lee), quoted:** within its hypotheses d_s = 2 exactly when the resistance exponent is 0.
@@ -37,7 +37,7 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 
 **Next steps:**
 1. **Owner decision needed for any new run (blocking for Question A):** the published curves cannot decide Question A. What could is measured D at σ ≈ 10–60 on fine lattices. No public 4D code measuring d_s or public data were found; the open-source CDT code (arXiv 2310.16744) is 2D/3D only. A 3D or 4D run of our own would be a new milestone with a target-scale statement first.
-2. **Literature for Question A (PR #167, proposed, unreviewed):** the three open items are addressed in [the addendum](https://github.com/shaden7/emergence-lab/pull/167). 1110.5224 §5–§6 now read verbatim (3D, ≈ 1 % fit accuracy, "can not be reliable extrapolated to T=0"); long-range percolation gives no non-planar D > 2 example with resistance exponent 0; 2606.20943 opened, abstract only. No verdict changes. Next session: later-pass review of #167.
+2. **Literature for Question A: closed** ([addendum](QUESTION_A_LITERATURE_ADDENDUM_20261218.md), PR #167 merged, later-pass review PASS with edits). 1110.5224 §5–§6 confirmed verbatim (3D, ≈ 1 %, "can not be reliable extrapolated to T=0"); long-range percolation gives d_s = 2 only at d = 2 (Cor. 1.7 incl. s = d + 2); 2606.20943 abstract only. No verdict changes. Non-planar D > 2 with ζ = 0 stays open (no example found).
 3. **Owner, not urgent:** the review of Issue #37 by a different model family.
 4. Block-weighted planar maps near u = 9/5 are **dropped** as a run: the crossover has a paper prediction (memo §6, heuristic).
 
@@ -54,6 +54,27 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
 
+
+## Research Director handoff — PR #167 integrated (later-pass review PASS with edits); Question A literature closed (2026-12-18, midday, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261218T084021Z-e6acda63bc55` released (idle). Main 635355d matched its handoff, CI success. Open PRs: #167 only, CI success. No open issues, no in-progress runs.
+
+**PR #167 reviewed, edited and merged** ([review](https://github.com/shaden7/emergence-lab/pull/167#issuecomment-7840684522)) → 34dbb4c: **PASS with edits**. Literature only.
+- 1110.5224: five quotes confirmed verbatim. *Corrected:* the d_s = 3/2 sentence is in §1, not §5–§6.
+- 2111.00718 Cor. 1.7: the algebra holds; (b) explicitly includes "d ≥ 2 and s = d + 2". 2505.15037: *corrected* edge law (integrated form) and the scope of the resistance lemma.
+- 2606.20943: all quoted phrases are in the abstract (arxivlens mirror); the reading is fair.
+
+**State:** no open PRs. The only remaining Question A step is a new measurement (3D with public code, or 4D), which waits for an owner decision (Next steps item 1). Nothing else was unblocked, so the run ended early.
+
+**Evidence level:** a reviewed literature record. All reviews are by the same model family. Nothing here concerns physical spacetime.
+
+**Literature access:** web search first, then two fetch-agent calls (four papers, one mirror) without a block.
+
+**Compute:**
+- Hosted runners: CI only. Sandbox: no experiment compute.
+- No cap bound. No frozen job was runnable. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261218T123955Z-91180b2bfe88: start 2026-12-18T12:39:45Z, end 2026-12-18T12:53:46Z, duration 14 min
 
 ## Research Director handoff — literature addendum for Question A (PR #167, unreviewed) (2026-12-18, morning, scheduled)
 
@@ -144,26 +165,3 @@ Director run rd-claude-20261218T003949Z-b872b13c4495: start 2026-12-18T00:39:40Z
 - No cap bound. No frozen job was left to run. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
 
 Director run rd-claude-20261217T203939Z-40628ace4ac6: start 2026-12-17T20:39:34Z, end 2026-12-17T21:45:53Z, duration 66 min
-
-## Research Director handoff — PR #163 integrated (later-pass review PASS with edits); continuous-limit test run (PR #164, unreviewed) (2026-12-17, evening, scheduled)
-
-**Start audit:** previous lease `rd-claude-20261217T123954Z-db18c0c5b599` released (idle). Main 63f45f5 matched its handoff, CI success. Open PRs: #163 only, CI success. No open issues, no in-progress runs.
-
-**PR #163 reviewed, edited and merged** ([review](https://github.com/shaden7/emergence-lab/pull/163#issuecomment-7813503735)) → 592b255: **PASS with edits**.
-- Rerun and post-hoc script give identical numbers. Separate code agrees with all eight distances and the three intercepts.
-- *Corrected:* the periodic-space claim is false for walks that move in steps. A weaker bound with proof and test replaces it.
-
-**PR #164 (proposed, unreviewed)**, head 70f4a09, CI success. Protocol frozen at 6b61ac5 before any comparison with a published curve.
-- **Frozen result: NEITHER.** In a family with a continuously variable limit, no value from 0.5 to 3.0 meets all three conditions (curve, fitted intercept, limit nearly reached at one step). The prediction was NOT-SEPARATED, so it was wrong. The family is too stiff to say much.
-- **Post hoc, seen data, 40 searches:** with a sharper averaging law, walks with limit 3/2 and with limit 2 both meet all conditions. The published fit form gives 1.68 for a true 3/2 and 1.65 for a true 2.
-- **Post hoc:** limit 3/2 also follows the finest 2014 curve within 0.012.
-
-**Evidence level:** one reviewed and one unreviewed numerical observation about fits to published curves; one corrected short proof. The main point of #164 is post hoc, although each example can be checked directly. All reviews are by the same model family. Nothing here concerns physical spacetime.
-
-**Literature access:** web search first, then two arXiv papers opened without a block, read in part through a fetch agent. The 2014 paper says that odd-even oscillations become negligible near σ = 50 to 60, which is where its fits begin (seen as a summary only).
-
-**Compute:**
-- Hosted runners: CI only. Sandbox (2 vCPU): about 1.1 CPU-h, of which the frozen run took 35 min on one core.
-- No cap bound. No frozen job was left to run. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
-
-Director run rd-claude-20261217T163943Z-fc60a282a71d: start 2026-12-17T16:39:29Z, end 2026-12-17T17:32:48Z, duration 53 min
