@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "running",
-  "owner": "rd-claude-20261218T003949Z-b872b13c4495",
-  "leaseId": "289d7264d1a662dfee81481a73ce5021",
-  "acquiredAt": "2026-12-18T00:39:49Z",
-  "heartbeatAt": "2026-12-18T01:11:28Z",
-  "expiresAt": "2026-12-18T03:11:28Z",
-  "task": "Later-pass review of PR #165",
-  "previousOwner": "rd-claude-20261217T203939Z-40628ace4ac6"
+  "status": "idle",
+  "owner": null,
+  "leaseId": null,
+  "acquiredAt": null,
+  "heartbeatAt": null,
+  "expiresAt": null,
+  "task": null,
+  "previousOwner": "rd-claude-20261218T003949Z-b872b13c4495"
 }
