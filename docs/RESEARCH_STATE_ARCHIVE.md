@@ -2,6 +2,26 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — owner chose Question A; literature review and proposed test opened (PR #161, unreviewed) (2026-12-17, morning, interactive)
+
+**Start audit:** previous lease `rd-claude-20261217T043940Z-45ed1040e2ed` released (idle). Main 439ab10 matched its handoff. Open PRs: #160 only. Same conversation as the previous run, continued with the owner present.
+
+**Owner decision:** the guiding question is A, "when is the short-scale spectral dimension exactly 2?", with more literature research.
+
+**PR #161 (proposed, unreviewed)**, head b05c6f2, CI success:
+- **Theorem, quoted (Lee):** within its hypotheses d_s = 2D/(D + ζ), so d_s = 2 exactly when the resistance exponent ζ is 0. This corrects the closing memo of Issue #37, which treated that case as excluded. The memo itself is unchanged.
+- **Known since 2005, quoted (Lauscher & Reuter):** in asymptotic safety two routes give 2 together only in four dimensions. Three dimensions can separate the explanations.
+- **Arithmetic on published fits:** the simulated 2 is extrapolated. The 2005 curve does not go below 2.75 in its fit range. Three fit forms for one 2014 data set give 1.97, 2.01 and 1.49.
+- **Proposed test:** the same extrapolation on models with exactly known short-scale dimension. No earlier test of this kind was found, after one dedicated search.
+
+**Evidence level:** quoted results, arithmetic and interpretation. No new observation. Papers were read through a fetch agent, mostly in part. Nothing here concerns physical spacetime.
+
+**Compute:**
+- Hosted runners: CI only. Sandbox (2 vCPU / 7 GiB): under 1 CPU-min.
+- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261217T063319Z-eafe49bf51e3: start 2026-12-17T06:33:18Z, end 2026-12-17T06:49:13Z, duration 16 min
+
 ## Research Director handoff — proposal for the case left open by Issue #37 (PR #160, unreviewed); no run recommended (2026-12-17, early morning, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261217T003950Z-be7178ebb271` released (idle). Main 6e8b609 matched its handoff, CI success. No open PRs or issues, no in-progress runs.
