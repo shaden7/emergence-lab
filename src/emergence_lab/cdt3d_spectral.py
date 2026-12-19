@@ -192,12 +192,79 @@ def eligible_starts(geom: CDT3DGeometry, min_slice: int = BH_STEM_MIN_SLICE) -> 
     :func:`lazy_return_probabilities` walks on the full dual graph and only
     the starts are restricted. How the paper treats the stem boundary in the
     walk is not stated. All three must be settled before a design run.
+
+    Settled as options (2026-12-19, afternoon): (i) and (ii) by
+    :func:`bh_bulk_tetrahedra`; (iii) by ``boundary`` in
+    :func:`restricted_return_probabilities`. This function is kept as the
+    ``"legacy"`` rule for comparison.
     """
     sizes = slice_sizes(geom)
     slab, _ = tetra_slab(geom)
     upper = (slab + 1) % geom.n_slices
     ok = (sizes[slab] >= min_slice) & (sizes[upper] >= min_slice)
     return np.flatnonzero(ok)
+
+
+def slab_volumes(geom: CDT3DGeometry) -> np.ndarray:
+    """Tetrahedra per slab [t, t+1] (all of (3,1), (2,2) and (1,3) types)."""
+    slab, _ = tetra_slab(geom)
+    return np.bincount(slab, minlength=geom.n_slices)
+
+
+def bh_bulk_slabs(volumes: Sequence[int], min_slab: int = BH_STEM_MIN_SLICE) -> np.ndarray:
+    """Boolean mask of the non-stem ("universe") slabs, 0911.0401 §4 reading.
+
+    Paper (§4, arXiv PDF, quoted by a fetch agent 2026-12-19): "The stem here
+    is defined as including all simplices in "small" slices (< 20 simplices),
+    and slices in ranges that lie between two small slices, but do not include
+    the maximal slice".
+
+    *Our reading:* a "slice" is the slab of tetrahedra between two consecutive
+    times (the stem is a set of simplices, so a slice must contain
+    tetrahedra), and "simplices" are tetrahedra. Small slabs have
+    ``volume < min_slab``. The small slabs cut the periodic time circle into
+    arcs of non-small slabs; the bulk is the arc that contains the maximal
+    slab, everything else is stem. If no slab is small, every slab is bulk.
+    *Our tie-break* (not in the paper): if the maximal volume occurs in
+    several arcs, take the arc with the largest total volume, then the one
+    whose first slab has the lowest index.
+    """
+    v = np.asarray(volumes, dtype=np.int64)
+    n_t = v.shape[0]
+    if n_t < 1:
+        raise ValueError("need at least one slab")
+    small = v < min_slab
+    if not small.any():
+        return np.ones(n_t, dtype=bool)
+    if small.all():
+        raise ValueError("every slab is small: no bulk")
+    # walk the circle starting just after a small slab, collecting arcs
+    first = int(np.flatnonzero(small)[0])
+    arcs: list[list[int]] = []
+    current: list[int] = []
+    for k in range(1, n_t + 1):
+        idx = (first + k) % n_t
+        if small[idx]:
+            if current:
+                arcs.append(current)
+                current = []
+        else:
+            current.append(idx)
+    vmax = int(v[~small].max())
+    candidates = [arc for arc in arcs if int(v[arc].max()) == vmax]
+    best = max(candidates, key=lambda arc: (int(v[arc].sum()), -min(arc)))
+    mask = np.zeros(n_t, dtype=bool)
+    mask[best] = True
+    return mask
+
+
+def bh_bulk_tetrahedra(geom: CDT3DGeometry, min_slab: int = BH_STEM_MIN_SLICE) -> np.ndarray:
+    """Boolean mask over tetrahedra: True outside the stem (see :func:`bh_bulk_slabs`)."""
+    slab, _ = tetra_slab(geom)
+    return bh_bulk_slabs(slab_volumes(geom), min_slab)[slab]
+
+
+WALK_BOUNDARIES = ("full", "stay", "renormalise", "absorb")
 
 
 def dual_adjacency(geom: CDT3DGeometry) -> sparse.csr_matrix:
@@ -254,6 +321,80 @@ def lazy_return_probabilities(
     return out
 
 
+def restricted_return_probabilities(
+    adjacency: sparse.spmatrix,
+    keep: np.ndarray,
+    start: int,
+    sigma_max: int,
+    *,
+    boundary: str,
+    chi: float = BH_CHI,
+    max_transition_ops: int = MAX_TRANSITION_OPS,
+) -> np.ndarray:
+    """Exact P(sigma) of the lazy walk with the nodes ``~keep`` (the stem) excluded.
+
+    0911.0401 §4 says only "The diffusion process was carried out with the stem
+    excluded"; what the walker does at the stem boundary is not stated. The
+    boundary rules below are *our* candidate readings. With full degree d(x)
+    (multiplicities count) and d_b(x) the number of incident edges into kept
+    nodes, a step from a kept node x is:
+
+    - ``"stay"``: stay with 1 - chi; each incident edge with chi/d(x); an edge
+      into the stem is rejected (the walker stays). Eq. (4.1) restricted to
+      the bulk with rejected moves; stochastic, uniform stationary law when d
+      is constant.
+    - ``"renormalise"``: stay with 1 - chi, else a uniform edge among the d_b(x)
+      edges into kept nodes (walk on the induced subgraph).
+    - ``"absorb"``: as "stay", but a move into the stem removes the walker
+      (sub-stochastic; eq. (4.1) with the sum restricted to the bulk).
+    - ``"full"``: no restriction; identical to :func:`lazy_return_probabilities`.
+    """
+    if boundary not in WALK_BOUNDARIES:
+        raise ValueError(f"boundary must be one of {WALK_BOUNDARIES}")
+    a = sparse.csr_matrix(adjacency, dtype=np.float64)
+    n = a.shape[0]
+    keep = np.asarray(keep, dtype=bool)
+    if keep.shape != (n,):
+        raise ValueError("keep mask has the wrong shape")
+    if not 0 <= start < n or not keep[start]:
+        raise ValueError("start must be a kept node")
+    if boundary == "full":
+        return lazy_return_probabilities(a, start, sigma_max, chi=chi, max_transition_ops=max_transition_ops)
+    if not 0.0 < chi <= 1.0:
+        raise ValueError("chi must be in (0, 1]")
+    if sigma_max < 0:
+        raise ValueError("sigma_max must be non-negative")
+    if a.diagonal().any() or (a != a.T).nnz:
+        raise ValueError("adjacency must be symmetric and loop-free")
+    idx = np.flatnonzero(keep)
+    sub = a[idx][:, idx].tocsr()
+    deg_full = np.asarray(a.sum(axis=1)).ravel()[idx]
+    deg_b = np.asarray(sub.sum(axis=1)).ravel()
+    if np.any(deg_full <= 0):
+        raise ValueError("isolated vertex")
+    if sigma_max * sub.nnz > max_transition_ops:
+        raise ValueError("transition operation budget exceeded")
+    if boundary == "renormalise":
+        if np.any(deg_b <= 0):
+            raise ValueError("a kept node has no kept neighbour")
+        move_w = 1.0 / deg_b
+        stay = np.full(idx.shape[0], 1.0 - chi)
+    else:
+        move_w = 1.0 / deg_full
+        rejected = (deg_full - deg_b) / deg_full
+        stay = (1.0 - chi) + (chi * rejected if boundary == "stay" else 0.0)
+    s0 = int(np.searchsorted(idx, start))
+    p = np.zeros(idx.shape[0])
+    p[s0] = 1.0
+    out = np.empty(sigma_max + 1)
+    out[0] = 1.0
+    for s in range(1, sigma_max + 1):
+        # row-vector update p' = p M, sub symmetric: (p M)_j = stay_j p_j + chi sum_i p_i w_i sub_ij
+        p = stay * p + chi * (sub @ (p * move_w))
+        out[s] = p[s0]
+    return out
+
+
 def spectral_dimension_curve(p: Sequence[float], sigmas: Iterable[int]) -> dict[int, float]:
     """D(sigma) = -2 dlnP/dln sigma by a central difference.
 
@@ -280,13 +421,27 @@ def averaged_return_probability(
     seed: int,
     chi: float = BH_CHI,
     min_slice: int = BH_STEM_MIN_SLICE,
+    stem_rule: str = "legacy",
+    boundary: str = "full",
 ) -> tuple[np.ndarray, np.ndarray]:
     """Mean P(sigma) over ``n_starts`` start tetrahedra drawn uniformly
-    (without replacement when possible) from :func:`eligible_starts`.
+    (without replacement when possible) from the non-stem tetrahedra.
 
-    Returns (mean P, starts used). Deterministic for a given seed.
+    ``stem_rule="legacy"``: :func:`eligible_starts` (triangles per bounding
+    slice; the PR #169 rule). ``stem_rule="bh"``: :func:`bh_bulk_tetrahedra`
+    (tetrahedra per slab, ranges between small slabs, maximal-slab arc).
+    ``boundary`` selects the walk rule at the stem (see
+    :func:`restricted_return_probabilities`); ``"full"`` walks on the whole
+    dual graph. Returns (mean P, starts used). Deterministic for a given seed.
     """
-    pool = eligible_starts(geom, min_slice)
+    if stem_rule == "legacy":
+        keep = np.zeros(geom.n3, dtype=bool)
+        keep[eligible_starts(geom, min_slice)] = True
+    elif stem_rule == "bh":
+        keep = bh_bulk_tetrahedra(geom, min_slice)
+    else:
+        raise ValueError("stem_rule must be 'legacy' or 'bh'")
+    pool = np.flatnonzero(keep)
     if pool.size == 0:
         raise ValueError("no eligible start tetrahedra")
     rng = np.random.default_rng(seed)
@@ -295,7 +450,7 @@ def averaged_return_probability(
     adj = dual_adjacency(geom)
     acc = np.zeros(sigma_max + 1)
     for s0 in starts:
-        acc += lazy_return_probabilities(adj, int(s0), sigma_max, chi=chi)
+        acc += restricted_return_probabilities(adj, keep, int(s0), sigma_max, boundary=boundary, chi=chi)
     return acc / n_starts, starts
 
 

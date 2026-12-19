@@ -25,8 +25,11 @@ import scipy
 from emergence_lab.cdt3d_spectral import (
     BH_CHI,
     BH_STEM_MIN_SLICE,
+    WALK_BOUNDARIES,
     averaged_return_probability,
+    bh_bulk_tetrahedra,
     parse_cdt3d_geometry,
+    slab_volumes,
     slice_sizes,
     spectral_dimension_curve,
 )
@@ -51,6 +54,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--chi", type=float, default=BH_CHI)
     ap.add_argument("--min-slice", type=int, default=BH_STEM_MIN_SLICE)
+    ap.add_argument("--stem-rule", choices=["legacy", "bh"], default="legacy",
+                    help="legacy: PR #169 rule; bh: 0911.0401 §4 reading (tetrahedra per slab, max-slab arc)")
+    ap.add_argument("--boundary", choices=list(WALK_BOUNDARIES), default="full",
+                    help="walk rule at the stem; the paper does not state one")
     ap.add_argument("--out", required=True)
     args = ap.parse_args(argv)
     if max(args.sigmas) + 1 > args.sigma_max:
@@ -64,6 +71,7 @@ def main(argv: list[str] | None = None) -> int:
         p, starts = averaged_return_probability(
             geom, n_starts=args.starts, sigma_max=args.sigma_max,
             seed=args.seed + i, chi=args.chi, min_slice=args.min_slice,
+            stem_rule=args.stem_rule, boundary=args.boundary,
         )
         d = spectral_dimension_curve(p, args.sigmas)
         records.append({
@@ -71,6 +79,9 @@ def main(argv: list[str] | None = None) -> int:
             "sha256": hashlib.sha256(raw).hexdigest(),
             "n0": geom.n0, "n3": geom.n3, "T": geom.n_slices,
             "slice_sizes": slice_sizes(geom).tolist(),
+            "slab_volumes": slab_volumes(geom).tolist(),
+            "bh_bulk_tetrahedra": int(bh_bulk_tetrahedra(geom, args.min_slice).sum())
+            if (slab_volumes(geom) >= args.min_slice).any() else 0,
             "seed": args.seed + i,
             "starts": starts.tolist(),
             "P": p.tolist(),
@@ -82,6 +93,7 @@ def main(argv: list[str] | None = None) -> int:
         "code_revision": _git_rev(),
         "argv": sys.argv[1:] if argv is None else argv,
         "chi": args.chi, "min_slice": args.min_slice,
+        "stem_rule": args.stem_rule, "boundary": args.boundary,
         "python": platform.python_version(), "numpy": np.__version__, "scipy": scipy.__version__,
         "host": {"platform": platform.platform(), "machine": platform.machine()},
         "records": records,
