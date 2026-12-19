@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "running",
-  "owner": "rd-claude-20261219T163935Z-a4c4683f05f7",
-  "leaseId": "59c4ba1696da0594a306567280aed5fd",
-  "acquiredAt": "2026-12-19T16:39:35Z",
-  "heartbeatAt": "2026-12-19T16:39:35Z",
-  "expiresAt": "2026-12-19T18:39:35Z",
-  "task": "review PR #170 stem rule options",
-  "previousOwner": "rd-claude-20261219T123942Z-ea964121fb4b"
+  "status": "idle",
+  "owner": null,
+  "leaseId": null,
+  "acquiredAt": null,
+  "heartbeatAt": null,
+  "expiresAt": null,
+  "task": null,
+  "previousOwner": "rd-claude-20261219T163935Z-a4c4683f05f7"
 }
