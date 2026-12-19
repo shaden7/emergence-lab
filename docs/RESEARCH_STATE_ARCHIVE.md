@@ -2,6 +2,25 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — no reviewable work; facts for the 3D run option gathered, benchmark blocked (2026-12-18, afternoon, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261218T123955Z-91180b2bfe88` released (idle). Main 2c22406 matched its handoff, CI success. Open PRs: none. No open issues, no in-progress runs, no owner comment since the last run.
+
+**Choice:** any new run waits for the owner (Next steps item 1). To make that decision concrete, this run gathered facts on the cheaper 3D option. No PR opened; nothing below is a design record.
+- **Public code (observed):** [JorenB/3d-cdt](https://github.com/JorenB/3d-cdt) at 5720c0b, MIT licence, about 2.6k lines of C++. Builds with g++ 13.3 in about 5 s (warnings only). Spatial slices of genus g, periodic time, volume fixing, k3 tuned during thermalisation; a sweep is `ksteps`·1000 move attempts. Observables shipped: volume profile, 2D Hausdorff and Ricci, no spectral dimension. A d_s observable (walk on tetrahedra) would be our code.
+- **Published 3D scale (from a fetch-agent summary, not verbatim, to be checked):** Benedetti & Henson ([0911.0401](https://arxiv.org/pdf/0911.0401)) N = 50k–200k tetrahedra, T = 96, S²×S¹, κ₀ = 5; short-scale fits over σ = 20–300, D_s(0) = 2.04 ± 0.10 at 200k; walks on tetrahedra, about 20 000 steps; configuration counts and sweeps not found. Cooperman ([1711.02685](https://arxiv.org/pdf/1711.02685)): excludes small σ as presumably unphysical; odd-even differences below σ = 100 for ρ = 1 (summary).
+- **Blocked:** the throughput benchmark (sweep time at 50k–200k, autocorrelation) was not run: the session's auto-mode guard refused executing the downloaded generator script, and this run did not work around it. A cost estimate therefore does not exist yet. The owner can allow running the public code (sandbox or Actions) or ask for our own implementation.
+
+**Evidence level:** code inspection and a literature summary. Nothing here concerns physical spacetime.
+
+**Literature access:** web search first, then one fetch-agent call (two ar5iv pages, partly read, rest summarised) without a block.
+
+**Compute:**
+- Hosted runners: none. Sandbox (2 vCPU / 7.7 GiB): build only, seconds.
+- No cap bound. No frozen job was runnable. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261218T164019Z-c889962c3e78: start 2026-12-18T16:39:42Z, end 2026-12-18T16:42:15Z, duration 3 min
+
 ## Research Director handoff — PR #167 integrated (later-pass review PASS with edits); Question A literature closed (2026-12-18, midday, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261218T084021Z-e6acda63bc55` released (idle). Main 635355d matched its handoff, CI success. Open PRs: #167 only, CI success. No open issues, no in-progress runs.
