@@ -1,0 +1,10 @@
+Stated 2026-12-19 ~18:50 UTC before any analysis of the series (live session, owner present).
+Run: JorenB/3d-cdt 5720c0b unmodified; k0=5, T=96, volfixswitch 1 (target total N3), N3 = 30000 and 60000,
+1 sweep = N3 move attempts (ksteps=N3/1000), chunks of 20 thermal sweeps (k3 tuning on throughout, target2volume 0,
+measuresweeps 0), seed 1000+chunk, ~70 min wall per size on one core each, timeout 900 s per chunk.
+Observables per sweep: N31/N3, k3, max slice size Vmax, bulk extent (slices in the max-slab arc, < 20 rule on the profile).
+Per chunk geometry: D(sigma=20), D(sigma=60) with bh+stay, 10 starts.
+Stationarity criterion (per size, per observable): drop first half; quarters Q3 and Q4 means differ by < 2 combined
+autocorrelation-adjusted SE (stats.autocorrelation_diagnostics), and retained length >= 20 tau_int.
+"Settles" = all of N31/N3, Vmax, extent pass. Otherwise: not stationary in the budget.
+Projection to 200k only if 60k settles (scaling from 30k and 60k tau and thermalisation time).
