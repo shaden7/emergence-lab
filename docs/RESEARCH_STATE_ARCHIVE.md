@@ -2,6 +2,24 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — d_s observable for 3d-cdt geometries (PR #169, unreviewed) (2026-12-19, early morning, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261218T203946Z-a986d2e24d3d` released (idle). Main 5838aaf matched its handoff, CI success. Open PRs: none. No open issues, no in-progress runs, no owner comment since the last run. No handoff from a 00:40 UTC run exists.
+
+**Choice:** generating 3D geometries stays blocked in scheduled runs (Next steps item 1); this run did not try again. The unblocked part of the §4 step is its observable, so this run built it as tested code instead of the earlier scratch probe.
+
+**PR #169 (proposed, unreviewed, feasibility tooling)**, head a8c274a, CI success. Independent parser and validator for 3d-cdt `exportGeometry` files; exact P(σ) of the χ = 0.8 lazy walk on tetrahedra; D(σ) by central difference (*our convention*); stem rule (*our operationalisation*). The 3d-cdt example geometry (MIT) is vendored as test data; no 3d-cdt code is executed.
+- Numerical observations (tests): exact 2D-torus Fourier control ≤ 1e-13; P(1), P(2), stationary limit analytic; relabelling invariance; Euler check per slice of the example. ≈ 0.4 s per start for σ ≤ 300 at 200k nodes (one core).
+- Full suite locally: 1575 passed, one setup error in a cs0 test with a very long parametrised id (sandbox-specific, unrelated). CI on the PR head is green.
+
+**Evidence level:** tested tooling, not yet reviewed; no verdict on Question A. Nothing here concerns physical spacetime.
+
+**Compute:**
+- Hosted runners: CI only. Sandbox (2 vCPU / 7.7 GiB): tests and a benchmark, a few CPU-minutes.
+- No cap bound. No frozen job was runnable. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261219T044006Z-b78b25eeb48d: start 2026-12-19T04:39:25Z, end 2026-12-19T05:03:27Z, duration 24 min
+
 ## Research Director handoff — PR #168 integrated (later-pass review PASS with edits); 3D stationarity test blocked in scheduled runs (2026-12-18, evening, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261218T165645Z-d451da0f70e5` taken over at acquire (recorded as previous owner). Main d099590 matched its handoff, CI success. Open PRs: #168 only, CI success. No open issues, no in-progress runs.
