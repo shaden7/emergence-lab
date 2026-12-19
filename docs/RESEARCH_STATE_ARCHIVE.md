@@ -2,6 +2,23 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — owner chose the 3D option; feasibility probe (PR #168, unreviewed) (2026-12-18, late afternoon, live follow-up)
+
+**Context:** in the same session as the afternoon run, the owner asked what to decide and then chose the recommendation: 3D with the public code, cost test first, running the downloaded MIT code approved. New lease for this part. Recorded in Next steps item 1.
+
+**PR #168 (proposed, unreviewed, feasibility-only)**, head 779ea50, [record](https://github.com/shaden7/emergence-lab/blob/question-a-3d-feasibility/docs/QUESTION_A_3D_FEASIBILITY_20261218.md). Numerical observations (κ₀ = 5, T = 96, seed 1, code 5720c0b unmodified):
+- About 2 µs per attempted move at N3 ≈ 200k; d_s by exact heat kernel ≈ 0.045 s per start at 50k (negligible).
+- At fixed N3 = 200k the mean slice size drifted 937 → 782 over 500 measurement sweeps; at fixed N31 = 100k total N3 drifted 213 651 → 235 546 over 326 sweeps. Both after 1000 thermal sweeps of 2·10⁵ attempts. Both then stalled inside one sweep (killed after 4 and 6 min). Cause not diagnosed.
+- So no cost estimate yet: thermalisation is the open cost driver. Probe script and logs stayed in scratch (not archived).
+
+**Evidence level:** feasibility-only numerical observation from one seed. No verdict on Question A. The published 3D scale is from a fetch-agent summary, not checked verbatim. Nothing here concerns physical spacetime.
+
+**Compute:**
+- Hosted runners: CI only. Sandbox (2 vCPU / 7.8 GiB): about 0.6 CPU-h on one core (three CDT runs, one d_s probe).
+- No cap set or bound; both long runs were stopped by hand at the stall. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261218T165645Z-d451da0f70e5: start 2026-12-18T16:56:44Z, end 2026-12-18T17:39:51Z, duration 43 min
+
 ## Research Director handoff — no reviewable work; facts for the 3D run option gathered, benchmark blocked (2026-12-18, afternoon, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261218T123955Z-91180b2bfe88` released (idle). Main 2c22406 matched its handoff, CI success. Open PRs: none. No open issues, no in-progress runs, no owner comment since the last run.

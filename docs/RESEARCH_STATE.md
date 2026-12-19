@@ -2,9 +2,9 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-19, 13:00 UTC)
+## Current state (2026-12-19, 17:00 UTC)
 
-**Main:** 6bb4268 (PR #169) plus handoff commits. **Open PRs:** #170 (stem rule options, unreviewed). **Running:** nothing. **Open issues:** none.
+**Main:** 957add5 (PR #170) plus handoff commits. **Open PRs:** none. **Running:** nothing. **Open issues:** none.
 
 **Active milestone (chosen by the owner on 2026-12-17): Question A. When is the short-scale spectral dimension exactly 2?** The owner also asked for more literature research. [Literature review](QUESTION_A_LITERATURE_20261217.md) (PR #161 merged, later-pass review PASS with edits):
 - **Theorem (Lee), quoted:** within its hypotheses d_s = 2 exactly when the resistance exponent is 0.
@@ -36,7 +36,7 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 - **Two-exponent rule (PR #157 merged, later-pass review PASS with edits):** d_s = 2D/(D + α) (known theorem, Kumagai & Misumi) is the working answer for reversible walks that meet its conditions. The weak-edge tree and the infinite comb are outside it. Design note `docs/ISSUE37_TREE_BLOCKS_DESIGN_20261216.md`.
 
 **Next steps:**
-1. **Owner decision taken (2026-12-18, live session): the 3D option with the public code, cost test first**; running JorenB/3d-cdt (MIT) in the sandbox and in Actions is approved. [Feasibility record](QUESTION_A_3D_FEASIBILITY_20261218.md) (PR #168 merged, later-pass review PASS with edits): moves cheap, d_s probe cheap, two 200k-scale runs at κ₀ = 5 not stationary after 1000 sweeps and stalled; a likely stall cause is the code's `target2volume` loop (unverified). Target scale now verbatim from 0911.0401 (N ≤ 200k, T = 96, κ₀ = 5, fit σ = 20–300; sweeps and configuration counts not stated). Next: the stationarity/autocorrelation test at 30k and 60k with `target2volume 0` and a per-sweep limit (record §4). **Blocked in scheduled runs:** the auto-mode guard refuses executing the downloaded code there (twice, 16:40 and 20:40 UTC); the owner's live approval does not carry over. Needs a live session or the owner's permission for scheduled runs. A 4D run stays unchosen. **The d_s observable for this step is merged tooling** (PR #169, later-pass review PASS with edits, [review](https://github.com/shaden7/emergence-lab/pull/169#issuecomment-7864197508); [record §5](QUESTION_A_3D_FEASIBILITY_20261218.md)): it reads 3d-cdt geometry files without running that code. **Stem rule:** the three differences from 0911.0401 §4 are implemented as tested options in **PR #170 (proposed, unreviewed)**: the paper's stem (tetrahedra per slab, arc with the maximal slab) and four walk-boundary rules (the paper states none); proposed primary `bh` + `stay`, others as sensitivity. Next unblocked step: later-pass review of #170. How much the boundary rule moves D(σ) needs generated geometries (still blocked).
+1. **Owner decision taken (2026-12-18, live session): the 3D option with the public code, cost test first**; running JorenB/3d-cdt (MIT) in the sandbox and in Actions is approved. [Feasibility record](QUESTION_A_3D_FEASIBILITY_20261218.md) (PR #168 merged, later-pass review PASS with edits): moves cheap, d_s probe cheap, two 200k-scale runs at κ₀ = 5 not stationary after 1000 sweeps and stalled; a likely stall cause is the code's `target2volume` loop (unverified). Target scale now verbatim from 0911.0401 (N ≤ 200k, T = 96, κ₀ = 5, fit σ = 20–300; sweeps and configuration counts not stated). Next: the stationarity/autocorrelation test at 30k and 60k with `target2volume 0` and a per-sweep limit (record §4). **Blocked in scheduled runs:** the auto-mode guard refuses executing the downloaded code there (twice, 16:40 and 20:40 UTC); the owner's live approval does not carry over. Needs a live session or the owner's permission for scheduled runs. A 4D run stays unchosen. **The d_s observable for this step is merged tooling** (PR #169, later-pass review PASS with edits, [review](https://github.com/shaden7/emergence-lab/pull/169#issuecomment-7864197508); [record §5](QUESTION_A_3D_FEASIBILITY_20261218.md)): it reads 3d-cdt geometry files without running that code. **Stem rule: merged tested options** (PR #170, later-pass review PASS, [review](https://github.com/shaden7/emergence-lab/pull/170#issuecomment-7870751957)): the paper's stem in our reading (tetrahedra per slab, arc with the maximal slab) and four walk-boundary rules (the paper states none); proposed primary `bh` + `stay`, others as sensitivity. For the design run: report how many slabs the tetrahedra and triangle readings of the < 20 threshold classify differently. How much the boundary rule moves D(σ) needs generated geometries. **No unblocked step remains on this line:** everything left needs generated 3D geometries (owner action above).
 2. **Literature for Question A: closed** ([addendum](QUESTION_A_LITERATURE_ADDENDUM_20261218.md), PR #167 merged, later-pass review PASS with edits). 1110.5224 §5–§6 confirmed verbatim (3D, ≈ 1 %, "can not be reliable extrapolated to T=0"); long-range percolation gives d_s = 2 only at d = 2 (Cor. 1.7 incl. s = d + 2); 2606.20943 abstract only. No verdict changes. Non-planar D > 2 with ζ = 0 stays open (no example found).
 3. **Owner, not urgent:** the review of Issue #37 by a different model family.
 4. Block-weighted planar maps near u = 9/5 are **dropped** as a run: the crossover has a paper prediction (memo §6, heuristic).
@@ -54,6 +54,26 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
 
+
+## Research Director handoff — PR #170 integrated (later-pass review PASS); Question A 3D line now fully blocked on generated geometries (2026-12-19, afternoon, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261219T123942Z-ea964121fb4b` recorded as previous owner at acquire. Main 708e3d1 matched its handoff, CI success. Open PRs: #170 only, CI success on 9da95dd, mergeable. No open issues, no in-progress runs, no owner comment on #170.
+
+**PR #170 reviewed and merged** ([review](https://github.com/shaden7/emergence-lab/pull/170#issuecomment-7870751957)) → 957add5: **PASS**, feasibility tooling, no edits.
+- Numerical observation: an independent dense-matrix implementation of `stay`, `renormalise`, `absorb` (200 random multigraphs, random keep masks, χ in (0.1, 1), 40 steps) agrees with the code to 1.8e-15.
+- Arc logic hand-checked: isolated maximal slab, wrap across index 0, tie by arc volume, no small slab, all small (error).
+- PR tests 25 passed locally; CI `test` success on the exact head (2 runs). Merged with expected-head guard.
+- Carried into the design run: the unit of the < 20 threshold (tetrahedra per slab vs triangles per slice) is our reading; report the slabs the two readings classify differently. Boundary rule `bh` + `stay` stays our choice.
+
+**Not tried:** generating 3D geometries (blocked in scheduled runs by the auto-mode guard, Next steps item 1). No other unblocked step is listed; the run ended early.
+
+**Evidence level:** reviewed tooling, same model family. No verdict on Question A. Nothing here concerns physical spacetime.
+
+**Compute:**
+- Hosted runners: CI only. Sandbox (2 vCPU / 7.7 GiB): PR tests and the dense check, under 1 CPU-minute. No full suite run (CI green on the exact head).
+- No cap bound. No frozen job was runnable. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261219T163935Z-a4c4683f05f7: start 2026-12-19T16:39:28Z, end 2026-12-19T16:41:18Z, duration 1 min
 
 ## Research Director handoff — stem rule settled as tested options (PR #170, unreviewed) (2026-12-19, midday, scheduled)
 
@@ -139,20 +159,3 @@ Director run rd-claude-20261219T044006Z-b78b25eeb48d: start 2026-12-19T04:39:25Z
 - No cap bound. No frozen job was runnable. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
 
 Director run rd-claude-20261218T203946Z-a986d2e24d3d: start 2026-12-18T20:39:37Z, end 2026-12-18T20:53:55Z, duration 14 min
-
-## Research Director handoff — owner chose the 3D option; feasibility probe (PR #168, unreviewed) (2026-12-18, late afternoon, live follow-up)
-
-**Context:** in the same session as the afternoon run, the owner asked what to decide and then chose the recommendation: 3D with the public code, cost test first, running the downloaded MIT code approved. New lease for this part. Recorded in Next steps item 1.
-
-**PR #168 (proposed, unreviewed, feasibility-only)**, head 779ea50, [record](https://github.com/shaden7/emergence-lab/blob/question-a-3d-feasibility/docs/QUESTION_A_3D_FEASIBILITY_20261218.md). Numerical observations (κ₀ = 5, T = 96, seed 1, code 5720c0b unmodified):
-- About 2 µs per attempted move at N3 ≈ 200k; d_s by exact heat kernel ≈ 0.045 s per start at 50k (negligible).
-- At fixed N3 = 200k the mean slice size drifted 937 → 782 over 500 measurement sweeps; at fixed N31 = 100k total N3 drifted 213 651 → 235 546 over 326 sweeps. Both after 1000 thermal sweeps of 2·10⁵ attempts. Both then stalled inside one sweep (killed after 4 and 6 min). Cause not diagnosed.
-- So no cost estimate yet: thermalisation is the open cost driver. Probe script and logs stayed in scratch (not archived).
-
-**Evidence level:** feasibility-only numerical observation from one seed. No verdict on Question A. The published 3D scale is from a fetch-agent summary, not checked verbatim. Nothing here concerns physical spacetime.
-
-**Compute:**
-- Hosted runners: CI only. Sandbox (2 vCPU / 7.8 GiB): about 0.6 CPU-h on one core (three CDT runs, one d_s probe).
-- No cap set or bound; both long runs were stopped by hand at the stall. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
-
-Director run rd-claude-20261218T165645Z-d451da0f70e5: start 2026-12-18T16:56:44Z, end 2026-12-18T17:39:51Z, duration 43 min
