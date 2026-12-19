@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "idle",
-  "owner": null,
-  "leaseId": null,
-  "acquiredAt": null,
-  "heartbeatAt": null,
-  "expiresAt": null,
-  "task": null,
+  "status": "running",
+  "owner": "rd-claude-20261219T044006Z-b78b25eeb48d",
+  "leaseId": "41bd3e0d4e6216b436067adfbe7d7544",
+  "acquiredAt": "2026-12-19T04:40:06Z",
+  "heartbeatAt": "2026-12-19T04:40:06Z",
+  "expiresAt": "2026-12-19T06:40:06Z",
+  "task": "3D d_s observable module (no downloaded-code execution)",
   "previousOwner": "rd-claude-20261218T203946Z-a986d2e24d3d"
 }
