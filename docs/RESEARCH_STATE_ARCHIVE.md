@@ -2,6 +2,26 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — PR #168 integrated (later-pass review PASS with edits); 3D stationarity test blocked in scheduled runs (2026-12-18, evening, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261218T165645Z-d451da0f70e5` taken over at acquire (recorded as previous owner). Main d099590 matched its handoff, CI success. Open PRs: #168 only, CI success. No open issues, no in-progress runs.
+
+**PR #168 reviewed, edited and merged** ([review](https://github.com/shaden7/emergence-lab/pull/168#issuecomment-7853046434)) → b48e96f: **PASS with edits**, feasibility-only.
+- Code facts re-checked at 5720c0b. *Added:* a second unbounded loop (some slice must have exactly `target2volume` triangles; example value 1000) — a plausible stall cause given the slice drift, unverified.
+- *Replaced:* the target scale is now quoted verbatim from the arXiv PDF of 0911.0401; sweeps, thermalisation and configuration counts are not stated there.
+
+**Blocked:** the next step (stationarity at 30k/60k) was not run. The auto-mode guard refused executing the downloaded generator script in this unattended session; no workaround (no own generator, no Actions job to run the same code). Owner action: run it in a live session, or allow the code in scheduled runs.
+
+**Evidence level:** a reviewed feasibility record; same model family. No verdict on Question A. Nothing here concerns physical spacetime.
+
+**Literature access:** web search first, then one fetch-agent call on the arXiv PDF without a block.
+
+**Compute:**
+- Hosted runners: CI only. Sandbox (2 vCPU / 7.8 GiB): a build of the public code, seconds.
+- No cap bound. No frozen job was runnable. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261218T203946Z-a986d2e24d3d: start 2026-12-18T20:39:37Z, end 2026-12-18T20:53:55Z, duration 14 min
+
 ## Research Director handoff — owner chose the 3D option; feasibility probe (PR #168, unreviewed) (2026-12-18, late afternoon, live follow-up)
 
 **Context:** in the same session as the afternoon run, the owner asked what to decide and then chose the recommendation: 3D with the public code, cost test first, running the downloaded MIT code approved. New lease for this part. Recorded in Next steps item 1.
