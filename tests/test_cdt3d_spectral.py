@@ -217,3 +217,137 @@ def test_exact_diamond_control_3d():
     big = _diamond_fourier(60, 302)
     d = spectral_dimension_curve(big, [20, 100, 300])
     assert abs(d[20] - 3.0) < 0.04 and abs(d[100] - 3.0) < 0.015 and abs(d[300] - 3.0) < 0.005
+
+
+# --- stem rule of 0911.0401 §4 and walk boundary options (2026-12-19) ---
+
+from emergence_lab.cdt3d_spectral import (  # noqa: E402
+    WALK_BOUNDARIES,
+    bh_bulk_slabs,
+    bh_bulk_tetrahedra,
+    restricted_return_probabilities,
+    slab_volumes,
+)
+
+
+def test_bh_bulk_slabs_basic_and_wraparound():
+    v = [5, 30, 40, 5, 25, 25, 5]
+    assert bh_bulk_slabs(v, 20).tolist() == [0, 1, 1, 0, 0, 0, 0]
+    # range between small slabs without the maximum is stem; arc wraps around the circle
+    v = [50, 60, 5, 30, 5, 21]
+    assert bh_bulk_slabs(v, 20).tolist() == [1, 1, 0, 0, 0, 1]
+    # no small slab: everything is bulk
+    assert bh_bulk_slabs([20, 21, 22], 20).all()
+    with pytest.raises(ValueError, match="no bulk"):
+        bh_bulk_slabs([1, 2, 3], 20)
+
+
+def test_bh_bulk_slabs_tie_break():
+    # maximum 40 in two arcs: larger total volume wins
+    assert bh_bulk_slabs([40, 5, 40, 30, 5], 20).tolist() == [0, 0, 1, 1, 0]
+    # equal totals: arc with the lowest first index
+    assert bh_bulk_slabs([5, 40, 5, 40, 5], 20).tolist() == [0, 1, 0, 0, 0]
+
+
+def test_bh_rule_on_sample_counts_tetrahedra():
+    g = read_cdt3d_geometry(SAMPLE)
+    vols = slab_volumes(g)
+    assert vols.sum() == g.n3 and vols.tolist() == [18, 18, 18]
+    # 18 tetrahedra per slab: small under the paper's threshold 20 (counted in tetrahedra)
+    with pytest.raises(ValueError, match="no bulk"):
+        bh_bulk_tetrahedra(g)
+    assert bh_bulk_tetrahedra(g, min_slab=18).all()
+    # triangles (legacy) vs tetrahedra (bh) differ: at threshold 7 legacy has no start, bh keeps all
+    assert eligible_starts(g, min_slice=7).size == 0
+    assert bh_bulk_tetrahedra(g, min_slab=7).all()
+
+
+def _torus_adj(lx: int, ly: int) -> sparse.csr_matrix:
+    idx = np.arange(lx * ly).reshape(lx, ly)
+    rows, cols = [], []
+    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        rows.append(idx.ravel())
+        cols.append(np.roll(np.roll(idx, -dx, axis=0), -dy, axis=1).ravel())
+    r, c = np.concatenate(rows), np.concatenate(cols)
+    a = sparse.csr_matrix((np.ones(r.size), (r, c)), shape=(lx * ly, lx * ly))
+    a.sum_duplicates()
+    return a
+
+
+def _strip_exact(width: int, ly: int, x0: int, sigma: int, kind: str, chi: float = BH_CHI) -> float:
+    m = np.arange(ly)
+    lam_y = np.cos(2 * np.pi * m / ly)
+    if kind == "stay":  # Neumann: path with self-loop at the ends
+        k = np.arange(width)
+        lam_x = np.cos(np.pi * k / width)
+        phi2 = np.where(k == 0, 1.0 / width, 2.0 / width * np.cos(np.pi * k * (x0 + 0.5) / width) ** 2)
+    else:  # absorb: Dirichlet
+        k = np.arange(1, width + 1)
+        lam_x = np.cos(np.pi * k / (width + 1))
+        phi2 = 2.0 / (width + 1) * np.sin(np.pi * k * (x0 + 1) / (width + 1)) ** 2
+    lam = (1 - chi) + 0.5 * chi * (lam_x[:, None] + lam_y[None, :])
+    return float(np.sum(phi2[:, None] * lam**sigma) / ly)
+
+
+@pytest.mark.parametrize("kind", ["stay", "absorb"])
+def test_strip_exact_boundary_controls(kind):
+    lx, ly, width = 30, 12, 9
+    a = _torus_adj(lx, ly)
+    keep = (np.arange(lx * ly) // ly) < width
+    for x0 in (0, 4):
+        start = x0 * ly + 3
+        p = restricted_return_probabilities(a, keep, start, 200, boundary=kind)
+        for s in (1, 7, 50, 200):
+            assert p[s] == pytest.approx(_strip_exact(width, ly, x0, s, kind), rel=1e-11, abs=1e-15)
+
+
+def test_renormalise_matches_dense_matrix_power():
+    lx, ly, width = 8, 5, 4
+    a = _torus_adj(lx, ly).toarray()
+    keep = (np.arange(lx * ly) // ly) < width
+    idx = np.flatnonzero(keep)
+    sub = a[np.ix_(idx, idx)]
+    m = (1 - BH_CHI) * np.eye(idx.size) + BH_CHI * sub / sub.sum(axis=1, keepdims=True)
+    start = 2
+    p = restricted_return_probabilities(sparse.csr_matrix(a), keep, start, 40, boundary="renormalise")
+    for s in (1, 5, 40):
+        assert p[s] == pytest.approx(np.linalg.matrix_power(m, s)[start, start], rel=1e-12)
+
+
+def test_boundary_full_and_all_kept_agree_and_order():
+    g = read_cdt3d_geometry(SAMPLE)
+    adj = dual_adjacency(g)
+    ref = lazy_return_probabilities(adj, 3, 60)
+    keep_all = np.ones(g.n3, dtype=bool)
+    for b in WALK_BOUNDARIES:
+        assert np.allclose(restricted_return_probabilities(adj, keep_all, 3, 60, boundary=b), ref, rtol=1e-13)
+    # with a real cut: absorb <= stay pointwise (killed mass only lowers return), all in (0, 1]
+    slab, _ = tetra_slab(g)
+    keep = slab != 2
+    pa = restricted_return_probabilities(adj, keep, 3 if keep[3] else int(np.flatnonzero(keep)[0]), 60, boundary="absorb")
+    ps = restricted_return_probabilities(adj, keep, 3 if keep[3] else int(np.flatnonzero(keep)[0]), 60, boundary="stay")
+    assert np.all(pa <= ps + 1e-15) and np.all(pa > 0) and np.all(ps <= 1)
+    with pytest.raises(ValueError, match="kept node"):
+        restricted_return_probabilities(adj, keep, int(np.flatnonzero(~keep)[0]), 5, boundary="stay")
+    with pytest.raises(ValueError, match="boundary"):
+        restricted_return_probabilities(adj, keep, 0, 5, boundary="reflect")
+
+
+def test_averaged_bh_rule_and_cli(tmp_path):
+    g = read_cdt3d_geometry(SAMPLE)
+    p, starts = averaged_return_probability(
+        g, n_starts=4, sigma_max=30, seed=3, min_slice=18, stem_rule="bh", boundary="stay"
+    )
+    assert starts.size == 4 and p[0] == 1.0
+    import json
+    import runpy
+
+    mod = runpy.run_path(str(Path(__file__).parents[1] / "scripts" / "cdt3d_ds.py"))
+    out = tmp_path / "ds.json"
+    rc = mod["main"]([str(SAMPLE), "--seed", "1", "--starts", "3", "--sigma-max", "30", "--sigmas", "20",
+                      "--min-slice", "18", "--stem-rule", "bh", "--boundary", "absorb", "--out", str(out)])
+    assert rc == 0
+    man = json.loads(out.read_text())
+    assert (man["stem_rule"], man["boundary"]) == ("bh", "absorb")
+    rec = man["records"][0]
+    assert rec["slab_volumes"] == [18, 18, 18] and rec["bh_bulk_tetrahedra"] == 54
