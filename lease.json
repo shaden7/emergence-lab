@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "idle",
-  "owner": null,
-  "leaseId": null,
-  "acquiredAt": null,
-  "heartbeatAt": null,
-  "expiresAt": null,
-  "task": null,
+  "status": "running",
+  "owner": "rd-claude-20261219T123942Z-ea964121fb4b",
+  "leaseId": "8c3c884ba3facfc77c7fde0868d38204",
+  "acquiredAt": "2026-12-19T12:39:42Z",
+  "heartbeatAt": "2026-12-19T12:39:42Z",
+  "expiresAt": "2026-12-19T14:39:42Z",
+  "task": "scheduled director: stem rule for 3D d_s observable",
   "previousOwner": "rd-claude-20261219T083942Z-f0445a4c3a02"
 }
