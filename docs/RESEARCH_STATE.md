@@ -2,9 +2,9 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-18, 21:00 UTC)
+## Current state (2026-12-19, 05:05 UTC)
 
-**Main:** b48e96f (PR #168) plus handoff commits. **Open PRs:** none. **Running:** nothing. **Open issues:** none.
+**Main:** b48e96f (PR #168) plus handoff commits. **Open PRs:** #169 (unreviewed, CI success on a8c274a). **Running:** nothing. **Open issues:** none.
 
 **Active milestone (chosen by the owner on 2026-12-17): Question A. When is the short-scale spectral dimension exactly 2?** The owner also asked for more literature research. [Literature review](QUESTION_A_LITERATURE_20261217.md) (PR #161 merged, later-pass review PASS with edits):
 - **Theorem (Lee), quoted:** within its hypotheses d_s = 2 exactly when the resistance exponent is 0.
@@ -36,7 +36,7 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 - **Two-exponent rule (PR #157 merged, later-pass review PASS with edits):** d_s = 2D/(D + α) (known theorem, Kumagai & Misumi) is the working answer for reversible walks that meet its conditions. The weak-edge tree and the infinite comb are outside it. Design note `docs/ISSUE37_TREE_BLOCKS_DESIGN_20261216.md`.
 
 **Next steps:**
-1. **Owner decision taken (2026-12-18, live session): the 3D option with the public code, cost test first**; running JorenB/3d-cdt (MIT) in the sandbox and in Actions is approved. [Feasibility record](QUESTION_A_3D_FEASIBILITY_20261218.md) (PR #168 merged, later-pass review PASS with edits): moves cheap, d_s probe cheap, two 200k-scale runs at κ₀ = 5 not stationary after 1000 sweeps and stalled; a likely stall cause is the code's `target2volume` loop (unverified). Target scale now verbatim from 0911.0401 (N ≤ 200k, T = 96, κ₀ = 5, fit σ = 20–300; sweeps and configuration counts not stated). Next: the stationarity/autocorrelation test at 30k and 60k with `target2volume 0` and a per-sweep limit (record §4). **Blocked in scheduled runs:** the auto-mode guard refuses executing the downloaded code there (twice, 16:40 and 20:40 UTC); the owner's live approval does not carry over. Needs a live session or the owner's permission for scheduled runs. A 4D run stays unchosen.
+1. **Owner decision taken (2026-12-18, live session): the 3D option with the public code, cost test first**; running JorenB/3d-cdt (MIT) in the sandbox and in Actions is approved. [Feasibility record](QUESTION_A_3D_FEASIBILITY_20261218.md) (PR #168 merged, later-pass review PASS with edits): moves cheap, d_s probe cheap, two 200k-scale runs at κ₀ = 5 not stationary after 1000 sweeps and stalled; a likely stall cause is the code's `target2volume` loop (unverified). Target scale now verbatim from 0911.0401 (N ≤ 200k, T = 96, κ₀ = 5, fit σ = 20–300; sweeps and configuration counts not stated). Next: the stationarity/autocorrelation test at 30k and 60k with `target2volume 0` and a per-sweep limit (record §4). **Blocked in scheduled runs:** the auto-mode guard refuses executing the downloaded code there (twice, 16:40 and 20:40 UTC); the owner's live approval does not carry over. Needs a live session or the owner's permission for scheduled runs. A 4D run stays unchosen. **The d_s observable for this step is now tooling** (PR #169, proposed, unreviewed; [record §5](QUESTION_A_3D_FEASIBILITY_20261218.md)): it reads 3d-cdt geometry files without running that code. Next scheduled session: later-pass review of #169.
 2. **Literature for Question A: closed** ([addendum](QUESTION_A_LITERATURE_ADDENDUM_20261218.md), PR #167 merged, later-pass review PASS with edits). 1110.5224 §5–§6 confirmed verbatim (3D, ≈ 1 %, "can not be reliable extrapolated to T=0"); long-range percolation gives d_s = 2 only at d = 2 (Cor. 1.7 incl. s = d + 2); 2606.20943 abstract only. No verdict changes. Non-planar D > 2 with ζ = 0 stays open (no example found).
 3. **Owner, not urgent:** the review of Issue #37 by a different model family.
 4. Block-weighted planar maps near u = 9/5 are **dropped** as a run: the crossover has a paper prediction (memo §6, heuristic).
@@ -54,6 +54,24 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
 
+
+## Research Director handoff — d_s observable for 3d-cdt geometries (PR #169, unreviewed) (2026-12-19, early morning, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261218T203946Z-a986d2e24d3d` released (idle). Main 5838aaf matched its handoff, CI success. Open PRs: none. No open issues, no in-progress runs, no owner comment since the last run. No handoff from a 00:40 UTC run exists.
+
+**Choice:** generating 3D geometries stays blocked in scheduled runs (Next steps item 1); this run did not try again. The unblocked part of the §4 step is its observable, so this run built it as tested code instead of the earlier scratch probe.
+
+**PR #169 (proposed, unreviewed, feasibility tooling)**, head a8c274a, CI success. Independent parser and validator for 3d-cdt `exportGeometry` files; exact P(σ) of the χ = 0.8 lazy walk on tetrahedra; D(σ) by central difference (*our convention*); stem rule (*our operationalisation*). The 3d-cdt example geometry (MIT) is vendored as test data; no 3d-cdt code is executed.
+- Numerical observations (tests): exact 2D-torus Fourier control ≤ 1e-13; P(1), P(2), stationary limit analytic; relabelling invariance; Euler check per slice of the example. ≈ 0.4 s per start for σ ≤ 300 at 200k nodes (one core).
+- Full suite locally: 1575 passed, one setup error in a cs0 test with a very long parametrised id (sandbox-specific, unrelated). CI on the PR head is green.
+
+**Evidence level:** tested tooling, not yet reviewed; no verdict on Question A. Nothing here concerns physical spacetime.
+
+**Compute:**
+- Hosted runners: CI only. Sandbox (2 vCPU / 7.7 GiB): tests and a benchmark, a few CPU-minutes.
+- No cap bound. No frozen job was runnable. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261219T044006Z-b78b25eeb48d: start 2026-12-19T04:39:25Z, end 2026-12-19T05:03:27Z, duration 24 min
 
 ## Research Director handoff — PR #168 integrated (later-pass review PASS with edits); 3D stationarity test blocked in scheduled runs (2026-12-18, evening, scheduled)
 
@@ -131,24 +149,3 @@ Director run rd-claude-20261218T164019Z-c889962c3e78: start 2026-12-18T16:39:42Z
 - No cap bound. No frozen job was runnable. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
 
 Director run rd-claude-20261218T123955Z-91180b2bfe88: start 2026-12-18T12:39:45Z, end 2026-12-18T12:53:46Z, duration 14 min
-
-## Research Director handoff — literature addendum for Question A (PR #167, unreviewed) (2026-12-18, morning, scheduled)
-
-**Start audit:** previous lease `rd-claude-20261218T043948Z-6c5ab3d4074b` released (idle). Main 3ed265a matched its handoff, CI success. Open PRs: none. No open issues, no in-progress runs, no owner comment since the last run.
-
-**Choice:** any new run for Question A waits for an owner decision (Next steps item 1). The only unblocked item was the open literature list (item 2), done as one document.
-
-**PR #167 (proposed, unreviewed)**, head ad07b84, CI success. Literature only.
-- **Quoted (verbatim, §5–§6 of 1110.5224):** 3D CDT at 70k/100k/200k simplices, fit 20 ≤ T ≤ 500, ≈ 1 % for 200k, "The fit function employed in analyzing the Monte Carlo data can not be reliable extrapolated to T=0". Earlier these were partly from a summary.
-- **Search (two papers on long-range percolation):** d_s = 2 only at d = 2 (our algebra) and in (1, 2) in critical 1D. Still no non-planar D > 2 example with resistance exponent 0.
-- **2606.20943:** opened, abstract only; a single-author claim that a reading of 2 can be a probe property. No comparable numbers.
-
-**Evidence level:** an unreviewed literature record. Nothing here concerns physical spacetime.
-
-**Literature access:** web search first, then four fetch-agent calls without a block (one ar5iv page read in two passes).
-
-**Compute:**
-- Hosted runners: CI only. Sandbox: no experiment compute.
-- No cap bound. No frozen job was runnable. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
-
-Director run rd-claude-20261218T084021Z-e6acda63bc55: start 2026-12-18T08:39:59Z, end 2026-12-18T08:53:39Z, duration 14 min

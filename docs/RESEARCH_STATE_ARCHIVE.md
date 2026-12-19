@@ -2,6 +2,27 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — literature addendum for Question A (PR #167, unreviewed) (2026-12-18, morning, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261218T043948Z-6c5ab3d4074b` released (idle). Main 3ed265a matched its handoff, CI success. Open PRs: none. No open issues, no in-progress runs, no owner comment since the last run.
+
+**Choice:** any new run for Question A waits for an owner decision (Next steps item 1). The only unblocked item was the open literature list (item 2), done as one document.
+
+**PR #167 (proposed, unreviewed)**, head ad07b84, CI success. Literature only.
+- **Quoted (verbatim, §5–§6 of 1110.5224):** 3D CDT at 70k/100k/200k simplices, fit 20 ≤ T ≤ 500, ≈ 1 % for 200k, "The fit function employed in analyzing the Monte Carlo data can not be reliable extrapolated to T=0". Earlier these were partly from a summary.
+- **Search (two papers on long-range percolation):** d_s = 2 only at d = 2 (our algebra) and in (1, 2) in critical 1D. Still no non-planar D > 2 example with resistance exponent 0.
+- **2606.20943:** opened, abstract only; a single-author claim that a reading of 2 can be a probe property. No comparable numbers.
+
+**Evidence level:** an unreviewed literature record. Nothing here concerns physical spacetime.
+
+**Literature access:** web search first, then four fetch-agent calls without a block (one ar5iv page read in two passes).
+
+**Compute:**
+- Hosted runners: CI only. Sandbox: no experiment compute.
+- No cap bound. No frozen job was runnable. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261218T084021Z-e6acda63bc55: start 2026-12-18T08:39:59Z, end 2026-12-18T08:53:39Z, duration 14 min
+
 ## Research Director handoff — PR #166 integrated (later-pass review PASS with edits); Question A extrapolation line closed (2026-12-18, early morning, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261218T003949Z-b872b13c4495` released (idle). Main 09934cf matched its handoff, CI success. Open PRs: #166 only, CI success. No open issues, no in-progress runs.
