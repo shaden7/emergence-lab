@@ -4,8 +4,8 @@
   "owner": "rd-claude-20261219T183945Z-dc8ac6bf2b79",
   "leaseId": "42682657128c0023708fc91232857fbd",
   "acquiredAt": "2026-12-19T18:39:45Z",
-  "heartbeatAt": "2026-12-19T18:39:45Z",
-  "expiresAt": "2026-12-19T20:39:45Z",
+  "heartbeatAt": "2026-12-19T18:42:22Z",
+  "expiresAt": "2026-12-19T20:42:22Z",
   "task": "live: 3D stationarity test 30k/60k (owner present)",
   "previousOwner": "rd-claude-20261219T163935Z-a4c4683f05f7"
 }
