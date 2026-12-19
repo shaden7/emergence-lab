@@ -166,3 +166,54 @@ def test_cli_smoke(tmp_path):
     assert rc == 0
     rec = json.loads(out.read_text())["records"][0]
     assert rec["n3"] == 54 and len(rec["P"]) == 31 and set(rec["D"]) == {"5", "20"}
+
+
+def test_duplicate_face_rejected():
+    # review addition (2026-12-19): tetra 0 lists one neighbour twice, and that
+    # neighbour lists tetra 0 twice; symmetric counts and a shared face, but two
+    # of tetra 0's neighbour slots sit on the same face.
+    from emergence_lab.cdt3d_spectral import CDT3DGeometry, validate_geometry
+
+    g = read_cdt3d_geometry(SAMPLE)
+    tn = g.tetra_neighbours.copy()
+    u = int(tn[0, 0])
+    tn[0, 1] = u
+    j = int(np.flatnonzero(tn[u] != 0)[0])
+    tn[u, j] = 0
+    bad = CDT3DGeometry(g.vertex_time, g.tetra_vertices, tn)
+    with pytest.raises(ValueError, match="same face"):
+        validate_geometry(bad)
+
+
+def _diamond_adjacency(L: int) -> sparse.csr_matrix:
+    # periodic diamond lattice (FCC, two-site basis): 3D, 4-regular, bipartite,
+    # the same degree as the dual graph of a 3D triangulation
+    cell = np.arange(L**3).reshape(L, L, L)
+    a_site, b_site = 2 * cell, 2 * cell + 1
+    rows, cols = [], []
+    for shift in [(0, 0, 0), (1, 0, 0), (0, 1, 0), (0, 0, 1)]:
+        b = np.roll(b_site, shift, axis=(0, 1, 2))
+        rows += [a_site.ravel(), b.ravel()]
+        cols += [b.ravel(), a_site.ravel()]
+    r, c = np.concatenate(rows), np.concatenate(cols)
+    n = 2 * L**3
+    return sparse.csr_matrix((np.ones(r.size), (r, c)), shape=(n, n))
+
+
+def _diamond_fourier(L: int, sigma_max: int, chi: float = BH_CHI) -> np.ndarray:
+    k = 2.0 * np.pi * np.arange(L) / L
+    k1, k2, k3 = np.meshgrid(k, k, k, indexing="ij")
+    f = np.abs(1 + np.exp(-1j * k1) + np.exp(-1j * k2) + np.exp(-1j * k3)) / 4
+    lp, lm = 1 - chi + chi * f, 1 - chi - chi * f
+    return np.array([np.mean((lp**s + lm**s) / 2) for s in range(sigma_max + 1)])
+
+
+def test_exact_diamond_control_3d():
+    # review addition (2026-12-19): an exact 3D, 4-regular control
+    L = 6
+    p = lazy_return_probabilities(_diamond_adjacency(L), 0, 60)
+    exact = _diamond_fourier(L, 60)
+    assert np.max(np.abs(p - exact) / exact) < 1e-12
+    big = _diamond_fourier(60, 302)
+    d = spectral_dimension_curve(big, [20, 100, 300])
+    assert abs(d[20] - 3.0) < 0.04 and abs(d[100] - 3.0) < 0.015 and abs(d[300] - 3.0) < 0.005

@@ -32,7 +32,7 @@ from scipy import sparse
 from scipy.sparse.csgraph import connected_components
 
 BH_CHI = 0.8  # 0911.0401 §4: stay weight 0.2
-BH_STEM_MIN_SLICE = 20  # 0911.0401 §4: slices with < 20 simplices form the "stem"
+BH_STEM_MIN_SLICE = 20  # 0911.0401 §4: "small" slices have "< 20 simplices" (unit not further specified)
 MAX_TRANSITION_OPS = 2_000_000_000
 
 
@@ -105,7 +105,8 @@ def validate_geometry(geom: CDT3DGeometry) -> None:
     Checks: ids in range; times in 0..T-1 with every time used and T >= 3;
     four distinct vertices per tetrahedron spanning two consecutive times
     (periodic); neighbour relation symmetric and loop-free; every neighbour
-    pair shares exactly three vertices (a face); dual graph connected.
+    pair shares exactly three vertices (a face) and the four neighbours of a
+    tetrahedron sit on its four distinct faces; dual graph connected.
     """
     times, tv, tn = geom.vertex_time, geom.tetra_vertices, geom.tetra_neighbours
     n0, n3 = geom.n0, geom.n3
@@ -128,11 +129,16 @@ def validate_geometry(geom: CDT3DGeometry) -> None:
         raise ValueError("tetrahedron is its own neighbour")
     for t in range(n3):
         vt = set(tv[t].tolist())
+        opposite = set()
         for u in tn[t]:
             if np.count_nonzero(tn[u] == t) != np.count_nonzero(tn[t] == u):
                 raise ValueError(f"asymmetric neighbour relation at tetrahedron {t}")
-            if len(vt.intersection(tv[u].tolist())) != 3:
+            shared = vt.intersection(tv[u].tolist())
+            if len(shared) != 3:
                 raise ValueError(f"neighbours {t},{u} do not share a face")
+            opposite.add(next(iter(vt - shared)))
+        if len(opposite) != 4:
+            raise ValueError(f"tetrahedron {t}: two neighbours glued to the same face")
     adj = dual_adjacency(geom)
     if connected_components(adj, directed=False, return_labels=False) != 1:
         raise ValueError("dual graph not connected")
@@ -176,6 +182,16 @@ def eligible_starts(geom: CDT3DGeometry, min_slice: int = BH_STEM_MIN_SLICE) -> 
     *Our operationalisation* of 0911.0401 §4: a tetrahedron in slab [a, a+1]
     is eligible when both bounding slices a and a+1 have at least
     ``min_slice`` triangles.
+
+    Known differences from the paper (later-pass review, 2026-12-19, checked
+    against the arXiv PDF, §4): (i) the paper's stem also contains "slices in
+    ranges that lie between two small slices, but do not include the maximal
+    slice"; this rule ignores such ranges; (ii) the paper counts "simplices"
+    per slice, we count triangles of the spatial slice; (iii) the paper says
+    "The diffusion process was carried out with the stem excluded", whereas
+    :func:`lazy_return_probabilities` walks on the full dual graph and only
+    the starts are restricted. How the paper treats the stem boundary in the
+    walk is not stated. All three must be settled before a design run.
     """
     sizes = slice_sizes(geom)
     slab, _ = tetra_slab(geom)
