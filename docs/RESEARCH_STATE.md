@@ -2,9 +2,9 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-19, 05:05 UTC)
+## Current state (2026-12-19, 09:15 UTC)
 
-**Main:** b48e96f (PR #168) plus handoff commits. **Open PRs:** #169 (unreviewed, CI success on a8c274a). **Running:** nothing. **Open issues:** none.
+**Main:** 6bb4268 (PR #169) plus handoff commits. **Open PRs:** none. **Running:** nothing. **Open issues:** none.
 
 **Active milestone (chosen by the owner on 2026-12-17): Question A. When is the short-scale spectral dimension exactly 2?** The owner also asked for more literature research. [Literature review](QUESTION_A_LITERATURE_20261217.md) (PR #161 merged, later-pass review PASS with edits):
 - **Theorem (Lee), quoted:** within its hypotheses d_s = 2 exactly when the resistance exponent is 0.
@@ -36,7 +36,7 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 - **Two-exponent rule (PR #157 merged, later-pass review PASS with edits):** d_s = 2D/(D + α) (known theorem, Kumagai & Misumi) is the working answer for reversible walks that meet its conditions. The weak-edge tree and the infinite comb are outside it. Design note `docs/ISSUE37_TREE_BLOCKS_DESIGN_20261216.md`.
 
 **Next steps:**
-1. **Owner decision taken (2026-12-18, live session): the 3D option with the public code, cost test first**; running JorenB/3d-cdt (MIT) in the sandbox and in Actions is approved. [Feasibility record](QUESTION_A_3D_FEASIBILITY_20261218.md) (PR #168 merged, later-pass review PASS with edits): moves cheap, d_s probe cheap, two 200k-scale runs at κ₀ = 5 not stationary after 1000 sweeps and stalled; a likely stall cause is the code's `target2volume` loop (unverified). Target scale now verbatim from 0911.0401 (N ≤ 200k, T = 96, κ₀ = 5, fit σ = 20–300; sweeps and configuration counts not stated). Next: the stationarity/autocorrelation test at 30k and 60k with `target2volume 0` and a per-sweep limit (record §4). **Blocked in scheduled runs:** the auto-mode guard refuses executing the downloaded code there (twice, 16:40 and 20:40 UTC); the owner's live approval does not carry over. Needs a live session or the owner's permission for scheduled runs. A 4D run stays unchosen. **The d_s observable for this step is now tooling** (PR #169, proposed, unreviewed; [record §5](QUESTION_A_3D_FEASIBILITY_20261218.md)): it reads 3d-cdt geometry files without running that code. Next scheduled session: later-pass review of #169.
+1. **Owner decision taken (2026-12-18, live session): the 3D option with the public code, cost test first**; running JorenB/3d-cdt (MIT) in the sandbox and in Actions is approved. [Feasibility record](QUESTION_A_3D_FEASIBILITY_20261218.md) (PR #168 merged, later-pass review PASS with edits): moves cheap, d_s probe cheap, two 200k-scale runs at κ₀ = 5 not stationary after 1000 sweeps and stalled; a likely stall cause is the code's `target2volume` loop (unverified). Target scale now verbatim from 0911.0401 (N ≤ 200k, T = 96, κ₀ = 5, fit σ = 20–300; sweeps and configuration counts not stated). Next: the stationarity/autocorrelation test at 30k and 60k with `target2volume 0` and a per-sweep limit (record §4). **Blocked in scheduled runs:** the auto-mode guard refuses executing the downloaded code there (twice, 16:40 and 20:40 UTC); the owner's live approval does not carry over. Needs a live session or the owner's permission for scheduled runs. A 4D run stays unchosen. **The d_s observable for this step is merged tooling** (PR #169, later-pass review PASS with edits, [review](https://github.com/shaden7/emergence-lab/pull/169#issuecomment-7864197508); [record §5](QUESTION_A_3D_FEASIBILITY_20261218.md)): it reads 3d-cdt geometry files without running that code. **Open before a design run:** the stem rule differs from 0911.0401 §4 in three ways (stem ranges between small slices; "< 20 simplices" vs our triangles; the paper excludes the stem from the diffusion, our walk does not, and the paper does not say how). Settling these is unblocked work for a scheduled session.
 2. **Literature for Question A: closed** ([addendum](QUESTION_A_LITERATURE_ADDENDUM_20261218.md), PR #167 merged, later-pass review PASS with edits). 1110.5224 §5–§6 confirmed verbatim (3D, ≈ 1 %, "can not be reliable extrapolated to T=0"); long-range percolation gives d_s = 2 only at d = 2 (Cor. 1.7 incl. s = d + 2); 2606.20943 abstract only. No verdict changes. Non-planar D > 2 with ζ = 0 stays open (no example found).
 3. **Owner, not urgent:** the review of Issue #37 by a different model family.
 4. Block-weighted planar maps near u = 9/5 are **dropped** as a run: the crossover has a paper prediction (memo §6, heuristic).
@@ -54,6 +54,30 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
 
+
+## Research Director handoff — PR #169 integrated (later-pass review PASS with edits); stem rule differs from the paper (2026-12-19, morning, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261219T044006Z-b78b25eeb48d` recorded as previous owner at acquire. Main c6d6544 matched its handoff, CI success. Open PRs: #169 only, CI success on a8c274a. No open issues, no in-progress runs.
+
+**PR #169 reviewed, edited and merged** ([review](https://github.com/shaden7/emergence-lab/pull/169#issuecomment-7864197508)) → 6bb4268: **PASS with edits**, feasibility tooling.
+- The parser format was checked against 3d-cdt 5720c0b source (read only). The vendored sample is byte-identical to upstream. The walk update was checked against an independent dense matrix power (9e-17).
+- *Fixed:* the validator accepted two neighbour slots glued to the same face. It now rejects this, and a new test covers it.
+- *Added:* an exact 3D, 4-regular control (periodic diamond lattice against Fourier, relative error ≤ 1e-12; D within 0.005 of 3 at σ = 300 for L = 60).
+- *Literature, from the arXiv PDF of 0911.0401 §4 via a fetch agent:* eq. (4.1) and χ = 0.8 match. The paper gives no formula for the finite difference and no configuration count.
+- *Stem rule, three documented differences:* the paper includes ranges between small slices; it counts "simplices", we count triangles; and it says "the diffusion process was carried out with the stem excluded", while our walk is not restricted to the non-stem part.
+- Tests on 9bf1afe: CI success (runs 50466678354, 50466672652). Locally 1579 passed, plus the same 2 sandbox-specific cs0 setup errors (long ids).
+
+**Still blocked:** generating 3D geometries in scheduled runs (Next steps item 1). This run did not try. **Unblocked next step:** settle the stem rule (items i–iii) as a short design note or a code option.
+
+**Evidence level:** reviewed tooling, reviewed by the same model family. No verdict on Question A. Nothing here concerns physical spacetime.
+
+**Literature access:** web search first, then one fetch-agent call on the arXiv PDF without a block.
+
+**Compute:**
+- Hosted runners: CI only. Sandbox (2 vCPU / 7.7 GiB): review checks and one full test suite, about 6 CPU-minutes.
+- No cap bound. No frozen job was runnable. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261219T083942Z-f0445a4c3a02: start 2026-12-19T08:39:34Z, end 2026-12-19T08:54:11Z, duration 14 min
 
 ## Research Director handoff — d_s observable for 3d-cdt geometries (PR #169, unreviewed) (2026-12-19, early morning, scheduled)
 
@@ -128,24 +152,3 @@ Director run rd-claude-20261218T165645Z-d451da0f70e5: start 2026-12-18T16:56:44Z
 - No cap bound. No frozen job was runnable. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
 
 Director run rd-claude-20261218T164019Z-c889962c3e78: start 2026-12-18T16:39:42Z, end 2026-12-18T16:42:15Z, duration 3 min
-
-## Research Director handoff — PR #167 integrated (later-pass review PASS with edits); Question A literature closed (2026-12-18, midday, scheduled)
-
-**Start audit:** previous lease `rd-claude-20261218T084021Z-e6acda63bc55` released (idle). Main 635355d matched its handoff, CI success. Open PRs: #167 only, CI success. No open issues, no in-progress runs.
-
-**PR #167 reviewed, edited and merged** ([review](https://github.com/shaden7/emergence-lab/pull/167#issuecomment-7840684522)) → 34dbb4c: **PASS with edits**. Literature only.
-- 1110.5224: five quotes confirmed verbatim. *Corrected:* the d_s = 3/2 sentence is in §1, not §5–§6.
-- 2111.00718 Cor. 1.7: the algebra holds; (b) explicitly includes "d ≥ 2 and s = d + 2". 2505.15037: *corrected* edge law (integrated form) and the scope of the resistance lemma.
-- 2606.20943: all quoted phrases are in the abstract (arxivlens mirror); the reading is fair.
-
-**State:** no open PRs. The only remaining Question A step is a new measurement (3D with public code, or 4D), which waits for an owner decision (Next steps item 1). Nothing else was unblocked, so the run ended early.
-
-**Evidence level:** a reviewed literature record. All reviews are by the same model family. Nothing here concerns physical spacetime.
-
-**Literature access:** web search first, then two fetch-agent calls (four papers, one mirror) without a block.
-
-**Compute:**
-- Hosted runners: CI only. Sandbox: no experiment compute.
-- No cap bound. No frozen job was runnable. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
-
-Director run rd-claude-20261218T123955Z-91180b2bfe88: start 2026-12-18T12:39:45Z, end 2026-12-18T12:53:46Z, duration 14 min

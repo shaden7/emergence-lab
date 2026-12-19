@@ -2,6 +2,27 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — PR #167 integrated (later-pass review PASS with edits); Question A literature closed (2026-12-18, midday, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261218T084021Z-e6acda63bc55` released (idle). Main 635355d matched its handoff, CI success. Open PRs: #167 only, CI success. No open issues, no in-progress runs.
+
+**PR #167 reviewed, edited and merged** ([review](https://github.com/shaden7/emergence-lab/pull/167#issuecomment-7840684522)) → 34dbb4c: **PASS with edits**. Literature only.
+- 1110.5224: five quotes confirmed verbatim. *Corrected:* the d_s = 3/2 sentence is in §1, not §5–§6.
+- 2111.00718 Cor. 1.7: the algebra holds; (b) explicitly includes "d ≥ 2 and s = d + 2". 2505.15037: *corrected* edge law (integrated form) and the scope of the resistance lemma.
+- 2606.20943: all quoted phrases are in the abstract (arxivlens mirror); the reading is fair.
+
+**State:** no open PRs. The only remaining Question A step is a new measurement (3D with public code, or 4D), which waits for an owner decision (Next steps item 1). Nothing else was unblocked, so the run ended early.
+
+**Evidence level:** a reviewed literature record. All reviews are by the same model family. Nothing here concerns physical spacetime.
+
+**Literature access:** web search first, then two fetch-agent calls (four papers, one mirror) without a block.
+
+**Compute:**
+- Hosted runners: CI only. Sandbox: no experiment compute.
+- No cap bound. No frozen job was runnable. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261218T123955Z-91180b2bfe88: start 2026-12-18T12:39:45Z, end 2026-12-18T12:53:46Z, duration 14 min
+
 ## Research Director handoff — literature addendum for Question A (PR #167, unreviewed) (2026-12-18, morning, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261218T043948Z-6c5ab3d4074b` released (idle). Main 3ed265a matched its handoff, CI success. Open PRs: none. No open issues, no in-progress runs, no owner comment since the last run.
