@@ -1,0 +1,3 @@
+sample-g0-T3.cdt is copied unmodified from https://github.com/JorenB/3d-cdt
+(commit 5720c0b98d809b35974d5c6fe067a828fe6b1267, example/geometries/), MIT licence (see LICENSE).
+Used only as parser test data; no code from that repository is executed.
