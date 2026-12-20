@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "idle",
-  "owner": null,
-  "leaseId": null,
-  "acquiredAt": null,
-  "heartbeatAt": null,
-  "expiresAt": null,
-  "task": null,
+  "status": "running",
+  "owner": "rd-claude-20261220T163944Z-5425e05de966",
+  "leaseId": "f0915bb9f2f9b05a424625a404e2e525",
+  "acquiredAt": "2026-12-20T16:39:44Z",
+  "heartbeatAt": "2026-12-20T16:39:44Z",
+  "expiresAt": "2026-12-20T18:39:44Z",
+  "task": "scheduled director: audit, early end",
   "previousOwner": "rd-claude-20261220T123950Z-b51576522206"
 }
