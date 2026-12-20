@@ -71,3 +71,11 @@ Logs, configs and the probe script were kept in the session scratch directory on
 **Open, not tried:** starting larger runs from a thermalised smaller blob (for example 30k grown to 60k), which may avoid the slow blob formation; and whether κ₀ = 5 in this code matches the published normalisation (§3). Either would be a new feasibility step; none is chosen. *Added in review:* any later run that uses the code's measurement phase re-enters the unbounded exact-volume loop (l. 95); the stall cause of runs B and C stays undiagnosed.
 
 Compute: about 2.6 CPU-h on the sandbox (2 vCPU / 7.7 GiB): 2 × 70 min generation and about 15 min for D(σ). No cap bound.
+
+## 7. κ₀ normalisation, checked verbatim (2026-12-20)
+
+Source: arXiv PDF of 0911.0401v2, read through a fetch agent; quotes are from the document text, not a summary.
+- Eq. (3.3): "S(TN) = κ3 N − κ0 N0", with Z = Σ (1/C(TN)) e^{−S(TN)} (eq. 3.1); the fixed-volume form (3.4) weights by e^{κ0 N0}.
+- §4: "All simulations were carried out with coupling constant κ0 = 5, in the “extended phase” of the CDT phase diagram" and "Some previously existing code for the Monte Carlo simulations (used in [24]) was adapted for this purpose."
+- 3d-cdt 5720c0b uses S = −k0·N0 + k3·N3 (read from its acceptance ratios, §6 review). The form and sign match, so κ₀ = 5 maps to `k0 5` **at the level of the action**. Not checked: the identity of reference [24] (the bibliography was not in the verbatim part; a summary names Ambjørn, Jurkiewicz and Loll, hep-th/0011276), and whether move set, volume fixing or symmetry factors differ between the two codes.
+- This corrects §3, line "Benedetti & Henson used their own code": the paper says it adapted existing code used in [24].

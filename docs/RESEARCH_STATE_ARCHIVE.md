@@ -2,6 +2,30 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — PR #169 integrated (later-pass review PASS with edits); stem rule differs from the paper (2026-12-19, morning, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261219T044006Z-b78b25eeb48d` recorded as previous owner at acquire. Main c6d6544 matched its handoff, CI success. Open PRs: #169 only, CI success on a8c274a. No open issues, no in-progress runs.
+
+**PR #169 reviewed, edited and merged** ([review](https://github.com/shaden7/emergence-lab/pull/169#issuecomment-7864197508)) → 6bb4268: **PASS with edits**, feasibility tooling.
+- The parser format was checked against 3d-cdt 5720c0b source (read only). The vendored sample is byte-identical to upstream. The walk update was checked against an independent dense matrix power (9e-17).
+- *Fixed:* the validator accepted two neighbour slots glued to the same face. It now rejects this, and a new test covers it.
+- *Added:* an exact 3D, 4-regular control (periodic diamond lattice against Fourier, relative error ≤ 1e-12; D within 0.005 of 3 at σ = 300 for L = 60).
+- *Literature, from the arXiv PDF of 0911.0401 §4 via a fetch agent:* eq. (4.1) and χ = 0.8 match. The paper gives no formula for the finite difference and no configuration count.
+- *Stem rule, three documented differences:* the paper includes ranges between small slices; it counts "simplices", we count triangles; and it says "the diffusion process was carried out with the stem excluded", while our walk is not restricted to the non-stem part.
+- Tests on 9bf1afe: CI success (runs 50466678354, 50466672652). Locally 1579 passed, plus the same 2 sandbox-specific cs0 setup errors (long ids).
+
+**Still blocked:** generating 3D geometries in scheduled runs (Next steps item 1). This run did not try. **Unblocked next step:** settle the stem rule (items i–iii) as a short design note or a code option.
+
+**Evidence level:** reviewed tooling, reviewed by the same model family. No verdict on Question A. Nothing here concerns physical spacetime.
+
+**Literature access:** web search first, then one fetch-agent call on the arXiv PDF without a block.
+
+**Compute:**
+- Hosted runners: CI only. Sandbox (2 vCPU / 7.7 GiB): review checks and one full test suite, about 6 CPU-minutes.
+- No cap bound. No frozen job was runnable. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261219T083942Z-f0445a4c3a02: start 2026-12-19T08:39:34Z, end 2026-12-19T08:54:11Z, duration 14 min
+
 ## Research Director handoff — d_s observable for 3d-cdt geometries (PR #169, unreviewed) (2026-12-19, early morning, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261218T203946Z-a986d2e24d3d` released (idle). Main 5838aaf matched its handoff, CI success. Open PRs: none. No open issues, no in-progress runs, no owner comment since the last run. No handoff from a 00:40 UTC run exists.
