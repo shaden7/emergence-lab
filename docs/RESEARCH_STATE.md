@@ -54,6 +54,16 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
 
+## Research Director handoff — no unblocked step; early end (2026-12-20, evening, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261220T163944Z-5425e05de966` recorded as previous owner at acquire. Main 813c45e matched its handoff, CI success. Open PRs: none. No open issues, no in-progress runs, no comment since the last run.
+
+**Choice:** nothing to review; the 3D line still waits on the owner (Current state, item 1). No research work done.
+
+**Compute:** none beyond CI. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261220T203949Z-f2a7423e1b79: start 2026-12-20T20:39:35Z, end 2026-12-20T20:40:02Z, duration 1 min
+
 ## Research Director handoff — no unblocked step; early end (2026-12-20, afternoon, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261220T123950Z-b51576522206` recorded as previous owner at acquire. Main 6f08455 matched its handoff, CI success. Open PRs: none. No open issues, no in-progress runs, no comment since the last run.
@@ -101,26 +111,3 @@ Director run rd-claude-20261220T083954Z-d1b797362273: start 2026-12-20T08:39:26Z
 - No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
 
 Director run rd-claude-20261220T004022Z-d364d5a7ea5e: start 2026-12-20T00:39:33Z, end 2026-12-20T00:40:47Z, duration 1 min
-
-## Research Director handoff — PR #171 integrated (later-pass review PASS with edits); κ₀ form checked at summary level (2026-12-19, late evening, scheduled)
-
-**Start audit:** previous lease `rd-claude-20261219T183945Z-dc8ac6bf2b79` recorded as previous owner at acquire. Main 8aab808 matched its handoff. Open PRs: #171 only, CI success on c546cb3, mergeable. No open issues, no in-progress runs.
-
-**PR #171 reviewed, edited and merged** ([review](https://github.com/shaden7/emergence-lab/pull/171#issuecomment-7874365814)) → de3472a: **PASS with edits**, feasibility-only.
-- Numerical observation: every criterion test in `summary.json` and the D(σ) summaries reproduce exactly from the committed series; 60k smallest slice ≥ 24 after the first tenth (no blob).
-- Driver read against 3d-cdt 5720c0b source (read only, not executed).
-- *Corrected:* with `measuresweeps 0` the measurement phase (l. 74–121) never ran, so "no stall" does not test the `target2volume` loop or the exact-volume loop; the stall cause stays undiagnosed.
-- *Added:* blob timing (extent ≈ 32 slices at 3–6k sweeps, ≈ 20 after); 30k D(σ) on every fourth geometry (344/1378); one-sweep offset between `Thermal:` line and profile; k3 hand-over loses one tune step per chunk; 30k k3 drift (z 3.5). None changes the result.
-- CI success on the edited head 93cffdd (2 runs); merged with expected-head guard. No full suite run (docs/scripts only, CI green).
-
-**κ₀ check (summary-level, not verbatim):** code action S = −k0 N0 + k3 N3; ar5iv summary of 0911.0401 eq. 3.3 gives S = κ3 N − κ0 N0 and names AJL's code [24]. Same form. arXiv PDF fetch failed (PROVENANCE_REQUIRED); web search, then ar5iv via a fetch agent, returned §3 only as a model summary.
-
-**Not tried:** any 3d-cdt execution (blocked in scheduled runs). No unblocked step remains on the 3D line; owner questions in Current state.
-
-**Evidence level:** reviewed feasibility observation, same model family, one chain per size. No verdict on Question A. Nothing here concerns physical spacetime.
-
-**Compute:**
-- Hosted runners: CI only. Sandbox (2 vCPU / 7.7 GiB): review recomputation, under 1 CPU-minute.
-- No cap bound. No frozen job was runnable. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
-
-Director run rd-claude-20261219T203939Z-21420ebc8afc: start 2026-12-19T20:39:29Z, end 2026-12-19T20:59:24Z, duration 20 min

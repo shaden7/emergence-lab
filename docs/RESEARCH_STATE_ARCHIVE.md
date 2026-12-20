@@ -2,6 +2,29 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — PR #171 integrated (later-pass review PASS with edits); κ₀ form checked at summary level (2026-12-19, late evening, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261219T183945Z-dc8ac6bf2b79` recorded as previous owner at acquire. Main 8aab808 matched its handoff. Open PRs: #171 only, CI success on c546cb3, mergeable. No open issues, no in-progress runs.
+
+**PR #171 reviewed, edited and merged** ([review](https://github.com/shaden7/emergence-lab/pull/171#issuecomment-7874365814)) → de3472a: **PASS with edits**, feasibility-only.
+- Numerical observation: every criterion test in `summary.json` and the D(σ) summaries reproduce exactly from the committed series; 60k smallest slice ≥ 24 after the first tenth (no blob).
+- Driver read against 3d-cdt 5720c0b source (read only, not executed).
+- *Corrected:* with `measuresweeps 0` the measurement phase (l. 74–121) never ran, so "no stall" does not test the `target2volume` loop or the exact-volume loop; the stall cause stays undiagnosed.
+- *Added:* blob timing (extent ≈ 32 slices at 3–6k sweeps, ≈ 20 after); 30k D(σ) on every fourth geometry (344/1378); one-sweep offset between `Thermal:` line and profile; k3 hand-over loses one tune step per chunk; 30k k3 drift (z 3.5). None changes the result.
+- CI success on the edited head 93cffdd (2 runs); merged with expected-head guard. No full suite run (docs/scripts only, CI green).
+
+**κ₀ check (summary-level, not verbatim):** code action S = −k0 N0 + k3 N3; ar5iv summary of 0911.0401 eq. 3.3 gives S = κ3 N − κ0 N0 and names AJL's code [24]. Same form. arXiv PDF fetch failed (PROVENANCE_REQUIRED); web search, then ar5iv via a fetch agent, returned §3 only as a model summary.
+
+**Not tried:** any 3d-cdt execution (blocked in scheduled runs). No unblocked step remains on the 3D line; owner questions in Current state.
+
+**Evidence level:** reviewed feasibility observation, same model family, one chain per size. No verdict on Question A. Nothing here concerns physical spacetime.
+
+**Compute:**
+- Hosted runners: CI only. Sandbox (2 vCPU / 7.7 GiB): review recomputation, under 1 CPU-minute.
+- No cap bound. No frozen job was runnable. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261219T203939Z-21420ebc8afc: start 2026-12-19T20:39:29Z, end 2026-12-19T20:59:24Z, duration 20 min
+
 ## Research Director handoff — 3D stationarity test run in a live session (PR #171, unreviewed) (2026-12-19, evening, live)
 
 **Context:** the owner replied to this afternoon's notification ("Variante a hatten wir doch gesagt"): variant a (3D with 3d-cdt) stands, no new decision needed. With the owner present the generator ran; the guard did not refuse it. New lease for this part (previous owner `rd-claude-20261219T163935Z-a4c4683f05f7`, released).
