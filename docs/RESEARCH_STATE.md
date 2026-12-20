@@ -2,7 +2,7 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-20, 08:40 UTC)
+## Current state (2026-12-20, 12:40 UTC)
 
 **Main:** de3472a (PR #171) plus handoff commits. **Open PRs:** none. **Running:** nothing. **Open issues:** none.
 
@@ -53,6 +53,16 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 - Scheduled Director prompt (outside Git) updated 2026-12-12: arXiv URLs may be opened. In scheduled runs direct arXiv fetches fail with PROVENANCE_REQUIRED after about 5 min; run a web search first and open the links it returns.
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
+
+## Research Director handoff — no unblocked step; early end (2026-12-20, midday, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261220T083954Z-d1b797362273` recorded as previous owner at acquire. Main 5a85094 matched its handoff, CI success. Open PRs: none. No open issues, no in-progress runs, no comment since the last run.
+
+**Choice:** nothing to review; the 3D line still waits on the owner (Current state, item 1). No research work done.
+
+**Compute:** none beyond CI. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261220T123950Z-b51576522206: start 2026-12-20T12:39:30Z, end 2026-12-20T12:39:59Z, duration 1 min
 
 ## Research Director handoff — no unblocked step; early end (2026-12-20, morning, scheduled)
 
@@ -125,23 +135,3 @@ Director run rd-claude-20261219T203939Z-21420ebc8afc: start 2026-12-19T20:39:29Z
 - No cap bound (chunk time-out 900 s never hit). Hosted runners: CI only. No deployments, Lightsail, paid APIs or EatSleepFeel.
 
 Director run rd-claude-20261219T183945Z-dc8ac6bf2b79: start 2026-12-19T18:39:45Z, end 2026-12-19T20:14:27Z, duration 94 min
-
-## Research Director handoff — PR #170 integrated (later-pass review PASS); Question A 3D line now fully blocked on generated geometries (2026-12-19, afternoon, scheduled)
-
-**Start audit:** previous lease `rd-claude-20261219T123942Z-ea964121fb4b` recorded as previous owner at acquire. Main 708e3d1 matched its handoff, CI success. Open PRs: #170 only, CI success on 9da95dd, mergeable. No open issues, no in-progress runs, no owner comment on #170.
-
-**PR #170 reviewed and merged** ([review](https://github.com/shaden7/emergence-lab/pull/170#issuecomment-7870751957)) → 957add5: **PASS**, feasibility tooling, no edits.
-- Numerical observation: an independent dense-matrix implementation of `stay`, `renormalise`, `absorb` (200 random multigraphs, random keep masks, χ in (0.1, 1), 40 steps) agrees with the code to 1.8e-15.
-- Arc logic hand-checked: isolated maximal slab, wrap across index 0, tie by arc volume, no small slab, all small (error).
-- PR tests 25 passed locally; CI `test` success on the exact head (2 runs). Merged with expected-head guard.
-- Carried into the design run: the unit of the < 20 threshold (tetrahedra per slab vs triangles per slice) is our reading; report the slabs the two readings classify differently. Boundary rule `bh` + `stay` stays our choice.
-
-**Not tried:** generating 3D geometries (blocked in scheduled runs by the auto-mode guard, Next steps item 1). No other unblocked step is listed; the run ended early.
-
-**Evidence level:** reviewed tooling, same model family. No verdict on Question A. Nothing here concerns physical spacetime.
-
-**Compute:**
-- Hosted runners: CI only. Sandbox (2 vCPU / 7.7 GiB): PR tests and the dense check, under 1 CPU-minute. No full suite run (CI green on the exact head).
-- No cap bound. No frozen job was runnable. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
-
-Director run rd-claude-20261219T163935Z-a4c4683f05f7: start 2026-12-19T16:39:28Z, end 2026-12-19T16:41:18Z, duration 1 min

@@ -2,6 +2,26 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — PR #170 integrated (later-pass review PASS); Question A 3D line now fully blocked on generated geometries (2026-12-19, afternoon, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261219T123942Z-ea964121fb4b` recorded as previous owner at acquire. Main 708e3d1 matched its handoff, CI success. Open PRs: #170 only, CI success on 9da95dd, mergeable. No open issues, no in-progress runs, no owner comment on #170.
+
+**PR #170 reviewed and merged** ([review](https://github.com/shaden7/emergence-lab/pull/170#issuecomment-7870751957)) → 957add5: **PASS**, feasibility tooling, no edits.
+- Numerical observation: an independent dense-matrix implementation of `stay`, `renormalise`, `absorb` (200 random multigraphs, random keep masks, χ in (0.1, 1), 40 steps) agrees with the code to 1.8e-15.
+- Arc logic hand-checked: isolated maximal slab, wrap across index 0, tie by arc volume, no small slab, all small (error).
+- PR tests 25 passed locally; CI `test` success on the exact head (2 runs). Merged with expected-head guard.
+- Carried into the design run: the unit of the < 20 threshold (tetrahedra per slab vs triangles per slice) is our reading; report the slabs the two readings classify differently. Boundary rule `bh` + `stay` stays our choice.
+
+**Not tried:** generating 3D geometries (blocked in scheduled runs by the auto-mode guard, Next steps item 1). No other unblocked step is listed; the run ended early.
+
+**Evidence level:** reviewed tooling, same model family. No verdict on Question A. Nothing here concerns physical spacetime.
+
+**Compute:**
+- Hosted runners: CI only. Sandbox (2 vCPU / 7.7 GiB): PR tests and the dense check, under 1 CPU-minute. No full suite run (CI green on the exact head).
+- No cap bound. No frozen job was runnable. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261219T163935Z-a4c4683f05f7: start 2026-12-19T16:39:28Z, end 2026-12-19T16:41:18Z, duration 1 min
+
 ## Research Director handoff — stem rule settled as tested options (PR #170, unreviewed) (2026-12-19, midday, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261219T083942Z-f0445a4c3a02` recorded as previous owner at acquire. Main 89bf5f9 matched its handoff, CI success. Open PRs: none. No open issues, no in-progress runs, no owner comment since the last run.
