@@ -2,7 +2,7 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-20, 01:00 UTC)
+## Current state (2026-12-20, 08:40 UTC)
 
 **Main:** de3472a (PR #171) plus handoff commits. **Open PRs:** none. **Running:** nothing. **Open issues:** none.
 
@@ -54,6 +54,15 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
 
+## Research Director handoff — no unblocked step; early end (2026-12-20, morning, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261220T004022Z-d364d5a7ea5e` recorded as previous owner at acquire. Main 2c20975 matched its handoff, CI success. Open PRs: none. No open issues, no in-progress runs, no comment since the last run.
+
+**Choice:** nothing to review; the 3D line still waits on the owner (warm start or stop; permission for scheduled runs to execute 3d-cdt; Current state, item 1). No research work done; the blocker is not restated in detail.
+
+**Compute:** none beyond CI. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261220T083954Z-d1b797362273: start 2026-12-20T08:39:26Z, end 2026-12-20T08:40:07Z, duration 1 min
 
 ## Research Director handoff — κ₀ normalisation checked verbatim; 3D line still waits on the owner (2026-12-20, night, scheduled)
 
@@ -136,26 +145,3 @@ Director run rd-claude-20261219T183945Z-dc8ac6bf2b79: start 2026-12-19T18:39:45Z
 - No cap bound. No frozen job was runnable. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
 
 Director run rd-claude-20261219T163935Z-a4c4683f05f7: start 2026-12-19T16:39:28Z, end 2026-12-19T16:41:18Z, duration 1 min
-
-## Research Director handoff — stem rule settled as tested options (PR #170, unreviewed) (2026-12-19, midday, scheduled)
-
-**Start audit:** previous lease `rd-claude-20261219T083942Z-f0445a4c3a02` recorded as previous owner at acquire. Main 89bf5f9 matched its handoff, CI success. Open PRs: none. No open issues, no in-progress runs, no owner comment since the last run.
-
-**Choice:** the unblocked step from Next steps item 1 (stem rule i–iii). Generating 3D geometries stays blocked in scheduled runs; not tried.
-
-**Paper text** (arXiv PDF of 0911.0401 §4 via a fetch agent, short quotes): the stem includes "all simplices in "small" slices (< 20 simplices), and slices in ranges that lie between two small slices, but do not include the maximal slice"; "The diffusion process was carried out with the stem excluded"; the boundary behaviour of the walk is not stated.
-
-**PR #170 (proposed, unreviewed, feasibility tooling)**, head 9da95dd:
-- `bh_bulk_tetrahedra` (*our reading*: slab of tetrahedra = slice, < 20 tetrahedra small, bulk = arc with the maximal slab; tie-break ours).
-- `restricted_return_probabilities` with `stay` / `renormalise` / `absorb` / `full`; proposed primary `bh` + `stay` (*our choice*), others as sensitivity. Script flags `--stem-rule`, `--boundary`; defaults unchanged.
-- Numerical observations (tests): exact Neumann/Dirichlet strip controls ≤ 1e-11 to σ = 200; dense-matrix check 1e-12. Full suite locally: 1587 passed, plus the same 2 sandbox-specific cs0 setup errors.
-
-**Evidence level:** tested tooling, not reviewed. No verdict on Question A. Nothing here concerns physical spacetime.
-
-**Literature access:** web search first, then one fetch-agent call on the arXiv PDF without a block.
-
-**Compute:**
-- Hosted runners: CI only. Sandbox (2 vCPU / 7.7 GiB): tests and one full suite, about 7 CPU-minutes.
-- No cap bound. No frozen job was runnable. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
-
-Director run rd-claude-20261219T123942Z-ea964121fb4b: start 2026-12-19T12:39:33Z, end 2026-12-19T12:50:12Z, duration 10 min

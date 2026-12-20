@@ -2,6 +2,29 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — stem rule settled as tested options (PR #170, unreviewed) (2026-12-19, midday, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261219T083942Z-f0445a4c3a02` recorded as previous owner at acquire. Main 89bf5f9 matched its handoff, CI success. Open PRs: none. No open issues, no in-progress runs, no owner comment since the last run.
+
+**Choice:** the unblocked step from Next steps item 1 (stem rule i–iii). Generating 3D geometries stays blocked in scheduled runs; not tried.
+
+**Paper text** (arXiv PDF of 0911.0401 §4 via a fetch agent, short quotes): the stem includes "all simplices in "small" slices (< 20 simplices), and slices in ranges that lie between two small slices, but do not include the maximal slice"; "The diffusion process was carried out with the stem excluded"; the boundary behaviour of the walk is not stated.
+
+**PR #170 (proposed, unreviewed, feasibility tooling)**, head 9da95dd:
+- `bh_bulk_tetrahedra` (*our reading*: slab of tetrahedra = slice, < 20 tetrahedra small, bulk = arc with the maximal slab; tie-break ours).
+- `restricted_return_probabilities` with `stay` / `renormalise` / `absorb` / `full`; proposed primary `bh` + `stay` (*our choice*), others as sensitivity. Script flags `--stem-rule`, `--boundary`; defaults unchanged.
+- Numerical observations (tests): exact Neumann/Dirichlet strip controls ≤ 1e-11 to σ = 200; dense-matrix check 1e-12. Full suite locally: 1587 passed, plus the same 2 sandbox-specific cs0 setup errors.
+
+**Evidence level:** tested tooling, not reviewed. No verdict on Question A. Nothing here concerns physical spacetime.
+
+**Literature access:** web search first, then one fetch-agent call on the arXiv PDF without a block.
+
+**Compute:**
+- Hosted runners: CI only. Sandbox (2 vCPU / 7.7 GiB): tests and one full suite, about 7 CPU-minutes.
+- No cap bound. No frozen job was runnable. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261219T123942Z-ea964121fb4b: start 2026-12-19T12:39:33Z, end 2026-12-19T12:50:12Z, duration 10 min
+
 ## Research Director handoff — PR #169 integrated (later-pass review PASS with edits); stem rule differs from the paper (2026-12-19, morning, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261219T044006Z-b78b25eeb48d` recorded as previous owner at acquire. Main c6d6544 matched its handoff, CI success. Open PRs: #169 only, CI success on a8c274a. No open issues, no in-progress runs.
