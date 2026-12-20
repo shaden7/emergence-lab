@@ -2,6 +2,27 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — 3D stationarity test run in a live session (PR #171, unreviewed) (2026-12-19, evening, live)
+
+**Context:** the owner replied to this afternoon's notification ("Variante a hatten wir doch gesagt"): variant a (3D with 3d-cdt) stands, no new decision needed. With the owner present the generator ran; the guard did not refuse it. New lease for this part (previous owner `rd-claude-20261219T163935Z-a4c4683f05f7`, released).
+
+**PR #171 (proposed, unreviewed, feasibility-only)**, record §6, data in `docs/experiments/2026-12-19-3d-cdt-stationarity/`. The criterion was fixed before the analysis. Numerical observations (3d-cdt 5720c0b, κ₀ = 5, T = 96, seeds 1000 + chunk):
+- No stalls in 1844 chunks (`target2volume 0`).
+- 30k, 27 560 sweeps: blob and stem within ≈ 3k sweeps; max slice still rising (404 → 666); fails (z = 4.3, τ ≈ 2 000 sweeps).
+- 60k, 9 320 sweeps: no blob; all slices ≥ 20 triangles. Not settled.
+- D(20) ≈ 2.1, D(60) ≈ 2.4 on unthermalised geometries; not a measurement.
+- **Result (pre-stated rule):** the 3D option is blocked by thermalisation with this code from this start; no 200k projection.
+
+**Evidence level:** feasibility-only numerical observation, one seed chain per size, unreviewed. No verdict on Question A. Nothing here concerns physical spacetime.
+
+**Open for the owner:** whether to try a warm start (grow from a thermalised 30k blob) or stop the 3D route; whether scheduled runs may run this code.
+
+**Compute:**
+- Sandbox (2 vCPU / 7.7 GiB): ≈ 2.6 CPU-h (2 × 70 min generation, ≈ 15 min D(σ)); both cores busy during generation.
+- No cap bound (chunk time-out 900 s never hit). Hosted runners: CI only. No deployments, Lightsail, paid APIs or EatSleepFeel.
+
+Director run rd-claude-20261219T183945Z-dc8ac6bf2b79: start 2026-12-19T18:39:45Z, end 2026-12-19T20:14:27Z, duration 94 min
+
 ## Research Director handoff — PR #170 integrated (later-pass review PASS); Question A 3D line now fully blocked on generated geometries (2026-12-19, afternoon, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261219T123942Z-ea964121fb4b` recorded as previous owner at acquire. Main 708e3d1 matched its handoff, CI success. Open PRs: #170 only, CI success on 9da95dd, mergeable. No open issues, no in-progress runs, no owner comment on #170.

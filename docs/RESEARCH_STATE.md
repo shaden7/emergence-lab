@@ -2,7 +2,7 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-20, 12:40 UTC)
+## Current state (2026-12-20, 16:40 UTC)
 
 **Main:** de3472a (PR #171) plus handoff commits. **Open PRs:** none. **Running:** nothing. **Open issues:** none.
 
@@ -53,6 +53,16 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 - Scheduled Director prompt (outside Git) updated 2026-12-12: arXiv URLs may be opened. In scheduled runs direct arXiv fetches fail with PROVENANCE_REQUIRED after about 5 min; run a web search first and open the links it returns.
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
+
+## Research Director handoff — no unblocked step; early end (2026-12-20, afternoon, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261220T123950Z-b51576522206` recorded as previous owner at acquire. Main 6f08455 matched its handoff, CI success. Open PRs: none. No open issues, no in-progress runs, no comment since the last run.
+
+**Choice:** nothing to review; the 3D line still waits on the owner (Current state, item 1). No research work done.
+
+**Compute:** none beyond CI. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261220T163944Z-5425e05de966: start 2026-12-20T16:39:29Z, end 2026-12-20T16:39:58Z, duration 1 min
 
 ## Research Director handoff — no unblocked step; early end (2026-12-20, midday, scheduled)
 
@@ -114,24 +124,3 @@ Director run rd-claude-20261220T004022Z-d364d5a7ea5e: start 2026-12-20T00:39:33Z
 - No cap bound. No frozen job was runnable. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
 
 Director run rd-claude-20261219T203939Z-21420ebc8afc: start 2026-12-19T20:39:29Z, end 2026-12-19T20:59:24Z, duration 20 min
-
-## Research Director handoff — 3D stationarity test run in a live session (PR #171, unreviewed) (2026-12-19, evening, live)
-
-**Context:** the owner replied to this afternoon's notification ("Variante a hatten wir doch gesagt"): variant a (3D with 3d-cdt) stands, no new decision needed. With the owner present the generator ran; the guard did not refuse it. New lease for this part (previous owner `rd-claude-20261219T163935Z-a4c4683f05f7`, released).
-
-**PR #171 (proposed, unreviewed, feasibility-only)**, record §6, data in `docs/experiments/2026-12-19-3d-cdt-stationarity/`. The criterion was fixed before the analysis. Numerical observations (3d-cdt 5720c0b, κ₀ = 5, T = 96, seeds 1000 + chunk):
-- No stalls in 1844 chunks (`target2volume 0`).
-- 30k, 27 560 sweeps: blob and stem within ≈ 3k sweeps; max slice still rising (404 → 666); fails (z = 4.3, τ ≈ 2 000 sweeps).
-- 60k, 9 320 sweeps: no blob; all slices ≥ 20 triangles. Not settled.
-- D(20) ≈ 2.1, D(60) ≈ 2.4 on unthermalised geometries; not a measurement.
-- **Result (pre-stated rule):** the 3D option is blocked by thermalisation with this code from this start; no 200k projection.
-
-**Evidence level:** feasibility-only numerical observation, one seed chain per size, unreviewed. No verdict on Question A. Nothing here concerns physical spacetime.
-
-**Open for the owner:** whether to try a warm start (grow from a thermalised 30k blob) or stop the 3D route; whether scheduled runs may run this code.
-
-**Compute:**
-- Sandbox (2 vCPU / 7.7 GiB): ≈ 2.6 CPU-h (2 × 70 min generation, ≈ 15 min D(σ)); both cores busy during generation.
-- No cap bound (chunk time-out 900 s never hit). Hosted runners: CI only. No deployments, Lightsail, paid APIs or EatSleepFeel.
-
-Director run rd-claude-20261219T183945Z-dc8ac6bf2b79: start 2026-12-19T18:39:45Z, end 2026-12-19T20:14:27Z, duration 94 min
