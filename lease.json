@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "idle",
-  "owner": null,
-  "leaseId": null,
-  "acquiredAt": null,
-  "heartbeatAt": null,
-  "expiresAt": null,
-  "task": null,
+  "status": "running",
+  "owner": "rd-claude-20261220T083954Z-d1b797362273",
+  "leaseId": "dc24ae9f55f4a1ff2036bab56e4d039e",
+  "acquiredAt": "2026-12-20T08:39:54Z",
+  "heartbeatAt": "2026-12-20T08:39:54Z",
+  "expiresAt": "2026-12-20T10:39:54Z",
+  "task": "scheduled director: orientation, short handoff (3D line blocked on owner)",
   "previousOwner": "rd-claude-20261220T004022Z-d364d5a7ea5e"
 }
