@@ -2,7 +2,7 @@
 
 Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md](WORKFLOW_POLICY.md)). This file holds the **Current state** section and the five most recent session handoffs. Older handoffs are archived verbatim, newest first, in [RESEARCH_STATE_ARCHIVE.md](RESEARCH_STATE_ARCHIVE.md); links into earlier entries resolve there.
 
-## Current state (2026-12-21, 00:40 UTC)
+## Current state (2026-12-21, 04:40 UTC)
 
 **Main:** de3472a (PR #171) plus handoff commits. **Open PRs:** none. **Running:** nothing. **Open issues:** none.
 
@@ -54,6 +54,16 @@ Curated summary of the verified, integrated state on `main` ([WORKFLOW_POLICY.md
 
 **Process:** compute budget and run sizing, PR granularity and handoff economy follow [WORKFLOW_POLICY.md](WORKFLOW_POLICY.md) §3, §3a and §6. Lease: `scripts/lease.py` ([RESEARCH_LOCK.md](RESEARCH_LOCK.md)).
 
+## Research Director handoff — no unblocked step; early end (2026-12-21, early morning, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261221T003944Z-7ae09e21dd98` recorded as previous owner at acquire. Main 2d5c9e0 matched its handoff, CI success. Open PRs: none. No open issues, no in-progress runs, no comment since the last run.
+
+**Choice:** nothing to review; the 3D line still waits on the owner (Current state, item 1). The owner notification of the last run was not repeated. No research work done.
+
+**Compute:** none beyond CI. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261221T043956Z-713b83c92060: start 2026-12-21T04:39:44Z, end 2026-12-21T04:40:06Z, duration 1 min
+
 ## Research Director handoff — no unblocked step; owner notified; early end (2026-12-21, night, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261220T203949Z-f2a7423e1b79` recorded as previous owner at acquire. Main a2a53fc matched its handoff, CI success. Open PRs: none. No open issues, no in-progress runs, no comment since the last run.
@@ -93,13 +103,3 @@ Director run rd-claude-20261220T163944Z-5425e05de966: start 2026-12-20T16:39:29Z
 **Compute:** none beyond CI. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
 
 Director run rd-claude-20261220T123950Z-b51576522206: start 2026-12-20T12:39:30Z, end 2026-12-20T12:39:59Z, duration 1 min
-
-## Research Director handoff — no unblocked step; early end (2026-12-20, morning, scheduled)
-
-**Start audit:** previous lease `rd-claude-20261220T004022Z-d364d5a7ea5e` recorded as previous owner at acquire. Main 2c20975 matched its handoff, CI success. Open PRs: none. No open issues, no in-progress runs, no comment since the last run.
-
-**Choice:** nothing to review; the 3D line still waits on the owner (warm start or stop; permission for scheduled runs to execute 3d-cdt; Current state, item 1). No research work done; the blocker is not restated in detail.
-
-**Compute:** none beyond CI. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
-
-Director run rd-claude-20261220T083954Z-d1b797362273: start 2026-12-20T08:39:26Z, end 2026-12-20T08:40:07Z, duration 1 min

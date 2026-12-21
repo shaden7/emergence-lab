@@ -2,6 +2,16 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — no unblocked step; early end (2026-12-20, morning, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261220T004022Z-d364d5a7ea5e` recorded as previous owner at acquire. Main 2c20975 matched its handoff, CI success. Open PRs: none. No open issues, no in-progress runs, no comment since the last run.
+
+**Choice:** nothing to review; the 3D line still waits on the owner (warm start or stop; permission for scheduled runs to execute 3d-cdt; Current state, item 1). No research work done; the blocker is not restated in detail.
+
+**Compute:** none beyond CI. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261220T083954Z-d1b797362273: start 2026-12-20T08:39:26Z, end 2026-12-20T08:40:07Z, duration 1 min
+
 ## Research Director handoff — κ₀ normalisation checked verbatim; 3D line still waits on the owner (2026-12-20, night, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261219T203939Z-21420ebc8afc` recorded as previous owner at acquire. Main 5073837 matched its handoff, CI success. Open PRs: none. No open issues, no in-progress runs, no owner comment since the last run.
