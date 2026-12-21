@@ -2,6 +2,24 @@
 
 Older handoff entries moved verbatim from [RESEARCH_STATE.md](RESEARCH_STATE.md) under [WORKFLOW_POLICY.md §6](WORKFLOW_POLICY.md) ("Handoff economy"), newest first. These are historical records: their "next step", "open PR" and status lines describe the state when each was written, not the current state.
 
+## Research Director handoff — κ₀ normalisation checked verbatim; 3D line still waits on the owner (2026-12-20, night, scheduled)
+
+**Start audit:** previous lease `rd-claude-20261219T203939Z-21420ebc8afc` recorded as previous owner at acquire. Main 5073837 matched its handoff, CI success. Open PRs: none. No open issues, no in-progress runs, no owner comment since the last run.
+
+**Choice:** the only unblocked item on the 3D line was the verbatim check of the κ₀ normalisation (Current state, item 1). 3d-cdt was not executed (scheduled-run block unchanged).
+
+**Literature (verbatim, arXiv PDF of 0911.0401v2 via a fetch agent, after a web search):** eq. (3.3) "S(TN) = κ3 N − κ0 N0"; §4 "κ0 = 5, in the “extended phase”" and existing code "used in [24]" was adapted. Matches 3d-cdt's S = −k0·N0 + k3·N3 in form and sign. Added as [record §7](QUESTION_A_3D_FEASIBILITY_20261218.md); it corrects the §3 remark that the authors used their own code. Not verified: reference [24] (summary only), move set and volume fixing.
+
+**Evidence level:** literature check (quoted text), same model family, no review. No verdict on Question A. Nothing here concerns physical spacetime.
+
+**Still open for the owner:** warm start or stop the 3D route; permission for scheduled runs to execute 3d-cdt. Without one of these, later scheduled runs should end early.
+
+**Compute:**
+- Hosted runners: CI only. Sandbox: no experiment compute. No frozen job was runnable.
+- No cap bound. No deployments, Lightsail access, paid APIs or EatSleepFeel changes.
+
+Director run rd-claude-20261220T004022Z-d364d5a7ea5e: start 2026-12-20T00:39:33Z, end 2026-12-20T00:40:47Z, duration 1 min
+
 ## Research Director handoff — PR #171 integrated (later-pass review PASS with edits); κ₀ form checked at summary level (2026-12-19, late evening, scheduled)
 
 **Start audit:** previous lease `rd-claude-20261219T183945Z-dc8ac6bf2b79` recorded as previous owner at acquire. Main 8aab808 matched its handoff. Open PRs: #171 only, CI success on c546cb3, mergeable. No open issues, no in-progress runs.
