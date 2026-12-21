@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "status": "running",
-  "owner": "rd-claude-20261221T003944Z-7ae09e21dd98",
-  "leaseId": "04b333a80530e29cb7774dda63d4069f",
-  "acquiredAt": "2026-12-21T00:39:44Z",
-  "heartbeatAt": "2026-12-21T00:39:44Z",
-  "expiresAt": "2026-12-21T02:39:44Z",
-  "task": "short handoff: no unblocked step",
-  "previousOwner": "rd-claude-20261220T203949Z-f2a7423e1b79"
+  "status": "idle",
+  "owner": null,
+  "leaseId": null,
+  "acquiredAt": null,
+  "heartbeatAt": null,
+  "expiresAt": null,
+  "task": null,
+  "previousOwner": "rd-claude-20261221T003944Z-7ae09e21dd98"
 }
